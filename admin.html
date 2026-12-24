@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="az"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WATT.AZ Admin</title>
+<style>
+body{font-family:Arial,sans-serif;margin:14px;background:#f6f6f6;color:#111}
+h2{margin:18px 0 8px}input,textarea{width:100%;padding:12px;margin:5px 0;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box}
+button{background:#00b761;color:#fff;border:0;padding:12px 18px;border-radius:10px;font-size:16px;font-weight:700;margin:5px 0}
+.card{background:#fff;padding:12px;border-radius:10px;margin:8px 0}
+.card button{background:#e6003c;padding:8px 12px;font-size:14px}
+.card button.on{background:#888}
+#status{font-weight:700;margin:10px 0}
+</style></head><body>
+<h1>WATT.AZ Admin</h1>
+<input id="token" type="password" placeholder="GitHub tokeni bura yapışdır">
+<button onclick="saveToken()">Tokeni yadda saxla</button>
+<div id="status"></div>
+<h2>Yeni xəbər</h2>
+<input id="title" placeholder="Başlıq">
+<textarea id="body" rows="6" placeholder="Xəbərin mətni"></textarea>
+<input id="image" placeholder="Şəkil linki (istəyə bağlı)">
+<button onclick="publish()">Yayımla</button>
+<h2>Mənim xəbərlərim</h2><div id="mine"></div>
+<h2>Avtomatik xəbərlər (3DNews)</h2><div id="rss"></div>
+<script>
+const API='https://api.github.com/repos/khalilgli/watt-az/contents/xeberler.json';
+let data={xeberler:[],gizledilen:[]},sha='';
+token.value=localStorage.getItem('watt_token')||'';
+function saveToken(){localStorage.setItem('watt_token',token.value.trim());status.textContent='Token saxlanıldı ✅';load()}
+function headers(){return{Authorization:'Bearer '+token.value.trim(),Accept:'application/vnd.github+json'}}
+async function load(){
+ try{
+  let r=await fetch(API+'?ref=main&t='+Date.now(),{headers:headers()});
+  if(!r.ok)throw 0;
+  let j=await r.json();sha=j.sha;
+  data=JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g,'')))));
+  status.textContent='Qoşuldu ✅';render();
+ }catch(e){status.textContent='Token səhvdir və ya icazə yoxdur ❌'}
+ loadRss();
+}
+async function save(msg){
+ let r=await fetch(API,{method:'PUT',headers:headers(),body:JSON.stringify({message:msg,branch:'main',sha:sha,content:btoa(unescape(encodeURIComponent(JSON.stringify(data,null,2))))})});
+ if(r.ok){let j=await r.json();sha=j.content.sha;status.textContent='Saxlanıldı ✅ Saytda 1 dəqiqəyə görünəcək';render()}
+ else status.textContent='Xəta oldu ❌ Tokeni yoxla';
+}
+async function publish(){
+ if(!title.value.trim()){status.textContent='Başlıq yaz';return}
+ let d=new Date(),p=n=>String(n).padStart(2,'0');
+ data.xeberler.unshift({source:'WATT.AZ',pubDate:d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes()),link:'manual-'+Date.now(),image:image.value.trim(),titleRu:title.value.trim(),bodyRu:body.value.trim(),titleAz:title.value.trim(),bodyAz:body.value.trim()});
+ title.value=body.value=image.value='';
+ await save('Yeni xeber');
+}
+function render(){
+ mine.innerHTML=data.xeberler.length?data.xeberler.map((a,i)=>`<div class="card"><b>${a.titleAz}</b><br><button onclick="del(${i})">Sil</button></div>`).join(''):'Hələ xəbər yoxdur';
+}
+async function del(i){data.xeberler.splice(i,1);await save('Xeber silindi')}
+async function loadRss(){
+ try{
+  let r=await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent('https://3dnews.ru/news/rss/'));
+  let j=await r.json();
+  rss.innerHTML=(j.items||[]).slice(0,6).map(it=>{
+   let hid=data.gizledilen.includes(it.link);
+   return `<div class="card"><b>${it.title}</b><br><button class="${hid?'on':''}" onclick="toggle('${encodeURIComponent(it.link)}')">${hid?'Göstər':'Gizlət'}</button></div>`}).join('');
+ }catch(e){rss.textContent='Xəbərlər yüklənmədi'}
+}
+async function toggle(enc){
+ let link=decodeURIComponent(enc),i=data.gizledilen.indexOf(link);
+ if(i>=0)data.gizledilen.splice(i,1);else data.gizledilen.push(link);
+ await save('Gizledilen yenilendi');loadRss();
+}
+if(token.value)load();else loadRss();
+</script></body></html>
