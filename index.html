@@ -57,3 +57,14 @@ function setLang(l){lang=l;render();getWeather()}
 function getWeather(){fetch('https://api.open-meteo.com/v1/forecast?latitude=40.41&longitude=49.87&current=temperature_2m').then(r=>r.json()).then(d=>weather.innerHTML='🌤️ '+T[lang].city+' <b>'+Math.round(d.current.temperature_2m)+'°</b>')}
 render();getWeather();
 </script></body></html>
+<footer style="background:#0b2a5b;color:#fff;text-align:center;padding:20px;margin-top:20px">
+<h3>📊 Statistika</h3>
+<p>👁 Baxış: <b id="views"></b> &nbsp;|&nbsp; 📰 Xəbər: <b id="newsCount"></b></p>
+<h3>🔒 Məxfilik siyasəti</h3>
+<p style="font-size:14px;opacity:.9">WATT.AZ şəxsi məlumat toplamır və üçüncü şəxslərə ötürmür. Saytdan istifadə etməklə bu şərtlərlə razılaşırsınız.</p>
+<p>© 2026 WATT.AZ</p>
+</footer>
+<script>
+let v=+localStorage.getItem('views')||0;v++;localStorage.setItem('views',v);
+views.textContent=v;newsCount.textContent=T[lang].news.length;
+</script>
