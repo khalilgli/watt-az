@@ -113,4 +113,5 @@
   if (origSetLang) window.setLang = l => { origSetLang(l); renderList(); };
   if (window.getWeather) setInterval(getWeather, 600000);
   loadNews();
+  setInterval(()=>{if(articles.length)newsCount.textContent=articles.length},1000);
 })();
