@@ -140,7 +140,7 @@
   }
 
   async function loadNews() {
-    const container = document.getElementById("watt-news-list") || document.body;
+    const container = document.getElementById("watt-news-list") ||(()=>{const d=document.createElement("div");d.id="watt-news-list";document.body.appendChild(d);return d})();
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) {
       try {
