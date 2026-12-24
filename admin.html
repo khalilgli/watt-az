@@ -12,6 +12,7 @@ button:disabled{background:#888}
 .card button.edit{background:#0066ff}
 .card button.on{background:#888}
 #status{font-weight:700;margin:10px 0;font-size:18px}
+#preview{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;display:none;margin:5px 0}
 </style></head><body>
 <h1>WATT.AZ Admin</h1>
 <input id="token" type="password" placeholder="GitHub tokeni bura yapışdır">
@@ -20,7 +21,9 @@ button:disabled{background:#888}
 <h2 id="formTitle">Yeni xəbər</h2>
 <input id="title" placeholder="Başlıq">
 <textarea id="body" rows="6" placeholder="Xəbərin mətni"></textarea>
-<input id="image" placeholder="Şəkil linki (istəyə bağlı)">
+<input id="photo" type="file" accept="image/*">
+<img id="preview">
+<input id="image" placeholder="Və ya şəkil linki (istəyə bağlı)">
 <select id="cat">
 <option value="0">Bölmə: Xəbərlər</option>
 <option value="1">Bölmə: Süni intellekt</option>
@@ -49,6 +52,7 @@ const API='https://api.github.com/repos/khalilgli/watt-az/contents/xeberler.json
 const CATS=['Xəbərlər','Süni intellekt','Telefonlar','Kompüter və noutbuklar','İnternet və rabitə','Proqram və tətbiqlər','Qadcetlər','Avtomobil texnologiyaları','Kiber təhlükəsizlik','Tikinti texnologiyaları'];
 let data={xeberler:[],gizledilen:[]},sha='',editIdx=-1;
 token.value=localStorage.getItem('watt_token')||'';
+photo.onchange=()=>{if(photo.files[0]){preview.src=URL.createObjectURL(photo.files[0]);preview.style.display='block'}};
 function saveToken(){localStorage.setItem('watt_token',token.value.trim());status.textContent='Token saxlanıldı ✅';load()}
 function headers(){return{Authorization:'Bearer '+token.value.trim(),Accept:'application/vnd.github+json'}}
 async function load(){
@@ -66,13 +70,27 @@ async function save(msg){
  if(r.ok){let j=await r.json();sha=j.content.sha;status.textContent='Saxlanıldı ✅ Saytda 1 dəqiqəyə görünəcək';render();return true}
  status.textContent='Xəta oldu ❌ Tokeni yoxla';return false;
 }
+async function uploadPhoto(file){
+ let img=new Image();
+ img.src=URL.createObjectURL(file);
+ await img.decode();
+ let c=document.createElement('canvas');c.width=800;c.height=450;
+ let s=Math.max(800/img.width,450/img.height);
+ let w=img.width*s,h=img.height*s;
+ c.getContext('2d').drawImage(img,(800-w)/2,(450-h)/2,w,h);
+ let base64=c.toDataURL('image/jpeg',0.82).split(',')[1];
+ let path='images/img-'+Date.now()+'.jpg';
+ let r=await fetch('https://api.github.com/repos/khalilgli/watt-az/contents/'+path,{method:'PUT',headers:headers(),body:JSON.stringify({message:'Sekil yuklendi',branch:'main',content:base64})});
+ return r.ok?path:'';
+}
 function clearForm(){
- title.value=body.value=image.value='';cat.value='0';color.value='#111111';
+ title.value=body.value=image.value='';photo.value='';preview.style.display='none';cat.value='0';color.value='#111111';
  editIdx=-1;formTitle.textContent='Yeni xəbər';pubBtn.textContent='Yayımla';cancelBtn.style.display='none';
 }
 function edit(i){
  let a=data.xeberler[i];editIdx=i;
- title.value=a.titleAz||'';body.value=a.bodyAz||'';image.value=a.image||'';
+ title.value=a.titleAz||'';body.value=a.bodyAz||'';image.value=a.image||'';photo.value='';
+ if(a.image){preview.src=a.image;preview.style.display='block'}else preview.style.display='none';
  cat.value=String(a.cat||0);color.value=a.color||'#111111';
  formTitle.textContent='Xəbəri redaktə et';pubBtn.textContent='Yadda saxla';cancelBtn.style.display='inline-block';
  status.textContent='Redaktə olunur ✏️';window.scrollTo(0,0);
@@ -81,9 +99,16 @@ function cancelEdit(){clearForm();status.textContent='Ləğv edildi'}
 async function publish(){
  if(!title.value.trim()){status.textContent='Başlıq yaz';return}
  let wasEdit=editIdx>=0;
- pubBtn.disabled=true;pubBtn.textContent='Göndərilir...';
+ pubBtn.disabled=true;
+ let img=image.value.trim();
+ if(photo.files[0]){
+  pubBtn.textContent='Şəkil yüklənir...';
+  img=await uploadPhoto(photo.files[0]);
+  if(!img){status.textContent='Şəkil yüklənmədi ❌';pubBtn.disabled=false;pubBtn.textContent=wasEdit?'Yadda saxla':'Yayımla';return}
+ }
+ pubBtn.textContent='Göndərilir...';
  let d=new Date(),p=n=>String(n).padStart(2,'0');
- let obj={source:'WATT.AZ',pubDate:d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes()),link:'manual-'+Date.now(),image:image.value.trim(),cat:+cat.value,color:color.value,titleRu:title.value.trim(),bodyRu:body.value.trim(),titleAz:title.value.trim(),bodyAz:body.value.trim()};
+ let obj={source:'WATT.AZ',pubDate:d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes()),link:'manual-'+Date.now(),image:img,cat:+cat.value,color:color.value,titleRu:title.value.trim(),bodyRu:body.value.trim(),titleAz:title.value.trim(),bodyAz:body.value.trim()};
  if(wasEdit){obj.link=data.xeberler[editIdx].link;obj.pubDate=data.xeberler[editIdx].pubDate;data.xeberler[editIdx]=obj}
  else data.xeberler.unshift(obj);
  let ok=await save(wasEdit?'Xeber redakte edildi':'Yeni xeber');
