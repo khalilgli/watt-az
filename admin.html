@@ -4,12 +4,13 @@
 <title>WATT.AZ Admin</title>
 <style>
 body{font-family:Arial,sans-serif;margin:14px;background:#f6f6f6;color:#111}
-h2{margin:18px 0 8px}input,textarea{width:100%;padding:12px;margin:5px 0;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box}
+h2{margin:18px 0 8px}input,textarea,select{width:100%;padding:12px;margin:5px 0;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box;background:#fff}
 button{background:#00b761;color:#fff;border:0;padding:12px 18px;border-radius:10px;font-size:16px;font-weight:700;margin:5px 0}
+button:disabled{background:#888}
 .card{background:#fff;padding:12px;border-radius:10px;margin:8px 0}
 .card button{background:#e6003c;padding:8px 12px;font-size:14px}
 .card button.on{background:#888}
-#status{font-weight:700;margin:10px 0}
+#status{font-weight:700;margin:10px 0;font-size:18px}
 </style></head><body>
 <h1>WATT.AZ Admin</h1>
 <input id="token" type="password" placeholder="GitHub tokeni bura yapışdır">
@@ -19,11 +20,31 @@ button{background:#00b761;color:#fff;border:0;padding:12px 18px;border-radius:10
 <input id="title" placeholder="Başlıq">
 <textarea id="body" rows="6" placeholder="Xəbərin mətni"></textarea>
 <input id="image" placeholder="Şəkil linki (istəyə bağlı)">
-<button onclick="publish()">Yayımla</button>
+<select id="cat">
+<option value="0">Bölmə: Xəbərlər</option>
+<option value="1">Bölmə: Süni intellekt</option>
+<option value="2">Bölmə: Telefonlar</option>
+<option value="3">Bölmə: Kompüter və noutbuklar</option>
+<option value="4">Bölmə: İnternet və rabitə</option>
+<option value="5">Bölmə: Proqram və tətbiqlər</option>
+<option value="6">Bölmə: Qadcetlər</option>
+<option value="7">Bölmə: Avtomobil texnologiyaları</option>
+<option value="8">Bölmə: Kiber təhlükəsizlik</option>
+<option value="9">Bölmə: Tikinti texnologiyaları</option>
+</select>
+<select id="color">
+<option value="#111111">Başlıq rəngi: Qara</option>
+<option value="#e6003c">Başlıq rəngi: Qırmızı</option>
+<option value="#00a86b">Başlıq rəngi: Yaşıl</option>
+<option value="#0066ff">Başlıq rəngi: Göy</option>
+<option value="#ff7a00">Başlıq rəngi: Narıncı</option>
+</select>
+<button id="pubBtn" onclick="publish()">Yayımla</button>
 <h2>Mənim xəbərlərim</h2><div id="mine"></div>
 <h2>Avtomatik xəbərlər (3DNews)</h2><div id="rss"></div>
 <script>
 const API='https://api.github.com/repos/khalilgli/watt-az/contents/xeberler.json';
+const CATS=['Xəbərlər','Süni intellekt','Telefonlar','Kompüter və noutbuklar','İnternet və rabitə','Proqram və tətbiqlər','Qadcetlər','Avtomobil texnologiyaları','Kiber təhlükəsizlik','Tikinti texnologiyaları'];
 let data={xeberler:[],gizledilen:[]},sha='';
 token.value=localStorage.getItem('watt_token')||'';
 function saveToken(){localStorage.setItem('watt_token',token.value.trim());status.textContent='Token saxlanıldı ✅';load()}
@@ -40,18 +61,21 @@ async function load(){
 }
 async function save(msg){
  let r=await fetch(API,{method:'PUT',headers:headers(),body:JSON.stringify({message:msg,branch:'main',sha:sha,content:btoa(unescape(encodeURIComponent(JSON.stringify(data,null,2))))})});
- if(r.ok){let j=await r.json();sha=j.content.sha;status.textContent='Saxlanıldı ✅ Saytda 1 dəqiqəyə görünəcək';render()}
- else status.textContent='Xəta oldu ❌ Tokeni yoxla';
+ if(r.ok){let j=await r.json();sha=j.content.sha;status.textContent='Saxlanıldı ✅ Saytda 1 dəqiqəyə görünəcək';render();return true}
+ status.textContent='Xəta oldu ❌ Tokeni yoxla';return false;
 }
 async function publish(){
  if(!title.value.trim()){status.textContent='Başlıq yaz';return}
+ pubBtn.disabled=true;pubBtn.textContent='Göndərilir...';
  let d=new Date(),p=n=>String(n).padStart(2,'0');
- data.xeberler.unshift({source:'WATT.AZ',pubDate:d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes()),link:'manual-'+Date.now(),image:image.value.trim(),titleRu:title.value.trim(),bodyRu:body.value.trim(),titleAz:title.value.trim(),bodyAz:body.value.trim()});
+ data.xeberler.unshift({source:'WATT.AZ',pubDate:d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes()),link:'manual-'+Date.now(),image:image.value.trim(),cat:+cat.value,color:color.value,titleRu:title.value.trim(),bodyRu:body.value.trim(),titleAz:title.value.trim(),bodyAz:body.value.trim()});
  title.value=body.value=image.value='';
- await save('Yeni xeber');
+ let ok=await save('Yeni xeber');
+ pubBtn.textContent=ok?'Yayımlandı ✅':'Xəta oldu ❌';
+ setTimeout(()=>{pubBtn.disabled=false;pubBtn.textContent='Yayımla'},3000);
 }
 function render(){
- mine.innerHTML=data.xeberler.length?data.xeberler.map((a,i)=>`<div class="card"><b>${a.titleAz}</b><br><button onclick="del(${i})">Sil</button></div>`).join(''):'Hələ xəbər yoxdur';
+ mine.innerHTML=data.xeberler.length?data.xeberler.map((a,i)=>`<div class="card"><b style="color:${a.color||'#111'}">${a.titleAz}</b><br>${CATS[a.cat||0]}<br><button onclick="del(${i})">Sil</button></div>`).join(''):'Hələ xəbər yoxdur';
 }
 async function del(i){data.xeberler.splice(i,1);await save('Xeber silindi')}
 async function loadRss(){
