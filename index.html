@@ -36,7 +36,7 @@ body{background:#fff;color:#111}
 <div class="bar"><span id="weather">🌤️ Bakı --°</span><span id="date"></span></div>
 <nav class="menu" id="menu"></nav>
 <main id="list"></main>
-<a class="wa" href="https://wa.me/994709022404">✆</a>
+
 <script>
 let lang='az';
 let T={
@@ -57,7 +57,7 @@ function setLang(l){lang=l;render();getWeather()}
 function getWeather(){fetch('https://api.open-meteo.com/v1/forecast?latitude=40.41&longitude=49.87&current=temperature_2m').then(r=>r.json()).then(d=>weather.innerHTML='🌤️ '+T[lang].city+' <b>'+Math.round(d.current.temperature_2m)+'°</b>')}
 render();getWeather();
 </script></body></html>
-<footer style="background:#0b2a5b;color:#fff;text-align:center;padding:20px;margin-top:20px">
+<footer style="background:#009444;color:#fff;text-align:center;padding:40px 20px 50px;line-height:2.2;margin-top:30px"><div><a href="haqqimizda.html" style="color:#fff">Haqqımızda</a> &nbsp;|&nbsp; <a href="elaqe.html" style="color:#fff">Əlaqə</a> &nbsp;|&nbsp; <a href="mexfilik.html" style="color:#fff">Məxfilik siyasəti</a></div><div>© 2026 WATT.AZ. Bütün hüquqlar qorunur.</div></footer>
 <h3>📊 Statistika</h3>
 <p>👁 Baxış: <b id="views"></b> &nbsp;|&nbsp; 📰 Xəbər: <b id="newsCount"></b></p>
 <p><a href="haqqimizda.html" style="color:#fff">Haqqımızda</a> | <a href="elaqe.html" style="color:#fff">Əlaqə</a> | <a href="mexfilik.html" style="color:#fff">Məxfilik siyasəti</a></p>
