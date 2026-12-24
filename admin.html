@@ -8,7 +8,8 @@ h2{margin:18px 0 8px}input,textarea,select{width:100%;padding:12px;margin:5px 0;
 button{background:#00b761;color:#fff;border:0;padding:12px 18px;border-radius:10px;font-size:16px;font-weight:700;margin:5px 0}
 button:disabled{background:#888}
 .card{background:#fff;padding:12px;border-radius:10px;margin:8px 0}
-.card button{background:#e6003c;padding:8px 12px;font-size:14px}
+.card button{background:#e6003c;padding:8px 12px;font-size:14px;margin-right:6px}
+.card button.edit{background:#0066ff}
 .card button.on{background:#888}
 #status{font-weight:700;margin:10px 0;font-size:18px}
 </style></head><body>
@@ -16,7 +17,7 @@ button:disabled{background:#888}
 <input id="token" type="password" placeholder="GitHub tokeni bura yapışdır">
 <button onclick="saveToken()">Tokeni yadda saxla</button>
 <div id="status"></div>
-<h2>Yeni xəbər</h2>
+<h2 id="formTitle">Yeni xəbər</h2>
 <input id="title" placeholder="Başlıq">
 <textarea id="body" rows="6" placeholder="Xəbərin mətni"></textarea>
 <input id="image" placeholder="Şəkil linki (istəyə bağlı)">
@@ -40,12 +41,13 @@ button:disabled{background:#888}
 <option value="#ff7a00">Başlıq rəngi: Narıncı</option>
 </select>
 <button id="pubBtn" onclick="publish()">Yayımla</button>
+<button id="cancelBtn" onclick="cancelEdit()" style="display:none;background:#888">Ləğv et</button>
 <h2>Mənim xəbərlərim</h2><div id="mine"></div>
 <h2>Avtomatik xəbərlər (3DNews)</h2><div id="rss"></div>
 <script>
 const API='https://api.github.com/repos/khalilgli/watt-az/contents/xeberler.json';
 const CATS=['Xəbərlər','Süni intellekt','Telefonlar','Kompüter və noutbuklar','İnternet və rabitə','Proqram və tətbiqlər','Qadcetlər','Avtomobil texnologiyaları','Kiber təhlükəsizlik','Tikinti texnologiyaları'];
-let data={xeberler:[],gizledilen:[]},sha='';
+let data={xeberler:[],gizledilen:[]},sha='',editIdx=-1;
 token.value=localStorage.getItem('watt_token')||'';
 function saveToken(){localStorage.setItem('watt_token',token.value.trim());status.textContent='Token saxlanıldı ✅';load()}
 function headers(){return{Authorization:'Bearer '+token.value.trim(),Accept:'application/vnd.github+json'}}
@@ -64,20 +66,35 @@ async function save(msg){
  if(r.ok){let j=await r.json();sha=j.content.sha;status.textContent='Saxlanıldı ✅ Saytda 1 dəqiqəyə görünəcək';render();return true}
  status.textContent='Xəta oldu ❌ Tokeni yoxla';return false;
 }
+function clearForm(){
+ title.value=body.value=image.value='';cat.value='0';color.value='#111111';
+ editIdx=-1;formTitle.textContent='Yeni xəbər';pubBtn.textContent='Yayımla';cancelBtn.style.display='none';
+}
+function edit(i){
+ let a=data.xeberler[i];editIdx=i;
+ title.value=a.titleAz||'';body.value=a.bodyAz||'';image.value=a.image||'';
+ cat.value=String(a.cat||0);color.value=a.color||'#111111';
+ formTitle.textContent='Xəbəri redaktə et';pubBtn.textContent='Yadda saxla';cancelBtn.style.display='inline-block';
+ status.textContent='Redaktə olunur ✏️';window.scrollTo(0,0);
+}
+function cancelEdit(){clearForm();status.textContent='Ləğv edildi'}
 async function publish(){
  if(!title.value.trim()){status.textContent='Başlıq yaz';return}
+ let wasEdit=editIdx>=0;
  pubBtn.disabled=true;pubBtn.textContent='Göndərilir...';
  let d=new Date(),p=n=>String(n).padStart(2,'0');
- data.xeberler.unshift({source:'WATT.AZ',pubDate:d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes()),link:'manual-'+Date.now(),image:image.value.trim(),cat:+cat.value,color:color.value,titleRu:title.value.trim(),bodyRu:body.value.trim(),titleAz:title.value.trim(),bodyAz:body.value.trim()});
- title.value=body.value=image.value='';
- let ok=await save('Yeni xeber');
- pubBtn.textContent=ok?'Yayımlandı ✅':'Xəta oldu ❌';
- setTimeout(()=>{pubBtn.disabled=false;pubBtn.textContent='Yayımla'},3000);
+ let obj={source:'WATT.AZ',pubDate:d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes()),link:'manual-'+Date.now(),image:image.value.trim(),cat:+cat.value,color:color.value,titleRu:title.value.trim(),bodyRu:body.value.trim(),titleAz:title.value.trim(),bodyAz:body.value.trim()};
+ if(wasEdit){obj.link=data.xeberler[editIdx].link;obj.pubDate=data.xeberler[editIdx].pubDate;data.xeberler[editIdx]=obj}
+ else data.xeberler.unshift(obj);
+ let ok=await save(wasEdit?'Xeber redakte edildi':'Yeni xeber');
+ if(ok)clearForm();
+ pubBtn.textContent=ok?(wasEdit?'Yadda saxlanıldı ✅':'Yayımlandı ✅'):'Xəta oldu ❌';
+ setTimeout(()=>{pubBtn.disabled=false;if(editIdx<0)pubBtn.textContent='Yayımla'},3000);
 }
 function render(){
- mine.innerHTML=data.xeberler.length?data.xeberler.map((a,i)=>`<div class="card"><b style="color:${a.color||'#111'}">${a.titleAz}</b><br>${CATS[a.cat||0]}<br><button onclick="del(${i})">Sil</button></div>`).join(''):'Hələ xəbər yoxdur';
+ mine.innerHTML=data.xeberler.length?data.xeberler.map((a,i)=>`<div class="card"><b style="color:${a.color||'#111'}">${a.titleAz}</b><br>${CATS[a.cat||0]}<br><button class="edit" onclick="edit(${i})">Redaktə</button><button onclick="del(${i})">Sil</button></div>`).join(''):'Hələ xəbər yoxdur';
 }
-async function del(i){data.xeberler.splice(i,1);await save('Xeber silindi')}
+async function del(i){if(!confirm('Bu xəbər silinsin?'))return;data.xeberler.splice(i,1);await save('Xeber silindi')}
 async function loadRss(){
  try{
   let r=await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent('https://3dnews.ru/news/rss/'));
