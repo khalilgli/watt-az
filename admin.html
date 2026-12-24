@@ -13,6 +13,10 @@ button:disabled{background:#888}
 .card button.on{background:#888}
 #status{font-weight:700;margin:10px 0;font-size:18px}
 #preview{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;display:none;margin:5px 0}
+#editor{display:none;background:#fff;padding:10px;border-radius:10px;margin:5px 0}
+#cv{width:100%;aspect-ratio:16/9;border-radius:10px;touch-action:none;display:block}
+#editor label{font-size:14px;font-weight:700;display:block;margin-top:8px}
+#editor input[type=range]{padding:0;border:0}
 </style></head><body>
 <h1>WATT.AZ Admin</h1>
 <input id="token" type="password" placeholder="GitHub tokeni bura yapışdır">
@@ -23,6 +27,30 @@ button:disabled{background:#888}
 <textarea id="body" rows="6" placeholder="Xəbərin mətni"></textarea>
 <input id="photo" type="file" accept="image/*">
 <img id="preview">
+<div id="editor">
+<canvas id="cv" width="800" height="450"></canvas>
+<div style="font-size:13px;color:#555;margin-top:4px">Şəkli barmağınla sürüşdür</div>
+<label>Yuxarı - aşağı</label>
+<input id="offY" type="range" min="-225" max="225" value="0">
+<label>Yaxınlaşdır</label>
+<input id="zoom" type="range" min="100" max="250" value="100">
+<label>Parlaqlıq</label>
+<input id="bright" type="range" min="50" max="150" value="100">
+<label>Kontrast</label>
+<input id="contrast" type="range" min="50" max="150" value="100">
+<label>Rəng doyğunluğu</label>
+<input id="satur" type="range" min="0" max="200" value="100">
+<label>Effekt</label>
+<select id="effect">
+<option value="">Normal</option>
+<option value="saturate(1.5) contrast(1.1)">Canlı</option>
+<option value="sepia(0.35) saturate(1.3)">İsti</option>
+<option value="hue-rotate(15deg) saturate(1.1)">Soyuq</option>
+<option value="grayscale(1)">Ağ-qara</option>
+<option value="sepia(0.7) contrast(0.9)">Köhnə foto</option>
+</select>
+<button type="button" onclick="resetEditor()" style="background:#888">Sıfırla</button>
+</div>
 <input id="image" placeholder="Və ya şəkil linki (istəyə bağlı)">
 <select id="cat">
 <option value="0">Bölmə: Xəbərlər</option>
@@ -50,9 +78,43 @@ button:disabled{background:#888}
 <script>
 const API='https://api.github.com/repos/khalilgli/watt-az/contents/xeberler.json';
 const CATS=['Xəbərlər','Süni intellekt','Telefonlar','Kompüter və noutbuklar','İnternet və rabitə','Proqram və tətbiqlər','Qadcetlər','Avtomobil texnologiyaları','Kiber təhlükəsizlik','Tikinti texnologiyaları'];
-let data={xeberler:[],gizledilen:[]},sha='',editIdx=-1;
+let data={xeberler:[],gizledilen:[]},sha='',editIdx=-1,editorImg=null,offX=0;
 token.value=localStorage.getItem('watt_token')||'';
-photo.onchange=()=>{if(photo.files[0]){preview.src=URL.createObjectURL(photo.files[0]);preview.style.display='block'}};
+photo.onchange=async()=>{
+ if(!photo.files[0])return;
+ editorImg=new Image();
+ editorImg.src=URL.createObjectURL(photo.files[0]);
+ await editorImg.decode();
+ preview.style.display='none';editor.style.display='block';
+ resetEditor();
+};
+function resetEditor(){
+ offX=0;offY.value=0;zoom.value=100;bright.value=100;contrast.value=100;satur.value=100;effect.value='';
+ draw();
+}
+function draw(){
+ if(!editorImg)return;
+ let ctx=cv.getContext('2d');
+ ctx.filter=`brightness(${bright.value}%) contrast(${contrast.value}%) saturate(${satur.value}%) ${effect.value}`;
+ let s=Math.max(800/editorImg.width,450/editorImg.height)*(zoom.value/100);
+ let w=editorImg.width*s,h=editorImg.height*s;
+ let x=(800-w)/2+offX,y=(450-h)/2+(+offY.value);
+ x=w>800?Math.min(0,Math.max(800-w,x)):(800-w)/2;
+ y=h>450?Math.min(0,Math.max(450-h,y)):(450-h)/2;
+ ctx.fillStyle='#000';ctx.fillRect(0,0,800,450);
+ ctx.drawImage(editorImg,x,y,w,h);
+}
+[offY,zoom,bright,contrast,satur,effect].forEach(el=>el.oninput=draw);
+let drag=null;
+cv.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,ox:offX,oy:+offY.value};cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{
+ if(!drag)return;
+ let k=800/cv.clientWidth;
+ offX=drag.ox+(e.clientX-drag.x)*k;
+ offY.value=Math.max(-225,Math.min(225,drag.oy+(e.clientY-drag.y)*k));
+ draw();
+};
+cv.onpointerup=()=>drag=null;
 function saveToken(){localStorage.setItem('watt_token',token.value.trim());status.textContent='Token saxlanıldı ✅';load()}
 function headers(){return{Authorization:'Bearer '+token.value.trim(),Accept:'application/vnd.github+json'}}
 async function load(){
@@ -70,26 +132,22 @@ async function save(msg){
  if(r.ok){let j=await r.json();sha=j.content.sha;status.textContent='Saxlanıldı ✅ Saytda 1 dəqiqəyə görünəcək';render();return true}
  status.textContent='Xəta oldu ❌ Tokeni yoxla';return false;
 }
-async function uploadPhoto(file){
- let img=new Image();
- img.src=URL.createObjectURL(file);
- await img.decode();
- let c=document.createElement('canvas');c.width=800;c.height=450;
- let s=Math.max(800/img.width,450/img.height);
- let w=img.width*s,h=img.height*s;
- c.getContext('2d').drawImage(img,(800-w)/2,(450-h)/2,w,h);
- let base64=c.toDataURL('image/jpeg',0.82).split(',')[1];
+async function uploadPhoto(){
+ draw();
+ let base64=cv.toDataURL('image/jpeg',0.85).split(',')[1];
  let path='images/img-'+Date.now()+'.jpg';
  let r=await fetch('https://api.github.com/repos/khalilgli/watt-az/contents/'+path,{method:'PUT',headers:headers(),body:JSON.stringify({message:'Sekil yuklendi',branch:'main',content:base64})});
  return r.ok?path:'';
 }
 function clearForm(){
- title.value=body.value=image.value='';photo.value='';preview.style.display='none';cat.value='0';color.value='#111111';
+ title.value=body.value=image.value='';photo.value='';editorImg=null;
+ preview.style.display='none';editor.style.display='none';
+ cat.value='0';color.value='#111111';
  editIdx=-1;formTitle.textContent='Yeni xəbər';pubBtn.textContent='Yayımla';cancelBtn.style.display='none';
 }
 function edit(i){
  let a=data.xeberler[i];editIdx=i;
- title.value=a.titleAz||'';body.value=a.bodyAz||'';image.value=a.image||'';photo.value='';
+ title.value=a.titleAz||'';body.value=a.bodyAz||'';image.value=a.image||'';photo.value='';editorImg=null;editor.style.display='none';
  if(a.image){preview.src=a.image;preview.style.display='block'}else preview.style.display='none';
  cat.value=String(a.cat||0);color.value=a.color||'#111111';
  formTitle.textContent='Xəbəri redaktə et';pubBtn.textContent='Yadda saxla';cancelBtn.style.display='inline-block';
@@ -101,9 +159,9 @@ async function publish(){
  let wasEdit=editIdx>=0;
  pubBtn.disabled=true;
  let img=image.value.trim();
- if(photo.files[0]){
+ if(editorImg){
   pubBtn.textContent='Şəkil yüklənir...';
-  img=await uploadPhoto(photo.files[0]);
+  img=await uploadPhoto();
   if(!img){status.textContent='Şəkil yüklənmədi ❌';pubBtn.disabled=false;pubBtn.textContent=wasEdit?'Yadda saxla':'Yayımla';return}
  }
  pubBtn.textContent='Göndərilir...';
