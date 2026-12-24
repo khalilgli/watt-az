@@ -1,7 +1,9 @@
 (() => {
   const FEEDS = [["3DNews", "https://3dnews.ru/news/rss/"]];
   const STORAGE_KEY = "watt_az_news_v1";
+  const CATS = ['Xəbərlər','Süni intellekt','Telefonlar','Kompüter və noutbuklar','İnternet və rabitə','Proqram və tətbiqlər','Qadcetlər','Avtomobil texnologiyaları','Kiber təhlükəsizlik','Tikinti texnologiyaları'];
   let articles = [];
+  let currentCat = 0;
   const isRu = () => typeof lang !== "undefined" && lang === "ru";
   const esc = (s = "") => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
@@ -53,15 +55,17 @@
   function openArticle(a) {
     ensureModal();
     const ru = isRu();
-    document.getElementById("watt-r-meta").textContent = `${a.source} · ${a.pubDate || ""}`;
+    document.getElementById("watt-r-meta").textContent = `${a.source} · ${CATS[a.cat || 0]} · ${a.pubDate || ""}`;
     document.getElementById("watt-r-close").textContent = ru ? "Закрыть ✕" : "Bağla ✕";
-    document.getElementById("watt-r-title").textContent = ru ? a.titleRu : (a.titleAz || a.titleRu);
+    const t = document.getElementById("watt-r-title");
+    t.textContent = ru ? a.titleRu : (a.titleAz || a.titleRu);
+    t.style.color = a.color || "#111";
     const img = document.getElementById("watt-r-img");
     img.src = a.image || "";
     img.style.display = a.image ? "block" : "none";
     document.getElementById("watt-r-body").textContent = ru ? a.bodyRu : (a.bodyAz || a.bodyRu);
     const src = document.getElementById("watt-r-source");
-    src.href = a.link || "#";
+    src.href = a.link && a.link.startsWith("http") ? a.link : "#";
     src.textContent = ru ? "Оригинальный источник" : "Orijinal mənbə";
     document.getElementById("watt-reader-modal").classList.add("open");
   }
@@ -70,14 +74,17 @@
     const container = document.getElementById("list");
     if (!container || !articles.length) return;
     const ru = isRu();
-    container.innerHTML = "";
-    articles.forEach(a => {
+    const q = (document.getElementById("search")?.value || "").toLowerCase();
+    let shown = currentCat == 0 ? articles : articles.filter(a => a.cat == currentCat);
+    if (q) shown = shown.filter(a => ((a.titleAz || "") + (a.titleRu || "")).toLowerCase().includes(q));
+    container.innerHTML = shown.length ? "" : `<p style="padding:20px;text-align:center;color:#888">${ru ? "В этом разделе пока нет новостей" : "Bu bölmədə hələ xəbər yoxdur"}</p>`;
+    shown.forEach(a => {
       const title = ru ? a.titleRu : (a.titleAz || a.titleRu);
       const body = ru ? a.bodyRu : (a.bodyAz || a.bodyRu || "");
       const card = document.createElement("article");
       card.className = "news";
       card.style.cursor = "pointer";
-      card.innerHTML = `<div class="photo">${a.image ? `<img src="${esc(a.image)}" loading="lazy">` : ""}<span class="time">${esc((a.pubDate || "").slice(11, 16))}</span></div><div class="head">${esc(title)}</div><div style="background:#f1f1f1;padding:0 12px 12px;color:#444">${esc(body.slice(0, 160))}...</div>`;
+      card.innerHTML = `<div class="photo">${a.image ? `<img src="${esc(a.image)}" loading="lazy">` : ""}<span class="time">${esc((a.pubDate || "").slice(11, 16))}</span></div><div class="head" style="color:${esc(a.color || "#111")}">${esc(title)}</div><div style="background:#f1f1f1;padding:0 12px 12px;color:#444"><b style="color:#00a86b">${esc(CATS[a.cat || 0])}</b><br>${esc(body.slice(0, 160))}...</div>`;
       card.onclick = () => openArticle(a);
       container.appendChild(card);
     });
@@ -98,11 +105,11 @@
           const bodyRu = stripHtml(item.content || item.description || "");
           if (!titleRu) continue;
           const [titleAz, bodyAz] = await Promise.all([translateRuToAz(titleRu), translateRuToAz(bodyRu)]);
-          collected.push({source, pubDate: (item.pubDate || "").slice(0, 16), link: item.link || "", image: extractImage(item), titleRu, bodyRu, titleAz, bodyAz});
+          collected.push({source, pubDate: (item.pubDate || "").slice(0, 16), link: item.link || "", image: extractImage(item), cat: 0, color: "#111111", titleRu, bodyRu, titleAz, bodyAz});
         }
       } catch (_) {}
     }
-        let manual = [], hidden = [];
+    let manual = [], hidden = [];
     try {
       let r = await fetch("xeberler.json?t=" + Date.now());
       let j = await r.json();
@@ -115,6 +122,17 @@
       renderList();
     }
   }
+
+  document.addEventListener("click", e => {
+    const a = e.target.closest("#menu a");
+    if (!a) return;
+    e.preventDefault();
+    currentCat = [...document.querySelectorAll("#menu a")].indexOf(a);
+    document.getElementById("menu").style.display = "none";
+    renderList();
+    window.scrollTo(0, 0);
+  });
+  document.getElementById("search")?.addEventListener("input", renderList);
 
   const origSetLang = window.setLang;
   if (origSetLang) window.setLang = l => { origSetLang(l); renderList(); };
