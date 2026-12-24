@@ -57,7 +57,7 @@ function setLang(l){lang=l;render();getWeather()}
 function getWeather(){fetch('https://api.open-meteo.com/v1/forecast?latitude=40.41&longitude=49.87&current=temperature_2m').then(r=>r.json()).then(d=>weather.innerHTML='🌤️ '+T[lang].city+' <b>'+Math.round(d.current.temperature_2m)+'°</b>')}
 render();getWeather();
 </script></body></html>
-<style>footer,footer a{color:#d9d9d9!important}</style><footer style="background:linear-gradient(90deg,#2fe66a,#00a86b);color:#fff;text-align:center;padding:40px 20px 50px;line-height:2.2;margin-top:30px"><div><a href="haqqimizda.html" style="color:#fff">Haqqımızda</a> &nbsp;|&nbsp; <a href="elaqe.html" style="color:#fff">Əlaqə</a> &nbsp;|&nbsp; <a href="mexfilik.html" style="color:#fff">Məxfilik siyasəti</a></div><div>© 2026 WATT.AZ. Bütün hüquqlar qorunur.</div>
+<style>footer,footer a{color:#a3a3a3!important}</style><footer style="background:linear-gradient(90deg,#2fe66a,#00a86b);color:#fff;text-align:center;padding:40px 20px 50px;line-height:2.2;margin-top:30px"><div><a href="haqqimizda.html" style="color:#fff">Haqqımızda</a> &nbsp;|&nbsp; <a href="elaqe.html" style="color:#fff">Əlaqə</a> &nbsp;|&nbsp; <a href="mexfilik.html" style="color:#fff">Məxfilik siyasəti</a></div><div>© 2026 WATT.AZ. Bütün hüquqlar qorunur.</div>
 <h3>📊 Statistika</h3>
 <p>👁 Baxış: <b id="views"></b> &nbsp;|&nbsp; 📰 Xəbər: <b id="newsCount"></b></p>
 </footer>
