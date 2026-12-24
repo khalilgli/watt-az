@@ -1,12 +1,59 @@
-<!DOCTYPE html><html lang="az"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WATT.AZ - Texnologiya xəbərləri</title><style>body{font-family:Arial,sans-serif;margin:0;background:#f4f6f8;color:#111}header{background:#0b1220;color:#fff;padding:22px;text-align:center}header b{font-size:34px;color:#ffd400}main{max-width:900px;margin:auto;padding:16px}.card{background:#fff;border-radius:14px;padding:18px;margin:14px 0;box-shadow:0 2px 10px #0001}.card img{width:100%;border-radius:10px}.date{color:#777;font-size:13px}a{color:#0066cc;text-decoration:none}</style></head><body><header><b>WATT.AZ</b><div>Texnologiya xəbərləri</div></header><main id="news">Yüklənir...</main><script>
-const feeds=['https://3dnews.ru/news/rss/','https://www.ixbt.com/export/news.rss','https://www.ferra.ru/exports/rss.xml'];
-const clean=s=>{let d=document.createElement('div');d.innerHTML=s||'';return d.textContent.trim()};
-async function tr(t){t=clean(t).slice(0,450);if(!t)return'';try{let r=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(t)+'&langpair=ru|az');let j=await r.json();return j.responseData.translatedText||t}catch(e){return t}}
-async function load(){let items=[];
-try{let p=await (await fetch('posts.json?t='+Date.now())).json();p.forEach(x=>items.push({...x,own:1}))}catch(e){}
-for(let f of feeds){try{let j=await (await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(f))).json();(j.items||[]).slice(0,4).forEach(x=>items.push(x))}catch(e){}}
-items.sort((a,b)=>new Date(b.pubDate||b.date)-new Date(a.pubDate||a.date));items=items.slice(0,12);
-let html='';for(let x of items){let title=x.own?x.title:await tr(x.title);let desc=x.own?x.text:await tr(x.description);let img=x.thumbnail||x.image||'';html+=`<article class="card">${img?`<img src="${img}">`:''}<h2>${title}</h2><div class="date">${new Date(x.pubDate||x.date).toLocaleString('az')}</div><p>${desc}</p>${x.link?`<a href="${x.link}" target="_blank">Mənbə →</a>`:''}</article>`}
-document.getElementById('news').innerHTML=html||'Xəbər tapılmadı'}
-load();
+<!DOCTYPE html>
+<html lang="az"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WATT.AZ - Texnologiya xəbərləri</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#fff;color:#111}
+.logo{text-align:center;padding:10px}
+.logo img{width:260px;max-width:75%}
+.top{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;border-top:1px solid #eee}
+.left{display:flex;align-items:center;gap:10px}
+.bolme{font-weight:700;font-size:19px;cursor:pointer}
+.burger{background:#f4f4f4;border:1px solid #ddd;border-radius:8px;padding:3px 10px;font-size:19px;cursor:pointer}
+.lang{font-weight:700;cursor:pointer;color:#888}
+.lang b{color:#1677c8}
+.search{margin:6px 14px}
+.search input{width:100%;padding:12px 14px;border:1px solid #ddd;background:#f4f4f4;border-radius:10px;font-size:16px}
+.bar{display:flex;justify-content:space-between;padding:8px 14px;font-size:17px}
+.menu{display:none;padding:10px 14px}
+.menu a{display:block;background:linear-gradient(90deg,#3ee06f,#0aa06e);color:#fff;font-weight:700;font-size:18px;padding:15px;margin-bottom:10px;border-radius:12px;text-decoration:none}
+.news{margin:0 10px 18px;border-radius:10px;overflow:hidden}
+.photo{position:relative}
+.photo img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+.time{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.55);color:#fff;padding:3px 7px;border-radius:4px}
+.head{background:#f1f1f1;padding:10px 12px;font-size:22px;font-weight:800;line-height:1.25}
+.red{color:#e6003c}
+.wa{position:fixed;right:16px;bottom:16px;width:58px;height:58px;background:#25d366;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+</style></head><body>
+<div class="logo"><img src="Logo.jpg" alt="WATT.AZ"></div>
+<div class="top">
+<div class="left"><div class="bolme" id="bolme" onclick="menu()">Bölmələr</div>
+<div class="burger" onclick="menu()">☰</div></div>
+<div class="lang"><b onclick="setLang('az')">AZ</b> | <span onclick="setLang('ru')">RU</span></div>
+</div>
+<div class="search"><input id="search" placeholder="🔍 Axtar"></div>
+<div class="bar"><span id="weather">🌤️ Bakı --°</span><span id="date"></span></div>
+<nav class="menu" id="menu"></nav>
+<main id="list"></main>
+<a class="wa" href="https://wa.me/994709022404">✆</a>
+<script>
+let lang='az';
+let T={
+az:{bolme:'Bölmələr',search:'🔍 Axtar',city:'Bakı',menu:['Xəbərlər','Süni intellekt','Telefonlar','Kompüter və noutbuklar','İnternet və rabitə','Proqram və tətbiqlər','Qadcetlər','Avtomobil texnologiyaları','Kiber təhlükəsizlik','Tikinti texnologiyaları'],
+news:['Yeni iPhone təqdim olundu: qiyməti açıqlandı','Süni intellekt insanları təəccübləndirdi','Azərbaycanda internet sürəti artdı']},
+ru:{bolme:'Разделы',search:'🔍 Поиск',city:'Баку',menu:['Новости','Искусственный интеллект','Телефоны','Компьютеры и ноутбуки','Интернет и связь','Программы и приложения','Гаджеты','Автотехнологии','Кибербезопасность','Строительные технологии'],
+news:['Представлен новый iPhone: объявлена цена','Искусственный интеллект удивил людей','В Азербайджане выросла скорость интернета']}};
+let times=['16:35','16:21','16:19'];
+function menu(){let m=document.getElementById('menu');m.style.display=m.style.display=='block'?'none':'block'}
+function render(){
+bolme.textContent=T[lang].bolme;
+search.placeholder=T[lang].search;
+document.getElementById('menu').innerHTML=T[lang].menu.map(x=>`<a href="#">${x}</a>`).join('');
+list.innerHTML=T[lang].news.map((t,i)=>`<article class="news"><div class="photo"><img src="https://picsum.photos/800/450?${i+1}"><span class="time">${times[i]}</span></div><div class="head ${i==1?'red':''}">${t}</div></article>`).join('');
+date.textContent='📅 '+new Date().toLocaleDateString(lang=='az'?'az-AZ':'ru-RU',{day:'numeric',month:'long'});
+}
+function setLang(l){lang=l;render();getWeather()}
+function getWeather(){fetch('https://api.open-meteo.com/v1/forecast?latitude=40.41&longitude=49.87&current=temperature_2m').then(r=>r.json()).then(d=>weather.innerHTML='🌤️ '+T[lang].city+' <b>'+Math.round(d.current.temperature_2m)+'°</b>')}
+render();getWeather();
 </script></body></html>
