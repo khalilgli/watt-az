@@ -102,8 +102,15 @@
         }
       } catch (_) {}
     }
-    if (collected.length) {
-      articles = collected;
+        let manual = [], hidden = [];
+    try {
+      let r = await fetch("xeberler.json?t=" + Date.now());
+      let j = await r.json();
+      manual = j.xeberler || [];
+      hidden = j.gizledilen || [];
+    } catch (_) {}
+    articles = [...manual, ...collected.filter(a => !hidden.includes(a.link))];
+    if (articles.length) {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(articles));
       renderList();
     }
