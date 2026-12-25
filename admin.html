@@ -24,11 +24,12 @@ button:disabled{background:#888}
 <button onclick="saveToken()">Tokeni yadda saxla</button>
 <div id="status"></div>
 <h2>📥 Gələn xəbərlər</h2>
-<div style="font-size:14px;color:#555">Xəbəri seç, Azərbaycan dilinə tərcümə olunub aşağıya düşəcək. Özün düzəlt, sonra Yayımla bas.</div>
+<div style="font-size:14px;color:#555">Xəbəri seç, tam mətni tərcümə olunub aşağıya düşəcək. Öz sözlərinlə bəzə, mənbə aşağıda görünəcək.</div>
 <div id="rss">Yüklənir...</div>
 <h2 id="formTitle">Yeni xəbər</h2>
+<div id="sourceInfo" style="font-size:14px;color:#555"></div>
 <input id="title" placeholder="Başlıq">
-<textarea id="body" rows="6" placeholder="Xəbərin mətni"></textarea>
+<textarea id="body" rows="12" placeholder="Xəbərin mətni (öz sözlərinlə yaz)"></textarea>
 <input id="photo" type="file" accept="image/*">
 <img id="preview">
 <div id="editor">
@@ -123,15 +124,49 @@ cv.onpointerup=()=>drag=null;
 function saveToken(){localStorage.setItem('watt_token',token.value.trim());status.textContent='Token saxlanıldı ✅';load()}
 function headers(){return{Authorization:'Bearer '+token.value.trim(),Accept:'application/vnd.github+json'}}
 async function tr(text,from,to){
- let clean=(text||'').trim().slice(0,800);if(!clean)return'';
+ let clean=(text||'').trim().slice(0,450);if(!clean)return'';
+ try{
+  let r=await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(clean)}&langpair=${from}|${to}&de=admin@watt.az`);
+  let d=await r.json();let t=d?.responseData?.translatedText||'';
+  if(t&&t!==clean&&!/MYMEMORY|WARNING|INVALID/i.test(t))return t;
+ }catch(e){}
+ try{
+  let r=await fetch(`https://lingva.ml/api/v1/${from}/${to}/${encodeURIComponent(clean)}`);
+  let d=await r.json();let t=d?.translation||'';
+  if(t&&t!==clean)return t;
+ }catch(e){}
  try{
   let r=await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=${from}&tl=${to}&dt=t&q=${encodeURIComponent(clean)}`);
   let d=await r.json();let t=(d?.[0]||[]).map(x=>x[0]).join('');
-  if(t&&!/MYMEMORY|WARNING/i.test(t))return t;
+  if(t&&t!==clean)return t;
  }catch(e){}
  return clean;
 }
+async function trLong(text,from,to){
+ let parts=(text||'').split(/\n+/).map(s=>s.trim()).filter(Boolean);
+ let out=[];
+ for(let p of parts){
+  while(p.length>450){out.push(await tr(p.slice(0,450),from,to));p=p.slice(450);}
+  if(p)out.push(await tr(p,from,to));
+ }
+ return out.join('\n\n');
+}
 function strip(h=''){let d=document.createElement('div');d.innerHTML=h;return(d.textContent||'').replace(/\s+/g,' ').trim()}
+async function fetchFull(link,fallback){
+ try{
+  let r=await fetch('https://api.allorigins.win/raw?url='+encodeURIComponent(link));
+  let html=await r.text();
+  let doc=new DOMParser().parseFromString(html,'text/html');
+  doc.querySelectorAll('script,style,nav,footer,header,aside,form').forEach(e=>e.remove());
+  let ps=[...doc.querySelectorAll('article p, .article p, .text p, main p, p')]
+   .map(p=>p.textContent.replace(/\s+/g,' ').trim())
+   .filter(t=>t.length>60&&!/подпис|реклам|cookie|©/i.test(t));
+  ps=[...new Set(ps)];
+  let full=ps.join('\n\n').slice(0,3500);
+  if(full.length>fallback.length+100)return full;
+ }catch(e){}
+ return fallback;
+}
 async function load(){
  try{
   let r=await fetch(API+'?ref=main&t='+Date.now(),{headers:headers()});
@@ -156,7 +191,7 @@ async function uploadPhoto(){
 }
 function clearForm(){
  title.value=body.value=image.value='';photo.value='';editorImg=null;
- pickedLink='';pickedSource='WATT.AZ';ruTitle='';ruBody='';
+ pickedLink='';pickedSource='WATT.AZ';ruTitle='';ruBody='';sourceInfo.textContent='';
  preview.style.display='none';editor.style.display='none';
  cat.value='0';color.value='#111111';
  editIdx=-1;formTitle.textContent='Yeni xəbər';pubBtn.textContent='Yayımla';cancelBtn.style.display='none';
@@ -165,6 +200,7 @@ function edit(i){
  let a=data.xeberler[i];editIdx=i;
  title.value=a.titleAz||'';body.value=a.bodyAz||'';image.value=a.image||'';photo.value='';editorImg=null;editor.style.display='none';
  ruTitle=a.titleRu||'';ruBody=a.bodyRu||'';pickedLink=a.link||'';pickedSource=a.source||'WATT.AZ';
+ sourceInfo.textContent='Mənbə: '+pickedSource;
  if(a.image){preview.src=a.image;preview.style.display='block'}else preview.style.display='none';
  cat.value=String(a.cat||0);color.value=a.color||'#111111';
  formTitle.textContent='Xəbəri redaktə et';pubBtn.textContent='Yadda saxla';cancelBtn.style.display='inline-block';
@@ -173,13 +209,16 @@ function edit(i){
 function cancelEdit(){clearForm();status.textContent='Ləğv edildi'}
 async function pick(i){
  let a=inbox[i];editIdx=-1;cancelBtn.style.display='none';formTitle.textContent='Yeni xəbər';pubBtn.textContent='Yayımla';
- pickedLink=a.link;pickedSource=a.source;ruTitle=a.title;ruBody=a.body;
+ pickedLink=a.link;pickedSource=a.source;ruTitle=a.title;
+ sourceInfo.textContent='Mənbə: '+a.source+' (saytda görünəcək)';
  image.value=a.image;photo.value='';editorImg=null;editor.style.display='none';
  if(a.image){preview.src=a.image;preview.style.display='block'}else preview.style.display='none';
- status.textContent='⏳ Azərbaycan dilinə tərcümə olunur...';
+ status.textContent='⏳ Tam mətn götürülür...';
+ ruBody=await fetchFull(a.link,a.body);
+ status.textContent='⏳ Azərbaycan dilinə tərcümə olunur, bir az gözlə...';
  title.value=await tr(a.title,'ru','az');
- body.value=await tr(a.body,'ru','az');
- status.textContent='✍️ İndi özün düzəlt, sonra Yayımla bas';
+ body.value=await trLong(ruBody,'ru','az');
+ status.textContent=(title.value===a.title)?'⚠️ Tərcümə alınmadı, özün yaz':'✍️ İndi öz sözlərinlə bəzə, sonra Yayımla bas';
  window.scrollTo(0,formTitle.offsetTop);
 }
 async function publish(){
@@ -194,7 +233,7 @@ async function publish(){
  }
  pubBtn.textContent='🇷🇺 Rus variantı hazırlanır...';
  let tRu=await tr(title.value.trim(),'az','ru');
- let bRu=await tr(body.value.trim(),'az','ru');
+ let bRu=await trLong(body.value.trim(),'az','ru');
  if(tRu===title.value.trim()&&ruTitle)tRu=ruTitle;
  if(bRu===body.value.trim()&&ruBody)bRu=ruBody;
  pubBtn.textContent='Göndərilir...';
@@ -208,7 +247,7 @@ async function publish(){
  setTimeout(()=>{pubBtn.disabled=false;if(editIdx<0)pubBtn.textContent='Yayımla'},3000);
 }
 function render(){
- mine.innerHTML=data.xeberler.length?data.xeberler.map((a,i)=>`<div class="card"><b style="color:${a.color||'#111'}">${a.titleAz}</b><br>${CATS[a.cat||0]}<br><button class="edit" onclick="edit(${i})">Redaktə</button><button onclick="del(${i})">Sil</button></div>`).join(''):'Hələ xəbər yoxdur';
+ mine.innerHTML=data.xeberler.length?data.xeberler.map((a,i)=>`<div class="card"><b style="color:${a.color||'#111'}">${a.titleAz}</b><br>${CATS[a.cat||0]} · Mənbə: ${a.source||'WATT.AZ'}<br><button class="edit" onclick="edit(${i})">Redaktə</button><button onclick="del(${i})">Sil</button></div>`).join(''):'Hələ xəbər yoxdur';
 }
 async function del(i){if(!confirm('Bu xəbər silinsin?'))return;data.xeberler.splice(i,1);await save('Xeber silindi')}
 async function loadRss(){
