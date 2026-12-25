@@ -26,12 +26,25 @@ button:disabled{background:#888}
 <button id="btn">Göndər</button>
 </form>
 <script>
-let history=[{role:'system',content:'Sən WATT.AZ saytının AI məsləhətçisisən. QAYDALAR: 1) Yalnız Azərbaycan dilində yaz. 2) Sözləri düzgün yaz, məsələn: "istifadəçi" yox, düzgünü budur; "yaxşıdır", "seçim", "büdcə", "kamerası", "batareya" sözlərini belə yaz. 3) Qısa və sadə cümlələr qur, hər cümlə ən çox 12 söz olsun. 4) Ulduz, başlıq işarəsi işlətmə. 5) Cavab ən çox 6 cümlə olsun. 6) Əvvəlcə birbaşa cavab ver, sonra səbəbini yaz. Nümunə cavab: "Orta büdcə üçün Redmi Note yaxşı seçimdir. Kamerası yaxşı çəkir. Batareya bir gün gedir."'}];
+let history=[{role:'system',content:'Sən WATT.AZ saytının AI məsləhətçisisən. QAYDALAR: 1) Yalnız Azərbaycan dilində yaz. 2) Sözləri düzgün yaz: "yaxşıdır", "seçim", "büdcə", "kamerası", "batareya". 3) Qısa və sadə cümlələr qur, hər cümlə ən çox 12 söz olsun. 4) Ulduz, başlıq işarəsi işlətmə. 5) Cavab ən çox 6 cümlə olsun. 6) Əvvəlcə birbaşa cavab ver, sonra səbəbini yaz. Nümunə cavab: "Orta büdcə üçün Redmi Note yaxşı seçimdir. Kamerası yaxşı çəkir. Batareya bir gün gedir."'}];
 function add(text,cls){
  let d=document.createElement('div');
  d.className='msg '+cls;d.textContent=text;
  chat.appendChild(d);chat.scrollTop=chat.scrollHeight;
  return d;
+}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function askAI(){
+ let msgs=[history[0],...history.slice(-6)];
+ for(let i=0;i<3;i++){
+  try{
+   let r=await fetch('https://text.pollinations.ai/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:msgs,model:'openai'})});
+   let ans=await r.text();
+   if(r.ok&&ans&&ans.length>5)return ans;
+  }catch(e){}
+  await sleep(3000);
+ }
+ return '';
 }
 f.onsubmit=async e=>{
  e.preventDefault();
@@ -40,15 +53,13 @@ f.onsubmit=async e=>{
  history.push({role:'user',content:text});
  btn.disabled=true;
  let wait=add('Yazır...','ai');
- try{
-  let r=await fetch('https://text.pollinations.ai/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history,model:'openai'})});
-  let ans=await r.text();
-  if(!r.ok||!ans)throw 0;
+ let ans=await askAI();
+ if(ans){
   ans=ans.replace(/\*\*/g,'').replace(/^#+\s*/gm,'').trim();
   wait.textContent=ans;
   history.push({role:'assistant',content:ans});
- }catch(err){
-  wait.textContent='Bağışla, indi cavab verə bilmədim. Bir azdan yenə yoxla.';
+ }else{
+  wait.textContent='İndi çox adam yazır, cavab gecikir. 1 dəqiqə sonra yenə yoxla.';
  }
  btn.disabled=false;chat.scrollTop=chat.scrollHeight;q.focus();
 };
