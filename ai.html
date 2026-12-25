@@ -1,114 +1,54 @@
 <!DOCTYPE html>
-<html lang="az">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<html lang="az"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI Məsləhətçi - WATT.AZ</title>
 <style>
-  *{box-sizing:border-box}
-  body{font-family:Arial,sans-serif;margin:0;background:#f6f6f6;color:#111;display:flex;flex-direction:column;height:100dvh}
-  header{background:#111;color:#fff;padding:14px;font-weight:800;font-size:18px;flex-shrink:0}
-  header a{color:#00e07a;text-decoration:none}
-  #chat{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column}
-  .msg{max-width:85%;padding:11px 14px;border-radius:16px;margin:6px 0;line-height:1.45;white-space:pre-wrap;word-wrap:break-word;font-size:15px}
-  .me{background:#00b761;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
-  .ai{background:#fff;align-self:flex-start;border-bottom-left-radius:4px;box-shadow:0 1px 2px rgba(0,0,0,0.08)}
-  .note{font-size:12px;color:#777;text-align:center;padding:4px;flex-shrink:0}
-  form{display:flex;gap:8px;padding:10px;background:#fff;border-top:1px solid #ddd;flex-shrink:0}
-  input{flex:1;padding:12px 16px;border:1px solid #ccc;border-radius:24px;font-size:16px;outline:none}
-  input:focus{border-color:#00b761}
-  button{background:#00b761;color:#fff;border:0;padding:0 20px;border-radius:24px;font-size:16px;font-weight:700;cursor:pointer}
-  button:disabled{background:#888;cursor:not-allowed}
-</style>
-</head>
-<body>
+body{font-family:Arial,sans-serif;margin:0;background:#f6f6f6;color:#111;display:flex;flex-direction:column;height:100dvh}
+header{background:#111;color:#fff;padding:14px;font-weight:800;font-size:18px}
+header a{color:#00e07a;text-decoration:none}
+#chat{flex:1;overflow-y:auto;padding:14px}
+.msg{max-width:85%;padding:11px 14px;border-radius:16px;margin:8px 0;line-height:1.45;white-space:pre-wrap;word-wrap:break-word}
+.me{background:#00b761;color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+.ai{background:#fff;border-bottom-left-radius:4px}
+.note{font-size:12px;color:#777;text-align:center;padding:6px}
+form{display:flex;gap:8px;padding:10px;background:#fff;border-top:1px solid #ddd}
+input{flex:1;padding:13px;border:1px solid #ccc;border-radius:24px;font-size:16px}
+button{background:#00b761;color:#fff;border:0;padding:0 20px;border-radius:24px;font-size:16px;font-weight:700}
+button:disabled{background:#888}
+</style></head><body>
 <header><a href="/">← WATT.AZ</a> &nbsp; 🤖 AI Məsləhətçi</header>
-
 <div id="chat">
-  <div class="msg ai">Salam! Mən WATT.AZ-ın AI məsləhətçisiyəm. Telefon, kompüter, proqram və texnologiya barədə sualını yaz, kömək edim.</div>
+<div class="msg ai">Salam! Mən WATT.AZ-ın AI məsləhətçisiyəm. Telefon, kompüter, proqram və texnologiya barədə sualını yaz, kömək edim.</div>
 </div>
-
 <div class="note">AI səhv edə bilər, vacib məlumatı yoxla.</div>
-
-<form id="chatForm">
-  <input id="questionInput" placeholder="Sualını yaz..." autocomplete="off">
-  <button id="sendBtn" type="submit">Göndər</button>
+<form id="f">
+<input id="q" placeholder="Sualını yaz..." autocomplete="off">
+<button id="btn">Göndər</button>
 </form>
-
 <script>
-const chat = document.getElementById('chat');
-const chatForm = document.getElementById('chatForm');
-const questionInput = document.getElementById('questionInput');
-const sendBtn = document.getElementById('sendBtn');
-
-let messages = [
-  {
-    role: 'system',
-    content: 'Sən WATT.AZ texnologiya saytının AI məsləhətçisisən. Həmişə Azərbaycan dilində, sadə və qısa cavab ver. Əsasən texnologiya mövzularında kömək et.'
-  }
-];
-
-function addMessage(text, cls) {
-  const div = document.createElement('div');
-  div.className = 'msg ' + cls;
-  div.textContent = text;
-  chat.appendChild(div);
-  chat.scrollTop = chat.scrollHeight;
-  return div;
+let history=[{role:'system',content:'Sən WATT.AZ texnologiya saytının AI məsləhətçisisən. Həmişə Azərbaycan dilində, sadə və qısa cavab ver. Əsasən texnologiya mövzularında kömək et.'}];
+function add(text,cls){
+ let d=document.createElement('div');
+ d.className='msg '+cls;d.textContent=text;
+ chat.appendChild(d);chat.scrollTop=chat.scrollHeight;
+ return d;
 }
-
-chatForm.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const text = questionInput.value.trim();
-  if (!text) return;
-
-  questionInput.value = '';
-  addMessage(text, 'me');
-  messages.push({ role: 'user', content: text });
-
-  sendBtn.disabled = true;
-  const waitMsg = addMessage('Yazır...', 'ai');
-
-  try {
-    // 1-ci üsul: POST sorğusu
-    let r = await fetch('https://text.pollinations.ai/openai', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        model: 'openai',
-        messages: messages
-      })
-    });
-
-    if (r.ok) {
-      const data = await r.json();
-      const ans = data?.choices?.[0]?.message?.content;
-      if (ans) {
-        waitMsg.textContent = ans;
-        messages.push({ role: 'assistant', content: ans });
-        return;
-      }
-    }
-
-    // 2-ci üsul (ehtiyat): GET sorğusu
-    const prompt = encodeURIComponent(
-      'Sən WATT.AZ texnologiya saytının AI məsləhətçisisən. Azərbaycan dilində qısa və sadə cavab ver. Sual: ' + text
-    );
-    r = await fetch('https://text.pollinations.ai/' + prompt);
-    const ansText = await r.text();
-    if (!r.ok || !ansText) throw new Error('API cavab vermədi');
-
-    waitMsg.textContent = ansText;
-    messages.push({ role: 'assistant', content: ansText });
-
-  } catch (err) {
-    waitMsg.textContent = 'Bağışla, indi serverə qoşula bilmədim. Bir azdan yenə yoxla.';
-    console.error('AI Xətası:', err);
-  } finally {
-    sendBtn.disabled = false;
-    chat.scrollTop = chat.scrollHeight;
-  }
-});
-</script>
-</body>
-</html>
+f.onsubmit=async e=>{
+ e.preventDefault();
+ let text=q.value.trim();if(!text)return;
+ q.value='';add(text,'me');
+ history.push({role:'user',content:text});
+ btn.disabled=true;
+ let wait=add('Yazır...','ai');
+ try{
+  let r=await fetch('https://text.pollinations.ai/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history,model:'openai'})});
+  let ans=await r.text();
+  if(!r.ok||!ans)throw 0;
+  wait.textContent=ans;
+  history.push({role:'assistant',content:ans});
+ }catch(err){
+  wait.textContent='Bağışla, indi cavab verə bilmədim. Bir azdan yenə yoxla.';
+ }
+ btn.disabled=false;chat.scrollTop=chat.scrollHeight;q.focus();
+};
+</script></body></html>
