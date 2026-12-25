@@ -100,7 +100,7 @@
       try {
         const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feedUrl)}`);
         const data = await res.json();
-        for (const item of (data.items || []).slice(0, 6)) {
+        for (const item of (data.items || []).slice(0, 20)) {
           const titleRu = stripHtml(item.title || "");
           const bodyRu = stripHtml(item.content || item.description || "");
           if (!titleRu) continue;
