@@ -26,7 +26,7 @@ button:disabled{background:#888}
 <button id="btn">Göndər</button>
 </form>
 <script>
-let history=[{role:'system',content:'Sən WATT.AZ texnologiya saytının AI məsləhətçisisən. Həmişə Azərbaycan dilində, sadə və qısa cavab ver. Əsasən texnologiya mövzularında kömək et.'}];
+let history=[{role:'system',content:'Sən WATT.AZ saytının AI məsləhətçisisən. QAYDALAR: 1) Yalnız Azərbaycan dilində yaz. 2) Sözləri düzgün yaz, məsələn: "istifadəçi" yox, düzgünü budur; "yaxşıdır", "seçim", "büdcə", "kamerası", "batareya" sözlərini belə yaz. 3) Qısa və sadə cümlələr qur, hər cümlə ən çox 12 söz olsun. 4) Ulduz, başlıq işarəsi işlətmə. 5) Cavab ən çox 6 cümlə olsun. 6) Əvvəlcə birbaşa cavab ver, sonra səbəbini yaz. Nümunə cavab: "Orta büdcə üçün Redmi Note yaxşı seçimdir. Kamerası yaxşı çəkir. Batareya bir gün gedir."'}];
 function add(text,cls){
  let d=document.createElement('div');
  d.className='msg '+cls;d.textContent=text;
@@ -44,6 +44,7 @@ f.onsubmit=async e=>{
   let r=await fetch('https://text.pollinations.ai/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history,model:'openai'})});
   let ans=await r.text();
   if(!r.ok||!ans)throw 0;
+  ans=ans.replace(/\*\*/g,'').replace(/^#+\s*/gm,'').trim();
   wait.textContent=ans;
   history.push({role:'assistant',content:ans});
  }catch(err){
