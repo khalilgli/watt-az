@@ -137,21 +137,31 @@ function saveToken(){localStorage.setItem('watt_token',token.value.trim());statu
 function headers(){return{Authorization:'Bearer '+token.value.trim(),Accept:'application/vnd.github+json'}}
 async function tr(text,from,to){
  let clean=(text||'').trim().slice(0,450);if(!clean)return'';
- try{
-  let r=await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(clean)}&langpair=${from}|${to}&de=admin@watt.az`);
-  let d=await r.json();let t=d?.responseData?.translatedText||'';
-  if(t&&t!==clean&&!/MYMEMORY|WARNING|INVALID/i.test(t))return t;
- }catch(e){}
- try{
-  let r=await fetch(`https://lingva.ml/api/v1/${from}/${to}/${encodeURIComponent(clean)}`);
-  let d=await r.json();let t=d?.translation||'';
-  if(t&&t!==clean)return t;
- }catch(e){}
+ let ok=t=>t&&t.trim()&&t.trim()!==clean&&!/MYMEMORY|WARNING|INVALID|QUERY LENGTH/i.test(t);
  try{
   let r=await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=${from}&tl=${to}&dt=t&q=${encodeURIComponent(clean)}`);
   let d=await r.json();let t=(d?.[0]||[]).map(x=>x[0]).join('');
-  if(t&&t!==clean)return t;
+  if(ok(t))return t;
  }catch(e){}
+ for(let host of ['lingva.ml','lingva.thedaviddelta.com','translate.plausibility.cloud','lingva.lunar.icu']){
+  try{
+   let r=await fetch(`https://${host}/api/v1/${from}/${to}/${encodeURIComponent(clean)}`);
+   let d=await r.json();let t=d?.translation||'';
+   if(ok(t))return t;
+  }catch(e){}
+ }
+ try{
+  let r=await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(clean)}&langpair=${from}|${to}&de=admin@watt.az`);
+  let d=await r.json();let t=d?.responseData?.translatedText||'';
+  if(ok(t))return t;
+ }catch(e){}
+ for(let host of ['translate.argosopentech.com','lt.vern.cc','libretranslate.de']){
+  try{
+   let r=await fetch(`https://${host}/translate`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q:clean,source:from,target:to,format:'text'})});
+   let d=await r.json();let t=d?.translatedText||'';
+   if(ok(t))return t;
+  }catch(e){}
+ }
  return clean;
 }
 async function trLong(text,from,to){
