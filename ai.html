@@ -26,33 +26,29 @@ button:disabled{background:#888}
 <button id="btn">Göndər</button>
 </form>
 <script>
-let history=[{role:'system',content:'Sən WATT.AZ saytının AI məsləhətçisisən. Yalnız Azərbaycan dilində, sadə və dost kimi cavab ver. Türk dili sözləri işlətmə: deyil, üçün, çox, yaxşı, necə yaz. Cavab 4-6 qısa cümlə olsun, ulduz və başlıq işarəsi işlətmə. Telefon və ya texnika məsləhətində konkret model adı çək, büdcə bilinmirsə axırda soruş. İstifadəçi usta istəsə, de ki, saytda hələ usta siyahısı yoxdur, amma problemini yazsa özü həll etməyə kömək edə bilərsən, cihazın modelini və problemi soruş.'}];
+let history=[{role:'system',content:'Azərbaycan dilində, sadə və qısa cavab ver. Maksimum 4 cümlə yaz. Emoji, başlıq və ulduz işarəsi işlətmə. Telefon nömrəsi istəmə. Usta soruşsalar de ki, saytda hələ usta siyahısı yoxdur, cihazın modelini və problemi soruş, özü həll etməyə kömək et. Telefon məsləhətində konkret model adı de və büdcəni soruş.'}];
 function add(text,cls){
  let d=document.createElement('div');
  d.className='msg '+cls;d.textContent=text;
  chat.appendChild(d);chat.scrollTop=chat.scrollHeight;
  return d;
 }
-let errs=[];
 async function askAI(){
- errs=[];
  let msgs=[history[0],...history.slice(-6)];
- for(let model of ['default','gpt-oss:20b']){
-  try{
-   let r=await fetch('https://api.llm7.io/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer unused'},body:JSON.stringify({model:model,messages:msgs})});
-   let j=await r.json().catch(()=>null);
-   let ans=j&&j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;
-   if(ans&&ans.length>10)return ans;
-   errs.push('L'+r.status);
-  }catch(e){errs.push('Lx');}
- }
  try{
   let prompt=msgs.map(m=>m.role+': '+m.content).join('\n');
   let r=await fetch('https://text.pollinations.ai/'+encodeURIComponent(prompt)+'?model=openai');
   let ans=await r.text();
   if(r.ok&&ans&&ans.length>20)return ans;
-  errs.push('P'+r.status);
- }catch(e){errs.push('Px');}
+ }catch(e){}
+ for(let model of ['gemma-3-27b','default']){
+  try{
+   let r=await fetch('https://api.llm7.io/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer unused'},body:JSON.stringify({model:model,messages:msgs})});
+   let j=await r.json().catch(()=>null);
+   let ans=j&&j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;
+   if(ans&&ans.length>10)return ans;
+  }catch(e){}
+ }
  return '';
 }
 f.onsubmit=async e=>{
@@ -68,7 +64,7 @@ f.onsubmit=async e=>{
   wait.textContent=ans;
   history.push({role:'assistant',content:ans});
  }else{
-  wait.textContent='İndi cavab gecikir. 1 dəqiqə sonra yenə yoxla. ('+errs.join(',')+')';
+  wait.textContent='İndi cavab gecikir. 1 dəqiqə sonra yenə yoxla.';
  }
  btn.disabled=false;chat.scrollTop=chat.scrollHeight;q.focus();
 };
