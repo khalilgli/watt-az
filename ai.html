@@ -2,7 +2,6 @@
 <html lang="az"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI Məsləhətçi - WATT.AZ</title>
-<script src="https://js.puter.com/v2/"></script>
 <style>
 body{font-family:Arial,sans-serif;margin:0;background:#f6f6f6;color:#111;display:flex;flex-direction:column;height:100dvh}
 header{background:#111;color:#fff;padding:14px;font-weight:800;font-size:18px}
@@ -27,7 +26,7 @@ button:disabled{background:#888}
 <button id="btn">Göndər</button>
 </form>
 <script>
-let history=[{role:'system',content:'Sən WATT.AZ saytının AI məsləhətçisisən. Yalnız Azərbaycan dilində, sadə və dost kimi cavab ver. Türk dili sözləri işlətmə. Cavab 4-6 qısa cümlə olsun, ulduz və başlıq işarəsi işlətmə. Telefon və ya texnika məsləhətində konkret model adı çək, büdcə bilinmirsə axırda soruş. İstifadəçi usta istəsə, de ki, saytda hələ usta siyahısı yoxdur, amma problemini yazsa özü həll etməyə kömək edə bilərsən, cihazın modelini və problemi soruş.'}];
+let history=[{role:'system',content:'Sən WATT.AZ saytının AI məsləhətçisisən. Yalnız Azərbaycan dilində, sadə və dost kimi cavab ver. Türk dili sözləri işlətmə: deyil, üçün, çox, yaxşı, necə yaz. Cavab 4-6 qısa cümlə olsun, ulduz və başlıq işarəsi işlətmə. Telefon və ya texnika məsləhətində konkret model adı çək, büdcə bilinmirsə axırda soruş. İstifadəçi usta istəsə, de ki, saytda hələ usta siyahısı yoxdur, amma problemini yazsa özü həll etməyə kömək edə bilərsən, cihazın modelini və problemi soruş.'}];
 function add(text,cls){
  let d=document.createElement('div');
  d.className='msg '+cls;d.textContent=text;
@@ -36,11 +35,14 @@ function add(text,cls){
 }
 async function askAI(){
  let msgs=[history[0],...history.slice(-6)];
- try{
-  let r=await puter.ai.chat(msgs,{model:'gpt-4o-mini'});
-  let ans=(r&&r.message&&r.message.content)||String(r||'');
-  if(ans&&ans.length>10)return ans;
- }catch(e){}
+ for(let model of ['gpt-oss:20b','gemma-3-27b']){
+  try{
+   let r=await fetch('https://api.llm7.io/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer unused'},body:JSON.stringify({model:model,messages:msgs})});
+   let j=await r.json();
+   let ans=j&&j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;
+   if(ans&&ans.length>10)return ans;
+  }catch(e){}
+ }
  try{
   let r=await fetch('https://text.pollinations.ai/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:msgs,model:'openai'})});
   let ans=await r.text();
