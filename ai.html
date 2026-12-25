@@ -26,7 +26,7 @@ button:disabled{background:#888}
 <button id="btn">Göndər</button>
 </form>
 <script>
-let history=[{role:'system',content:'Sən WATT.AZ saytının AI məsləhətçisisən. QAYDALAR: 1) Yalnız Azərbaycan dilində yaz. 2) Sözləri düzgün yaz: "yaxşıdır", "seçim", "büdcə", "kamerası", "batareya". 3) Qısa və sadə cümlələr qur, hər cümlə ən çox 12 söz olsun. 4) Ulduz, başlıq işarəsi işlətmə. 5) Cavab ən çox 6 cümlə olsun. 6) Əvvəlcə birbaşa cavab ver, sonra səbəbini yaz. Nümunə cavab: "Orta büdcə üçün Redmi Note yaxşı seçimdir. Kamerası yaxşı çəkir. Batareya bir gün gedir."'}];
+let history=[{role:'system',content:'Sən WATT.AZ saytının AI məsləhətçisisən. Yalnız Azərbaycan dilində cavab ver. Türk dili sözləri qəti işlətmə: "değil" əvəzinə "deyil", "için" əvəzinə "üçün", "çok" əvəzinə "çox", "iyi" əvəzinə "yaxşı", "nasıl" əvəzinə "necə", "şarj" əvəzinə "enerji yığmaq", "kullanıcı" əvəzinə "istifadəçi" yaz. Cavab 4-6 qısa cümlə olsun. Ulduz və başlıq işarəsi işlətmə. Konkret model adı çək. Büdcə bilinmirsə, axırda büdcəni soruş.'}];
 function add(text,cls){
  let d=document.createElement('div');
  d.className='msg '+cls;d.textContent=text;
@@ -36,13 +36,13 @@ function add(text,cls){
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function askAI(){
  let msgs=[history[0],...history.slice(-6)];
- for(let i=0;i<3;i++){
+ for(let model of ['gemini','openai-large','openai']){
   try{
-   let r=await fetch('https://text.pollinations.ai/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:msgs,model:'openai'})});
+   let r=await fetch('https://text.pollinations.ai/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:msgs,model:model})});
    let ans=await r.text();
-   if(r.ok&&ans&&ans.length>5)return ans;
+   if(r.ok&&ans&&ans.length>20)return ans;
   }catch(e){}
-  await sleep(3000);
+  await sleep(2000);
  }
  return '';
 }
