@@ -10,11 +10,11 @@ button:disabled{background:#888}
 .card{background:#fff;padding:12px;border-radius:10px;margin:8px 0}
 .card button{background:#e6003c;padding:8px 12px;font-size:14px;margin-right:6px}
 .card button.edit{background:#0066ff}
-.card button.on{background:#888}
 .card img{width:100%;border-radius:8px;margin-bottom:8px}
 #status{font-weight:700;margin:10px 0;font-size:18px}
 #formBox{background:#eafff2;border:2px solid #00a86b;padding:12px;border-radius:14px;margin:10px 0}
 #preview{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;display:none;margin:5px 0}
+#extraImgs img{width:31%;margin:1%;border-radius:8px;vertical-align:top}
 #editor{display:none;background:#fff;padding:10px;border-radius:10px;margin:5px 0}
 #cv{width:100%;aspect-ratio:16/9;border-radius:10px;touch-action:none;display:block}
 #editor label{font-size:14px;font-weight:700;display:block;margin-top:8px}
@@ -33,6 +33,7 @@ button:disabled{background:#888}
 <div id="sourceInfo" style="font-size:14px;color:#555"></div>
 <input id="title" placeholder="Başlıq">
 <textarea id="body" rows="12" placeholder="Xəbərin mətni (öz sözlərinlə yaz)"></textarea>
+<div id="extraImgs"></div>
 <input id="photo" type="file" accept="image/*">
 <img id="preview">
 <div id="editor">
@@ -94,7 +95,7 @@ const FEEDS=[
  ["iXBT","https://www.ixbt.com/export/news.rss","ru"]
 ];
 const BAD=/росси|роскомнадзор|госдум|путин|москв|рунет|минцифр|рф\b|russia|russian government/i;
-let data={xeberler:[],gizledilen:[]},sha='',editIdx=-1,editorImg=null,offX=0;
+let data={xeberler:[],gizledilen:[]},sha='',editIdx=-1,editorImg=null,offX=0,extra=[];
 let pickedLink='',pickedSource='WATT.AZ',ruTitle='',ruBody='',inbox=[];
 token.value=localStorage.getItem('watt_token')||'';
 photo.onchange=async()=>{
@@ -157,6 +158,7 @@ async function trLong(text,from,to){
  let parts=(text||'').split(/\n+/).map(s=>s.trim()).filter(Boolean);
  let out=[];
  for(let p of parts){
+  if(p.startsWith('[IMG:')){out.push(p);continue}
   while(p.length>450){out.push(await tr(p.slice(0,450),from,to));p=p.slice(450);}
   if(p)out.push(await tr(p,from,to));
  }
@@ -164,11 +166,13 @@ async function trLong(text,from,to){
 }
 function strip(h=''){let d=document.createElement('div');d.innerHTML=h;return(d.textContent||'').replace(/\s+/g,' ').trim()}
 async function fetchFull(link,fallback){
+ extra=[];
  try{
   let r=await fetch('https://api.allorigins.win/raw?url='+encodeURIComponent(link));
   let html=await r.text();
   let doc=new DOMParser().parseFromString(html,'text/html');
   doc.querySelectorAll('script,style,nav,footer,header,aside,form').forEach(e=>e.remove());
+  extra=[...new Set([...doc.querySelectorAll('article img,main img')].map(i=>i.src||i.getAttribute('data-src')||'').filter(s=>s.startsWith('http')&&!/(logo|icon|avatar|sprite|banner|ads)/i.test(s)))].slice(0,9);
   let ps=[...doc.querySelectorAll('article p, .article p, .text p, main p, p')]
    .map(p=>p.textContent.replace(/\s+/g,' ').trim())
    .filter(t=>t.length>60&&!/подпис|реклам|cookie|©|subscribe|advertis/i.test(t));
@@ -177,6 +181,14 @@ async function fetchFull(link,fallback){
   if(full.length>fallback.length+100)return full;
  }catch(e){}
  return fallback;
+}
+function showExtra(){
+ extraImgs.innerHTML=extra.length?'<b>🖼 Mətnə salmaq üçün şəklə bas (əvvəl mətndə yeri seç):</b><br>'+extra.map(u=>`<img src="${u}" onclick="insertImg('${u}')">`).join(''):'';
+}
+function insertImg(u){
+ let s=body.selectionStart||body.value.length;
+ body.value=body.value.slice(0,s)+'\n\n[IMG:'+u+']\n\n'+body.value.slice(s);
+ status.textContent='Şəkil mətnə salındı ✅';
 }
 async function load(){
  try{
@@ -202,7 +214,7 @@ async function uploadPhoto(){
 }
 function clearForm(){
  title.value=body.value=image.value='';photo.value='';editorImg=null;
- pickedLink='';pickedSource='WATT.AZ';ruTitle='';ruBody='';sourceInfo.textContent='';
+ pickedLink='';pickedSource='WATT.AZ';ruTitle='';ruBody='';sourceInfo.textContent='';extraImgs.innerHTML='';
  preview.style.display='none';editor.style.display='none';
  cat.value='0';color.value='#111111';
  editIdx=-1;formTitle.textContent='Yeni xəbər';pubBtn.textContent='Yayımla';
@@ -211,7 +223,7 @@ function clearForm(){
 function edit(i){
  let a=data.xeberler[i];editIdx=i;
  document.getElementById('mine-'+i).after(formBox);
- title.value=a.titleAz||'';body.value=a.bodyAz||'';image.value=a.image||'';photo.value='';editorImg=null;editor.style.display='none';
+ title.value=a.titleAz||'';body.value=a.bodyAz||'';image.value=a.image||'';photo.value='';editorImg=null;editor.style.display='none';extraImgs.innerHTML='';
  ruTitle=a.titleRu||'';ruBody=a.bodyRu||'';pickedLink=a.link||'';pickedSource=a.source||'WATT.AZ';
  sourceInfo.textContent='Mənbə: '+pickedSource;
  if(a.image){preview.src=a.image;preview.style.display='block'}else preview.style.display='none';
@@ -224,12 +236,13 @@ async function pick(i){
  let a=inbox[i];editIdx=-1;formTitle.textContent='Yeni xəbər';pubBtn.textContent='Yayımla';
  document.getElementById('card-'+i).after(formBox);
  formBox.scrollIntoView({behavior:'smooth'});
- pickedLink=a.link;pickedSource=a.source;ruTitle='';ruBody='';
+ pickedLink=a.link;pickedSource=a.source;ruTitle='';ruBody='';extraImgs.innerHTML='';
  sourceInfo.textContent='Mənbə: '+a.source+' (saytda görünəcək)';
  image.value=a.image;photo.value='';editorImg=null;editor.style.display='none';
  if(a.image){preview.src=a.image;preview.style.display='block'}else preview.style.display='none';
  title.value='⏳ Gözlə...';body.value='⏳ Tam mətn götürülür və tərcümə olunur...';
  let full=await fetchFull(a.link,a.body);
+ showExtra();
  if(a.lang==='ru'){ruTitle=a.title;ruBody=full;}
  title.value=await tr(a.title,a.lang,'az');
  body.value=await trLong(full,a.lang,'az');
@@ -278,15 +291,15 @@ async function loadRss(){
    });
   }catch(e){}
  }
+ inbox=inbox.filter(a=>!data.gizledilen.includes(a.link));
  inbox.sort((a,b)=>b.date.localeCompare(a.date));
  rss.innerHTML=inbox.length?inbox.map((a,i)=>{
-  let hid=data.gizledilen.includes(a.link);
   let done=data.xeberler.some(x=>x.link===a.link);
-  return `<div class="card" id="card-${i}">${a.image?`<img src="${a.image}">`:''}<b>${a.title}</b><br><span style="color:#888;font-size:13px">${a.source} · ${a.date}${done?' · ✅ Paylaşılıb':''}</span><br><button class="edit" onclick="pick(${i})">✍️ Düzəlt və paylaş</button><button class="${hid?'on':''}" onclick="toggle('${encodeURIComponent(a.link)}')">${hid?'Göstər':'Gizlət'}</button></div>`}).join(''):'Xəbərlər yüklənmədi';
+  return `<div class="card" id="card-${i}">${a.image?`<img src="${a.image}">`:''}<b>${a.title}</b><br><span style="color:#888;font-size:13px">${a.source} · ${a.date}${done?' · ✅ Paylaşılıb':''}</span><br><button class="edit" onclick="pick(${i})">✍️ Düzəlt və paylaş</button><button onclick="hide('${encodeURIComponent(a.link)}')">🗑 Sil</button></div>`}).join(''):'Xəbərlər yüklənmədi';
 }
-async function toggle(enc){
- let link=decodeURIComponent(enc),i=data.gizledilen.indexOf(link);
- if(i>=0)data.gizledilen.splice(i,1);else data.gizledilen.push(link);
+async function hide(enc){
+ let link=decodeURIComponent(enc);
+ if(!data.gizledilen.includes(link))data.gizledilen.push(link);
  await save('Gizledilen yenilendi');loadRss();
 }
 if(token.value)load();else loadRss();
