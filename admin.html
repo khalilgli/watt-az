@@ -3,14 +3,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>WATT.AZ Admin</title>
 <style>
-body{font-family:Arial,sans-serif;margin:14px;background:#f6f6f6;color:#111}
+body{font-family:Arial,sans-serif;margin:14px;background:#f6f6f6;color:#111;overflow-x:hidden}
 h2{margin:18px 0 8px}input,textarea,select{width:100%;padding:12px;margin:5px 0;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box;background:#fff}
-button{background:#00b761;color:#fff;border:0;padding:12px 18px;border-radius:10px;font-size:16px;font-weight:700;margin:5px 0}
+button{background:linear-gradient(90deg,#35e065,#00a86b);color:#fff;border:0;padding:12px 18px;border-radius:10px;font-size:16px;font-weight:700;margin:5px 0}
 button:disabled{background:#888}
 .card{background:#fff;padding:12px;border-radius:10px;margin:8px 0}
 .card button{background:#e6003c;padding:8px 12px;font-size:14px;margin-right:6px}
 .card button.edit{background:#0066ff}
 .card button.on{background:#888}
+.card img{width:100%;border-radius:8px;margin-bottom:8px}
 #status{font-weight:700;margin:10px 0;font-size:18px}
 #preview{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;display:none;margin:5px 0}
 #editor{display:none;background:#fff;padding:10px;border-radius:10px;margin:5px 0}
@@ -22,6 +23,9 @@ button:disabled{background:#888}
 <input id="token" type="password" placeholder="GitHub tokeni bura yapışdır">
 <button onclick="saveToken()">Tokeni yadda saxla</button>
 <div id="status"></div>
+<h2>📥 Gələn xəbərlər</h2>
+<div style="font-size:14px;color:#555">Xəbəri seç, Azərbaycan dilinə tərcümə olunub aşağıya düşəcək. Özün düzəlt, sonra Yayımla bas.</div>
+<div id="rss">Yüklənir...</div>
 <h2 id="formTitle">Yeni xəbər</h2>
 <input id="title" placeholder="Başlıq">
 <textarea id="body" rows="6" placeholder="Xəbərin mətni"></textarea>
@@ -74,11 +78,12 @@ button:disabled{background:#888}
 <button id="pubBtn" onclick="publish()">Yayımla</button>
 <button id="cancelBtn" onclick="cancelEdit()" style="display:none;background:#888">Ləğv et</button>
 <h2>Mənim xəbərlərim</h2><div id="mine"></div>
-<h2>Avtomatik xəbərlər (3DNews)</h2><div id="rss"></div>
 <script>
 const API='https://api.github.com/repos/khalilgli/watt-az/contents/xeberler.json';
 const CATS=['Xəbərlər','Süni intellekt','Telefonlar','Kompüter və noutbuklar','İnternet və rabitə','Proqram və tətbiqlər','Qadcetlər','Avtomobil texnologiyaları','Kiber təhlükəsizlik','Tikinti texnologiyaları'];
+const FEEDS=[["3DNews","https://3dnews.ru/news/rss/"],["3DNews Telefon","https://3dnews.ru/phone/rss/"],["iXBT","https://www.ixbt.com/export/news.rss"]];
 let data={xeberler:[],gizledilen:[]},sha='',editIdx=-1,editorImg=null,offX=0;
+let pickedLink='',pickedSource='WATT.AZ',ruTitle='',ruBody='',inbox=[];
 token.value=localStorage.getItem('watt_token')||'';
 photo.onchange=async()=>{
  if(!photo.files[0])return;
@@ -117,6 +122,16 @@ cv.onpointermove=e=>{
 cv.onpointerup=()=>drag=null;
 function saveToken(){localStorage.setItem('watt_token',token.value.trim());status.textContent='Token saxlanıldı ✅';load()}
 function headers(){return{Authorization:'Bearer '+token.value.trim(),Accept:'application/vnd.github+json'}}
+async function tr(text,from,to){
+ let clean=(text||'').trim().slice(0,800);if(!clean)return'';
+ try{
+  let r=await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=${from}&tl=${to}&dt=t&q=${encodeURIComponent(clean)}`);
+  let d=await r.json();let t=(d?.[0]||[]).map(x=>x[0]).join('');
+  if(t&&!/MYMEMORY|WARNING/i.test(t))return t;
+ }catch(e){}
+ return clean;
+}
+function strip(h=''){let d=document.createElement('div');d.innerHTML=h;return(d.textContent||'').replace(/\s+/g,' ').trim()}
 async function load(){
  try{
   let r=await fetch(API+'?ref=main&t='+Date.now(),{headers:headers()});
@@ -141,6 +156,7 @@ async function uploadPhoto(){
 }
 function clearForm(){
  title.value=body.value=image.value='';photo.value='';editorImg=null;
+ pickedLink='';pickedSource='WATT.AZ';ruTitle='';ruBody='';
  preview.style.display='none';editor.style.display='none';
  cat.value='0';color.value='#111111';
  editIdx=-1;formTitle.textContent='Yeni xəbər';pubBtn.textContent='Yayımla';cancelBtn.style.display='none';
@@ -148,12 +164,24 @@ function clearForm(){
 function edit(i){
  let a=data.xeberler[i];editIdx=i;
  title.value=a.titleAz||'';body.value=a.bodyAz||'';image.value=a.image||'';photo.value='';editorImg=null;editor.style.display='none';
+ ruTitle=a.titleRu||'';ruBody=a.bodyRu||'';pickedLink=a.link||'';pickedSource=a.source||'WATT.AZ';
  if(a.image){preview.src=a.image;preview.style.display='block'}else preview.style.display='none';
  cat.value=String(a.cat||0);color.value=a.color||'#111111';
  formTitle.textContent='Xəbəri redaktə et';pubBtn.textContent='Yadda saxla';cancelBtn.style.display='inline-block';
- status.textContent='Redaktə olunur ✏️';window.scrollTo(0,0);
+ status.textContent='Redaktə olunur ✏️';window.scrollTo(0,formTitle.offsetTop);
 }
 function cancelEdit(){clearForm();status.textContent='Ləğv edildi'}
+async function pick(i){
+ let a=inbox[i];editIdx=-1;cancelBtn.style.display='none';formTitle.textContent='Yeni xəbər';pubBtn.textContent='Yayımla';
+ pickedLink=a.link;pickedSource=a.source;ruTitle=a.title;ruBody=a.body;
+ image.value=a.image;photo.value='';editorImg=null;editor.style.display='none';
+ if(a.image){preview.src=a.image;preview.style.display='block'}else preview.style.display='none';
+ status.textContent='⏳ Azərbaycan dilinə tərcümə olunur...';
+ title.value=await tr(a.title,'ru','az');
+ body.value=await tr(a.body,'ru','az');
+ status.textContent='✍️ İndi özün düzəlt, sonra Yayımla bas';
+ window.scrollTo(0,formTitle.offsetTop);
+}
 async function publish(){
  if(!title.value.trim()){status.textContent='Başlıq yaz';return}
  let wasEdit=editIdx>=0;
@@ -164,9 +192,14 @@ async function publish(){
   img=await uploadPhoto();
   if(!img){status.textContent='Şəkil yüklənmədi ❌';pubBtn.disabled=false;pubBtn.textContent=wasEdit?'Yadda saxla':'Yayımla';return}
  }
+ pubBtn.textContent='🇷🇺 Rus variantı hazırlanır...';
+ let tRu=await tr(title.value.trim(),'az','ru');
+ let bRu=await tr(body.value.trim(),'az','ru');
+ if(tRu===title.value.trim()&&ruTitle)tRu=ruTitle;
+ if(bRu===body.value.trim()&&ruBody)bRu=ruBody;
  pubBtn.textContent='Göndərilir...';
  let d=new Date(),p=n=>String(n).padStart(2,'0');
- let obj={source:'WATT.AZ',pubDate:d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes()),link:'manual-'+Date.now(),image:img,cat:+cat.value,color:color.value,titleRu:title.value.trim(),bodyRu:body.value.trim(),titleAz:title.value.trim(),bodyAz:body.value.trim()};
+ let obj={source:pickedSource,pubDate:d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes()),link:pickedLink||'manual-'+Date.now(),image:img,cat:+cat.value,color:color.value,titleRu:tRu,bodyRu:bRu,titleAz:title.value.trim(),bodyAz:body.value.trim()};
  if(wasEdit){obj.link=data.xeberler[editIdx].link;obj.pubDate=data.xeberler[editIdx].pubDate;data.xeberler[editIdx]=obj}
  else data.xeberler.unshift(obj);
  let ok=await save(wasEdit?'Xeber redakte edildi':'Yeni xeber');
@@ -179,13 +212,22 @@ function render(){
 }
 async function del(i){if(!confirm('Bu xəbər silinsin?'))return;data.xeberler.splice(i,1);await save('Xeber silindi')}
 async function loadRss(){
- try{
-  let r=await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent('https://3dnews.ru/news/rss/'));
-  let j=await r.json();
-  rss.innerHTML=(j.items||[]).slice(0,6).map(it=>{
-   let hid=data.gizledilen.includes(it.link);
-   return `<div class="card"><b>${it.title}</b><br><button class="${hid?'on':''}" onclick="toggle('${encodeURIComponent(it.link)}')">${hid?'Göstər':'Gizlət'}</button></div>`}).join('');
- }catch(e){rss.textContent='Xəbərlər yüklənmədi'}
+ inbox=[];rss.innerHTML='Yüklənir...';
+ for(let [name,url] of FEEDS){
+  try{
+   let r=await fetch('https://api.rss2json.com/v1/api.json?count=15&rss_url='+encodeURIComponent(url));
+   let j=await r.json();
+   (j.items||[]).slice(0,15).forEach(it=>{
+    let img=it.thumbnail||it.enclosure?.link||((it.description||'').match(/<img[^>]+src=["']([^"']+)["']/i)||[])[1]||'';
+    if(!inbox.some(a=>a.link===it.link))inbox.push({source:name,title:strip(it.title),body:strip(it.content||it.description),link:it.link,image:img,date:(it.pubDate||'').slice(0,16)});
+   });
+  }catch(e){}
+ }
+ inbox.sort((a,b)=>b.date.localeCompare(a.date));
+ rss.innerHTML=inbox.length?inbox.map((a,i)=>{
+  let hid=data.gizledilen.includes(a.link);
+  let done=data.xeberler.some(x=>x.link===a.link);
+  return `<div class="card">${a.image?`<img src="${a.image}">`:''}<b>${a.title}</b><br><span style="color:#888;font-size:13px">${a.source} · ${a.date}${done?' · ✅ Paylaşılıb':''}</span><br><button class="edit" onclick="pick(${i})">✍️ Düzəlt və paylaş</button><button class="${hid?'on':''}" onclick="toggle('${encodeURIComponent(a.link)}')">${hid?'Göstər':'Gizlət'}</button></div>`}).join(''):'Xəbərlər yüklənmədi';
 }
 async function toggle(enc){
  let link=decodeURIComponent(enc),i=data.gizledilen.indexOf(link);
