@@ -117,6 +117,7 @@
       hidden = j.gizledilen || [];
     } catch (_) {}
     articles = [...manual, ...collected.filter(a => !hidden.includes(a.link))];
+    articles.forEach(a=>{if(a.cat)return;let t=((a.titleRu||'')+' '+(a.titleAz||'')).toLowerCase();a.cat=/нейросет|искусственн|chatgpt|süni intellekt/.test(t)?1:/iphone|samsung|смартфон|телефон|android|smartfon/.test(t)?2:/ноутбук|компьютер|noutbuk|процессор|видеокарт/.test(t)?3:/интернет|5g|wi-fi/.test(t)?4:/приложени|tətbiq|windows/.test(t)?5:/автомобил|avtomobil|tesla|электромобил/.test(t)?7:/хакер|кибер|kiber|утечк/.test(t)?8:0});
     if (articles.length) {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(articles));
       renderList();
