@@ -138,6 +138,7 @@
   const origSetLang = window.setLang;
   if (origSetLang) window.setLang = l => { origSetLang(l); renderList(); };
   if (window.getWeather) setInterval(getWeather, 600000);
+  document.querySelector('.logo')?.addEventListener('click',()=>{currentCat=0;renderList();window.scrollTo(0,0)});
   loadNews();
   setInterval(()=>{if(articles.length)newsCount.textContent=articles.length},1000);
 })();
