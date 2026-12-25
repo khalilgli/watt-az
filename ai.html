@@ -2,6 +2,7 @@
 <html lang="az"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI Məsləhətçi - WATT.AZ</title>
+<script src="https://js.puter.com/v2/"></script>
 <style>
 body{font-family:Arial,sans-serif;margin:0;background:#f6f6f6;color:#111;display:flex;flex-direction:column;height:100dvh}
 header{background:#111;color:#fff;padding:14px;font-weight:800;font-size:18px}
@@ -26,24 +27,25 @@ button:disabled{background:#888}
 <button id="btn">Göndər</button>
 </form>
 <script>
-let history=[{role:'system',content:'Sən WATT.AZ saytının AI məsləhətçisisən. Yalnız Azərbaycan dilində cavab ver. Türk dili sözləri qəti işlətmə: "değil" əvəzinə "deyil", "için" əvəzinə "üçün", "çok" əvəzinə "çox", "iyi" əvəzinə "yaxşı", "nasıl" əvəzinə "necə", "şarj" əvəzinə "enerji yığmaq", "kullanıcı" əvəzinə "istifadəçi" yaz. Cavab 4-6 qısa cümlə olsun. Ulduz və başlıq işarəsi işlətmə. Konkret model adı çək. Büdcə bilinmirsə, axırda büdcəni soruş.'}];
+let history=[{role:'system',content:'Sən WATT.AZ saytının AI məsləhətçisisən. Yalnız Azərbaycan dilində, sadə və dost kimi cavab ver. Türk dili sözləri işlətmə. Cavab 4-6 qısa cümlə olsun, ulduz və başlıq işarəsi işlətmə. Telefon və ya texnika məsləhətində konkret model adı çək, büdcə bilinmirsə axırda soruş. İstifadəçi usta istəsə, de ki, saytda hələ usta siyahısı yoxdur, amma problemini yazsa özü həll etməyə kömək edə bilərsən, cihazın modelini və problemi soruş.'}];
 function add(text,cls){
  let d=document.createElement('div');
  d.className='msg '+cls;d.textContent=text;
  chat.appendChild(d);chat.scrollTop=chat.scrollHeight;
  return d;
 }
-const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function askAI(){
  let msgs=[history[0],...history.slice(-6)];
- for(let model of ['gemini','openai-large','openai']){
-  try{
-   let r=await fetch('https://text.pollinations.ai/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:msgs,model:model})});
-   let ans=await r.text();
-   if(r.ok&&ans&&ans.length>20)return ans;
-  }catch(e){}
-  await sleep(2000);
- }
+ try{
+  let r=await puter.ai.chat(msgs,{model:'gpt-4o-mini'});
+  let ans=(r&&r.message&&r.message.content)||String(r||'');
+  if(ans&&ans.length>10)return ans;
+ }catch(e){}
+ try{
+  let r=await fetch('https://text.pollinations.ai/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:msgs,model:'openai'})});
+  let ans=await r.text();
+  if(r.ok&&ans&&ans.length>20)return ans;
+ }catch(e){}
  return '';
 }
 f.onsubmit=async e=>{
@@ -59,7 +61,7 @@ f.onsubmit=async e=>{
   wait.textContent=ans;
   history.push({role:'assistant',content:ans});
  }else{
-  wait.textContent='İndi çox adam yazır, cavab gecikir. 1 dəqiqə sonra yenə yoxla.';
+  wait.textContent='İndi cavab gecikir. 1 dəqiqə sonra yenə yoxla.';
  }
  btn.disabled=false;chat.scrollTop=chat.scrollHeight;q.focus();
 };
