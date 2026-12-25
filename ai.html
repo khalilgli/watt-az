@@ -33,21 +33,26 @@ function add(text,cls){
  chat.appendChild(d);chat.scrollTop=chat.scrollHeight;
  return d;
 }
+let errs=[];
 async function askAI(){
+ errs=[];
  let msgs=[history[0],...history.slice(-6)];
- for(let model of ['gpt-oss:20b','gemma-3-27b']){
+ for(let model of ['default','gpt-oss:20b']){
   try{
    let r=await fetch('https://api.llm7.io/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer unused'},body:JSON.stringify({model:model,messages:msgs})});
-   let j=await r.json();
+   let j=await r.json().catch(()=>null);
    let ans=j&&j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;
    if(ans&&ans.length>10)return ans;
-  }catch(e){}
+   errs.push('L'+r.status);
+  }catch(e){errs.push('Lx');}
  }
  try{
-  let r=await fetch('https://text.pollinations.ai/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:msgs,model:'openai'})});
+  let prompt=msgs.map(m=>m.role+': '+m.content).join('\n');
+  let r=await fetch('https://text.pollinations.ai/'+encodeURIComponent(prompt)+'?model=openai');
   let ans=await r.text();
   if(r.ok&&ans&&ans.length>20)return ans;
- }catch(e){}
+  errs.push('P'+r.status);
+ }catch(e){errs.push('Px');}
  return '';
 }
 f.onsubmit=async e=>{
@@ -63,7 +68,7 @@ f.onsubmit=async e=>{
   wait.textContent=ans;
   history.push({role:'assistant',content:ans});
  }else{
-  wait.textContent='İndi cavab gecikir. 1 dəqiqə sonra yenə yoxla.';
+  wait.textContent='İndi cavab gecikir. 1 dəqiqə sonra yenə yoxla. ('+errs.join(',')+')';
  }
  btn.disabled=false;chat.scrollTop=chat.scrollHeight;q.focus();
 };
