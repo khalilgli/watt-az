@@ -19,6 +19,8 @@ button:disabled{background:#888}
 #cv{width:100%;aspect-ratio:16/9;border-radius:10px;touch-action:none;display:block}
 #editor label{font-size:14px;font-weight:700;display:block;margin-top:8px}
 #editor input[type=range]{padding:0;border:0}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin:5px 0}
+.tools button{padding:9px 14px;font-size:15px}
 </style></head><body>
 <h1>WATT.AZ Admin</h1>
 <input id="token" type="password" placeholder="GitHub tokeni bura yapışdır">
@@ -33,6 +35,14 @@ button:disabled{background:#888}
 <div id="sourceInfo" style="font-size:14px;color:#555"></div>
 <input id="title" placeholder="Başlıq">
 <textarea id="body" rows="12" placeholder="Xəbərin mətni (öz sözlərinlə yaz)"></textarea>
+<div class="tools">
+<button type="button" onclick="fmt('**','**')" style="background:#111">B Qalın</button>
+<button type="button" onclick="fmt('\n\n**','**\n\n')" style="background:#111">Başlıq</button>
+<button type="button" onclick="fmt('[C:#e6003c]','[/C]')" style="background:#e6003c">Qırmızı</button>
+<button type="button" onclick="fmt('[C:#00a86b]','[/C]')" style="background:#00a86b">Yaşıl</button>
+<button type="button" onclick="fmt('[C:#0066ff]','[/C]')" style="background:#0066ff">Göy</button>
+<button type="button" onclick="fmt('[C:#ff7a00]','[/C]')" style="background:#ff7a00">Narıncı</button>
+</div>
 <div id="extraImgs"></div>
 <input id="photo" type="file" accept="image/*">
 <img id="preview">
@@ -165,7 +175,9 @@ async function tr(text,from,to){
  return clean;
 }
 async function trLong(text,from,to){
- let parts=(text||'').split(/\n+/).map(s=>s.trim()).filter(Boolean);
+ let tags=[];
+ let safe=(text||'').replace(/\[C:#[0-9a-fA-F]{6}\]|\[\/C\]/g,m=>{tags.push(m);return ' ⟦'+(tags.length-1)+'⟧ '});
+ let parts=safe.split(/\n+/).map(s=>s.trim()).filter(Boolean);
  let out=[];
  for(let p of parts){
   if(p.startsWith('[IMG:')){out.push(p);continue}
@@ -177,7 +189,7 @@ async function trLong(text,from,to){
   let joined=res.join(' ');
   out.push(bold?'**'+joined+'**':joined);
  }
- return out.join('\n\n');
+ return out.join('\n\n').replace(/⟦\s*(\d+)\s*⟧/g,(m,i)=>tags[+i]||'');
 }
 function strip(h=''){let d=document.createElement('div');d.innerHTML=h;return(d.textContent||'').replace(/\s+/g,' ').trim()}
 function goodImg(s){
@@ -261,6 +273,13 @@ function insertImg(u){
  let s=body.selectionStart||body.value.length;
  body.value=body.value.slice(0,s)+'\n\n[IMG:'+u+']\n\n'+body.value.slice(s);
  status.textContent='Şəkil mətnə salındı ✅';
+}
+function fmt(a,b){
+ let s=body.selectionStart,e=body.selectionEnd;
+ if(s===e){status.textContent='Əvvəl sözü və ya cümləni seç';body.focus();return}
+ body.value=body.value.slice(0,s)+a+body.value.slice(s,e)+b+body.value.slice(e);
+ body.focus();body.setSelectionRange(s+a.length,e+a.length);
+ status.textContent='Oldu ✅ Saytda belə görünəcək';
 }
 async function load(){
  try{
