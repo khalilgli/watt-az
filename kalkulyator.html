@@ -1,1 +1,107 @@
+<!DOCTYPE html>
+<html lang="az"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tikinti kalkulyatoru - WATT.AZ</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f2f5f3;color:#111;padding-bottom:30px}
+header{background:linear-gradient(90deg,#2fe66a,#00a86b);color:#fff;text-align:center;padding:22px 14px;border-radius:0 0 22px 22px}
+header h1{font-size:25px} header p{opacity:.95;margin-top:5px}
+.back{color:#fff;font-weight:800;text-decoration:none;display:block;text-align:left;margin-bottom:10px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:14px;scrollbar-width:none}
+.tabs button{flex:0 0 auto;border:0;padding:12px 16px;border-radius:30px;background:#fff;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.tabs button.on{background:#00a86b;color:#fff}
+.card{display:none;background:#fff;margin:0 12px;border-radius:18px;padding:18px;box-shadow:0 4px 16px rgba(0,0,0,.07)}
+.card.on{display:block}
+h2{font-size:21px;margin-bottom:6px}.hint{color:#666;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{font-weight:700;font-size:14px;display:block;margin-bottom:5px}
+input,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;font-size:17px;background:#f8f8f8}
+.field{margin-bottom:10px}
+.result{margin-top:14px;background:#eafff2;border:1px solid #b9f0cd;padding:14px;border-radius:14px;font-size:17px;line-height:1.75}
+.result b{color:#008a57}
+.total{font-size:20px}
+</style></head><body>
+<header><a class="back" href="/">← Ana səhifə</a><h1>🏗️ Tikinti kalkulyatoru</h1><p>Rəqəmləri yaz, nəticə özü çıxacaq</p></header>
 
+<div class="tabs">
+<button class="on" onclick="tab(0,this)">🧱 Beton</button>
+<button onclick="tab(1,this)">🧱 Kərpic</button>
+<button onclick="tab(2,this)">🎨 Boya</button>
+<button onclick="tab(3,this)">⬜ Kafel</button>
+<button onclick="tab(4,this)">🪵 Laminat</button>
+<button onclick="tab(5,this)">🧴 Suvaq</button>
+</div>
+
+<div class="card on"><h2>Beton hesabı</h2><p class="hint">Təməl, döşəmə, həyət üçün</p>
+<div class="grid">
+<div class="field"><label>Uzunluq (m)</label><input id="bu" type="number" value="5" oninput="calc()"></div>
+<div class="field"><label>En (m)</label><input id="be" type="number" value="4" oninput="calc()"></div>
+<div class="field"><label>Qalınlıq (sm)</label><input id="bq" type="number" value="10" oninput="calc()"></div>
+<div class="field"><label>1 m³ qiyməti (₼)</label><input id="bp" type="number" value="120" oninput="calc()"></div>
+</div><div class="result" id="rb"></div></div>
+
+<div class="card"><h2>Kərpic / blok divar</h2><p class="hint">Qapı-pəncərə çıxılmadan</p>
+<div class="grid">
+<div class="field"><label>Uzunluq (m)</label><input id="ku" type="number" value="5" oninput="calc()"></div>
+<div class="field"><label>Hündürlük (m)</label><input id="kh" type="number" value="3" oninput="calc()"></div>
+<div class="field"><label>Divar qalınlığı</label><select id="kq" onchange="calc()"><option value="51">Tək qat</option><option value="102">Cüt qat</option></select></div>
+<div class="field"><label>1 ədəd qiyməti (₼)</label><input id="kp" type="number" value="0.35" step="0.01" oninput="calc()"></div>
+</div><div class="result" id="rk"></div></div>
+
+<div class="card"><h2>Boya hesabı</h2><p class="hint">1 litr təxminən 8 m² örtür</p>
+<div class="grid">
+<div class="field"><label>Sahə (m²)</label><input id="os" type="number" value="50" oninput="calc()"></div>
+<div class="field"><label>Qat sayı</label><select id="oq" onchange="calc()"><option>1</option><option selected>2</option><option>3</option></select></div>
+<div class="field"><label>1 litr qiyməti (₼)</label><input id="op" type="number" value="8" oninput="calc()"></div>
+</div><div class="result" id="ro"></div></div>
+
+<div class="card"><h2>Kafel hesabı</h2><p class="hint">10% ehtiyat əlavə olunur</p>
+<div class="grid">
+<div class="field"><label>Sahə (m²)</label><input id="ts" type="number" value="20" oninput="calc()"></div>
+<div class="field"><label>Qutuda (m²)</label><input id="tq" type="number" value="1.44" step="0.01" oninput="calc()"></div>
+<div class="field"><label>1 m² qiyməti (₼)</label><input id="tp" type="number" value="25" oninput="calc()"></div>
+</div><div class="result" id="rt"></div></div>
+
+<div class="card"><h2>Laminat hesabı</h2><p class="hint">7% kəsim ehtiyatı əlavə olunur</p>
+<div class="grid">
+<div class="field"><label>Otaq sahəsi (m²)</label><input id="ls" type="number" value="18" oninput="calc()"></div>
+<div class="field"><label>Qutuda (m²)</label><input id="lq" type="number" value="2.2" step="0.1" oninput="calc()"></div>
+<div class="field"><label>1 m² qiyməti (₼)</label><input id="lp" type="number" value="22" oninput="calc()"></div>
+</div><div class="result" id="rl"></div></div>
+
+<div class="card"><h2>Suvaq hesabı</h2><p class="hint">Quru qarışıq, 1 sm qalınlığa görə</p>
+<div class="grid">
+<div class="field"><label>Sahə (m²)</label><input id="ss" type="number" value="50" oninput="calc()"></div>
+<div class="field"><label>Qalınlıq (sm)</label><input id="sq" type="number" value="2" oninput="calc()"></div>
+<div class="field"><label>1 kisə qiyməti (₼)</label><input id="sp" type="number" value="9" oninput="calc()"></div>
+</div><div class="result" id="rs"></div></div>
+
+<script>
+let $=id=>+document.getElementById(id).value||0;
+function tab(n,b){
+document.querySelectorAll('.card').forEach((c,i)=>c.classList.toggle('on',i==n));
+document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+}
+function calc(){
+let v=$('bu')*$('be')*($('bq')/100);
+rb.innerHTML=`Beton: <b>${v.toFixed(2)} m³</b><br>Sement: <b>${Math.ceil(v*7)} kisə</b> · Qum: <b>${(v*.5).toFixed(2)} m³</b> · Çınqıl: <b>${(v*.8).toFixed(2)} m³</b><br><span class="total">Təxmini qiymət: <b>${(v*$('bp')).toFixed(0)} ₼</b></span>`;
+
+let ks=$('ku')*$('kh'), kn=Math.ceil(ks*$('kq')*1.05);
+rk.innerHTML=`Divar sahəsi: <b>${ks.toFixed(1)} m²</b><br>Kərpic/blok: <b>${kn} ədəd</b> <small>(5% ehtiyatla)</small><br><span class="total">Təxmini qiymət: <b>${(kn*$('kp')).toFixed(0)} ₼</b></span>`;
+
+let litr=$('os')*$('oq')/8;
+ro.innerHTML=`Lazım olan boya: <b>${litr.toFixed(1)} litr</b><br><span class="total">Təxmini qiymət: <b>${(litr*$('op')).toFixed(0)} ₼</b></span>`;
+
+let ts=$('ts')*1.1;
+rt.innerHTML=`Ehtiyatla sahə: <b>${ts.toFixed(1)} m²</b><br>Qutu sayı: <b>${Math.ceil(ts/$('tq'))} qutu</b><br><span class="total">Təxmini qiymət: <b>${(ts*$('tp')).toFixed(0)} ₼</b></span>`;
+
+let ls=$('ls')*1.07;
+rl.innerHTML=`Ehtiyatla sahə: <b>${ls.toFixed(1)} m²</b><br>Qutu sayı: <b>${Math.ceil(ls/$('lq'))} qutu</b><br><span class="total">Təxmini qiymət: <b>${(ls*$('lp')).toFixed(0)} ₼</b></span>`;
+
+let kg=$('ss')*$('sq')*10, kisə=Math.ceil(kg/30);
+rs.innerHTML=`Qarışıq: <b>${kg.toFixed(0)} kq</b><br>Kisə sayı (30 kq): <b>${kisə} kisə</b><br><span class="total">Təxmini qiymət: <b>${(kisə*$('sp')).toFixed(0)} ₼</b></span>`;
+}
+calc();
+</script>
+</body></html>
