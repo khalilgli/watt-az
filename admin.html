@@ -26,6 +26,7 @@ button:disabled{background:#888}
 <input id="token" type="password" placeholder="GitHub tokeni bura yapışdır">
 <button onclick="saveToken()">Tokeni yadda saxla</button>
 <div id="status"></div>
+<h2>Mənim xəbərlərim</h2><div id="mine"></div>
 <h2>📥 Dünya texnologiya xəbərləri</h2>
 <div style="font-size:14px;color:#555">Xəbəri seç, düzəliş həmin xəbərin altında açılacaq.</div>
 <div id="rss">Yüklənir...</div>
@@ -90,10 +91,14 @@ button:disabled{background:#888}
 <option value="#0066ff">Başlıq rəngi: Göy</option>
 <option value="#ff7a00">Başlıq rəngi: Narıncı</option>
 </select>
+<select id="talign">
+<option value="left">Başlıq yeri: Sol</option>
+<option value="center">Başlıq yeri: Mərkəz</option>
+<option value="right">Başlıq yeri: Sağ</option>
+</select>
 <button id="pubBtn" onclick="publish()">Yayımla</button>
 <button id="cancelBtn" onclick="cancelEdit()" style="background:#888">Bağla</button>
 </div>
-<h2>Mənim xəbərlərim</h2><div id="mine"></div>
 <script>
 const API='https://api.github.com/repos/khalilgli/watt-az/contents/xeberler.json';
 const CATS=['Xəbərlər','Süni intellekt','Telefonlar','Kompüter və noutbuklar','İnternet və rabitə','Proqram və tətbiqlər','Qadcetlər','Avtomobil texnologiyaları','Kiber təhlükəsizlik','Tikinti texnologiyaları'];
@@ -307,7 +312,7 @@ function clearForm(){
  title.value=body.value=image.value='';photo.value='';editorImg=null;
  pickedLink='';pickedSource='WATT.AZ';ruTitle='';ruBody='';sourceInfo.textContent='';extraImgs.innerHTML='';
  preview.style.display='none';editor.style.display='none';
- cat.value='0';color.value='#111111';
+ cat.value='0';color.value='#111111';talign.value='left';
  editIdx=-1;formTitle.textContent='Yeni xəbər';pubBtn.textContent='Yayımla';
  formHome.after(formBox);
 }
@@ -318,7 +323,7 @@ function edit(i){
  ruTitle=a.titleRu||'';ruBody=a.bodyRu||'';pickedLink=a.link||'';pickedSource=a.source||'WATT.AZ';
  sourceInfo.textContent='Mənbə: '+pickedSource;
  if(a.image){preview.src=a.image;preview.style.display='block'}else preview.style.display='none';
- cat.value=String(a.cat||0);color.value=a.color||'#111111';
+ cat.value=String(a.cat||0);color.value=a.color||'#111111';talign.value=a.talign||'left';
  formTitle.textContent='Xəbəri redaktə et';pubBtn.textContent='Yadda saxla';
  status.textContent='Redaktə olunur ✏️';formBox.scrollIntoView({behavior:'smooth'});
 }
@@ -357,7 +362,7 @@ async function publish(){
  if(bRu===body.value.trim()&&ruBody)bRu=ruBody;
  pubBtn.textContent='Göndərilir...';
  let d=new Date(),p=n=>String(n).padStart(2,'0');
- let obj={source:pickedSource,pubDate:d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes()),link:pickedLink||'manual-'+Date.now(),image:img,cat:+cat.value,color:color.value,titleRu:tRu,bodyRu:bRu,titleAz:title.value.trim(),bodyAz:body.value.trim()};
+ let obj={source:pickedSource,pubDate:d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes()),link:pickedLink||'manual-'+Date.now(),image:img,cat:+cat.value,color:color.value,talign:talign.value,titleRu:tRu,bodyRu:bRu,titleAz:title.value.trim(),bodyAz:body.value.trim()};
  if(wasEdit){obj.link=data.xeberler[editIdx].link;obj.pubDate=data.xeberler[editIdx].pubDate;data.xeberler[editIdx]=obj}
  else data.xeberler.unshift(obj);
  let ok=await save(wasEdit?'Xeber redakte edildi':'Yeni xeber');
