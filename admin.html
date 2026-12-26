@@ -169,8 +169,13 @@ async function trLong(text,from,to){
  let out=[];
  for(let p of parts){
   if(p.startsWith('[IMG:')){out.push(p);continue}
-  while(p.length>450){out.push(await tr(p.slice(0,450),from,to));p=p.slice(450);}
-  if(p)out.push(await tr(p,from,to));
+  let bold=p.startsWith('**')&&p.endsWith('**');
+  let inner=bold?p.slice(2,-2):p;
+  let res=[];
+  while(inner.length>450){res.push(await tr(inner.slice(0,450),from,to));inner=inner.slice(450);}
+  if(inner)res.push(await tr(inner,from,to));
+  let joined=res.join(' ');
+  out.push(bold?'**'+joined+'**':joined);
  }
  return out.join('\n\n');
 }
@@ -187,8 +192,12 @@ async function fetchFull(link,fallback){
    let md=await r.text();
    let imgs=[...md.matchAll(/!\[[^\]]*\]\((https?:[^)\s]+)\)/g)].map(m=>m[1]).filter(goodImg);
    extra=[...new Set(imgs)].slice(0,9);
-   let ps=md.split(/\n+/).map(s=>s.replace(/!\[[^\]]*\]\([^)]*\)/g,'').replace(/\[([^\]]*)\]\([^)]*\)/g,'$1').replace(/^#+\s*/,'').replace(/\*\*/g,'').trim())
-    .filter(t=>t.length>60&&!/^(Title|URL Source|Published Time|Markdown Content):/i.test(t)&&!/подпис|реклам|cookie|subscribe|advertis|sign up|newsletter|©/i.test(t));
+   let ps=md.split(/\n+/).map(s=>{
+     let h=/^#{2,3}\s+(.+)/.test(s.trim());
+     let t=s.replace(/!\[[^\]]*\]\([^)]*\)/g,'').replace(/\[([^\]]*)\]\([^)]*\)/g,'$1').replace(/^#+\s*/,'').replace(/\*\*/g,'').trim();
+     return h&&t.length>2&&t.length<90?'**'+t+'**':t;
+    })
+    .filter(t=>t.startsWith('**')||(t.length>60&&!/^(Title|URL Source|Published Time|Markdown Content):/i.test(t)&&!/подпис|реклам|cookie|subscribe|advertis|sign up|newsletter|©/i.test(t)));
    ps=[...new Set(ps)];
    let full=ps.join('\n\n').slice(0,3500);
    if(full.length>best.length)best=full;
