@@ -21,6 +21,7 @@ button:disabled{background:#888}
 #editor input[type=range]{padding:0;border:0}
 .tools{display:flex;flex-wrap:wrap;gap:6px;margin:5px 0}
 .tools button{padding:9px 14px;font-size:15px}
+#origLink{display:none;background:#111;color:#fff;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:700;margin:5px 0}
 </style></head><body>
 <h1>WATT.AZ Admin</h1>
 <input id="token" type="password" placeholder="GitHub tokeni bura yapışdır">
@@ -38,6 +39,7 @@ button:disabled{background:#888}
 <div id="formBox">
 <h2 id="formTitle">Yeni xəbər</h2>
 <div id="sourceInfo" style="font-size:14px;color:#555"></div>
+<a id="origLink" target="_blank" rel="noopener">🔗 Orijinalı aç</a>
 <input id="title" placeholder="Başlıq">
 <textarea id="body" rows="12" placeholder="Xəbərin mətni (öz sözlərinlə yaz)"></textarea>
 <div class="tools">
@@ -124,6 +126,10 @@ token.value=localStorage.getItem('watt_token')||'';
 tgToken.value=localStorage.getItem('watt_tg_token')||'';
 tgChannel.value=localStorage.getItem('watt_tg_channel')||'@wattazxeber';
 if(tgChannel.value==='@watt_az')tgChannel.value='@wattazxeber';
+function showOrig(){
+ if(pickedLink&&pickedLink.startsWith('http')){origLink.href=pickedLink;origLink.style.display='inline-block'}
+ else origLink.style.display='none';
+}
 photo.onchange=async()=>{
  if(!photo.files[0])return;
  editorImg=new Image();
@@ -323,7 +329,7 @@ async function uploadPhoto(){
 }
 function clearForm(){
  title.value=body.value=image.value='';photo.value='';editorImg=null;
- pickedLink='';pickedSource='WATT.AZ';ruTitle='';ruBody='';sourceInfo.textContent='';extraImgs.innerHTML='';
+ pickedLink='';pickedSource='WATT.AZ';ruTitle='';ruBody='';sourceInfo.textContent='';extraImgs.innerHTML='';showOrig();
  preview.style.display='none';editor.style.display='none';
  cat.value='0';color.value='#111111';talign.value='left';pin.value='0';
  editIdx=-1;formTitle.textContent='Yeni xəbər';pubBtn.textContent='Yayımla';
@@ -334,7 +340,7 @@ function edit(i){
  document.getElementById('mine-'+i).after(formBox);
  title.value=a.titleAz||'';body.value=a.bodyAz||'';image.value=a.image||'';photo.value='';editorImg=null;editor.style.display='none';extraImgs.innerHTML='';
  ruTitle=a.titleRu||'';ruBody=a.bodyRu||'';pickedLink=a.link||'';pickedSource=a.source||'WATT.AZ';
- sourceInfo.textContent='Mənbə: '+pickedSource;
+ sourceInfo.textContent='Mənbə: '+pickedSource;showOrig();
  if(a.image){preview.src=a.image;preview.style.display='block'}else preview.style.display='none';
  cat.value=String(a.cat||0);color.value=a.color||'#111111';talign.value=a.talign||'left';pin.value=a.pin?'1':'0';
  formTitle.textContent='Xəbəri redaktə et';pubBtn.textContent='Yadda saxla';
@@ -346,7 +352,7 @@ async function pick(i){
  document.getElementById('card-'+i).after(formBox);
  formBox.scrollIntoView({behavior:'smooth'});
  pickedLink=a.link;pickedSource=a.source;ruTitle='';ruBody='';extraImgs.innerHTML='';
- sourceInfo.textContent='Mənbə: '+a.source+' (saytda görünəcək)';
+ sourceInfo.textContent='Mənbə: '+a.source+' (saytda görünəcək)';showOrig();
  image.value=a.image;photo.value='';editorImg=null;editor.style.display='none';
  if(a.image){preview.src=a.image;preview.style.display='block'}else preview.style.display='none';
  title.value='⏳ Gözlə...';body.value='⏳ Tam mətn götürülür və tərcümə olunur...';
