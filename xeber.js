@@ -11,7 +11,7 @@
     return esc(text)
       .replace(/\[IMG:\s*(https?:[^\]\s]+)\s*\]/g,'<img src="$1" loading="lazy" onerror="this.remove()" style="width:100%;border-radius:12px;margin:14px 0;display:block">')
       .split(/\n+/).map(p=>p.trim()).filter(Boolean)
-      .map(p=>p.startsWith('<img')?p:`<p style="margin:0 0 14px">${p}</p>`).join('');
+      .map(p=>p.startsWith('<img')?p:/^\*\*.+\*\*$/.test(p)?`<h3 style="margin:18px 0 8px;font-size:19px">${p.slice(2,-2)}</h3>`:`<p style="margin:0 0 14px">${p.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>')}</p>`).join('');
   }
   async function loadCurrency(){let bar=document.getElementById("watt-currency");if(!bar){bar=document.createElement("div");bar.id="watt-currency";bar.style.cssText="background:#111;color:#fff;text-align:center;padding:7px 4px;font-size:11px;font-weight:bold;font-family:system-ui,sans-serif;white-space:nowrap;overflow:hidden";document.body.prepend(bar);}try{const r=await fetch("https://open.er-api.com/v6/latest/AZN");const d=await r.json();const v=c=>(1/d.rates[c]).toFixed(c==="RUB"||c==="TRY"?4:2);bar.textContent=`USD ${v("USD")} ₼ · EUR ${v("EUR")} ₼ · RUB ${v("RUB")} ₼ · TRY ${v("TRY")} ₼`;}catch(_){bar.textContent="USD 1.70 ₼";}}
   function shrinkAi(){document.querySelectorAll("a,button,div").forEach(el=>{const t=(el.textContent||"").trim();if(t.includes("AI məsləhətçi")&&t.length<25){const s=getComputedStyle(el);if(s.position==="fixed"||el.tagName!=="DIV"){el.style.transform="scale(.68)";el.style.transformOrigin="bottom right";}}});}
