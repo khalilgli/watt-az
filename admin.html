@@ -26,7 +26,9 @@ button:disabled{background:#888}
 <input id="token" type="password" placeholder="GitHub tokeni bura yapışdır">
 <button onclick="saveToken()">Tokeni yadda saxla</button>
 <div id="status"></div>
-<h2>Mənim xəbərlərim</h2><div id="mine"></div>
+<h2>Mənim xəbərlərim</h2>
+<input id="adminSearch" placeholder="🔍 Xəbərlərimdə axtar" oninput="render()">
+<div id="mine"></div>
 <h2>📥 Dünya texnologiya xəbərləri</h2>
 <div style="font-size:14px;color:#555">Xəbəri seç, düzəliş həmin xəbərin altında açılacaq.</div>
 <div id="rss">Yüklənir...</div>
@@ -375,7 +377,9 @@ async function publish(){
  setTimeout(()=>{pubBtn.disabled=false;if(editIdx<0)pubBtn.textContent='Yayımla'},3000);
 }
 function render(){
- mine.innerHTML=data.xeberler.length?data.xeberler.map((a,i)=>`<div class="card" id="mine-${i}"><b style="color:${a.color||'#111'}">${a.pin?'📌 ':''}${a.titleAz}</b><br>${CATS[a.cat||0]} · Mənbə: ${a.source||'WATT.AZ'}<br><button class="edit" onclick="edit(${i})">Redaktə</button><button onclick="del(${i})">Sil</button></div>`).join(''):'Hələ xəbər yoxdur';
+ let q=(document.getElementById('adminSearch')?.value||'').toLowerCase();
+ let list=data.xeberler.map((a,i)=>({a,i})).filter(({a})=>(a.titleAz||'').toLowerCase().includes(q));
+ mine.innerHTML=list.length?list.map(({a,i})=>`<div class="card" id="mine-${i}"><b style="color:${a.color||'#111'}">${a.pin?'📌 ':''}${a.titleAz}</b><br>${CATS[a.cat||0]} · Mənbə: ${a.source||'WATT.AZ'}<br><button class="edit" onclick="edit(${i})">Redaktə</button><button onclick="del(${i})">Sil</button></div>`).join(''):'Xəbər tapılmadı';
 }
 async function del(i){if(!confirm('Bu xəbər silinsin?'))return;data.xeberler.splice(i,1);await save('Xeber silindi')}
 async function loadRss(){
