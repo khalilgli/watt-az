@@ -175,15 +175,32 @@ async function trLong(text,from,to){
  return out.join('\n\n');
 }
 function strip(h=''){let d=document.createElement('div');d.innerHTML=h;return(d.textContent||'').replace(/\s+/g,' ').trim()}
+function goodImg(s){
+ return s&&s.startsWith('http')&&/(jpg|jpeg|png|webp)/i.test(s)&&!/(logo|icon|avatar|sprite|banner|advert|adsby|doubleclick|googlesyndication|placeholder|promo|teaser|related|recommend|thumb_small|_small|150x|200x|300x)/i.test(s);
+}
 async function fetchFull(link,fallback){
  extra=[];
+ let best=fallback;
+ try{
+  let r=await fetch('https://r.jina.ai/'+link);
+  if(r.ok){
+   let md=await r.text();
+   let imgs=[...md.matchAll(/!\[[^\]]*\]\((https?:[^)\s]+)\)/g)].map(m=>m[1]).filter(goodImg);
+   extra=[...new Set(imgs)].slice(0,9);
+   let ps=md.split(/\n+/).map(s=>s.replace(/!\[[^\]]*\]\([^)]*\)/g,'').replace(/\[([^\]]*)\]\([^)]*\)/g,'$1').replace(/^#+\s*/,'').replace(/\*\*/g,'').trim())
+    .filter(t=>t.length>60&&!/^(Title|URL Source|Published Time|Markdown Content):/i.test(t)&&!/подпис|реклам|cookie|subscribe|advertis|sign up|newsletter|©/i.test(t));
+   ps=[...new Set(ps)];
+   let full=ps.join('\n\n').slice(0,3500);
+   if(full.length>best.length)best=full;
+   if(best.length>800)return best;
+  }
+ }catch(e){}
  let proxies=[
   'https://api.allorigins.win/raw?url='+encodeURIComponent(link),
   'https://corsproxy.io/?url='+encodeURIComponent(link),
   'https://api.codetabs.com/v1/proxy/?quest='+encodeURIComponent(link),
   'https://api.allorigins.win/get?url='+encodeURIComponent(link)
  ];
- let best=fallback;
  for(let url of proxies){
   try{
    let r=await fetch(url);
@@ -212,8 +229,7 @@ async function fetchFull(link,fallback){
     try{s=new URL(s,link).href}catch(e){return}
     let w=parseInt(i.getAttribute('width'))||0,h=parseInt(i.getAttribute('height'))||0;
     if((w&&w<350)||(h&&h<150))return;
-    if(!s.startsWith('http')||!/(jpg|jpeg|png|webp)/i.test(s))return;
-    if(/(logo|icon|avatar|sprite|banner|advert|adsby|doubleclick|googlesyndication|placeholder|promo|teaser|related|recommend|thumb_small|_small|150x|200x|300x)/i.test(s))return;
+    if(!goodImg(s))return;
     if(!imgs.includes(s))imgs.push(s);
    });
    imgs=imgs.slice(0,9);
