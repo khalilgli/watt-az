@@ -96,6 +96,10 @@ button:disabled{background:#888}
 <option value="center">Başlıq yeri: Mərkəz</option>
 <option value="right">Başlıq yeri: Sağ</option>
 </select>
+<select id="pin">
+<option value="0">📌 Bərkitmə: Yox</option>
+<option value="1">📌 Bərkitmə: Hə, yuxarıda qalsın</option>
+</select>
 <button id="pubBtn" onclick="publish()">Yayımla</button>
 <button id="cancelBtn" onclick="cancelEdit()" style="background:#888">Bağla</button>
 </div>
@@ -312,7 +316,7 @@ function clearForm(){
  title.value=body.value=image.value='';photo.value='';editorImg=null;
  pickedLink='';pickedSource='WATT.AZ';ruTitle='';ruBody='';sourceInfo.textContent='';extraImgs.innerHTML='';
  preview.style.display='none';editor.style.display='none';
- cat.value='0';color.value='#111111';talign.value='left';
+ cat.value='0';color.value='#111111';talign.value='left';pin.value='0';
  editIdx=-1;formTitle.textContent='Yeni xəbər';pubBtn.textContent='Yayımla';
  formHome.after(formBox);
 }
@@ -323,7 +327,7 @@ function edit(i){
  ruTitle=a.titleRu||'';ruBody=a.bodyRu||'';pickedLink=a.link||'';pickedSource=a.source||'WATT.AZ';
  sourceInfo.textContent='Mənbə: '+pickedSource;
  if(a.image){preview.src=a.image;preview.style.display='block'}else preview.style.display='none';
- cat.value=String(a.cat||0);color.value=a.color||'#111111';talign.value=a.talign||'left';
+ cat.value=String(a.cat||0);color.value=a.color||'#111111';talign.value=a.talign||'left';pin.value=a.pin?'1':'0';
  formTitle.textContent='Xəbəri redaktə et';pubBtn.textContent='Yadda saxla';
  status.textContent='Redaktə olunur ✏️';formBox.scrollIntoView({behavior:'smooth'});
 }
@@ -362,7 +366,7 @@ async function publish(){
  if(bRu===body.value.trim()&&ruBody)bRu=ruBody;
  pubBtn.textContent='Göndərilir...';
  let d=new Date(),p=n=>String(n).padStart(2,'0');
- let obj={source:pickedSource,pubDate:d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes()),link:pickedLink||'manual-'+Date.now(),image:img,cat:+cat.value,color:color.value,talign:talign.value,titleRu:tRu,bodyRu:bRu,titleAz:title.value.trim(),bodyAz:body.value.trim()};
+ let obj={source:pickedSource,pubDate:d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes()),link:pickedLink||'manual-'+Date.now(),image:img,cat:+cat.value,color:color.value,talign:talign.value,pin:pin.value=='1',titleRu:tRu,bodyRu:bRu,titleAz:title.value.trim(),bodyAz:body.value.trim()};
  if(wasEdit){obj.link=data.xeberler[editIdx].link;obj.pubDate=data.xeberler[editIdx].pubDate;data.xeberler[editIdx]=obj}
  else data.xeberler.unshift(obj);
  let ok=await save(wasEdit?'Xeber redakte edildi':'Yeni xeber');
@@ -371,7 +375,7 @@ async function publish(){
  setTimeout(()=>{pubBtn.disabled=false;if(editIdx<0)pubBtn.textContent='Yayımla'},3000);
 }
 function render(){
- mine.innerHTML=data.xeberler.length?data.xeberler.map((a,i)=>`<div class="card" id="mine-${i}"><b style="color:${a.color||'#111'}">${a.titleAz}</b><br>${CATS[a.cat||0]} · Mənbə: ${a.source||'WATT.AZ'}<br><button class="edit" onclick="edit(${i})">Redaktə</button><button onclick="del(${i})">Sil</button></div>`).join(''):'Hələ xəbər yoxdur';
+ mine.innerHTML=data.xeberler.length?data.xeberler.map((a,i)=>`<div class="card" id="mine-${i}"><b style="color:${a.color||'#111'}">${a.pin?'📌 ':''}${a.titleAz}</b><br>${CATS[a.cat||0]} · Mənbə: ${a.source||'WATT.AZ'}<br><button class="edit" onclick="edit(${i})">Redaktə</button><button onclick="del(${i})">Sil</button></div>`).join(''):'Hələ xəbər yoxdur';
 }
 async function del(i){if(!confirm('Bu xəbər silinsin?'))return;data.xeberler.splice(i,1);await save('Xeber silindi')}
 async function loadRss(){
