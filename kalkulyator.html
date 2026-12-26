@@ -6,139 +6,106 @@
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#f2f5f3;color:#111;padding-bottom:30px}
 header{background:linear-gradient(90deg,#2fe66a,#00a86b);color:#fff;text-align:center;padding:18px 14px 22px;border-radius:0 0 22px 22px}
-header h1{font-size:25px} header p{opacity:.95;margin-top:5px}
+header h1{font-size:25px}header p{opacity:.95;margin-top:5px}
 .toprow{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 .back{color:#fff;font-weight:800;text-decoration:none}
-.lang{font-weight:900;cursor:pointer;color:rgba(255,255,255,.65)}
-.lang b{color:#fff;text-decoration:underline}
+.lang{font-weight:900;cursor:pointer;color:rgba(255,255,255,.65)}.lang b{color:#fff;text-decoration:underline}
 .tabs{display:flex;gap:8px;overflow-x:auto;padding:14px;scrollbar-width:none}
 .tabs button{flex:0 0 auto;border:0;padding:12px 16px;border-radius:30px;background:#fff;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.08)}
 .tabs button.on{background:#00a86b;color:#fff}
 .card{display:none;background:#fff;margin:0 12px;border-radius:18px;padding:18px;box-shadow:0 4px 16px rgba(0,0,0,.07)}
 .card.on{display:block}
-h2{font-size:21px;margin-bottom:6px}.hint{color:#666;margin-bottom:12px}
+h2{font-size:21px;margin-bottom:12px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 label{font-weight:700;font-size:14px;display:block;margin-bottom:5px}
 input,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;font-size:16px;background:#f8f8f8}
-.field{margin-bottom:10px}.full{grid-column:1/-1}
-.sep{grid-column:1/-1;font-weight:900;color:#00a86b;margin-top:6px}
+.field{margin-bottom:10px}
 .result{margin-top:14px;background:#eafff2;border:1px solid #b9f0cd;padding:14px;border-radius:14px;font-size:17px;line-height:1.75}
 .result b{color:#008a57}.total{font-size:20px}
 </style></head><body>
 <header>
-<div class="toprow"><a class="back" href="/" data-az="← Ana səhifə" data-ru="← Главная"></a>
-<div class="lang"><span id="laz" onclick="setLang('az')"><b>AZ</b></span> | <span id="lru" onclick="setLang('ru')">RU</span></div></div>
-<h1 data-az="🏗️ Tikinti kalkulyatoru" data-ru="🏗️ Строительный калькулятор"></h1>
-<p data-az="Rəqəmləri yaz, nəticə özü çıxacaq" data-ru="Введите цифры, результат появится сам"></p>
+<div class="toprow"><a class="back" href="/" id="back"></a>
+<div class="lang"><span id="laz" onclick="setLang('az')"></span> | <span id="lru" onclick="setLang('ru')"></span></div></div>
+<h1 id="title"></h1><p id="subtitle"></p>
 </header>
-
-<div class="tabs">
-<button class="on" onclick="tab(0,this)" data-az="🧱 Beton" data-ru="🧱 Бетон"></button>
-<button onclick="tab(1,this)" data-az="🧱 Kərpic" data-ru="🧱 Кирпич"></button>
-<button onclick="tab(2,this)" data-az="🎨 Boya" data-ru="🎨 Краска"></button>
-<button onclick="tab(3,this)" data-az="⬜ Kafel" data-ru="⬜ Плитка"></button>
-<button onclick="tab(4,this)" data-az="🪵 Laminat" data-ru="🪵 Ламинат"></button>
-<button onclick="tab(5,this)" data-az="🧴 Suvaq" data-ru="🧴 Штукатурка"></button>
-</div>
-
-<div class="card on"><h2 data-az="Beton hesabı" data-ru="Расчёт бетона"></h2><p class="hint" data-az="Təməl, döşəmə, həyət üçün" data-ru="Для фундамента, пола, двора"></p>
-<div class="grid">
-<div class="field"><label data-az="Uzunluq (m)" data-ru="Длина (м)"></label><input id="bu" type="number" value="5" oninput="calc()"></div>
-<div class="field"><label data-az="En (m)" data-ru="Ширина (м)"></label><input id="be" type="number" value="4" oninput="calc()"></div>
-<div class="field"><label data-az="Qalınlıq (sm)" data-ru="Толщина (см)"></label><input id="bq" type="number" value="10" oninput="calc()"></div>
-<div class="field"><label data-az="1 m³ qiyməti (₼)" data-ru="Цена 1 м³ (₼)"></label><input id="bp" type="number" value="120" oninput="calc()"></div>
-</div><div class="result" id="rb"></div></div>
-
-<div class="card"><h2 data-az="Kərpic / blok divar" data-ru="Кирпичная / блочная стена"></h2><p class="hint" data-az="Hazır seç və ya ölçüləri özün yaz" data-ru="Выберите готовый или введите свои размеры"></p>
-<div class="grid">
-<div class="field full"><label data-az="Hazır material" data-ru="Готовый материал"></label>
-<select id="km" onchange="setMat()">
-<option value="25,6.5,12" data-az="Kərpic 25×12×6.5 sm" data-ru="Кирпич 25×12×6.5 см"></option>
-<option value="25,13.8,12" data-az="Qoşa kərpic 25×12×13.8 sm" data-ru="Двойной кирпич 25×12×13.8 см"></option>
-<option value="39,19,19" data-az="Mişar daşı 39×19×19 sm" data-ru="Пильный камень 39×19×19 см"></option>
-<option value="39,19,19" data-az="Beton blok 39×19×19 sm" data-ru="Бетонный блок 39×19×19 см"></option>
-<option value="60,25,20" data-az="Qazobeton 60×25×20 sm" data-ru="Газобетон 60×25×20 см"></option>
-<option value="60,20,20" data-az="Qazobeton 60×20×20 sm" data-ru="Газобетон 60×20×20 см"></option>
-<option value="" data-az="✏️ Öz ölçüm" data-ru="✏️ Мой размер"></option>
-</select></div>
-<div class="sep" data-az="📏 Materialın ölçüsü (sm)" data-ru="📏 Размер материала (см)"></div>
-<div class="field"><label data-az="Uzunluğu" data-ru="Длина"></label><input id="mu" type="number" value="25" step="0.1" oninput="custom()"></div>
-<div class="field"><label data-az="Hündürlüyü" data-ru="Высота"></label><input id="mh" type="number" value="6.5" step="0.1" oninput="custom()"></div>
-<div class="field"><label data-az="Qalınlığı" data-ru="Толщина"></label><input id="mq" type="number" value="12" step="0.1" oninput="custom()"></div>
-<div class="field"><label data-az="Məhlul tikişi (sm)" data-ru="Шов раствора (см)"></label><input id="kj" type="number" value="1" step="0.1" oninput="calc()"></div>
-<div class="sep" data-az="🧱 Divarın ölçüsü" data-ru="🧱 Размер стены"></div>
-<div class="field"><label data-az="Uzunluq (m)" data-ru="Длина (м)"></label><input id="ku" type="number" value="5" oninput="calc()"></div>
-<div class="field"><label data-az="Hündürlük (m)" data-ru="Высота (м)"></label><input id="kh" type="number" value="3" oninput="calc()"></div>
-<div class="field"><label data-az="Qapı-pəncərə sahəsi (m²)" data-ru="Площадь дверей и окон (м²)"></label><input id="ka" type="number" value="0" oninput="calc()"></div>
-<div class="field"><label data-az="Divar qalınlığı" data-ru="Толщина стены"></label>
-<select id="kq" onchange="calc()"><option value="1" data-az="Tək qat" data-ru="Один ряд"></option><option value="2" data-az="Cüt qat" data-ru="Два ряда"></option></select></div>
-<div class="field"><label data-az="1 ədəd qiyməti (₼)" data-ru="Цена 1 шт (₼)"></label><input id="kp" type="number" value="0.35" step="0.01" oninput="calc()"></div>
-</div><div class="result" id="rk"></div></div>
-
-<div class="card"><h2 data-az="Boya hesabı" data-ru="Расчёт краски"></h2><p class="hint" data-az="1 litr təxminən 8 m² örtür" data-ru="1 литр покрывает примерно 8 м²"></p>
-<div class="grid">
-<div class="field"><label data-az="Sahə (m²)" data-ru="Площадь (м²)"></label><input id="os" type="number" value="50" oninput="calc()"></div>
-<div class="field"><label data-az="Qat sayı" data-ru="Количество слоёв"></label><select id="oq" onchange="calc()"><option>1</option><option selected>2</option><option>3</option></select></div>
-<div class="field"><label data-az="1 litr qiyməti (₼)" data-ru="Цена 1 литра (₼)"></label><input id="op" type="number" value="8" oninput="calc()"></div>
-</div><div class="result" id="ro"></div></div>
-
-<div class="card"><h2 data-az="Kafel hesabı" data-ru="Расчёт плитки"></h2><p class="hint" data-az="10% ehtiyat əlavə olunur" data-ru="Добавляется запас 10%"></p>
-<div class="grid">
-<div class="field"><label data-az="Sahə (m²)" data-ru="Площадь (м²)"></label><input id="ts" type="number" value="20" oninput="calc()"></div>
-<div class="field"><label data-az="Qutuda (m²)" data-ru="В коробке (м²)"></label><input id="tq" type="number" value="1.44" step="0.01" oninput="calc()"></div>
-<div class="field"><label data-az="1 m² qiyməti (₼)" data-ru="Цена 1 м² (₼)"></label><input id="tp" type="number" value="25" oninput="calc()"></div>
-</div><div class="result" id="rt"></div></div>
-
-<div class="card"><h2 data-az="Laminat hesabı" data-ru="Расчёт ламината"></h2><p class="hint" data-az="7% kəsim ehtiyatı əlavə olunur" data-ru="Добавляется запас на резку 7%"></p>
-<div class="grid">
-<div class="field"><label data-az="Otaq sahəsi (m²)" data-ru="Площадь комнаты (м²)"></label><input id="ls" type="number" value="18" oninput="calc()"></div>
-<div class="field"><label data-az="Qutuda (m²)" data-ru="В коробке (м²)"></label><input id="lq" type="number" value="2.2" step="0.1" oninput="calc()"></div>
-<div class="field"><label data-az="1 m² qiyməti (₼)" data-ru="Цена 1 м² (₼)"></label><input id="lp" type="number" value="22" oninput="calc()"></div>
-</div><div class="result" id="rl"></div></div>
-
-<div class="card"><h2 data-az="Suvaq hesabı" data-ru="Расчёт штукатурки"></h2><p class="hint" data-az="Quru qarışıq, 1 sm qalınlığa görə" data-ru="Сухая смесь, на толщину 1 см"></p>
-<div class="grid">
-<div class="field"><label data-az="Sahə (m²)" data-ru="Площадь (м²)"></label><input id="ss" type="number" value="50" oninput="calc()"></div>
-<div class="field"><label data-az="Qalınlıq (sm)" data-ru="Толщина (см)"></label><input id="sq" type="number" value="2" oninput="calc()"></div>
-<div class="field"><label data-az="1 kisə qiyməti (₼)" data-ru="Цена 1 мешка (₼)"></label><input id="sp" type="number" value="9" oninput="calc()"></div>
-</div><div class="result" id="rs"></div></div>
+<div class="tabs" id="tabs"></div>
+<div id="cards"></div>
 
 <script>
-let lang=localStorage.getItem('lang')||'az';
-let $=id=>+document.getElementById(id).value||0;
-let L={
-az:{price:'Təxmini qiymət',beton:'Beton',sement:'Sement',kise:'kisə',qum:'Qum',cinqil:'Çınqıl',material:'Material',divar:'Divar sahəsi',qalin:'Qalınlıq',sm:'sm',per:'1 m²-yə',eded:'ədəd',lazim:'Lazım olan',ehtiyat:'5% ehtiyatla',boya:'Lazım olan boya',litr:'litr',sahE:'Ehtiyatla sahə',qutu:'Qutu sayı',qarisiq:'Qarışıq',kq:'kq',kiseSay:'Kisə sayı (30 kq)'},
-ru:{price:'Примерная цена',beton:'Бетон',sement:'Цемент',kise:'мешков',qum:'Песок',cinqil:'Щебень',material:'Материал',divar:'Площадь стены',qalin:'Толщина',sm:'см',per:'На 1 м²',eded:'шт',lazim:'Нужно',ehtiyat:'с запасом 5%',boya:'Нужно краски',litr:'литров',sahE:'Площадь с запасом',qutu:'Коробок',qarisiq:'Смесь',kq:'кг',kiseSay:'Мешков (30 кг)'}
-};
-function setLang(l){
-lang=l;localStorage.setItem('lang',l);
-document.querySelectorAll('[data-az]').forEach(e=>e.textContent=e.dataset[l]);
-laz.innerHTML=l=='az'?'<b>AZ</b>':'AZ';
-lru.innerHTML=l=='ru'?'<b>RU</b>':'RU';
+let lang=localStorage.getItem('lang')||'az', cur=0, vals={};
+let x=(a,b)=>lang=='az'?a:b;
+let price=(n)=>`<br><span class="total">${x('Təxmini qiymət','Примерная цена')}: <b>${n.toFixed(0)} ₼</b></span>`;
+let ins=[[0.8,'Yaxşı izolyasiya','Хорошая изоляция'],[1,'Orta izolyasiya','Средняя изоляция'],[1.3,'Zəif izolyasiya','Слабая изоляция']];
+
+let C=[
+['🧱','Beton','Бетон',[['bu','Uzunluq (m)','Длина (м)',5],['be','En (m)','Ширина (м)',4],['bq','Qalınlıq (sm)','Толщина (см)',10],['bw','Sement kisəsi (kq)','Мешок цемента (кг)',50],['bp','1 m³ qiyməti (₼)','Цена 1 м³ (₼)',120]],
+v=>{let a=v.bu*v.be*v.bq/100;return `${x('Beton','Бетон')}: <b>${a.toFixed(2)} m³</b><br>${x('Sement','Цемент')}: <b>${Math.ceil(a*350/v.bw)} ${x('kisə','мешков')}</b> · ${x('Qum','Песок')}: <b>${(a*.5).toFixed(2)} m³</b> · ${x('Çınqıl','Щебень')}: <b>${(a*.8).toFixed(2)} m³</b>`+price(a*v.bp)}],
+
+['🧱','Kərpic','Кирпич',[['mu','Material uzunluğu (sm)','Длина материала (см)',25],['mh','Material hündürlüyü (sm)','Высота материала (см)',6.5],['mq','Material qalınlığı (sm)','Толщина материала (см)',12],['kj','Məhlul tikişi (sm)','Шов раствора (см)',1],['ku','Divar uzunluğu (m)','Длина стены (м)',5],['kh','Divar hündürlüyü (m)','Высота стены (м)',3],['ka','Qapı-pəncərə (m²)','Двери и окна (м²)',0],['kq','Divar qalınlığı','Толщина стены',1,[[1,'Tək qat','Один ряд'],[2,'Cüt qat','Два ряда']]],['kp','1 ədəd qiyməti (₼)','Цена 1 шт (₼)',0.35]],
+v=>{let per=10000/((v.mu+v.kj)*(v.mh+v.kj)),s=Math.max(v.ku*v.kh-v.ka,0),n=Math.ceil(s*per*v.kq*1.05);return `${x('Divar sahəsi','Площадь стены')}: <b>${s.toFixed(1)} m²</b><br>1 m²: <b>${per.toFixed(1)} ${x('ədəd','шт')}</b><br>${x('Lazım olan','Нужно')}: <b>${n} ${x('ədəd','шт')}</b> <small>(${x('5% ehtiyatla','с запасом 5%')})</small>`+price(n*v.kp)}],
+
+['🏠','Dam','Крыша',[['de','Vərəq faydalı eni (m)','Полезная ширина листа (м)',1.1],['du','Vərəq uzunluğu (m)','Длина листа (м)',2],['do','Üst-üstə minmə (sm)','Нахлёст (см)',15],['dl','Damın uzunluğu (m)','Длина крыши (м)',10],['dw','Maili eni, 1 tərəf (m)','Длина ската, 1 сторона (м)',5],['ds','Tərəf sayı','Количество скатов',2,[[1,'1 tərəf','1 скат'],[2,'2 tərəf','2 ската'],[4,'4 tərəf','4 ската']]],['dp','1 vərəq qiyməti (₼)','Цена 1 листа (₼)',25]],
+v=>{let c=Math.ceil(v.dl/v.de),r=Math.ceil(v.dw/(v.du-v.do/100)),n=c*r*v.ds;return `${x('Dam sahəsi','Площадь крыши')}: <b>${(v.dl*v.dw*v.ds).toFixed(1)} m²</b><br>${x('Vərəq sayı','Листов')}: <b>${n} ${x('ədəd','шт')}</b>`+price(n*v.dp)}],
+
+['⚡','Elektrik','Электрика',[['ea','Ev sahəsi (m²)','Площадь дома (м²)',80],['er','Rozetka sayı','Количество розеток',20],['es','Açar sayı','Количество выключателей',10],['el','Lampa sayı','Количество ламп',10],['ep','Kabel 1 m qiyməti (₼)','Цена кабеля 1 м (₼)',1.2]],
+v=>{let k25=Math.ceil((v.er*4+v.ea*.5)*1.15),k15=Math.ceil((v.el*4+v.es*3)*1.15);return `${x('Kabel 2.5 mm² (rozetka)','Кабель 2.5 мм² (розетки)')}: <b>${k25} m</b><br>${x('Kabel 1.5 mm² (işıq)','Кабель 1.5 мм² (свет)')}: <b>${k15} m</b><br>${x('Avtomat','Автоматы')}: <b>${Math.ceil(v.er/8)+Math.ceil(v.el/10)+2} ${x('ədəd','шт')}</b>`+price((k25+k15)*v.ep)}],
+
+['🚿','Santexnika','Сантехника',[['su','Unitaz sayı','Количество унитазов',1],['se','Əl-üz yuyan sayı','Количество раковин',1],['sd','Duş/vanna sayı','Количество душей/ванн',1],['sm','Mətbəx çanağı','Кухонная мойка',1],['sp2','Paltaryuyan','Стиральная машина',1],['spp','Boru 1 m qiyməti (₼)','Цена трубы 1 м (₼)',3]],
+v=>{let p=v.su+v.se+v.sd+v.sm+v.sp2,b20=Math.ceil(p*3.5*1.1),b50=Math.ceil((p-v.su)*2*1.1),b110=Math.ceil(v.su*2.5);return `${x('Su borusu 20 mm','Водопровод 20 мм')}: <b>${b20} m</b><br>${x('Kanalizasiya 50 mm','Канализация 50 мм')}: <b>${b50} m</b><br>${x('Kanalizasiya 110 mm','Канализация 110 мм')}: <b>${b110} m</b><br>${x('Fitinq/dirsək','Фитинги/уголки')}: <b>${p*5} ${x('ədəd','шт')}</b>`+price((b20+b50+b110)*v.spp)}],
+
+['🔥','Radiator','Радиатор',[['ra','Otaq sahəsi (m²)','Площадь комнаты (м²)',20],['rh','Tavan hündürlüyü (m)','Высота потолка (м)',2.7],['rw','1 seksiya gücü (Vt)','Мощность 1 секции (Вт)',160],['ri','İzolyasiya','Изоляция',1,ins],['rp','1 seksiya qiyməti (₼)','Цена 1 секции (₼)',18]],
+v=>{let w=v.ra*100*(v.rh/2.7)*v.ri,n=Math.ceil(w/v.rw);return `${x('Lazım olan istilik','Нужно тепла')}: <b>${w.toFixed(0)} Vt</b><br>${x('Seksiya sayı','Секций')}: <b>${n} ${x('ədəd','шт')}</b>`+price(n*v.rp)}],
+
+['♨️','İsti döşəmə','Тёплый пол',[['ia','Sahə (m²)','Площадь (м²)',30],['im','Mebel altı çıxılsın (%)','Вычесть мебель (%)',20],['is','Boru addımı (sm)','Шаг трубы (см)',15,[[10,'10 sm','10 см'],[15,'15 sm','15 см'],[20,'20 sm','20 см']]],['ip','Boru 1 m qiyməti (₼)','Цена трубы 1 м (₼)',1.5]],
+v=>{let s=v.ia*(1-v.im/100),len=Math.ceil(s/(v.is/100)*1.05),loops=Math.ceil(len/90);return `${x('Qızdırılan sahə','Отапливаемая площадь')}: <b>${s.toFixed(1)} m²</b><br>${x('Boru','Труба')}: <b>${len} m</b><br>${x('Kontur / kollektor çıxışı','Контуров / выходов коллектора')}: <b>${loops}</b><br>${x('İzolyasiya','Изоляция')}: <b>${s.toFixed(1)} m²</b>`+price(len*v.ip)}],
+
+['🔥','Kombi','Котёл',[['ca','Ev sahəsi (m²)','Площадь дома (м²)',120],['ch','Tavan hündürlüyü (m)','Высота потолка (м)',2.7],['cb','Hamam sayı','Количество ванных',1],['ci','İzolyasiya','Изоляция',1,ins]],
+v=>{let kw=v.ca*0.1*(v.ch/2.7)*v.ci,need=kw*1.25,stand=[24,28,32,36,40].find(n=>n>=Math.max(need,v.cb>1?28:24))||40;return `${x('İstilik gücü','Мощность отопления')}: <b>${kw.toFixed(1)} kVt</b><br>${x('İsti su ehtiyatı ilə','С запасом на горячую воду')}: <b>${need.toFixed(1)} kVt</b><br><span class="total">${x('Alınacaq kombi','Рекомендуемый котёл')}: <b>${stand} kVt</b></span>`}],
+
+['❄️','Kondisioner','Кондиционер',[['aa','Otaq sahəsi (m²)','Площадь комнаты (м²)',20],['ah','Tavan hündürlüyü (m)','Высота потолка (м)',2.7],['ai','İzolyasiya','Изоляция',1,ins]],
+v=>{let btu=v.aa*350*(v.ah/2.7)*v.ai,stand=[7000,9000,12000,18000,24000,30000].find(n=>n>=btu)||30000;return `${x('Hesablanan güc','Расчётная мощность')}: <b>${btu.toFixed(0)} BTU</b><br><span class="total">${x('Alınacaq kondisioner','Рекомендуемый кондиционер')}: <b>${stand} BTU</b></span>`}],
+
+['🎨','Boya','Краска',[['os','Sahə (m²)','Площадь (м²)',50],['oq','Qat sayı','Количество слоёв',2],['oc','1 litr örtür (m²)','1 литр покрывает (м²)',8],['op','1 litr qiyməti (₼)','Цена 1 литра (₼)',8]],
+v=>{let l=v.os*v.oq/v.oc;return `${x('Lazım olan boya','Нужно краски')}: <b>${l.toFixed(1)} ${x('litr','литров')}</b>`+price(l*v.op)}],
+
+['⬜','Kafel','Плитка',[['ts','Sahə (m²)','Площадь (м²)',20],['tq','Qutuda (m²)','В коробке (м²)',1.44],['tp','1 m² qiyməti (₼)','Цена 1 м² (₼)',25]],
+v=>{let s=v.ts*1.1;return `${x('Ehtiyatla sahə','Площадь с запасом')}: <b>${s.toFixed(1)} m²</b><br>${x('Qutu sayı','Коробок')}: <b>${Math.ceil(s/v.tq)}</b>`+price(s*v.tp)}],
+
+['🪵','Laminat','Ламинат',[['ls','Otaq sahəsi (m²)','Площадь комнаты (м²)',18],['lq','Qutuda (m²)','В коробке (м²)',2.2],['lp','1 m² qiyməti (₼)','Цена 1 м² (₼)',22]],
+v=>{let s=v.ls*1.07;return `${x('Ehtiyatla sahə','Площадь с запасом')}: <b>${s.toFixed(1)} m²</b><br>${x('Qutu sayı','Коробок')}: <b>${Math.ceil(s/v.lq)}</b>`+price(s*v.lp)}],
+
+['🧴','Suvaq','Штукатурка',[['ss','Sahə (m²)','Площадь (м²)',50],['sq','Qalınlıq (sm)','Толщина (см)',2],['sc','Sərfiyyat (kq/m², 1 sm)','Расход (кг/м², 1 см)',10],['sw','Kisə çəkisi (kq)','Вес мешка (кг)',30],['sp','1 kisə qiyməti (₼)','Цена 1 мешка (₼)',9]],
+v=>{let kg=v.ss*v.sq*v.sc,n=Math.ceil(kg/v.sw);return `${x('Qarışıq','Смесь')}: <b>${kg.toFixed(0)} kq</b><br>${x('Kisə sayı','Мешков')} (${v.sw} kq): <b>${n}</b>`+price(n*v.sp)}],
+
+['🖼️','Divar kağızı','Обои',[['vp','Divarların perimetri (m)','Периметр стен (м)',16],['vh','Divar hündürlüyü (m)','Высота стен (м)',2.7],['ve','Rulon eni (m)','Ширина рулона (м)',1.06],['vu','Rulon uzunluğu (m)','Длина рулона (м)',10],['vpr','1 rulon qiyməti (₼)','Цена 1 рулона (₼)',35]],
+v=>{let strips=Math.ceil(v.vp/v.ve),per=Math.floor(v.vu/v.vh),rolls=Math.ceil(strips/per);return `${x('Zolaq sayı','Полос')}: <b>${strips}</b><br>${x('Rulon sayı','Рулонов')}: <b>${rolls}</b>`+price(rolls*v.vpr)}],
+
+['⬜','Alçıpan','Гипсокартон',[['ga','Sahə (m²)','Площадь (м²)',30],['gq','Vərəq sahəsi (m²)','Площадь листа (м²)',3],['gp','1 vərəq qiyməti (₼)','Цена 1 листа (₼)',12]],
+v=>{let n=Math.ceil(v.ga*1.1/v.gq);return `${x('Vərəq sayı','Листов')}: <b>${n}</b><br>${x('Profil','Профиль')}: <b>${Math.ceil(v.ga*2.5)} m</b><br>${x('Şurup','Саморезы')}: <b>${Math.ceil(v.ga*25)} ${x('ədəd','шт')}</b>`+price(n*v.gp)}],
+
+['🔩','Armatur','Арматура',[['al','Ümumi uzunluq (m)','Общая длина (м)',100],['ad','Diametr','Диаметр',0.888,[[0.395,'8 mm','8 мм'],[0.617,'10 mm','10 мм'],[0.888,'12 mm','12 мм'],[1.21,'14 mm','14 мм'],[1.58,'16 mm','16 мм'],[2.47,'20 mm','20 мм']]],['ap','1 kq qiyməti (₼)','Цена 1 кг (₼)',1.1]],
+v=>{let kg=v.al*v.ad;return `${x('Çəki','Вес')}: <b>${kg.toFixed(1)} kq</b> (${(kg/1000).toFixed(3)} t)<br>12 m ${x('çubuq sayı','прутков')}: <b>${Math.ceil(v.al/12)}</b>`+price(kg*v.ap)}]
+];
+
+function render(){
+back.textContent=x('← Ana səhifə','← Главная');
+title.textContent=x('🏗️ Tikinti kalkulyatoru','🏗️ Строительный калькулятор');
+subtitle.textContent=x('Rəqəmləri yaz, nəticə özü çıxacaq','Введите цифры, результат появится сам');
+laz.innerHTML=lang=='az'?'<b>AZ</b>':'AZ';lru.innerHTML=lang=='ru'?'<b>RU</b>':'RU';
+tabs.innerHTML=C.map((c,i)=>`<button class="${i==cur?'on':''}" onclick="tab(${i})">${c[0]} ${x(c[1],c[2])}</button>`).join('');
+cards.innerHTML=C.map((c,i)=>`<div class="card ${i==cur?'on':''}"><h2>${c[0]} ${x(c[1],c[2])}</h2><div class="grid">`+
+c[3].map(f=>{
+if(vals[f[0]]==undefined)vals[f[0]]=f[3];
+let input=f[4]?`<select id="${f[0]}" onchange="upd('${f[0]}',this.value)">${f[4].map(o=>`<option value="${o[0]}" ${o[0]==vals[f[0]]?'selected':''}>${x(o[1],o[2])}</option>`).join('')}</select>`
+:`<input id="${f[0]}" type="number" step="any" value="${vals[f[0]]}" oninput="upd('${f[0]}',this.value)">`;
+return `<div class="field"><label>${x(f[1],f[2])}</label>${input}</div>`}).join('')+
+`</div><div class="result" id="res${i}"></div></div>`).join('');
 calc();
 }
-function tab(n,b){
-document.querySelectorAll('.card').forEach((c,i)=>c.classList.toggle('on',i==n));
-document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
-}
-function setMat(){if(!km.value)return;let a=km.value.split(',');mu.value=a[0];mh.value=a[1];mq.value=a[2];calc()}
-function custom(){km.value='';calc()}
-function calc(){
-let t=L[lang];
-let v=$('bu')*$('be')*($('bq')/100);
-rb.innerHTML=`${t.beton}: <b>${v.toFixed(2)} m³</b><br>${t.sement}: <b>${Math.ceil(v*7)} ${t.kise}</b> · ${t.qum}: <b>${(v*.5).toFixed(2)} m³</b> · ${t.cinqil}: <b>${(v*.8).toFixed(2)} m³</b><br><span class="total">${t.price}: <b>${(v*$('bp')).toFixed(0)} ₼</b></span>`;
-let per=10000/(($('mu')+$('kj'))*($('mh')+$('kj')));
-let ks=Math.max($('ku')*$('kh')-$('ka'),0), kn=Math.ceil(ks*per*$('kq')*1.05);
-rk.innerHTML=`${t.material}: <b>${$('mu')}×${$('mq')}×${$('mh')} ${t.sm}</b><br>${t.divar}: <b>${ks.toFixed(1)} m²</b> · ${t.qalin}: <b>${$('mq')*$('kq')} ${t.sm}</b><br>${t.per}: <b>${per.toFixed(1)} ${t.eded}</b><br>${t.lazim}: <b>${kn} ${t.eded}</b> <small>(${t.ehtiyat})</small><br><span class="total">${t.price}: <b>${(kn*$('kp')).toFixed(0)} ₼</b></span>`;
-let litr=$('os')*$('oq')/8;
-ro.innerHTML=`${t.boya}: <b>${litr.toFixed(1)} ${t.litr}</b><br><span class="total">${t.price}: <b>${(litr*$('op')).toFixed(0)} ₼</b></span>`;
-let ts=$('ts')*1.1;
-rt.innerHTML=`${t.sahE}: <b>${ts.toFixed(1)} m²</b><br>${t.qutu}: <b>${Math.ceil(ts/$('tq'))}</b><br><span class="total">${t.price}: <b>${(ts*$('tp')).toFixed(0)} ₼</b></span>`;
-let ls=$('ls')*1.07;
-rl.innerHTML=`${t.sahE}: <b>${ls.toFixed(1)} m²</b><br>${t.qutu}: <b>${Math.ceil(ls/$('lq'))}</b><br><span class="total">${t.price}: <b>${(ls*$('lp')).toFixed(0)} ₼</b></span>`;
-let kg=$('ss')*$('sq')*10, kise=Math.ceil(kg/30);
-rs.innerHTML=`${t.qarisiq}: <b>${kg.toFixed(0)} ${t.kq}</b><br>${t.kiseSay}: <b>${kise}</b><br><span class="total">${t.price}: <b>${(kise*$('sp')).toFixed(0)} ₼</b></span>`;
-}
-setLang(lang);
+function upd(id,v){vals[id]=+v||0;calc()}
+function tab(i){cur=i;render()}
+function setLang(l){lang=l;localStorage.setItem('lang',l);render()}
+function calc(){C.forEach((c,i)=>{let el=document.getElementById('res'+i);if(el)el.innerHTML=c[4](vals)})}
+render();
 </script>
 </body></html>
