@@ -10,6 +10,7 @@
   function bodyHtml(text=""){
     return esc(text)
       .replace(/\[IMG:\s*(https?:[^\]\s]+)\s*\]/g,'<img src="$1" loading="lazy" onerror="this.remove()" style="width:100%;border-radius:12px;margin:14px 0;display:block">')
+      .replace(/\[C:(#[0-9a-fA-F]{6})\]([\s\S]*?)\[\/C\]/g,'<span style="color:$1;font-weight:700">$2</span>')
       .split(/\n+/).map(p=>p.trim()).filter(Boolean)
       .map(p=>p.startsWith('<img')?p:/^\*\*.+\*\*$/.test(p)?`<h3 style="margin:18px 0 8px;font-size:19px">${p.slice(2,-2)}</h3>`:`<p style="margin:0 0 14px">${p.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>')}</p>`).join('');
   }
