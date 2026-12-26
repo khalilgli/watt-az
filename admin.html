@@ -200,7 +200,7 @@ async function fetchFull(link,fallback){
    box.querySelectorAll(junk).forEach(e=>e.remove());
    let pagePath='';try{pagePath=new URL(link).pathname}catch(e){}
    let imgs=[];
-   box.querySelectorAll('figure img,p img,picture img').forEach(i=>{
+   box.querySelectorAll('img').forEach(i=>{
     let a=i.closest('a');
     if(a){
      let href=a.getAttribute('href')||'';
@@ -218,13 +218,13 @@ async function fetchFull(link,fallback){
    });
    imgs=imgs.slice(0,9);
    if(imgs.length>extra.length)extra=imgs;
-   let ps=[...box.querySelectorAll('p')]
+   let ps=[...doc.querySelectorAll('article p,main p,p')]
     .map(p=>p.textContent.replace(/\s+/g,' ').trim())
     .filter(t=>t.length>60&&!/подпис|реклам|cookie|©|subscribe|advertis|sign up|newsletter/i.test(t));
    ps=[...new Set(ps)];
    let full=ps.join('\n\n').slice(0,3500);
    if(full.length>best.length)best=full;
-   if(best.length>800&&extra.length)break;
+   if(best.length>800&&extra.length>1)break;
   }catch(e){}
  }
  return best;
@@ -290,6 +290,7 @@ async function pick(i){
  title.value='⏳ Gözlə...';body.value='⏳ Tam mətn götürülür və tərcümə olunur...';
  let full=await fetchFull(a.link,a.body);
  showExtra();
+ if(extra[0]){image.value=extra[0];preview.src=extra[0];preview.style.display='block'}
  if(a.lang==='ru'){ruTitle=a.title;ruBody=full;}
  title.value=await tr(a.title,a.lang,'az');
  body.value=await trLong(full,a.lang,'az');
