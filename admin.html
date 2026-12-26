@@ -24,7 +24,9 @@ button:disabled{background:#888}
 </style></head><body>
 <h1>WATT.AZ Admin</h1>
 <input id="token" type="password" placeholder="GitHub tokeni bura yapışdır">
-<button onclick="saveToken()">Tokeni yadda saxla</button>
+<input id="tgToken" type="password" placeholder="✈️ Telegram bot tokeni bura yapışdır">
+<input id="tgChannel" placeholder="Telegram kanalı" value="@watt_az">
+<button onclick="saveToken()">Tokenləri yadda saxla</button>
 <div id="status"></div>
 <h2>Mənim xəbərlərim</h2>
 <input id="adminSearch" placeholder="🔍 Xəbərlərimdə axtar" oninput="render()">
@@ -119,6 +121,8 @@ const BAD=/росси|роскомнадзор|госдум|путин|моск�
 let data={xeberler:[],gizledilen:[]},sha='',editIdx=-1,editorImg=null,offX=0,extra=[];
 let pickedLink='',pickedSource='WATT.AZ',ruTitle='',ruBody='',inbox=[];
 token.value=localStorage.getItem('watt_token')||'';
+tgToken.value=localStorage.getItem('watt_tg_token')||'';
+tgChannel.value=localStorage.getItem('watt_tg_channel')||'@watt_az';
 photo.onchange=async()=>{
  if(!photo.files[0])return;
  editorImg=new Image();
@@ -154,7 +158,7 @@ cv.onpointermove=e=>{
  draw();
 };
 cv.onpointerup=()=>drag=null;
-function saveToken(){localStorage.setItem('watt_token',token.value.trim());status.textContent='Token saxlanıldı ✅';load()}
+function saveToken(){localStorage.setItem('watt_token',token.value.trim());localStorage.setItem('watt_tg_token',tgToken.value.trim());localStorage.setItem('watt_tg_channel',tgChannel.value.trim()||'@watt_az');status.textContent='Tokenlər saxlanıldı ✅';load()}
 function headers(){return{Authorization:'Bearer '+token.value.trim(),Accept:'application/vnd.github+json'}}
 async function tr(text,from,to){
  let clean=(text||'').trim().slice(0,450);if(!clean)return'';
@@ -351,6 +355,20 @@ async function pick(i){
  body.value=await trLong(full,a.lang,'az');
  status.textContent=(title.value===a.title)?'⚠️ Tərcümə alınmadı, özün yaz':'✍️ İndi öz sözlərinlə bəzə, sonra Yayımla bas';
 }
+async function sendTelegram(obj){
+ let t=tgToken.value.trim(),ch=tgChannel.value.trim()||'@watt_az';
+ if(!t)return false;
+ let text=obj.titleAz+'\n\n👉 Ətraflı: https://watt.az/?xeber='+encodeURIComponent(obj.link);
+ let photo=obj.image?(obj.image.startsWith('http')?obj.image:'https://watt.az/'+obj.image):'';
+ try{
+  if(photo){
+   let r=await fetch('https://api.telegram.org/bot'+t+'/sendPhoto',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:ch,photo:photo,caption:text.slice(0,1024)})});
+   if(r.ok)return true;
+  }
+  let r=await fetch('https://api.telegram.org/bot'+t+'/sendMessage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:ch,text:text})});
+  return r.ok;
+ }catch(e){return false}
+}
 async function publish(){
  if(!title.value.trim()||title.value.includes('⏳')){status.textContent='Başlıq hazır deyil';return}
  let wasEdit=editIdx>=0;
@@ -372,7 +390,9 @@ async function publish(){
  if(wasEdit){obj.link=data.xeberler[editIdx].link;obj.pubDate=data.xeberler[editIdx].pubDate;data.xeberler[editIdx]=obj}
  else data.xeberler.unshift(obj);
  let ok=await save(wasEdit?'Xeber redakte edildi':'Yeni xeber');
- if(ok){clearForm();loadRss();}
+ let tgOk=false;
+ if(ok&&!wasEdit){pubBtn.textContent='✈️ Telegrama göndərilir...';tgOk=await sendTelegram(obj);}
+ if(ok){clearForm();loadRss();status.textContent=wasEdit?'Saxlanıldı ✅':(tgOk?'Yayımlandı ✅ Telegrama da getdi ✈️':'Yayımlandı ✅ Telegrama getmədi ❌ Tokeni yoxla');}
  pubBtn.textContent=ok?(wasEdit?'Yadda saxlanıldı ✅':'Yayımlandı ✅'):'Xəta oldu ❌';
  setTimeout(()=>{pubBtn.disabled=false;if(editIdx<0)pubBtn.textContent='Yayımla'},3000);
 }
