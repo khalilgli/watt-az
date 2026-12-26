@@ -19,9 +19,9 @@
   function shareHtml(title){
     const url=encodeURIComponent("https://watt.az");
     const txt=encodeURIComponent(title);
-    const btn=(href,bg,name)=>`<a href="${href}" target="_blank" rel="noopener" style="text-align:center;background:${bg};color:#fff;padding:11px 6px;border-radius:10px;text-decoration:none;font-weight:bold;font-size:15px">${name}</a>`;
+    const btn=(href,bg,name)=>`<a href="${href}" target="_blank" rel="noopener" style="text-align:center;background:${bg};color:#fff;padding:9px 2px;border-radius:9px;text-decoration:none;font-weight:bold;font-size:11px;white-space:nowrap;overflow:hidden">${name}</a>`;
     return `<div style="font-weight:900;font-size:16px;margin:18px 0 10px">${isRu()?"Поделиться":"Paylaş"}</div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px">
       ${btn(`https://wa.me/?text=${txt}%20${url}`,"#25D366","WhatsApp")}
       ${btn(`https://t.me/share/url?url=${url}&text=${txt}`,"#229ED9","Telegram")}
       ${btn(`https://www.facebook.com/sharer/sharer.php?u=${url}&quote=${txt}`,"#1877F2","Facebook")}
