@@ -10,6 +10,7 @@ button:disabled{background:#888}
 .card{background:#fff;padding:12px;border-radius:10px;margin:8px 0}
 .card button{background:#e6003c;padding:8px 12px;font-size:14px;margin-right:6px}
 .card button.edit{background:#0066ff}
+.card button.tg{background:#229ed9}
 .card img{width:100%;border-radius:8px;margin-bottom:8px}
 #status{font-weight:700;margin:10px 0;font-size:18px}
 #formBox{background:#eafff2;border:2px solid #00a86b;padding:12px;border-radius:14px;margin:10px 0}
@@ -378,6 +379,13 @@ async function sendTelegram(obj){
   return r.ok;
  }catch(e){return false}
 }
+async function tgSend(i){
+ if(!confirm('Bu xəbər Telegram kanalına göndərilsin?'))return;
+ status.textContent='✈️ Telegrama göndərilir...';
+ let ok=await sendTelegram(data.xeberler[i]);
+ status.textContent=ok?'Telegrama getdi ✈️✅':'Telegrama getmədi ❌ Tokeni və botun admin olduğunu yoxla';
+ window.scrollTo({top:0,behavior:'smooth'});
+}
 async function publish(){
  if(!title.value.trim()||title.value.includes('⏳')){status.textContent='Başlıq hazır deyil';return}
  let wasEdit=editIdx>=0;
@@ -408,7 +416,7 @@ async function publish(){
 function render(){
  let q=(document.getElementById('adminSearch')?.value||'').toLowerCase();
  let list=data.xeberler.map((a,i)=>({a,i})).filter(({a})=>(a.titleAz||'').toLowerCase().includes(q));
- mine.innerHTML=list.length?list.map(({a,i})=>`<div class="card" id="mine-${i}"><b style="color:${a.color||'#111'}">${a.pin?'📌 ':''}${a.titleAz}</b><br>${CATS[a.cat||0]} · Mənbə: ${a.source||'WATT.AZ'}<br><button class="edit" onclick="edit(${i})">Redaktə</button><button onclick="del(${i})">Sil</button></div>`).join(''):'Xəbər tapılmadı';
+ mine.innerHTML=list.length?list.map(({a,i})=>`<div class="card" id="mine-${i}"><b style="color:${a.color||'#111'}">${a.pin?'📌 ':''}${a.titleAz}</b><br>${CATS[a.cat||0]} · Mənbə: ${a.source||'WATT.AZ'}<br><button class="edit" onclick="edit(${i})">Redaktə</button><button class="tg" onclick="tgSend(${i})">✈️ Telegram</button><button onclick="del(${i})">Sil</button></div>`).join(''):'Xəbər tapılmadı';
 }
 async function del(i){if(!confirm('Bu xəbər silinsin?'))return;data.xeberler.splice(i,1);await save('Xeber silindi')}
 async function loadRss(){
