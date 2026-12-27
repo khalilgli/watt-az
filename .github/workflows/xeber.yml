@@ -1,0 +1,21 @@
+name: Xeber sehifeleri
+on:
+  push:
+    paths:
+      - xeberler.json
+      - generate-xeber.js
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node generate-xeber.js
+      - run: |
+          git config user.name "watt-bot"
+          git config user.email "bot@watt.az"
+          git add xeber
+          git diff --cached --quiet || git commit -m "Xeber sehifeleri yenilendi"
+          git push
