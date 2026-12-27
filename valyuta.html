@@ -13,13 +13,13 @@ header h1{font-size:25px}header p{opacity:.95;margin-top:5px}
 .card{background:#fff;margin:14px 12px 0;border-radius:18px;padding:20px 18px;box-shadow:0 4px 16px rgba(0,0,0,.07)}
 label{display:block;font-weight:800;margin:14px 0 7px}
 label:first-child{margin-top:0}
-input,select{width:100%;padding:14px;border:1.5px solid #ddd;border-radius:12px;font-size:19px;background:#fff}
+input,select{width:100%;padding:14px;border:1.5px solid #ddd;border-radius:12px;font-size:17px;background:#fff}
 .row{display:flex;gap:10px;align-items:end}
-.row>div{flex:1}
+.row>div{flex:1;min-width:0}
 .swap{flex:0 0 52px;height:52px;border:0;border-radius:50%;background:linear-gradient(180deg,#2fe66a,#00a86b);color:#fff;font-size:24px;cursor:pointer}
 .result{margin-top:20px;background:#eafff2;border:1.5px solid #2fe66a;border-radius:16px;padding:18px;text-align:center}
 .result small{color:#555;font-weight:700}
-.result b{display:block;font-size:34px;color:#008a57;margin-top:5px}
+.result b{display:block;font-size:32px;color:#008a57;margin-top:5px;word-break:break-word}
 .rate{text-align:center;color:#666;margin-top:12px;font-size:14px}
 .rates{margin-top:8px}
 .rates div{display:flex;justify-content:space-between;padding:11px 2px;border-top:1px solid #eee;font-weight:700}
@@ -37,7 +37,13 @@ input,select{width:100%;padding:14px;border:1.5px solid #ddd;border-radius:12px;
 let lang=localStorage.getItem('lang')||'az';
 let x=(a,b)=>lang=='az'?a:b;
 let R=null,from='USD',to='AZN',amount=100;
-let cur={AZN:'₼ Manat',USD:'$ Dollar',EUR:'€ Avro',RUB:'₽ Rubl',TRY:'₺ Lira',GBP:'£ Funt',GEL:'₾ Lari'};
+let cur={
+AZN:'₼ Azərbaycan manatı',USD:'$ ABŞ dolları',EUR:'€ Avro',RUB:'₽ Rusiya rublu',TRY:'₺ Türkiyə lirəsi',
+KZT:'₸ Qazaxıstan təngəsi',UZS:'Özbəkistan somu',KGS:'Qırğızıstan somu',TJS:'Tacikistan somonisi',TMT:'Türkmənistan manatı',
+GEL:'₾ Gürcüstan larisi',AMD:'Ermənistan dramı',UAH:'₴ Ukrayna qrivnası',BYN:'Belarus rublu',MDL:'Moldova leyi',
+GBP:'£ İngiltərə funtu',CHF:'İsveçrə frankı',PLN:'Polşa zlotısı',AED:'BƏƏ dirhəmi',SAR:'Səudiyyə riyalı',
+CNY:'¥ Çin yuanı',JPY:'¥ Yaponiya yeni',INR:'₹ Hindistan rupisi',PKR:'Pakistan rupisi',IRR:'İran rialı',
+CAD:'Kanada dolları',AUD:'Avstraliya dolları',KRW:'₩ Cənubi Koreya vonu',THB:'฿ Tayland batı'};
 function opts(sel){return Object.keys(cur).map(k=>`<option value="${k}" ${k==sel?'selected':''}>${cur[k]} (${k})</option>`).join('')}
 function render(){
 back.textContent=x('← Ana səhifə','← Главная');
@@ -47,26 +53,26 @@ laz.innerHTML=lang=='az'?'<b>AZ</b>':'AZ';lru.innerHTML=lang=='ru'?'<b>RU</b>':'
 ratesTitle.textContent=x('📊 1 vahid neçə manatdır','📊 Сколько манат за 1 единицу');
 app.innerHTML=`
 <label>${x('Məbləğ','Сумма')}</label>
-<input id="amount" type="number" inputmode="decimal" value="${amount}" oninput="amount=this.value;calc()">
+<input type="number" inputmode="decimal" value="${amount}" oninput="amount=this.value;calc()">
 <div class="row">
-<div><label>${x('Hansı valyutadan','Из валюты')}</label><select id="from" onchange="from=this.value;calc()">${opts(from)}</select></div>
+<div><label>${x('Hansı valyutadan','Из валюты')}</label><select onchange="from=this.value;calc()">${opts(from)}</select></div>
 <button class="swap" onclick="let t=from;from=to;to=t;render()">⇄</button>
-<div><label>${x('Hansı valyutaya','В валюту')}</label><select id="to" onchange="to=this.value;calc()">${opts(to)}</select></div>
+<div><label>${x('Hansı valyutaya','В валюту')}</label><select onchange="to=this.value;calc()">${opts(to)}</select></div>
 </div>
 <div class="result"><small id="resLabel"></small><b id="res">...</b></div>
 <div class="rate" id="rate"></div>`;
 calc();showRates();
 }
 function calc(){
- if(!R)return;
+ if(!R||!R[from]||!R[to])return;
  let v=(+amount||0)*R[to]/R[from];
  resLabel.textContent=(+amount||0)+' '+from+' =';
  res.textContent=v.toLocaleString('az-AZ',{maximumFractionDigits:2})+' '+to;
- rate.textContent='1 '+from+' = '+(R[to]/R[from]).toFixed(4)+' '+to;
+ rate.textContent='1 '+from+' = '+(R[to]/R[from]).toLocaleString('az-AZ',{maximumFractionDigits:6})+' '+to;
 }
 function showRates(){
  if(!R)return;
- rates.innerHTML=Object.keys(cur).filter(k=>k!='AZN').map(k=>`<div>${cur[k]} (${k})<span>${(1/R[k]).toFixed(4)} ₼</span></div>`).join('');
+ rates.innerHTML=Object.keys(cur).filter(k=>k!='AZN'&&R[k]).map(k=>`<div>${cur[k]} (${k})<span>${(1/R[k]).toFixed(4)} ₼</span></div>`).join('');
 }
 function setLang(l){lang=l;localStorage.setItem('lang',l);render()}
 fetch('https://open.er-api.com/v6/latest/AZN').then(r=>r.json()).then(d=>{R=d.rates;calc();showRates()}).catch(()=>{res.textContent=x('Kurs alınmadı','Курс не получен')});
