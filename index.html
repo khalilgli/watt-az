@@ -106,7 +106,6 @@ b.onclick=()=>document.getElementById('watt-reader-modal').classList.remove('ope
 src.after(b);
 },500);
 </script>
-
 <nav style="position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e5e5e5;box-shadow:0 -4px 16px rgba(0,0,0,.10);display:flex;align-items:flex-end;z-index:9999;padding:8px 4px 10px;font-family:Arial">
 <a href="/" style="flex:1;text-align:center;color:#00a86b;text-decoration:none;font-size:12px;font-weight:800;line-height:1.3">🏠<br>Ana səhifə</a>
 <a href="/ai.html" style="flex:1;text-align:center;color:#555;text-decoration:none;font-size:12px;font-weight:800;line-height:1.3">🤖<br>AI məsləhətçi</a>
@@ -114,4 +113,53 @@ src.after(b);
 <a href="https://wa.me/994709022404?text=Salam%20WATT.AZ!%20X%C9%99b%C9%99r%20g%C3%B6nd%C9%99rm%C9%99k%20ist%C9%99yir%C9%99m%3A%0A%0ABa%C5%9Fl%C4%B1q%3A%20%0AM%C9%99tn%3A%20" style="flex:1;text-align:center;color:#555;text-decoration:none;font-size:12px;font-weight:800;line-height:1.3">✍️<br>Xəbər göndər</a>
 <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});setTimeout(menu,400);return false" style="flex:1;text-align:center;color:#555;text-decoration:none;font-size:12px;font-weight:800;line-height:1.3">☰<br>Bölmələr</a>
 </nav>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+firebase.initializeApp({
+  apiKey: "AIzaSyDN5Vr-j2HDJpYW2e1nLKjhiSGNMSqlsak",
+  authDomain: "watt-az.firebaseapp.com",
+  projectId: "watt-az",
+  storageBucket: "watt-az.firebasestorage.app",
+  messagingSenderId: "757929926522",
+  appId: "1:757929926522:web:f9dbe120470ef6312780c3",
+  measurementId: "G-GWRCD75EFT"
+});
+const auth = firebase.auth();
+const db = firebase.firestore();
+let btn = document.createElement('button');
+btn.style.cssText = 'position:fixed;right:12px;bottom:92px;z-index:10000;background:#111;color:#fff;border:0;border-radius:24px;padding:12px 18px;font-weight:800;font-size:15px;box-shadow:0 4px 14px rgba(0,0,0,.3)';
+btn.textContent = '👤 Giriş';
+document.body.appendChild(btn);
+auth.onAuthStateChanged(u => {
+  btn.textContent = u ? '👤 ' + (u.displayName || u.email) : '👤 Giriş';
+});
+btn.onclick = async () => {
+  if (auth.currentUser) {
+    if (confirm('Çıxış edilsin?')) auth.signOut();
+    return;
+  }
+  let secim = prompt('1 yaz = Google ilə giriş\n2 yaz = Email ilə giriş');
+  if (secim == '1') {
+    auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())
+      .then(() => alert('Giriş oldu ✅'))
+      .catch(e => alert('Xəta: ' + e.message));
+  } else if (secim == '2') {
+    let email = prompt('Email yaz:');
+    if (!email) return;
+    let pass = prompt('Şifrə yaz (ən azı 6 hərf/rəqəm):');
+    if (!pass) return;
+    try {
+      await auth.signInWithEmailAndPassword(email, pass);
+      alert('Giriş oldu ✅');
+    } catch(e) {
+      try {
+        await auth.createUserWithEmailAndPassword(email, pass);
+        alert('Hesab yaradıldı və giriş oldu ✅');
+      } catch(e2) { alert('Xəta: ' + e2.message); }
+    }
+  }
+};
+</script>
 </body></html>
