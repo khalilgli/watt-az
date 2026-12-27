@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="az"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>İşıq pulu kalkulyatoru - WATT.AZ</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f2f5f3;color:#111;padding-bottom:100px}
+header{background:linear-gradient(90deg,#2fe66a,#00a86b);color:#fff;text-align:center;padding:18px 14px 22px;border-radius:0 0 22px 22px}
+header h1{font-size:25px}header p{opacity:.95;margin-top:5px}
+.toprow{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.back{color:#fff;font-weight:800;text-decoration:none}
+.lang{font-weight:900;cursor:pointer;color:rgba(255,255,255,.65)}.lang b{color:#fff;text-decoration:underline}
+.card{background:#fff;margin:14px 12px 0;border-radius:18px;padding:18px;box-shadow:0 4px 16px rgba(0,0,0,.07)}
+h2{font-size:21px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{font-weight:700;font-size:14px;display:block;margin-bottom:5px}
+input,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;font-size:16px;background:#f8f8f8}
+.field{margin-bottom:10px}.full{grid-column:1/-1}
+.result{margin-top:14px;background:#eafff2;border:1px solid #b9f0cd;padding:14px;border-radius:14px;font-size:17px;line-height:1.75}
+.result b{color:#008a57}.total{font-size:22px}
+.note{font-size:13px;color:#666;margin-top:10px;line-height:1.5}
+</style></head><body>
+<header>
+<div class="toprow"><a class="back" href="/" id="back"></a>
+<div class="lang"><span id="laz" onclick="setLang('az')"></span> | <span id="lru" onclick="setLang('ru')"></span></div></div>
+<h1 id="title"></h1><p id="subtitle"></p>
+</header>
+<div id="app"></div>
+
+<script>
+let lang=localStorage.getItem('lang')||'az';
+let x=(a,b)=>lang=='az'?a:b;
+let v={kwh:250,dev:1200,watt:1200,hours:8,days:30,count:1};
+let devs=[
+[1200,'Kondisioner (9000 BTU)','Кондиционер (9000 BTU)'],
+[1800,'Kondisioner (12000 BTU)','Кондиционер (12000 BTU)'],
+[150,'Soyuducu','Холодильник'],
+[2000,'Paltaryuyan (qızdıranda)','Стиральная машина (нагрев)'],
+[2000,'Elektrik çaydanı','Электрочайник'],
+[1500,'Ütü','Утюг'],
+[2000,'Qızdırıcı / peç','Обогреватель'],
+[2000,'Su qızdırıcısı (boiler)','Бойлер'],
+[120,'Televizor','Телевизор'],
+[300,'Kompüter','Компьютер'],
+[10,'LED lampa','LED лампа'],
+[100,'Köhnə lampa','Старая лампа'],
+[800,'Mikrodalğalı soba','Микроволновка'],
+[1200,'Tozsoran','Пылесос'],
+[0,'Özüm yazacağam','Введу сам']
+];
+function bill(k){
+ let a=Math.min(k,200),b=Math.min(Math.max(k-200,0),100),c=Math.max(k-300,0);
+ return {a,b,c,sum:a*.084+b*.10+c*.15+1};
+}
+function render(){
+back.textContent=x('← Ana səhifə','← Главная');
+title.textContent=x('⚡ İşıq pulu kalkulyatoru','⚡ Калькулятор света');
+subtitle.textContent=x('Neçə kVt işlətmisən, pulunu hesabla','Введите кВт, посчитаем сумму');
+laz.innerHTML=lang=='az'?'<b>AZ</b>':'AZ';lru.innerHTML=lang=='ru'?'<b>RU</b>':'RU';
+app.innerHTML=`
+<div class="card"><h2>🧾 ${x('Aylıq işıq pulu','Счёт за месяц')}</h2>
+<div class="field"><label>${x('Bu ay neçə kVt işlətmisən?','Сколько кВт за месяц?')}</label>
+<input type="number" step="any" value="${v.kwh}" oninput="upd('kwh',this.value)"></div>
+<div class="result" id="r1"></div>
+<div class="note">${x('Tarif: 200 kVt-a qədər 8,4 qəpik, 200-300 arası 10 qəpik, 300-dən yuxarı 15 qəpik + ayda 1 ₼ sabit.','Тариф: до 200 кВт 8,4 коп., 200-300 по 10 коп., свыше 300 по 15 коп. + 1 ₼ в месяц.')}</div></div>
+
+<div class="card"><h2>🔌 ${x('Texnika nə qədər yandırır?','Сколько тратит техника?')}</h2>
+<div class="grid">
+<div class="field full"><label>${x('Texnika','Техника')}</label>
+<select onchange="pick(this.value)">${devs.map(d=>`<option value="${d[0]}" ${d[0]==v.dev?'selected':''}>${x(d[1],d[2])}</option>`).join('')}</select></div>
+<div class="field"><label>${x('Gücü (Vt)','Мощность (Вт)')}</label><input id="watt" type="number" step="any" value="${v.watt}" oninput="upd('watt',this.value)"></div>
+<div class="field"><label>${x('Sayı','Количество')}</label><input type="number" step="any" value="${v.count}" oninput="upd('count',this.value)"></div>
+<div class="field"><label>${x('Gündə neçə saat?','Часов в день?')}</label><input type="number" step="any" value="${v.hours}" oninput="upd('hours',this.value)"></div>
+<div class="field"><label>${x('Ayda neçə gün?','Дней в месяц?')}</label><input type="number" step="any" value="${v.days}" oninput="upd('days',this.value)"></div>
+</div>
+<div class="result" id="r2"></div></div>`;
+calc();
+}
+function upd(id,val){v[id]=+val||0;calc()}
+function pick(val){v.dev=+val;if(v.dev>0){v.watt=v.dev;document.getElementById('watt').value=v.watt}calc()}
+function setLang(l){lang=l;localStorage.setItem('lang',l);render()}
+function calc(){
+ let b=bill(v.kwh);
+ r1.innerHTML=`${x('İlk 200 kVt','Первые 200 кВт')}: <b>${(b.a*.084).toFixed(2)} ₼</b>`+
+ (b.b?`<br>200-300 kVt: <b>${(b.b*.10).toFixed(2)} ₼</b>`:'')+
+ (b.c?`<br>300 ${x('kVt-dan yuxarı','кВт и выше')}: <b>${(b.c*.15).toFixed(2)} ₼</b>`:'')+
+ `<br>${x('Sabit ödəniş','Фиксированная плата')}: <b>1.00 ₼</b>`+
+ `<br><span class="total">${x('Cəmi','Итого')}: <b>${b.sum.toFixed(2)} ₼</b></span>`;
+ let k=v.watt/1000*v.hours*v.days*v.count;
+ r2.innerHTML=`${x('Ayda sərfiyyat','Расход в месяц')}: <b>${k.toFixed(1)} kVt</b><br>`+
+ `${x('Təxmini pul','Примерно')}: <b>${(k*.084).toFixed(2)} - ${(k*.15).toFixed(2)} ₼</b><br>`+
+ `<small>${x('Dəqiq pul ümumi sərfiyyatdan asılıdır.','Точная сумма зависит от общего расхода.')}</small>`;
+}
+render();
+</script>
+
+<nav style="position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e5e5e5;box-shadow:0 -4px 16px rgba(0,0,0,.10);display:flex;align-items:flex-end;z-index:9999;padding:8px 4px 10px;font-family:Arial">
+<a href="/" style="flex:1;text-align:center;color:#555;text-decoration:none;font-size:12px;font-weight:800;line-height:1.3">🏠<br>Ana səhifə</a>
+<a href="/ai.html" style="flex:1;text-align:center;color:#555;text-decoration:none;font-size:12px;font-weight:800;line-height:1.3">🤖<br>AI məsləhətçi</a>
+<button onclick="window.scrollTo({top:0,behavior:'smooth'})" style="flex:0 0 58px;width:58px;height:58px;margin-top:-26px;border:4px solid #fff;border-radius:50%;background:linear-gradient(180deg,#2fe66a,#00a86b);cursor:pointer;box-shadow:0 5px 16px rgba(0,168,107,.45)"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:auto"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<a href="https://wa.me/994709022404?text=Salam%20WATT.AZ!%20X%C9%99b%C9%99r%20g%C3%B6nd%C9%99rm%C9%99k%20ist%C9%99yir%C9%99m%3A%0A%0ABa%C5%9Fl%C4%B1q%3A%20%0AM%C9%99tn%3A%20" style="flex:1;text-align:center;color:#555;text-decoration:none;font-size:12px;font-weight:800;line-height:1.3">✍️<br>Xəbər göndər</a>
+<a href="/" style="flex:1;text-align:center;color:#555;text-decoration:none;font-size:12px;font-weight:800;line-height:1.3">☰<br>Bölmələr</a>
+</nav>
+</body></html>
