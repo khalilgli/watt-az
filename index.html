@@ -65,7 +65,7 @@ body{background:#f7f9f7;color:#111;padding-bottom:76px}
 <div class="left"><div class="bolme" id="bolme" onclick="menu()">Bölmələr</div>
 <div class="burger" onclick="menu()">☰</div></div>
 <div class="right">
-<div class="lang"><b onclick="setLang('az')">AZ</b> | <span onclick="setLang('ru')">RU</span></div>
+<div class="lang"><span id="laz" onclick="setLang('az')">AZ</span> | <span id="lru" onclick="setLang('ru')">RU</span></div>
 <button id="authBtn">👤 Giriş</button>
 </div>
 </div>
@@ -82,20 +82,28 @@ body{background:#f7f9f7;color:#111;padding-bottom:76px}
 let lang=localStorage.getItem('lang')||'az';
 let icons=['📰','🤖','📱','💻','🌐','⚙️','🎧','🚗','🛡️','🏗️'];
 let T={
-az:{bolme:'Bölmələr',search:'🔍 Axtar',city:'Bakı',tools:'🧰 Alətlər',
+az:{bolme:'Bölmələr',search:'🔍 Axtar',city:'Bakı',tools:'🧰 Alətlər',login:'👤 Giriş',home:'Ana səhifə',ai:'AI məsləhətçi',send:'Xəbər göndər',
 cards:[['🏗️','Tikinti kalkulyatoru','Hesabla','/kalkulyator.html'],['📱','Telefon müqayisəsi','Müqayisə et','/telefon.html'],['⚡','İşıq pulu','Hesabla','/isiq.html'],['🔥','Qaz pulu','Hesabla','/qaz.html'],['🚀','Sürət testi','Yoxla','/suret.html'],['💱','Valyuta','Çevir','/valyuta.html']],
 menu:[['Xəbərlər','Son texnologiya xəbərləri'],['Süni intellekt','AI, neyron şəbəkələr'],['Telefonlar','Smartfonlar, rəylər'],['Kompüter və noutbuklar','PC, noutbuk, hissələr'],['İnternet və rabitə','Şəbəkə və mobil rabitə'],['Proqram və tətbiqlər','Proqram təminatı'],['Qadcetlər','Ağıllı cihazlar, aksesuarlar'],['Avtomobil texnologiyaları','Elektromobillər, avtotex'],['Kiber təhlükəsizlik','Təhlükəsizlik, məxfilik'],['Tikinti texnologiyaları','Tikinti yenilikləri']],
 news:['Yeni iPhone təqdim olundu: qiyməti açıqlandı','Süni intellekt insanları təəccübləndirdi','Azərbaycanda internet sürəti artdı']},
-ru:{bolme:'Разделы',search:'🔍 Поиск',city:'Баку',tools:'🧰 Инструменты',
+ru:{bolme:'Разделы',search:'🔍 Поиск',city:'Баку',tools:'🧰 Инструменты',login:'👤 Вход',home:'Главная',ai:'AI советник',send:'Отправить новость',
 cards:[['🏗️','Строительный калькулятор','Рассчитать','/kalkulyator.html'],['📱','Сравнение телефонов','Сравнить','/telefon.html'],['⚡','Калькулятор света','Рассчитать','/isiq.html'],['🔥','Калькулятор газа','Рассчитать','/qaz.html'],['🚀','Тест скорости','Проверь','/suret.html'],['💱','Валюта','Конвертировать','/valyuta.html']],
 menu:[['Новости','Последние новости технологий'],['Искусственный интеллект','AI, нейросети'],['Телефоны','Смартфоны, обзоры'],['Компьютеры и ноутбуки','PC, ноутбуки, детали'],['Интернет и связь','Сеть и мобильная связь'],['Программы и приложения','Программное обеспечение'],['Гаджеты','Умные устройства, аксессуары'],['Автотехнологии','Электромобили, автотех'],['Кибербезопасность','Безопасность, приватность'],['Строительные технологии','Новинки строительства']],
 news:['Представлен новый iPhone: объявлена цена','Искусственный интеллект удивил людей','В Азербайджане выросла скорость интернета']}};
 let times=['16:35','16:21','16:19'];
 function menu(){let m=document.getElementById('menu');m.style.display=m.style.display=='block'?'none':'block'}
+function updateAuth(){let u=window._user;authBtn.textContent=u?'👤 '+(u.displayName||u.email).charAt(0).toUpperCase():T[lang].login}
 function render(){
 bolme.textContent=T[lang].bolme;
 search.placeholder=T[lang].search;
 toolsTitle.textContent=T[lang].tools;
+laz.innerHTML=lang=='az'?'<b>AZ</b>':'AZ';
+lru.innerHTML=lang=='ru'?'<b>RU</b>':'RU';
+navHome.innerHTML='🏠<br>'+T[lang].home;
+navAi.innerHTML='🤖<br>'+T[lang].ai;
+navSend.innerHTML='✍️<br>'+T[lang].send;
+navMenu.innerHTML='☰<br>'+T[lang].bolme;
+updateAuth();
 calcs.innerHTML=T[lang].cards.map(c=>`<a href="${c[3]}"><span class="ic">${c[0]}</span><b>${c[1]}</b><span class="pill">${c[2]}</span></a>`).join('');
 document.getElementById('menu').innerHTML='<h2>'+T[lang].bolme+'</h2>'+T[lang].menu.map((x,i)=>`<a href="#"><span class="ic">${icons[i]}</span><span>${x[0]}<small>${x[1]}</small></span><span class="arr">›</span></a>`).join('');
 list.innerHTML=T[lang].news.map((t,i)=>`<article class="news"><div class="photo"><img src="https://picsum.photos/800/450?${i+1}"><span class="time">${times[i]}</span></div><div class="head ${i==1?'red':''}">${t}</div></article>`).join('');
@@ -103,7 +111,6 @@ date.textContent='📅 '+new Date().toLocaleDateString(lang=='az'?'az-AZ':'ru-RU
 }
 function setLang(l){lang=l;localStorage.setItem('lang',l);render();getWeather()}
 function getWeather(){fetch('https://api.open-meteo.com/v1/forecast?latitude=40.41&longitude=49.87&current=temperature_2m').then(r=>r.json()).then(d=>weather.innerHTML='🌤️ '+T[lang].city+' <b>'+Math.round(d.current.temperature_2m)+'°</b>')}
-render();getWeather();
 </script>
 <style>footer,footer a{color:#ffffff!important}</style><footer style="background:linear-gradient(90deg,#2fe66a,#00a86b);color:#fff;text-align:center;padding:40px 20px 90px;line-height:2.2;margin-top:30px"><div><a href="haqqimizda.html" style="color:#fff">Haqqımızda</a> &nbsp;|&nbsp; <a href="elaqe.html" style="color:#fff">Əlaqə</a> &nbsp;|&nbsp; <a href="mexfilik.html" style="color:#fff">Məxfilik siyasəti</a></div><div>© 2026 WATT.AZ. Bütün hüquqlar qorunur.</div>
 <h3>📊 Statistika</h3>
@@ -128,11 +135,11 @@ src.after(b);
 },500);
 </script>
 <nav style="position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e5e5e5;box-shadow:0 -4px 16px rgba(0,0,0,.10);display:flex;align-items:flex-end;z-index:9999;padding:8px 4px 10px;font-family:Arial">
-<a href="/" style="flex:1;text-align:center;color:#00a86b;text-decoration:none;font-size:12px;font-weight:800;line-height:1.3">🏠<br>Ana səhifə</a>
-<a href="/ai.html" style="flex:1;text-align:center;color:#555;text-decoration:none;font-size:12px;font-weight:800;line-height:1.3">🤖<br>AI məsləhətçi</a>
+<a id="navHome" href="/" style="flex:1;text-align:center;color:#00a86b;text-decoration:none;font-size:12px;font-weight:800;line-height:1.3">🏠<br>Ana səhifə</a>
+<a id="navAi" href="/ai.html" style="flex:1;text-align:center;color:#555;text-decoration:none;font-size:12px;font-weight:800;line-height:1.3">🤖<br>AI məsləhətçi</a>
 <button onclick="window.scrollTo({top:0,behavior:'smooth'})" style="flex:0 0 58px;width:58px;height:58px;margin-top:-26px;border:4px solid #fff;border-radius:50%;background:linear-gradient(180deg,#2fe66a,#00a86b);cursor:pointer;box-shadow:0 5px 16px rgba(0,168,107,.45)"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:auto"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
-<a href="https://wa.me/994709022404?text=Salam%20WATT.AZ!%20X%C9%99b%C9%99r%20g%C3%B6nd%C9%99rm%C9%99k%20ist%C9%99yir%C9%99m%3A%0A%0ABa%C5%9Fl%C4%B1q%3A%20%0AM%C9%99tn%3A%20" style="flex:1;text-align:center;color:#555;text-decoration:none;font-size:12px;font-weight:800;line-height:1.3">✍️<br>Xəbər göndər</a>
-<a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});setTimeout(menu,400);return false" style="flex:1;text-align:center;color:#555;text-decoration:none;font-size:12px;font-weight:800;line-height:1.3">☰<br>Bölmələr</a>
+<a id="navSend" href="https://wa.me/994709022404?text=Salam%20WATT.AZ!%20X%C9%99b%C9%99r%20g%C3%B6nd%C9%99rm%C9%99k%20ist%C9%99yir%C9%99m%3A%0A%0ABa%C5%9Fl%C4%B1q%3A%20%0AM%C9%99tn%3A%20" style="flex:1;text-align:center;color:#555;text-decoration:none;font-size:12px;font-weight:800;line-height:1.3">✍️<br>Xəbər göndər</a>
+<a id="navMenu" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});setTimeout(menu,400);return false" style="flex:1;text-align:center;color:#555;text-decoration:none;font-size:12px;font-weight:800;line-height:1.3">☰<br>Bölmələr</a>
 </nav>
 <div id="authModal">
 <div class="authCard">
@@ -166,12 +173,12 @@ const db = firebase.firestore();
 const modal = document.getElementById('authModal');
 const err = document.getElementById('authError');
 auth.onAuthStateChanged(u => {
-  authBtn.textContent = u ? '👤 ' + (u.displayName || u.email).charAt(0).toUpperCase() : '👤 Giriş';
+  window._user=u; updateAuth();
   if (u) modal.classList.remove('open');
 });
 authBtn.onclick = () => {
   if (auth.currentUser) {
-    if (confirm('Çıxış edilsin?')) auth.signOut();
+    if (confirm(lang=='ru'?'Выйти?':'Çıxış edilsin?')) auth.signOut();
   } else {
     err.textContent = '';
     modal.classList.add('open');
@@ -182,18 +189,19 @@ modal.onclick = e => { if (e.target === modal) modal.classList.remove('open'); }
 googleBtn.onclick = () => {
   err.textContent = '';
   auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())
-    .catch(e => err.textContent = 'Xəta oldu, yenidən yoxla');
+    .catch(e => err.textContent = lang=='ru'?'Ошибка, попробуйте ещё раз':'Xəta oldu, yenidən yoxla');
 };
 loginBtn.onclick = () => {
   err.textContent = '';
   auth.signInWithEmailAndPassword(authEmail.value.trim(), authPass.value)
-    .catch(() => err.textContent = 'Email və ya şifrə səhvdir');
+    .catch(() => err.textContent = lang=='ru'?'Неверный email или пароль':'Email və ya şifrə səhvdir');
 };
 registerBtn.onclick = () => {
   err.textContent = '';
-  if (authPass.value.length < 6) { err.textContent = 'Şifrə ən azı 6 simvol olmalıdır'; return; }
+  if (authPass.value.length < 6) { err.textContent = lang=='ru'?'Пароль минимум 6 символов':'Şifrə ən azı 6 simvol olmalıdır'; return; }
   auth.createUserWithEmailAndPassword(authEmail.value.trim(), authPass.value)
-    .catch(e => err.textContent = e.code === 'auth/email-already-in-use' ? 'Bu email artıq qeydiyyatdadır, giriş et' : 'Emaili düzgün yaz');
+    .catch(e => err.textContent = e.code === 'auth/email-already-in-use' ? (lang=='ru'?'Этот email уже зарегистрирован':'Bu email artıq qeydiyyatdadır, giriş et') : (lang=='ru'?'Введите email правильно':'Emaili düzgün yaz'));
 };
+render();getWeather();
 </script>
 </body></html>
