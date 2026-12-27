@@ -34,13 +34,13 @@ body{background:#f7f9f7;color:#111;padding-bottom:76px}
 #watt-r-share{margin-bottom:18px}
 #watt-r-source{display:inline-block;margin:4px 0 10px;color:#0066ff;font-weight:700}
 .tools{margin:4px 0 14px}
-.tools h2{font-size:19px;margin:0 12px 10px}
-.calcs{display:flex;gap:12px;overflow-x:auto;padding:4px 12px 12px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.tools h2{font-size:18px;margin:0 12px 8px}
+.calcs{display:flex;gap:10px;overflow-x:auto;padding:2px 12px 10px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
 .calcs::-webkit-scrollbar{display:none}
-.calcs a{flex:0 0 58%;scroll-snap-align:start;background:#fff;border:1.5px solid #e3e8e3;color:#111;padding:18px 16px 16px;border-radius:18px;text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,.06)}
-.calcs .ic{display:block;font-size:52px;line-height:1.15}
-.calcs b{display:block;font-size:17px;margin-top:10px;line-height:1.25}
-.calcs .pill{display:inline-block;margin-top:12px;background:linear-gradient(90deg,#2fe66a,#00a86b);color:#fff;font-weight:800;font-size:13px;padding:7px 15px;border-radius:20px}
+.calcs a{flex:0 0 43%;scroll-snap-align:start;background:#fff;border:1.5px solid #e3e8e3;color:#111;padding:14px 12px 12px;border-radius:16px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.calcs .ic{display:block;font-size:40px;line-height:1.15}
+.calcs b{display:block;font-size:15px;margin-top:7px;line-height:1.25;min-height:38px}
+.calcs .pill{display:inline-block;margin-top:8px;background:linear-gradient(90deg,#2fe66a,#00a86b);color:#fff;font-weight:800;font-size:12px;padding:6px 13px;border-radius:20px}
 .dots{text-align:center;color:#bbb;font-size:11px;letter-spacing:5px;margin-top:-4px}
 .dots b{color:#888}
 #authModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10001;align-items:center;justify-content:center;padding:18px}
@@ -79,11 +79,11 @@ let lang=localStorage.getItem('lang')||'az';
 let icons=['📰','🤖','📱','💻','🌐','⚙️','🎧','🚗','🛡️','🏗️'];
 let T={
 az:{bolme:'Bölmələr',search:'🔍 Axtar',city:'Bakı',tools:'🧰 Alətlər',
-cards:[['⚡','İşıq pulu','Hesabla','/isiq.html'],['🔥','Qaz pulu','Hesabla','/qaz.html'],['💱','Valyuta','Çevir','/valyuta.html'],['🏗️','Tikinti kalkulyatoru','Hesabla','/kalkulyator.html'],['📱','Telefon müqayisəsi','Müqayisə et','/telefon.html'],['🚀','Sürət testi','Yoxla','/suret.html']],
+cards:[['🏗️','Tikinti kalkulyatoru','Hesabla','/kalkulyator.html'],['⚡','İşıq pulu','Hesabla','/isiq.html'],['🔥','Qaz pulu','Hesabla','/qaz.html'],['🚀','Sürət testi','Yoxla','/suret.html'],['💱','Valyuta','Çevir','/valyuta.html'],['📱','Telefon müqayisəsi','Müqayisə et','/telefon.html']],
 menu:[['Xəbərlər','Son texnologiya xəbərləri'],['Süni intellekt','AI, neyron şəbəkələr'],['Telefonlar','Smartfonlar, rəylər'],['Kompüter və noutbuklar','PC, noutbuk, hissələr'],['İnternet və rabitə','Şəbəkə və mobil rabitə'],['Proqram və tətbiqlər','Proqram təminatı'],['Qadcetlər','Ağıllı cihazlar, aksesuarlar'],['Avtomobil texnologiyaları','Elektromobillər, avtotex'],['Kiber təhlükəsizlik','Təhlükəsizlik, məxfilik'],['Tikinti texnologiyaları','Tikinti yenilikləri']],
 news:['Yeni iPhone təqdim olundu: qiyməti açıqlandı','Süni intellekt insanları təəccübləndirdi','Azərbaycanda internet sürəti artdı']},
 ru:{bolme:'Разделы',search:'🔍 Поиск',city:'Баку',tools:'🧰 Инструменты',
-cards:[['⚡','Калькулятор света','Рассчитать','/isiq.html'],['🔥','Калькулятор газа','Рассчитать','/qaz.html'],['💱','Валюта','Конвертировать','/valyuta.html'],['🏗️','Строительный калькулятор','Рассчитать','/kalkulyator.html'],['📱','Сравнение телефонов','Сравнить','/telefon.html'],['🚀','Тест скорости','Проверь','/suret.html']],
+cards:[['🏗️','Строительный калькулятор','Рассчитать','/kalkulyator.html'],['⚡','Калькулятор света','Рассчитать','/isiq.html'],['🔥','Калькулятор газа','Рассчитать','/qaz.html'],['🚀','Тест скорости','Проверь','/suret.html'],['💱','Валюта','Конвертировать','/valyuta.html'],['📱','Сравнение телефонов','Сравнить','/telefon.html']],
 menu:[['Новости','Последние новости технологий'],['Искусственный интеллект','AI, нейросети'],['Телефоны','Смартфоны, обзоры'],['Компьютеры и ноутбуки','PC, ноутбуки, детали'],['Интернет и связь','Сеть и мобильная связь'],['Программы и приложения','Программное обеспечение'],['Гаджеты','Умные устройства, аксессуары'],['Автотехнологии','Электромобили, автотех'],['Кибербезопасность','Безопасность, приватность'],['Строительные технологии','Новинки строительства']],
 news:['Представлен новый iPhone: объявлена цена','Искусственный интеллект удивил людей','В Азербайджане выросла скорость интернета']}};
 let times=['16:35','16:21','16:19'];
