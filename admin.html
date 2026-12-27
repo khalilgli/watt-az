@@ -374,8 +374,10 @@ async function pick(i){
  body.value=await trLong(full,a.lang,'az');
  status.textContent=(title.value===a.title)?'⚠️ Tərcümə alınmadı, özün yaz':'✍️ İndi öz sözlərinlə bəzə, sonra Yayımla bas';
 }
+function escHtml(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function shortText(obj){
  let t=(obj.bodyAz||'').replace(/\[IMG:[^\]]+\]/g,' ').replace(/\[C:#[0-9a-fA-F]{6}\]/g,'').replace(/\[\/C\]/g,'').replace(/\*\*/g,'').replace(/\s+/g,' ').trim();
+ if(obj.titleAz&&t.toLowerCase().startsWith(obj.titleAz.toLowerCase()))t=t.slice(obj.titleAz.length).replace(/^[:.\s]+/,'');
  let parts=t.match(/[^.!?]+[.!?]+/g)||[t];
  let s=parts.slice(0,2).join(' ').trim();
  if(s.length>280)s=s.slice(0,280).trim()+'...';
@@ -385,17 +387,17 @@ function newsUrl(obj){return 'https://watt.az/?xeber='+encodeURIComponent(obj.li
 async function sendTelegram(obj){
  let t=tgToken.value.trim(),ch=tgChannel.value.trim()||'@wattazxeber';
  if(!t)return{ok:false,error:'Telegram tokeni boşdur'};
- let text='⚡ '+obj.titleAz+'\n\n'+shortText(obj)+'\n\n👉 Ətraflı: '+newsUrl(obj);
+ let text='⚡ <b>'+escHtml(obj.titleAz)+'</b>\n\n'+escHtml(shortText(obj))+'\n\n👉 <a href="'+newsUrl(obj)+'">Ətraflı oxu</a>';
  let photo=obj.image?(obj.image.startsWith('http')?obj.image:'https://watt.az/'+obj.image):'';
  let lastError='';
  try{
   if(photo){
-   let r=await fetch('https://api.telegram.org/bot'+t+'/sendPhoto',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:ch,photo:photo,caption:text.slice(0,1024)})});
+   let r=await fetch('https://api.telegram.org/bot'+t+'/sendPhoto',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:ch,photo:photo,caption:text.slice(0,1024),parse_mode:'HTML'})});
    let j=await r.json().catch(()=>({}));
    if(r.ok&&j.ok)return{ok:true};
    lastError=j.description||('HTTP '+r.status);
   }
-  let r=await fetch('https://api.telegram.org/bot'+t+'/sendMessage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:ch,text:text})});
+  let r=await fetch('https://api.telegram.org/bot'+t+'/sendMessage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:ch,text:text,parse_mode:'HTML'})});
   let j=await r.json().catch(()=>({}));
   if(r.ok&&j.ok)return{ok:true};
   return{ok:false,error:j.description||lastError||('HTTP '+r.status)};
