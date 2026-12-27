@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="az"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Telefon müqayisəsi - WATT.AZ</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f2f5f3;color:#111;padding-bottom:100px}
+header{background:linear-gradient(90deg,#2fe66a,#00a86b);color:#fff;text-align:center;padding:18px 14px 22px;border-radius:0 0 22px 22px}
+header h1{font-size:25px}header p{opacity:.95;margin-top:5px}
+.toprow{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.back{color:#fff;font-weight:800;text-decoration:none}
+.lang{font-weight:900;cursor:pointer;color:rgba(255,255,255,.65)}.lang b{color:#fff;text-decoration:underline}
+.card{background:#fff;margin:14px 12px 0;border-radius:18px;padding:18px;box-shadow:0 4px 16px rgba(0,0,0,.07)}
+.vs{display:grid;grid-template-columns:1fr 44px 1fr;gap:8px;align-items:center}
+.vs b{text-align:center;font-size:20px;color:#00a86b}
+select{width:100%;padding:13px 8px;border:1px solid #ddd;border-radius:12px;font-size:15px;background:#f8f8f8;font-weight:700}
+.row{margin-top:16px}
+.row h3{font-size:15px;margin-bottom:7px}
+.bar{display:grid;grid-template-columns:1fr 74px;gap:8px;align-items:center;margin-bottom:5px;font-size:14px}
+.track{background:#eee;border-radius:20px;height:14px;overflow:hidden}
+.fill{height:100%;background:#bbb;border-radius:20px}
+.fill.win{background:linear-gradient(90deg,#2fe66a,#00a86b)}
+.val{font-weight:800;text-align:right}.val.win{color:#008a57}
+.result{margin-top:18px;background:#eafff2;border:1px solid #b9f0cd;padding:14px;border-radius:14px;font-size:18px;line-height:1.6;text-align:center}
+.result b{color:#008a57}
+.note{font-size:13px;color:#666;margin-top:10px;line-height:1.5;text-align:center}
+</style></head><body>
+<header>
+<div class="toprow"><a class="back" href="/" id="back"></a>
+<div class="lang"><span id="laz" onclick="setLang('az')"></span> | <span id="lru" onclick="setLang('ru')"></span></div></div>
+<h1 id="title"></h1><p id="subtitle"></p>
+</header>
+<div class="card" id="app"></div>
+
+<script>
+let lang=localStorage.getItem('lang')||'az';
+let x=(a,b)=>lang=='az'?a:b;
+// ad, ekran(düym), Hz, RAM, yaddaş, kamera(MP), batareya, güc(0-100), təxmini qiymət
+let P=[
+['iPhone 13',6.1,60,4,128,12,3240,78,1100],
+['iPhone 14',6.1,60,6,128,12,3279,82,1350],
+['iPhone 15',6.1,60,6,128,48,3349,88,1600],
+['iPhone 16',6.1,60,8,128,48,3561,94,1950],
+['iPhone 16 Pro Max',6.9,120,8,256,48,4685,100,2900],
+['Samsung Galaxy A35',6.6,120,8,128,50,5000,62,650],
+['Samsung Galaxy A55',6.6,120,8,128,50,5000,68,850],
+['Samsung Galaxy A56',6.7,120,8,128,50,5000,72,950],
+['Samsung Galaxy S24',6.2,120,8,128,50,4000,92,1500],
+['Samsung Galaxy S25',6.2,120,12,128,50,4000,97,1800],
+['Samsung Galaxy S25 Ultra',6.9,120,12,256,200,5000,99,2700],
+['Xiaomi Redmi Note 13',6.67,120,8,256,108,5000,58,450],
+['Xiaomi Redmi Note 14',6.67,120,8,256,108,5500,63,550],
+['Xiaomi 14T',6.67,144,12,256,50,5000,90,1200],
+['POCO X6 Pro',6.67,120,12,512,64,5000,85,850],
+['POCO X7 Pro',6.67,120,12,512,50,6000,89,950],
+['Honor X9c',6.78,120,12,256,108,6600,60,700],
+['Honor Magic7 Lite',6.78,120,8,512,108,6600,64,900],
+['Realme 13 Pro+',6.7,120,12,512,50,5200,70,950],
+['Infinix Note 40 Pro',6.78,120,12,256,108,5000,61,600]
+];
+let a=3,b=9;
+let F=[
+[1,'Ekran','Экран','"',0],
+[2,'Ekran sürəti','Частота экрана',' Hz',0],
+[3,'RAM','RAM',' GB',0],
+[4,'Yaddaş','Память',' GB',0],
+[5,'Kamera','Камера',' MP',0],
+[6,'Batareya','Батарея',' mAh',0],
+[7,'Güc','Мощность','/100',0],
+[8,'Təxmini qiymət','Примерная цена',' ₼',1]
+];
+function render(){
+back.textContent=x('← Ana səhifə','← Главная');
+title.textContent=x('📱 Telefon müqayisəsi','📱 Сравнение телефонов');
+subtitle.textContent=x('İki telefon seç, hansı güclüdür gör','Выберите два телефона');
+laz.innerHTML=lang=='az'?'<b>AZ</b>':'AZ';lru.innerHTML=lang=='ru'?'<b>RU</b>':'RU';
+let opts=s=>P.map((p,i)=>`<option value="${i}" ${i==s?'selected':''}>${p[0]}</option>`).join('');
+let scoreA=0,scoreB=0;
+let rows=F.map(f=>{
+ let va=P[a][f[0]],vb=P[b][f[0]],max=Math.max(va,vb);
+ let winA=f[4]?va<vb:va>vb, winB=f[4]?vb<va:vb>va;
+ if(winA)scoreA++; if(winB)scoreB++;
+ return `<div class="row"><h3>${x(f[1],f[2])}</h3>
+ <div class="bar"><div class="track"><div class="fill ${winA?'win':''}" style="width:${va/max*100}%"></div></div><div class="val ${winA?'win':''}">${va}${f[3]}</div></div>
+ <div class="bar"><div class="track"><div class="fill ${winB?'win':''}" style="width:${vb/max*100}%"></div></div><div class="val ${winB?'win':''}">${vb}${f[3]}</div></div></div>`;
+}).join('');
+let winner=scoreA==scoreB?x('Bərabərdir 🤝','Ничья 🤝'):x('Qalib','Победитель')+': <b>'+(scoreA>scoreB?P[a][0]:P[b][0])+'</b> ('+scoreA+' - '+scoreB+')';
+app.innerHTML=`<div class="vs">
+<select onchange="a=+this.value;render()">${opts(a)}</select><b>VS</b>
+<select onchange="b=+this.value;render()">${opts(b)}</select></div>
+${rows}
+<div class="result">🏆 ${winner}</div>
+<div class="note">${x('Qiymətlər təxminidir, mağazada dəyişə bilər. Kamera tək MP ilə ölçülmür.','Цены примерные. Камера измеряется не только в MP.')}</div>`;
+}
+function setLang(l){lang=l;localStorage.setItem('lang',l);render()}
+render();
+</script>
+
+<nav style="position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e5e5e5;box-shadow:0 -4px 16px rgba(0,0,0,.10);display:flex;align-items:flex-end;z-index:9999;padding:8px 4px 10px;font-family:Arial">
+<a href="/" style="flex:1;text-align:center;color:#555;text-decoration:none;font-size:12px;font-weight:800;line-height:1.3">🏠<br>Ana səhifə</a>
+<a href="/ai.html" style="flex:1;text-align:center;color:#555;text-decoration:none;font-size:12px;font-weight:800;line-height:1.3">🤖<br>AI məsləhətçi</a>
+<button onclick="window.scrollTo({top:0,behavior:'smooth'})" style="flex:0 0 58px;width:58px;height:58px;margin-top:-26px;border:4px solid #fff;border-radius:50%;background:linear-gradient(180deg,#2fe66a,#00a86b);cursor:pointer;box-shadow:0 5px 16px rgba(0,168,107,.45)"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:auto"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<a href="https://wa.me/994709022404?text=Salam%20WATT.AZ!%20X%C9%99b%C9%99r%20g%C3%B6nd%C9%99rm%C9%99k%20ist%C9%99yir%C9%99m%3A%0A%0ABa%C5%9Fl%C4%B1q%3A%20%0AM%C9%99tn%3A%20" style="flex:1;text-align:center;color:#555;text-decoration:none;font-size:12px;font-weight:800;line-height:1.3">✍️<br>Xəbər göndər</a>
+<a href="/" style="flex:1;text-align:center;color:#555;text-decoration:none;font-size:12px;font-weight:800;line-height:1.3">☰<br>Bölmələr</a>
+</nav>
+</body></html>
