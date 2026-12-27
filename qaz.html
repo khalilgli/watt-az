@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="az"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qaz pulu kalkulyatoru - WATT.AZ</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f2f5f3;color:#111;padding-bottom:100px}
+header{background:linear-gradient(90deg,#2fe66a,#00a86b);color:#fff;text-align:center;padding:18px 14px 22px;border-radius:0 0 22px 22px}
+header h1{font-size:25px}header p{opacity:.95;margin-top:5px}
+.toprow{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.back{color:#fff;font-weight:800;text-decoration:none}
+.lang{font-weight:900;cursor:pointer;color:rgba(255,255,255,.65)}.lang b{color:#fff;text-decoration:underline}
+.card{background:#fff;margin:14px 12px 0;border-radius:18px;padding:20px 18px;box-shadow:0 4px 16px rgba(0,0,0,.07)}
+label{display:block;font-weight:800;margin:14px 0 7px}
+label:first-child{margin-top:0}
+input{width:100%;padding:14px;border:1.5px solid #ddd;border-radius:12px;font-size:19px}
+small.hint{display:block;color:#777;margin-top:5px}
+.result{margin-top:20px;background:#eafff2;border:1.5px solid #2fe66a;border-radius:16px;padding:18px;text-align:center}
+.result small{color:#555;font-weight:700}
+.result b{display:block;font-size:36px;color:#008a57;margin-top:5px}
+.lines{margin-top:14px}
+.lines div{display:flex;justify-content:space-between;padding:9px 2px;border-top:1px solid #eee}
+.lines span{font-weight:800;color:#008a57}
+.note{font-size:13px;color:#666;margin-top:14px;line-height:1.5}
+</style></head><body>
+<header>
+<div class="toprow"><a class="back" href="/" id="back"></a>
+<div class="lang"><span id="laz" onclick="setLang('az')"></span> | <span id="lru" onclick="setLang('ru')"></span></div></div>
+<h1 id="title"></h1><p id="subtitle"></p>
+</header>
+<div class="card" id="app"></div>
+
+<script>
+let lang=localStorage.getItem('lang')||'az';
+let x=(a,b)=>lang=='az'?a:b;
+let used=100,before=0;
+function render(){
+back.textContent=x('← Ana səhifə','← Главная');
+title.textContent=x('🔥 Qaz pulu kalkulyatoru','🔥 Калькулятор газа');
+subtitle.textContent=x('Əhali tarifi ilə hesabla','По тарифу для населения');
+laz.innerHTML=lang=='az'?'<b>AZ</b>':'AZ';lru.innerHTML=lang=='ru'?'<b>RU</b>':'RU';
+app.innerHTML=`
+<label>${x('Bu ay işlədilən qaz (m³)','Газ за этот месяц (м³)')}</label>
+<input type="number" inputmode="decimal" value="${used}" oninput="used=this.value;calc()">
+<label>${x('İlin əvvəlindən bu aya qədər cəmi (m³)','С начала года до этого месяца (м³)')}</label>
+<input type="number" inputmode="decimal" value="${before}" oninput="before=this.value;calc()">
+<small class="hint">${x('Bilmirsənsə 0 saxla, 12,5 qəpikdən hesablanacaq','Если не знаешь, оставь 0')}</small>
+<div class="result"><small>${x('Ödəniləcək məbləğ','К оплате')}</small><b id="res"></b></div>
+<div class="lines" id="lines"></div>
+<div class="note">${x('Tarif: ildə 1200 m³-ə qədər 12,5 qəpik, 1200-2500 arası 22 qəpik, 2500-dən çox 30 qəpik. Üstəgəl ayda 1 manat sabit haqq.','Тариф: до 1200 м³ в год 12,5 гяпик, 1200-2500 — 22, свыше 2500 — 30. Плюс 1 манат в месяц.')}</div>`;
+calc();
+}
+function calc(){
+ let u=Math.max(0,+used||0),b=Math.max(0,+before||0),left=u,pos=b,rows=[],total=1;
+ let tiers=[[1200,0.125,'12,5'],[2500,0.22,'22'],[1e12,0.30,'30']];
+ for(let [limit,price,name] of tiers){
+  if(left<=0)break;
+  let take=Math.min(left,Math.max(0,limit-pos));
+  if(take>0){rows.push([take.toFixed(0)+' m³ × '+name+' '+x('qəpik','гяпик'),take*price]);total+=take*price;left-=take;pos+=take}
+ }
+ rows.push([x('Sabit haqq (aylıq)','Фиксированная плата'),1]);
+ res.textContent=total.toFixed(2)+' ₼';
+ lines.innerHTML=rows.map(r=>`<div>${r[0]}<span>${r[1].toFixed(2)} ₼</span></div>`).join('');
+}
+function setLang(l){lang=l;localStorage.setItem('lang',l);render()}
+render();
+</script>
+
+<nav style="position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e5e5e5;box-shadow:0 -4px 16px rgba(0,0,0,.10);display:flex;align-items:flex-end;z-index:9999;padding:8px 4px 10px;font-family:Arial">
+<a href="/" style="flex:1;text-align:center;color:#555;text-decoration:none;font-size:12px;font-weight:800;line-height:1.3">🏠<br>Ana səhifə</a>
+<a href="/ai.html" style="flex:1;text-align:center;color:#555;text-decoration:none;font-size:12px;font-weight:800;line-height:1.3">🤖<br>AI məsləhətçi</a>
+<button onclick="window.scrollTo({top:0,behavior:'smooth'})" style="flex:0 0 58px;width:58px;height:58px;margin-top:-26px;border:4px solid #fff;border-radius:50%;background:linear-gradient(180deg,#2fe66a,#00a86b);cursor:pointer;box-shadow:0 5px 16px rgba(0,168,107,.45)"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:auto"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<a href="https://wa.me/994709022404?text=Salam%20WATT.AZ!%20X%C9%99b%C9%99r%20g%C3%B6nd%C9%99rm%C9%99k%20ist%C9%99yir%C9%99m%3A%0A%0ABa%C5%9Fl%C4%B1q%3A%20%0AM%C9%99tn%3A%20" style="flex:1;text-align:center;color:#555;text-decoration:none;font-size:12px;font-weight:800;line-height:1.3">✍️<br>Xəbər göndər</a>
+<a href="/" style="flex:1;text-align:center;color:#555;text-decoration:none;font-size:12px;font-weight:800;line-height:1.3">☰<br>Bölmələr</a>
+</nav>
+</body></html>
