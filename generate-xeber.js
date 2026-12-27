@@ -13,7 +13,9 @@ fs.mkdirSync('xeber',{recursive:true});
 for(const f of fs.readdirSync('xeber'))fs.unlinkSync('xeber/'+f);
 for(const a of list){
   const title=a.titleAz||a.titleRu||'WATT.AZ';
-  const desc=String(a.bodyAz||a.bodyRu||'').replace(/\[IMG:[^\]]+\]/g,'').replace(/\[C:[^\]]+\]|\[\/C\]|\*\*/g,'').trim().slice(0,160);
+  let desc=String(a.bodyAz||a.bodyRu||'').replace(/\[IMG:[^\]]+\]/g,'').replace(/\[C:[^\]]+\]|\[\/C\]|\*\*/g,'').trim();
+  if(desc.startsWith(title))desc=desc.slice(title.length).trim();
+  desc=desc.slice(0,160);
   const img=a.image||'https://watt.az/Logo.jpg';
   const url='https://watt.az/xeber/'+slug(a)+'.html';
   const back='https://watt.az/?xeber='+encodeURIComponent(a.link||a.titleRu);
