@@ -26,6 +26,8 @@ body{background:#fff;color:#111;padding-bottom:76px}
 .red{color:#e6003c}
 #watt-r-share{margin-bottom:18px}
 #watt-r-source{display:inline-block;margin:4px 0 10px;color:#0066ff;font-weight:700}
+.calcs{display:flex;gap:10px;margin:4px 12px 10px}
+.calcs a{flex:1;background:linear-gradient(90deg,#2fe66a,#00a86b);color:#fff;text-align:center;padding:15px 6px;border-radius:14px;font-size:16px;font-weight:900;text-decoration:none;box-shadow:0 4px 14px rgba(0,168,107,.35);line-height:1.35}
 </style></head><body>
 <div class="logo"><img src="Logo.jpg" alt="WATT.AZ"></div>
 <div class="top">
@@ -35,22 +37,27 @@ body{background:#fff;color:#111;padding-bottom:76px}
 </div>
 <div class="search"><input id="search" placeholder="🔍 Axtar"></div>
 <div class="bar"><span id="weather">🌤️ Bakı --°</span><span id="date"></span></div>
-<a href="/kalkulyator.html" style="display:block;margin:4px 12px 10px;background:linear-gradient(90deg,#2fe66a,#00a86b);color:#fff;text-align:center;padding:15px;border-radius:14px;font-size:18px;font-weight:900;text-decoration:none;box-shadow:0 4px 14px rgba(0,168,107,.35)">🏗️ Tikinti kalkulyatoru →</a>
+<div class="calcs">
+<a href="/isiq.html" id="btnIsiq">⚡ İşıq pulu kalkulyatoru</a>
+<a href="/kalkulyator.html" id="btnTikinti">🏗️ Tikinti kalkulyatoru</a>
+</div>
 <nav class="menu" id="menu"></nav>
 <main id="list"></main>
 <script>
 let lang=localStorage.getItem('lang')||'az';
 let T={
-az:{bolme:'Bölmələr',search:'🔍 Axtar',city:'Bakı',menu:['Xəbərlər','Süni intellekt','Telefonlar','Kompüter və noutbuklar','İnternet və rabitə','Proqram və tətbiqlər','Qadcetlər','Avtomobil texnologiyaları','Kiber təhlükəsizlik','Tikinti texnologiyaları'],
+az:{bolme:'Bölmələr',search:'🔍 Axtar',city:'Bakı',isiq:'⚡ İşıq pulu kalkulyatoru',tikinti:'🏗️ Tikinti kalkulyatoru',menu:['Xəbərlər','Süni intellekt','Telefonlar','Kompüter və noutbuklar','İnternet və rabitə','Proqram və tətbiqlər','Qadcetlər','Avtomobil texnologiyaları','Kiber təhlükəsizlik','Tikinti texnologiyaları'],
 news:['Yeni iPhone təqdim olundu: qiyməti açıqlandı','Süni intellekt insanları təəccübləndirdi','Azərbaycanda internet sürəti artdı']},
-ru:{bolme:'Разделы',search:'🔍 Поиск',city:'Баку',menu:['Новости','Искусственный интеллект','Телефоны','Компьютеры и ноутбуки','Интернет и связь','Программы и приложения','Гаджеты','Автотехнологии','Кибербезопасность','Строительные технологии'],
+ru:{bolme:'Разделы',search:'🔍 Поиск',city:'Баку',isiq:'⚡ Калькулятор света',tikinti:'🏗️ Строительный калькулятор',menu:['Новости','Искусственный интеллект','Телефоны','Компьютеры и ноутбуки','Интернет и связь','Программы и приложения','Гаджеты','Автотехнологии','Кибербезопасность','Строительные технологии'],
 news:['Представлен новый iPhone: объявлена цена','Искусственный интеллект удивил людей','В Азербайджане выросла скорость интернета']}};
 let times=['16:35','16:21','16:19'];
 function menu(){let m=document.getElementById('menu');m.style.display=m.style.display=='block'?'none':'block'}
 function render(){
 bolme.textContent=T[lang].bolme;
 search.placeholder=T[lang].search;
-document.getElementById('menu').innerHTML=T[lang].menu.map(x=>`<a href="#">${x}</a>`).join('');
+btnIsiq.textContent=T[lang].isiq;
+btnTikinti.textContent=T[lang].tikinti;
+document.getElementById('menu').innerHTML=`<a href="/isiq.html">${T[lang].isiq}</a><a href="/kalkulyator.html">${T[lang].tikinti}</a>`+T[lang].menu.map(x=>`<a href="#">${x}</a>`).join('');
 list.innerHTML=T[lang].news.map((t,i)=>`<article class="news"><div class="photo"><img src="https://picsum.photos/800/450?${i+1}"><span class="time">${times[i]}</span></div><div class="head ${i==1?'red':''}">${t}</div></article>`).join('');
 date.textContent='📅 '+new Date().toLocaleDateString(lang=='az'?'az-AZ':'ru-RU',{day:'numeric',month:'long'});
 }
