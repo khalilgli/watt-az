@@ -30,23 +30,28 @@ input,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;fo
 <script>
 let lang=localStorage.getItem('lang')||'az';
 let x=(a,b)=>lang=='az'?a:b;
-let v={kwh:250,dev:1200,watt:1200,hours:8,days:30,count:1};
+let v={kwh:250,dev:0,watt:1200,hours:8,days:30,count:1,name:'Kondisioner (9000 BTU)'};
 let devs=[
-[1200,'Kondisioner (9000 BTU)','Кондиционер (9000 BTU)'],
-[1800,'Kondisioner (12000 BTU)','Кондиционер (12000 BTU)'],
-[150,'Soyuducu','Холодильник'],
-[2000,'Paltaryuyan (qızdıranda)','Стиральная машина (нагрев)'],
-[2000,'Elektrik çaydanı','Электрочайник'],
-[1500,'Ütü','Утюг'],
-[2000,'Qızdırıcı / peç','Обогреватель'],
-[2000,'Su qızdırıcısı (boiler)','Бойлер'],
-[120,'Televizor','Телевизор'],
-[300,'Kompüter','Компьютер'],
-[10,'LED lampa','LED лампа'],
-[100,'Köhnə lampa','Старая лампа'],
-[800,'Mikrodalğalı soba','Микроволновка'],
-[1200,'Tozsoran','Пылесос'],
-[0,'Özüm yazacağam','Введу сам']
+[1200,'Kondisioner (9000 BTU)','Кондиционер (9000 BTU)',8,30],
+[1800,'Kondisioner (12000 BTU)','Кондиционер (12000 BTU)',8,30],
+[150,'Soyuducu','Холодильник',8,30],
+[2000,'Paltaryuyan','Стиральная машина',1,15],
+[1500,'Ariston (su qızdırıcısı)','Аристон (водонагреватель)',3,30],
+[5000,'Ani su qızdırıcısı','Проточный водонагреватель',0.5,30],
+[2000,'Elektrik çaydanı','Электрочайник',0.25,30],
+[1500,'Ütü','Утюг',0.5,8],
+[2000,'Fen','Фен',0.25,30],
+[2000,'Qızdırıcı / peç','Обогреватель',8,30],
+[6000,'Elektrik kombi','Электрокотёл',10,30],
+[2000,'Elektrik soba','Электроплита',1,30],
+[1200,'Qabyuyan','Посудомойка',1,20],
+[120,'Televizor','Телевизор',6,30],
+[300,'Kompüter','Компьютер',6,30],
+[10,'LED lampa','LED лампа',6,30],
+[100,'Köhnə lampa','Старая лампа',6,30],
+[800,'Mikrodalğalı soba','Микроволновка',0.5,30],
+[1200,'Tozsoran','Пылесос',0.25,8],
+[0,'Öz cihazımı yazacağam','Введу своё устройство',1,30]
 ];
 function bill(k){
  let a=Math.min(k,200),b=Math.min(Math.max(k-200,0),100),c=Math.max(k-300,0);
@@ -66,18 +71,21 @@ app.innerHTML=`
 
 <div class="card"><h2>🔌 ${x('Texnika nə qədər yandırır?','Сколько тратит техника?')}</h2>
 <div class="grid">
-<div class="field full"><label>${x('Texnika','Техника')}</label>
-<select onchange="pick(this.value)">${devs.map(d=>`<option value="${d[0]}" ${d[0]==v.dev?'selected':''}>${x(d[1],d[2])}</option>`).join('')}</select></div>
-<div class="field"><label>${x('Gücü (Vt)','Мощность (Вт)')}</label><input id="watt" type="number" step="any" value="${v.watt}" oninput="upd('watt',this.value)"></div>
+<div class="field full"><label>${x('Siyahıdan seç','Выберите из списка')}</label>
+<select onchange="pick(this.selectedIndex)">${devs.map((d,i)=>`<option value="${i}" ${i==v.dev?'selected':''}>${x(d[1],d[2])}</option>`).join('')}</select></div>
+<div class="field full"><label>${x('Cihazın adı','Название устройства')}</label>
+<input type="text" value="${v.name}" placeholder="${x('Məsələn: su qızdırıcısı','Например: водонагреватель')}" oninput="v.name=this.value;calc()"></div>
+<div class="field"><label>${x('Gücü (Vt)','Мощность (Вт)')}</label><input type="number" step="any" value="${v.watt}" oninput="upd('watt',this.value)"></div>
 <div class="field"><label>${x('Sayı','Количество')}</label><input type="number" step="any" value="${v.count}" oninput="upd('count',this.value)"></div>
 <div class="field"><label>${x('Gündə neçə saat?','Часов в день?')}</label><input type="number" step="any" value="${v.hours}" oninput="upd('hours',this.value)"></div>
 <div class="field"><label>${x('Ayda neçə gün?','Дней в месяц?')}</label><input type="number" step="any" value="${v.days}" oninput="upd('days',this.value)"></div>
 </div>
+<div class="note">${x('15 dəqiqə = 0.25 saat, 30 dəqiqə = 0.5 saat yaz.','15 минут = 0.25 часа, 30 минут = 0.5 часа.')}</div>
 <div class="result" id="r2"></div></div>`;
 calc();
 }
 function upd(id,val){v[id]=+val||0;calc()}
-function pick(val){v.dev=+val;if(v.dev>0){v.watt=v.dev;document.getElementById('watt').value=v.watt}calc()}
+function pick(i){let d=devs[i];v.dev=i;if(d[0]>0)v.watt=d[0];v.hours=d[3];v.days=d[4];v.name=d[0]?x(d[1],d[2]):'';render()}
 function setLang(l){lang=l;localStorage.setItem('lang',l);render()}
 function calc(){
  let b=bill(v.kwh);
@@ -87,7 +95,8 @@ function calc(){
  `<br>${x('Sabit ödəniş','Фиксированная плата')}: <b>1.00 ₼</b>`+
  `<br><span class="total">${x('Cəmi','Итого')}: <b>${b.sum.toFixed(2)} ₼</b></span>`;
  let k=v.watt/1000*v.hours*v.days*v.count;
- r2.innerHTML=`${x('Ayda sərfiyyat','Расход в месяц')}: <b>${k.toFixed(1)} kVt</b><br>`+
+ r2.innerHTML=(v.name?`<b>${v.name}</b><br>`:'')+
+ `${x('Ayda sərfiyyat','Расход в месяц')}: <b>${k.toFixed(1)} kVt</b><br>`+
  `${x('Təxmini pul','Примерно')}: <b>${(k*.084).toFixed(2)} - ${(k*.15).toFixed(2)} ₼</b><br>`+
  `<small>${x('Dəqiq pul ümumi sərfiyyatdan asılıdır.','Точная сумма зависит от общего расхода.')}</small>`;
 }
