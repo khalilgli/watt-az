@@ -7,12 +7,14 @@
 body{background:#f7f9f7;color:#111;padding-bottom:76px}
 .logo{text-align:center;padding:10px;background:#fff}
 .logo img{width:260px;max-width:75%}
-.top{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;border-top:1px solid #eee;background:#fff}
-.left{display:flex;align-items:center;gap:10px}
-.bolme{font-weight:700;font-size:19px;cursor:pointer}
-.burger{background:#f4f4f4;border:1px solid #ddd;border-radius:8px;padding:3px 10px;font-size:19px;cursor:pointer}
-.lang{font-weight:700;cursor:pointer;color:#888}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;border-top:1px solid #eee;background:#fff}
+.left{display:flex;align-items:center;gap:8px}
+.bolme{font-weight:700;font-size:18px;cursor:pointer}
+.burger{background:#f4f4f4;border:1px solid #ddd;border-radius:8px;padding:3px 9px;font-size:18px;cursor:pointer}
+.right{display:flex;align-items:center;gap:10px}
+.lang{font-weight:700;cursor:pointer;color:#888;font-size:15px;white-space:nowrap}
 .lang b{color:#00b761}
+#authBtn{background:linear-gradient(90deg,#2fe66a,#00a86b);color:#fff;border:0;border-radius:20px;padding:8px 14px;font-weight:800;font-size:14px;cursor:pointer;white-space:nowrap}
 .search{margin:6px 14px}
 .search input{width:100%;padding:12px 14px;border:1px solid #ddd;background:#fff;border-radius:10px;font-size:16px}
 .bar{display:flex;justify-content:space-between;padding:8px 14px;font-size:17px}
@@ -41,7 +43,6 @@ body{background:#f7f9f7;color:#111;padding-bottom:76px}
 .calcs .pill{display:inline-block;margin-top:12px;background:linear-gradient(90deg,#2fe66a,#00a86b);color:#fff;font-weight:800;font-size:13px;padding:7px 15px;border-radius:20px}
 .dots{text-align:center;color:#bbb;font-size:11px;letter-spacing:5px;margin-top:-4px}
 .dots b{color:#888}
-#authBtn{position:fixed;right:12px;bottom:92px;z-index:10000;background:#111;color:#fff;border:0;border-radius:24px;padding:12px 18px;font-weight:800;font-size:15px;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer;max-width:70%}
 #authModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10001;align-items:center;justify-content:center;padding:18px}
 #authModal.open{display:flex}
 .authCard{background:#fff;width:100%;max-width:380px;border-radius:20px;padding:24px 20px;position:relative}
@@ -59,7 +60,10 @@ body{background:#f7f9f7;color:#111;padding-bottom:76px}
 <div class="top">
 <div class="left"><div class="bolme" id="bolme" onclick="menu()">Bölmələr</div>
 <div class="burger" onclick="menu()">☰</div></div>
+<div class="right">
 <div class="lang"><b onclick="setLang('az')">AZ</b> | <span onclick="setLang('ru')">RU</span></div>
+<button id="authBtn">👤 Giriş</button>
+</div>
 </div>
 <div class="search"><input id="search" placeholder="🔍 Axtar"></div>
 <div class="bar"><span id="weather">🌤️ Bakı --°</span><span id="date"></span></div>
@@ -126,7 +130,6 @@ src.after(b);
 <a href="https://wa.me/994709022404?text=Salam%20WATT.AZ!%20X%C9%99b%C9%99r%20g%C3%B6nd%C9%99rm%C9%99k%20ist%C9%99yir%C9%99m%3A%0A%0ABa%C5%9Fl%C4%B1q%3A%20%0AM%C9%99tn%3A%20" style="flex:1;text-align:center;color:#555;text-decoration:none;font-size:12px;font-weight:800;line-height:1.3">✍️<br>Xəbər göndər</a>
 <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});setTimeout(menu,400);return false" style="flex:1;text-align:center;color:#555;text-decoration:none;font-size:12px;font-weight:800;line-height:1.3">☰<br>Bölmələr</a>
 </nav>
-<button id="authBtn">👤 Giriş</button>
 <div id="authModal">
 <div class="authCard">
 <button id="authClose">✕</button>
@@ -159,7 +162,7 @@ const db = firebase.firestore();
 const modal = document.getElementById('authModal');
 const err = document.getElementById('authError');
 auth.onAuthStateChanged(u => {
-  authBtn.textContent = u ? '👤 ' + (u.displayName || u.email) : '👤 Giriş';
+  authBtn.textContent = u ? '👤 ' + (u.displayName || u.email).charAt(0).toUpperCase() : '👤 Giriş';
   if (u) modal.classList.remove('open');
 });
 authBtn.onclick = () => {
