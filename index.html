@@ -54,7 +54,7 @@ body{background:#f7f9f7;color:#111;padding-bottom:76px}
 <div class="tools">
 <h2 id="toolsTitle">🧰 Alətlər</h2>
 <div class="calcs" id="calcs"></div>
-<div class="dots"><b>●</b>●●●</div>
+<div class="dots"><b>●</b>●●●●●</div>
 </div>
 <main id="list"></main>
 <script>
@@ -62,11 +62,11 @@ let lang=localStorage.getItem('lang')||'az';
 let icons=['📰','🤖','📱','💻','🌐','⚙️','🎧','🚗','🛡️','🏗️'];
 let T={
 az:{bolme:'Bölmələr',search:'🔍 Axtar',city:'Bakı',tools:'🧰 Alətlər',
-cards:[['⚡','İşıq pulu','Hesabla','/isiq.html'],['🏗️','Tikinti kalkulyatoru','Hesabla','/kalkulyator.html'],['📱','Telefon müqayisəsi','Müqayisə et','/telefon.html'],['🚀','Sürət testi','Yoxla','/suret.html']],
+cards:[['⚡','İşıq pulu','Hesabla','/isiq.html'],['🔥','Qaz pulu','Hesabla','/qaz.html'],['💱','Valyuta','Çevir','/valyuta.html'],['🏗️','Tikinti kalkulyatoru','Hesabla','/kalkulyator.html'],['📱','Telefon müqayisəsi','Müqayisə et','/telefon.html'],['🚀','Sürət testi','Yoxla','/suret.html']],
 menu:[['Xəbərlər','Son texnologiya xəbərləri'],['Süni intellekt','AI, neyron şəbəkələr'],['Telefonlar','Smartfonlar, rəylər'],['Kompüter və noutbuklar','PC, noutbuk, hissələr'],['İnternet və rabitə','Şəbəkə və mobil rabitə'],['Proqram və tətbiqlər','Proqram təminatı'],['Qadcetlər','Ağıllı cihazlar, aksesuarlar'],['Avtomobil texnologiyaları','Elektromobillər, avtotex'],['Kiber təhlükəsizlik','Təhlükəsizlik, məxfilik'],['Tikinti texnologiyaları','Tikinti yenilikləri']],
 news:['Yeni iPhone təqdim olundu: qiyməti açıqlandı','Süni intellekt insanları təəccübləndirdi','Azərbaycanda internet sürəti artdı']},
 ru:{bolme:'Разделы',search:'🔍 Поиск',city:'Баку',tools:'🧰 Инструменты',
-cards:[['⚡','Калькулятор света','Рассчитать','/isiq.html'],['🏗️','Строительный калькулятор','Рассчитать','/kalkulyator.html'],['📱','Сравнение телефонов','Сравнить','/telefon.html'],['🚀','Тест скорости','Проверь','/suret.html']],
+cards:[['⚡','Калькулятор света','Рассчитать','/isiq.html'],['🔥','Калькулятор газа','Рассчитать','/qaz.html'],['💱','Валюта','Конвертировать','/valyuta.html'],['🏗️','Строительный калькулятор','Рассчитать','/kalkulyator.html'],['📱','Сравнение телефонов','Сравнить','/telefon.html'],['🚀','Тест скорости','Проверь','/suret.html']],
 menu:[['Новости','Последние новости технологий'],['Искусственный интеллект','AI, нейросети'],['Телефоны','Смартфоны, обзоры'],['Компьютеры и ноутбуки','PC, ноутбуки, детали'],['Интернет и связь','Сеть и мобильная связь'],['Программы и приложения','Программное обеспечение'],['Гаджеты','Умные устройства, аксессуары'],['Автотехнологии','Электромобили, автотех'],['Кибербезопасность','Безопасность, приватность'],['Строительные технологии','Новинки строительства']],
 news:['Представлен новый iPhone: объявлена цена','Искусственный интеллект удивил людей','В Азербайджане выросла скорость интернета']}};
 let times=['16:35','16:21','16:19'];
