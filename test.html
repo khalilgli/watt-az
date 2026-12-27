@@ -13,7 +13,8 @@
 body{background:#f7f9f7;color:#111;padding:16px 14px 40px}
 a.back{color:#00a86b;font-weight:800;text-decoration:none}
 h1{font-size:25px;margin:14px 0 4px}
-.sub{color:#777;margin-bottom:16px}
+.sub{color:#777;margin-bottom:10px}
+#streak{display:none;background:#fff3e6;border:1.5px solid #ffb35c;color:#b45a00;font-weight:800;border-radius:12px;padding:11px 14px;margin-bottom:16px}
 .card{background:#fff;border:1.5px solid #e3e8e3;border-radius:16px;padding:16px;margin-bottom:14px}
 .q{font-size:18px;font-weight:800;line-height:1.35;margin-bottom:12px}
 .opt{display:block;width:100%;text-align:left;background:#f7f9f7;border:1.5px solid #e3e8e3;border-radius:12px;padding:13px 14px;font-size:16px;font-weight:700;margin-bottom:9px;cursor:pointer}
@@ -22,6 +23,7 @@ h1{font-size:25px;margin:14px 0 4px}
 .opt:disabled{color:#111;opacity:1}
 #result{display:none;text-align:center}
 #score{font-size:44px;font-weight:900;color:#00a86b;margin:8px 0}
+#streak2{font-weight:800;color:#b45a00;margin-top:8px}
 .btn{display:block;width:100%;border:0;border-radius:12px;padding:15px;font-size:16px;font-weight:800;cursor:pointer;margin-top:10px;text-decoration:none}
 .green{background:linear-gradient(90deg,#2fe66a,#00a86b);color:#fff}
 .white{background:#fff;color:#00a86b;border:1.5px solid #2fe66a}
@@ -29,11 +31,13 @@ h1{font-size:25px;margin:14px 0 4px}
 <a class="back" href="/">← WATT.AZ</a>
 <h1 id="title">🧠 Günün texnologiya testi</h1>
 <p class="sub" id="sub"></p>
+<div id="streak"></div>
 <div id="quiz"></div>
 <div class="card" id="result">
 <div id="done" style="font-weight:800"></div>
 <div id="score"></div>
 <div id="msg"></div>
+<div id="streak2"></div>
 <button class="btn green" id="share"></button>
 <a class="btn white" href="/" id="home"></a>
 </div>
@@ -57,12 +61,18 @@ let Q=[
 ['Ekranın ölçüsü nə ilə ölçülür?',['Kiloqram','Düyüm','Litr','Metr'],'В чём измеряют размер экрана?',['Килограмм','Дюйм','Литр','Метр'],1]
 ];
 let T={
-az:{title:'🧠 Günün texnologiya testi',sub:'5 sual, hər gün yenisi. Görək neçəsini düz tapacaqsan?',done:'Test bitdi!',share:'📲 Nəticəni WhatsApp-da paylaş',home:'Ana səhifəyə qayıt',
+az:{title:'🧠 Günün texnologiya testi',sub:'5 sual, hər gün yenisi. Görək neçəsini düz tapacaqsan?',done:'Test bitdi!',share:'📲 Nəticəni WhatsApp-da paylaş',home:'Ana səhifəyə qayıt',streak:n=>'🔥 '+n+' gün ardıcıl oynayırsan!',
 msgs:['Bir az da məşq lazımdır 😅','Pis deyil, davam et 👍','Yaxşısan! 🔥','Əla nəticə! 🏆','Sən texnologiya ustasısan! 👑']},
-ru:{title:'🧠 Тест дня по технологиям',sub:'5 вопросов, каждый день новые. Сколько угадаешь?',done:'Тест завершён!',share:'📲 Поделиться в WhatsApp',home:'На главную',
+ru:{title:'🧠 Тест дня по технологиям',sub:'5 вопросов, каждый день новые. Сколько угадаешь?',done:'Тест завершён!',share:'📲 Поделиться в WhatsApp',home:'На главную',streak:n=>'🔥 Ты играешь '+n+' дн. подряд!',
 msgs:['Нужно ещё потренироваться 😅','Неплохо, продолжай 👍','Хорошо! 🔥','Отличный результат! 🏆','Ты мастер технологий! 👑']}};
 title.textContent=T[lang].title;sub.textContent=T[lang].sub;
 done.textContent=T[lang].done;share.textContent=T[lang].share;home.textContent=T[lang].home;
+function dayStr(offset){let x=new Date();x.setDate(x.getDate()+offset);return x.getFullYear()+'-'+(x.getMonth()+1)+'-'+x.getDate()}
+let streakCount=+localStorage.getItem('streak')||0;
+let lastDay=localStorage.getItem('streakDay')||'';
+if(lastDay!=dayStr(0)&&lastDay!=dayStr(-1))streakCount=0;
+function showStreak(){if(streakCount>0){streak.textContent=T[lang].streak(streakCount);streak.style.display='block'}}
+showStreak();
 let d=new Date(),seed=d.getFullYear()*372+(d.getMonth()+1)*31+d.getDate();
 function rnd(){seed=(seed*9301+49297)%233280;return seed/233280}
 let pool=[...Q];
@@ -79,6 +89,14 @@ card.querySelectorAll('.opt').forEach((b,i)=>{b.disabled=true;if(i==correct)b.cl
 if(oi==correct)points++;else btn.classList.add('bad');
 answered++;
 if(answered==5){
+if(lastDay!=dayStr(0)){
+streakCount=(lastDay==dayStr(-1)?streakCount+1:1);
+lastDay=dayStr(0);
+localStorage.setItem('streak',streakCount);
+localStorage.setItem('streakDay',lastDay);
+}
+showStreak();
+streak2.textContent=T[lang].streak(streakCount);
 score.textContent=points+' / 5';
 msg.textContent=T[lang].msgs[points==5?4:points>=4?3:points>=3?2:points>=1?1:0];
 result.style.display='block';
@@ -86,7 +104,7 @@ result.scrollIntoView({behavior:'smooth'});
 }
 }
 share.onclick=()=>{
-let text=(lang=='ru'?'✅ Тест дня на WATT.AZ: у меня ':'✅ WATT.AZ günün testində nəticəm: ')+points+'/5\nhttps://watt.az/test.html';
+let text=(lang=='ru'?'✅ Тест дня на WATT.AZ: у меня ':'✅ WATT.AZ günün testində nəticəm: ')+points+'/5'+(streakCount>1?(lang=='ru'?' 🔥 '+streakCount+' дн. подряд':' 🔥 '+streakCount+' gün ardıcıl'):'')+'\nhttps://watt.az/test.html';
 location.href='https://wa.me/?text='+encodeURIComponent(text);
 };
 </script>
