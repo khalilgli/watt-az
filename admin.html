@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="az"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WATT.AZ Admin v7</title>
+<title>WATT.AZ Admin v8</title>
 <style>
 body{font-family:Arial,sans-serif;margin:14px;background:#f6f6f6;color:#111;overflow-x:hidden}
 h2{margin:18px 0 8px}input,textarea,select{width:100%;padding:12px;margin:5px 0;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box;background:#fff}
@@ -25,7 +25,7 @@ button:disabled{background:#888}
 #origLink{display:none;background:#111;color:#fff;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:700;margin:5px 0}
 #genBtn{background:linear-gradient(90deg,#7b2ff7,#e6003c);width:100%}
 </style></head><body>
-<h1>WATT.AZ Admin v7</h1>
+<h1>WATT.AZ Admin v8</h1>
 <input id="token" type="password" placeholder="GitHub tokeni bura yapışdır">
 <input id="tgToken" type="password" placeholder="✈️ Telegram bot tokeni bura yapışdır">
 <input id="tgChannel" placeholder="Telegram kanalı" value="@wattazxeber">
@@ -109,7 +109,35 @@ const FEEDS=[
  ["iXBT","https://www.ixbt.com/export/news.rss","ru"]
 ];
 const BAD=/росси|роскомнадзор|госдум|путин|москв|рунет|минцифр|рф\b|russia|russian government/i;
-const JUNK=/конференц|блоги|игры|маркет|другие проекты|продукты ixbt|все темы|предыдущая публикация|следующая публикация|комментарии|не пропустите|добавьте сайт|источники:|подпис|реклам|cookie|subscribe|advertis|sign up|newsletter|related articles|read next|you may also like|more from|конфранс|bloqlar|oyunlar|əvvəlki yazı|növbəti yazı|şərhlər|mənbələr:|©/i;
+const JUNK=/конференц|блоги|игры|маркет|другие проекты|продукты ixbt|все темы|предыдущая публикация|следующая публикация|комментарии|не пропустите|добавьте сайт|источники:|подпис|реклам|рассылк|cookie|subscribe|advertis|sign up|newsletter|related articles|read next|you may also like|more from|stories by|from this author|email digest|homepage feed|this author|author page|writer and editor|consumer tech|follow the author|конфранс|bloqlar|oyunlar|əvvəlki yazı|növbəti yazı|şərhlər|mənbələr:|bu mövzudan|e-poçt həzm|müəllifin yazıları|ana səhifə lent|©/i;
+const TOPICS=[
+ [/çip|prosessor|yarımkeçirici|chip/,'computer chip circuit board'],
+ [/süni intellekt|neyron|chatgpt/,'artificial intelligence technology'],
+ [/telefon|smartfon|iphone|android/,'smartphone'],
+ [/noutbuk|laptop/,'laptop computer'],
+ [/kompüter|monitor|klaviatura/,'computer desk setup'],
+ [/elektromobil|avtomobil|maşın/,'electric car'],
+ [/oyun|konsol|playstation|xbox/,'video game controller'],
+ [/kosmos|raket|peyk|mars|ay /,'rocket launch space'],
+ [/günəş panel/,'solar panels'],
+ [/külək turbin/,'wind turbine'],
+ [/batareya|akkumulyator/,'battery technology'],
+ [/kamera|fotoaparat/,'camera photography'],
+ [/qulaqlıq/,'headphones'],
+ [/ağıllı saat|smartwatch/,'smartwatch'],
+ [/haker|kiber|parol|təhlükəsizlik/,'cyber security'],
+ [/robot/,'robot technology'],
+ [/dron/,'drone flying'],
+ [/televizor/,'television living room'],
+ [/printer|çap/,'3d printer'],
+ [/internet|wi-fi|5g|6g|şəbəkə/,'internet network technology'],
+ [/tikinti|bina|körpü/,'construction site crane'],
+ [/təyyarə|aviasiya/,'airplane airport'],
+ [/qatar|dəmir yolu/,'modern train'],
+ [/gəmi/,'cargo ship sea'],
+ [/ekran|displey/,'computer screen display'],
+ [/proqram|tətbiq|əməliyyat sistemi/,'software code screen']
+];
 let data={xeberler:[],gizledilen:[]},sha='',editIdx=-1,editorImg=null,offX=0,extra=[],extraVideos=[];
 let pickedLink='',pickedSource='WATT.AZ',ruTitle='',ruBody='',inbox=[];
 let preparedTitleAz='',preparedBodyAz='';
@@ -142,21 +170,22 @@ async function findPhotos(){
  if(!t||t.includes('⏳')){status.textContent='Əvvəl başlıq hazır olsun';return}
  genBtn.disabled=true;genBtn.textContent='📷 Foto axtarılır...';
  photoResults.innerHTML='Axtarılır...';
- let en=await tr(t,'az','en');
- let stop='the a an and or of to in for with on at from by is are was were will has have new first this that its it as be can now more than into over after before'.split(' ');
- let words=en.toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w.length>2&&!stop.includes(w)&&!/^\d+$/.test(w));
- let queries=[words.slice(0,4).join(' '),words.slice(0,3).join(' '),words.slice(0,2).join(' '),words[0]||'technology'].filter((v,i,a)=>v&&a.indexOf(v)===i);
+ let hay=(t+' '+body.value.slice(0,600)).toLowerCase();
+ let topic='technology';
+ for(let [re,q] of TOPICS){if(re.test(hay)){topic=q;break}}
+ let queries=[topic,topic.split(' ').slice(0,2).join(' '),'technology'];
+ queries=[...new Set(queries)];
  let found=[];
  for(let q of queries){
   try{
    let r=await fetchT('https://api.openverse.org/v1/images/?q='+encodeURIComponent(q)+'&page_size=12&license_type=all&filter_dead=false&aspect_ratio=wide',null,10000);
    let j=await r.json();
    found=(j.results||[]).filter(x=>x.url&&x.url.startsWith('http')&&/(jpg|jpeg|png|webp)/i.test(x.url));
-   if(found.length>=4){status.textContent='📷 Axtarış: '+q;break}
+   if(found.length>=4){status.textContent='📷 Mövzu: '+q;break}
   }catch(e){}
  }
  genBtn.disabled=false;genBtn.textContent='📷 Logosuz foto tap';
- if(!found.length){photoResults.innerHTML='Foto tapılmadı ❌ Başlığı qısalt, yenə bas';return}
+ if(!found.length){photoResults.innerHTML='Foto tapılmadı ❌ Yenə bas';return}
  photoResults.innerHTML='<b>Bəyəndiyin fotoya bas:</b><br>'+found.slice(0,8).map(x=>{
   let thumb=x.thumbnail||x.url;
   return `<img src="${thumb}" onerror="this.remove()" onclick="choosePhoto('${encodeURIComponent(x.url)}')">`;
@@ -230,7 +259,7 @@ async function trLong(text,from,to){
  return out.join('\n\n').replace(/⟦\s*(\d+)\s*⟧/g,(m,i)=>tags[+i]||'');
 }
 function strip(h=''){let d=document.createElement('div');d.innerHTML=h;return(d.textContent||'').replace(/\s+/g,' ').trim()}
-function goodImg(s){return s&&s.startsWith('http')&&/(jpg|jpeg|png|webp)/i.test(s)&&!/(logo|icon|avatar|sprite|banner|advert|adsby|doubleclick|googlesyndication|placeholder|promo|teaser|related|recommend|thumb_small|_small|150x|200x|300x)/i.test(s)}
+function goodImg(s){return s&&s.startsWith('http')&&/(jpg|jpeg|png|webp)/i.test(s)&&!/(logo|icon|avatar|author|profile|headshot|byline|staff|contributor|sprite|banner|advert|adsby|doubleclick|googlesyndication|placeholder|promo|teaser|related|recommend|thumb_small|_small|150x|200x|300x)/i.test(s)}
 function cleanPara(t){
  if(t.startsWith('**'))return t.length>4&&t.length<100&&!JUNK.test(t);
  if(t.length<80)return false;
@@ -266,10 +295,10 @@ async function fetchFull(link,fallback,origTitle){
    let mc=md.indexOf('Markdown Content:');
    if(mc>=0)md=md.slice(mc+17);
    if(origTitle){let ti=md.indexOf(origTitle);if(ti>=0)md=md.slice(ti+origTitle.length);}
-   let cut=md.search(/Читайте также|Похожие материалы|Похожие новости|Рекомендуем|Предыдущая публикация|Следующая публикация|Комментарии|Не пропустите|Источники:|Related articles|Read next|You may also like|More from/i);
+   let cut=md.search(/Читайте также|Похожие материалы|Похожие новости|Рекомендуем|Предыдущая публикация|Следующая публикация|Комментарии|Не пропустите|Источники:|Related articles|Read next|You may also like|More from|Stories by|Sign up for|Subscribe to/i);
    if(cut>300)md=md.slice(0,cut);
    let imgs=[...md.matchAll(/!\[[^\]]*\]\((https?:[^)\s]+)\)/g)].map(m=>m[1]).filter(goodImg);
-   extra=[...new Set(imgs)].slice(0,6);
+   extra=[...new Set(imgs)].slice(0,3);
    let ps=md.split(/\n+/).map(s=>{
      let h=/^#{2,3}\s+(.+)/.test(s.trim());
      let t=s.replace(/!\[[^\]]*\]\([^)]*\)/g,'').replace(/\[([^\]]*)\]\([^)]*\)/g,'$1').replace(/^#+\s*/,'').replace(/\*\*/g,'').replace(/\s+/g,' ').trim();
@@ -308,7 +337,7 @@ function addSource(text,lang){
 }
 async function aiRewrite(origTitle,full){
  let prompt=
- 'You are a professional technology news editor for WATT.AZ. Based ONLY on the facts in the source text below, write a completely original news article in your own words. Do not copy sentences, do not invent facts, numbers, dates or quotes. Ignore any menus, calendars or site navigation in the source. Keep names, model names and numbers exact.\n'+
+ 'You are a professional technology news editor for WATT.AZ. Based ONLY on the facts in the source text below, write a completely original news article in your own words. Do not copy sentences, do not invent facts, numbers, dates or quotes. Ignore any menus, calendars, author bios, subscription offers or site navigation in the source. Keep names, model names and numbers exact.\n'+
  'Write TWO versions: Azerbaijani and Russian. Each version: an original headline, then a body of 220-320 words with this structure: lead paragraph (2-3 sentences, the main news), then 1-2 short subheadings written exactly like **Subheading** on their own line, paragraphs under them, then a section **Əsas məqamlar** in Azerbaijani / **Главное** in Russian with 3 lines starting with • .\n'+
  'Use **bold** only for subheadings and for key names or numbers inside sentences, sparingly. Separate paragraphs with a blank line. Do NOT add a source line, it will be added automatically.\n'+
  'Return ONLY valid JSON, no markdown fences: {"titleAz":"...","bodyAz":"...","titleRu":"...","bodyRu":"..."}\n\n'+
