@@ -1,17 +1,19 @@
-name: Xeber sehifeleri
+name: Xeber sehifeleri (bagli)
 on:
-  push:
-    paths:
-      - xeberler.json
-      - generate-xeber.js
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: seo-sehifeleri
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
       - run: node generate-xeber.js
       - run: |
           git config user.name "watt-bot"
