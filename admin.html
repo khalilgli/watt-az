@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="az"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WATT.AZ Admin v14</title>
+<title>WATT.AZ Admin v15</title>
 <style>
 body{font-family:Arial,sans-serif;margin:14px;background:#f6f6f6;color:#111;overflow-x:hidden}
 h2{margin:18px 0 8px}input,textarea,select{width:100%;padding:12px;margin:5px 0;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box;background:#fff}
@@ -31,7 +31,7 @@ button:disabled{background:#888}
 #livePreview img{width:100%;border-radius:10px;margin:6px 0}
 .lp-label{font-size:13px;font-weight:700;color:#888;margin-top:10px}
 </style></head><body>
-<h1>WATT.AZ Admin v14</h1>
+<h1>WATT.AZ Admin v15</h1>
 <input id="token" type="password" placeholder="GitHub tokeni bura yapışdır">
 <input id="tgToken" type="password" placeholder="✈️ Telegram bot tokeni bura yapışdır">
 <input id="tgChannel" placeholder="Telegram kanalı" value="@wattazxeber">
@@ -308,24 +308,28 @@ function cleanBlock(text){
 }
 function formatBody(text,lang){
  let ps=(text||'').split(/\n+/).map(s=>s.trim()).filter(Boolean);
- ps=ps.map((p,i)=>{
+ let cleaned=[],skip=false;
+ for(let p of ps){
+  if(p==='**Əsas məqamlar**'||p==='**Главное**'){skip=true;continue}
+  if(skip&&p.startsWith('•'))continue;
+  skip=false;
+  if(/^\*\*(Mənbə|Источник):\*\*/.test(p))continue;
+  cleaned.push(p);
+ }
+ ps=cleaned.map((p,i)=>{
   p=p.replace(/^#{1,4}\s+/,'').replace(/^\*\*\d+[.)]\s+/,'**');
   if(p.startsWith('**')||p.startsWith('[IMG:')||p.startsWith('[VIDEO:')||p.startsWith('•'))return p;
   let numbered=/^\d+[.)]\s/.test(p);
   if(numbered)p=p.replace(/^\d+[.)]\s+/,'');
   let words=p.split(/\s+/).length;
   if(i>0&&p.length<=70&&words<=8&&!/[.!?…:;,]$/.test(p)&&!p.includes('. '))return '**'+p+'**';
-  return numbered?p:p;
+  return p;
  });
  if(ps.length<2)return ps.join('\n\n');
  let head=lang==='ru'?'**Подробности**':'**Təfərrüatlar**';
- let key=lang==='ru'?'**Главное**':'**Əsas məqamlar**';
- if(ps.includes(key))return ps.join('\n\n');
- let plain=ps.filter(p=>!(p.startsWith('**')&&p.endsWith('**')));
- let firsts=plain.slice(0,3).map(p=>{let m=p.match(/^.+?[.!?](?=\s|$)/);return '• '+((m?m[0]:p.slice(0,140)).replace(/\*\*/g,''))});
  let hasHead=ps.slice(1).some(p=>p.startsWith('**')&&p.endsWith('**'));
- if(hasHead)return [...ps,key,...firsts].join('\n\n');
- return [ps[0],head,...ps.slice(1),key,...firsts].join('\n\n');
+ if(hasHead)return ps.join('\n\n');
+ return [ps[0],head,...ps.slice(1)].join('\n\n');
 }
 async function fetchFull(link,fallback,origTitle){
  extra=[];extraVideos=findVideos(fallback);let best=cleanBlock(fallback)||fallback;
