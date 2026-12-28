@@ -71,7 +71,17 @@ body{background:#f7f9f7;color:#111;padding-bottom:76px}
 #loginBtn{width:100%;padding:14px;border:0;background:linear-gradient(90deg,#2fe66a,#00a86b);color:#fff;border-radius:12px;font-size:16px;font-weight:800;cursor:pointer}
 #registerBtn{width:100%;padding:13px;border:0;background:#fff;color:#00a86b;border-radius:12px;font-size:15px;font-weight:800;cursor:pointer;margin-top:6px}
 #authError{color:#e6003c;text-align:center;font-size:14px;min-height:18px;margin-top:10px}
-</style></head><body>
+</style>
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(async function(OneSignal) {
+    await OneSignal.init({
+      appId: "a95784d7-6bc0-4df7-b8e0-8700edd158fb",
+    });
+  });
+</script>
+</head><body>
 <div class="logo"><img src="Logo.jpg" alt="WATT.AZ"></div>
 <div class="top">
 <div class="left"><div class="bolme" id="bolme" onclick="menu()">Bölmələr</div>
