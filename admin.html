@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="az"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WATT.AZ Admin v5</title>
+<title>WATT.AZ Admin v6</title>
 <style>
 body{font-family:Arial,sans-serif;margin:14px;background:#f6f6f6;color:#111;overflow-x:hidden}
 h2{margin:18px 0 8px}input,textarea,select{width:100%;padding:12px;margin:5px 0;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box;background:#fff}
@@ -22,8 +22,9 @@ button:disabled{background:#888}
 .tools{display:flex;flex-wrap:wrap;gap:6px;margin:5px 0}
 .tools button{padding:9px 14px;font-size:15px}
 #origLink{display:none;background:#111;color:#fff;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:700;margin:5px 0}
+#genBtn{background:linear-gradient(90deg,#7b2ff7,#e6003c);width:100%}
 </style></head><body>
-<h1>WATT.AZ Admin v5</h1>
+<h1>WATT.AZ Admin v6</h1>
 <input id="token" type="password" placeholder="GitHub tokeni bura yapışdır">
 <input id="tgToken" type="password" placeholder="✈️ Telegram bot tokeni bura yapışdır">
 <input id="tgChannel" placeholder="Telegram kanalı" value="@wattazxeber">
@@ -51,6 +52,7 @@ button:disabled{background:#888}
 <button type="button" onclick="fmt('[C:#ff7a00]','[/C]')" style="background:#ff7a00">Narıncı</button>
 </div>
 <div id="extraImgs"></div>
+<button type="button" id="genBtn" onclick="genImage()">🎨 Oxşar şəkil yarat (logosuz)</button>
 <input id="photo" type="file" accept="image/*">
 <img id="preview">
 <div id="editor">
@@ -124,6 +126,19 @@ async function fetchT(url,opt,ms){
 function findVideos(text){
  let ids=[...(text||'').matchAll(/(?:youtube\.com\/(?:watch\?[^"'\s]*v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/g)].map(m=>m[1]);
  return [...new Set(ids)].slice(0,3);
+}
+async function genImage(){
+ let t=title.value.trim();
+ if(!t||t.includes('⏳')){status.textContent='Əvvəl başlıq hazır olsun';return}
+ genBtn.disabled=true;genBtn.textContent='🎨 Şəkil yaradılır, gözlə...';
+ status.textContent='🎨 Şəkil yaradılır...';
+ let en=await tr(t,'az','en');
+ let prompt='Photorealistic technology news photo about: '+en+'. Modern, bright, detailed, wide 16:9 composition, no text, no letters, no logo, no watermark';
+ let url='https://image.pollinations.ai/prompt/'+encodeURIComponent(prompt)+'?width=1280&height=720&seed='+(Date.now()%1000000)+'&nologo=true&model=flux';
+ editorImg=null;editor.style.display='none';photo.value='';
+ preview.onload=()=>{status.textContent='Şəkil hazırdır 🎨✅ Bəyənməsən düyməni yenə bas';genBtn.disabled=false;genBtn.textContent='🎨 Oxşar şəkil yarat (logosuz)'};
+ preview.onerror=()=>{status.textContent='Şəkil alınmadı ❌ Bir də bas';genBtn.disabled=false;genBtn.textContent='🎨 Oxşar şəkil yarat (logosuz)'};
+ image.value=url;preview.src=url;preview.style.display='block';
 }
 photo.onchange=async()=>{
  if(!photo.files[0])return;
