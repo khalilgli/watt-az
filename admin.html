@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="az"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WATT.AZ Admin</title>
+<title>WATT.AZ Admin v3</title>
 <style>
 body{font-family:Arial,sans-serif;margin:14px;background:#f6f6f6;color:#111;overflow-x:hidden}
 h2{margin:18px 0 8px}input,textarea,select{width:100%;padding:12px;margin:5px 0;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box;background:#fff}
@@ -23,7 +23,7 @@ button:disabled{background:#888}
 .tools button{padding:9px 14px;font-size:15px}
 #origLink{display:none;background:#111;color:#fff;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:700;margin:5px 0}
 </style></head><body>
-<h1>WATT.AZ Admin</h1>
+<h1>WATT.AZ Admin v3</h1>
 <input id="token" type="password" placeholder="GitHub tokeni bura yapışdır">
 <input id="tgToken" type="password" placeholder="✈️ Telegram bot tokeni bura yapışdır">
 <input id="tgChannel" placeholder="Telegram kanalı" value="@wattazxeber">
@@ -105,7 +105,7 @@ const FEEDS=[
  ["iXBT","https://www.ixbt.com/export/news.rss","ru"]
 ];
 const BAD=/росси|роскомнадзор|госдум|путин|москв|рунет|минцифр|рф\b|russia|russian government/i;
-const JUNK=/конференц|блоги|игры|маркет|другие проекты|продукты ixbt|все темы|предыдущая публикация|следующая публикация|комментарии|не пропустите|добавьте сайт|источники:|подпис|реклам|cookie|subscribe|advertis|sign up|newsletter|related articles|read next|you may also like|more from|©/i;
+const JUNK=/конференц|блоги|игры|маркет|другие проекты|продукты ixbt|все темы|предыдущая публикация|следующая публикация|комментарии|не пропустите|добавьте сайт|источники:|подпис|реклам|cookie|subscribe|advertis|sign up|newsletter|related articles|read next|you may also like|more from|конфранс|bloqlar|oyunlar|əvvəlki yazı|növbəti yazı|şərhlər|mənbələr:|©/i;
 let data={xeberler:[],gizledilen:[]},sha='',editIdx=-1,editorImg=null,offX=0,extra=[];
 let pickedLink='',pickedSource='WATT.AZ',ruTitle='',ruBody='',inbox=[];
 let preparedTitleAz='',preparedBodyAz='';
@@ -202,8 +202,21 @@ function cleanPara(t){
  if(!/[.!?…]/.test(t))return false;
  return true;
 }
+function cleanBlock(text){
+ let ps=(text||'').split(/\n+/).map(s=>s.trim()).filter(Boolean).filter(cleanPara);
+ return [...new Set(ps)].join('\n\n');
+}
+function formatBody(text,lang){
+ let ps=(text||'').split(/\n+/).map(s=>s.trim()).filter(Boolean);
+ if(ps.some(p=>p.startsWith('**')))return ps.join('\n\n');
+ if(ps.length<2)return text;
+ let head=lang==='ru'?'**Подробности**':'**Təfərrüatlar**';
+ let key=lang==='ru'?'**Главное**':'**Əsas məqamlar**';
+ let firsts=ps.slice(0,3).map(p=>{let m=p.match(/^[^.!?]+[.!?]/);return '• '+(m?m[0]:p.slice(0,140))});
+ return [ps[0],head,...ps.slice(1),key,...firsts].join('\n\n');
+}
 async function fetchFull(link,fallback,origTitle){
- extra=[];let best=fallback;
+ extra=[];let best=cleanBlock(fallback)||fallback;
  try{
   let r=await fetchT('https://r.jina.ai/'+link,null,10000);
   if(r.ok){
@@ -239,15 +252,15 @@ async function fetchFull(link,fallback,origTitle){
    if(best.length>500)break;
   }catch(e){}
  }
- return best;
+ return cleanBlock(best)||best;
 }
 function sourceLine(lang){
  if(!pickedLink||!pickedLink.startsWith('http'))return'';
- return lang==='ru'?'\n\n**Источник:** '+pickedSource+' — '+pickedLink:'\n\n**Mənbə:** '+pickedSource+' — '+pickedLink;
+ return lang==='ru'?'\n\n**Источник:** '+pickedSource:'\n\n**Mənbə:** '+pickedSource;
 }
 function addSource(text,lang){
  text=(text||'').trim();
- if(!text||text.includes(pickedLink))return text;
+ if(!text||text.includes('**Mənbə:**')||text.includes('**Источник:**'))return text;
  return text+sourceLine(lang);
 }
 async function aiRewrite(origTitle,full){
@@ -258,7 +271,7 @@ async function aiRewrite(origTitle,full){
  'Return ONLY valid JSON, no markdown fences: {"titleAz":"...","bodyAz":"...","titleRu":"...","bodyRu":"..."}\n\n'+
  'Source headline: '+origTitle+'\nSource text:\n'+full.slice(0,2600);
  try{
-  let r=await fetchT('https://text.pollinations.ai/openai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'openai',messages:[{role:'user',content:prompt}]})},60000);
+  let r=await fetchT('https://text.pollinations.ai/openai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:[{role:'user',content:prompt}]})},60000);
   if(!r.ok)return null;
   let j=await r.json();
   let t=j?.choices?.[0]?.message?.content||'';
@@ -334,21 +347,22 @@ async function pick(i){
  image.value=a.image;photo.value='';editorImg=null;editor.style.display='none';
  if(a.image){preview.src=a.image;preview.style.display='block'}else preview.style.display='none';
  title.value='⏳ Gözlə...';body.value='⏳ Xəbər hazırlanır: Azərbaycan və rus variantı öz sözlərimizlə yazılır...';
- let full=await fetchFull(a.link,a.body,a.title);
+ status.textContent='⏳ Hazırlanır...';
+ let full=cleanBlock(await fetchFull(a.link,a.body,a.title))||a.body;
  showExtra();
  if(extra[0]){image.value=extra[0];preview.src=extra[0];preview.style.display='block'}
  let ai=await aiRewrite(a.title,full);
  if(ai){
-  title.value=ai.titleAz.trim();body.value=addSource(ai.bodyAz,'az');
-  ruTitle=ai.titleRu.trim();ruBody=addSource(ai.bodyRu,'ru');
+  title.value=ai.titleAz.trim();body.value=addSource(formatBody(cleanBlock(ai.bodyAz)||ai.bodyAz,'az'),'az');
+  ruTitle=ai.titleRu.trim();ruBody=addSource(formatBody(cleanBlock(ai.bodyRu)||ai.bodyRu,'ru'),'ru');
   preparedTitleAz=title.value;preparedBodyAz=body.value;
   status.textContent='✅ Hazırdır: Azərbaycan + rus variantı, mənbə sonda. Bax, sonra Yayımla bas';
   return;
  }
  let pair=await Promise.all([tr(a.title,a.lang,'az'),trLong(full,a.lang,'az')]);
- title.value=pair[0];body.value=addSource(pair[1],'az');
- if(a.lang==='ru'){ruTitle=a.title;ruBody=addSource(full,'ru');preparedTitleAz=title.value;preparedBodyAz=body.value;}
- status.textContent=(title.value===a.title)?'⚠️ Alınmadı, özün yaz':'✍️ Tərcümə ilə gəldi, öz sözlərinlə bəzə, sonra Yayımla bas';
+ title.value=pair[0];body.value=addSource(formatBody(cleanBlock(pair[1])||pair[1],'az'),'az');
+ if(a.lang==='ru'){ruTitle=a.title;ruBody=addSource(formatBody(full,'ru'),'ru');preparedTitleAz=title.value;preparedBodyAz=body.value;}
+ status.textContent=(title.value===a.title)?'⚠️ Alınmadı, özün yaz':'✍️ Tərcümə ilə gəldi, qalın başlıqlar əlavə olundu, bax sonra Yayımla bas';
 }
 function escHtml(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function shortText(obj){
@@ -409,7 +423,7 @@ async function publish(){
  }
  if(!bRu||bodyAz!==preparedBodyAz){
   pubBtn.textContent='🇷🇺 Rus variantı hazırlanır...';
-  bRu=addSource(await trLong(bodyAz,'az','ru'),'ru');
+  bRu=addSource(formatBody(await trLong(bodyAz,'az','ru'),'ru'),'ru');
   if(bRu===bodyAz&&ruBody)bRu=ruBody;
  }
  pubBtn.textContent='Göndərilir...';
