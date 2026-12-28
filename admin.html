@@ -43,7 +43,7 @@ button:disabled{background:#888}
 <div id="sourceInfo" style="font-size:14px;color:#555"></div>
 <a id="origLink" target="_blank" rel="noopener">🔗 Orijinalı aç</a>
 <input id="title" placeholder="Başlıq">
-<textarea id="body" rows="12" placeholder="Xəbərin mətni (öz sözlərinlə yaz)"></textarea>
+<textarea id="body" rows="14" placeholder="Xəbərin mətni (öz sözlərinlə yaz)"></textarea>
 <div class="tools">
 <button type="button" onclick="fmt('**','**')" style="background:#111">B Qalın</button>
 <button type="button" onclick="fmt('\n\n**','**\n\n')" style="background:#111">Başlıq</button>
@@ -57,7 +57,7 @@ button:disabled{background:#888}
 <img id="preview">
 <div id="editor">
 <canvas id="cv" width="800" height="450"></canvas>
-<div style="font-size:13px;color:#555;margin-top:4px">Şəkli barmağınla sürüşdür. WATT.AZ yazısı özü düşəcək.</div>
+<div style="font-size:13px;color:#555;margin-top:4px">Şəkli barmağınla sürüşdür. WATT.AZ yazısı özü düşəcək. Yalnız öz şəklin üçün istifadə et.</div>
 <label>Yuxarı - aşağı</label>
 <input id="offY" type="range" min="-225" max="225" value="0">
 <label>Yaxınlaşdır</label>
@@ -124,6 +124,7 @@ const FEEDS=[
 const BAD=/росси|роскомнадзор|госдум|путин|москв|рунет|минцифр|рф\b|russia|russian government/i;
 let data={xeberler:[],gizledilen:[]},sha='',editIdx=-1,editorImg=null,offX=0,extra=[];
 let pickedLink='',pickedSource='WATT.AZ',ruTitle='',ruBody='',inbox=[];
+let preparedTitleAz='',preparedBodyAz='';
 token.value=localStorage.getItem('watt_token')||'';
 tgToken.value=localStorage.getItem('watt_tg_token')||'';
 tgChannel.value=localStorage.getItem('watt_tg_channel')||'@wattazxeber';
@@ -131,6 +132,10 @@ if(tgChannel.value==='@watt_az')tgChannel.value='@wattazxeber';
 function showOrig(){
  if(pickedLink&&pickedLink.startsWith('http')){origLink.href=pickedLink;origLink.style.display='inline-block'}
  else origLink.style.display='none';
+}
+async function fetchT(url,opt,ms){
+ let c=new AbortController();let t=setTimeout(()=>c.abort(),ms||10000);
+ try{return await fetch(url,{...(opt||{}),signal:c.signal})}finally{clearTimeout(t)}
 }
 photo.onchange=async()=>{
  if(!photo.files[0])return;
@@ -178,49 +183,42 @@ cv.onpointerup=()=>drag=null;
 function saveToken(){localStorage.setItem('watt_token',token.value.trim());localStorage.setItem('watt_tg_token',tgToken.value.trim());localStorage.setItem('watt_tg_channel',tgChannel.value.trim()||'@wattazxeber');status.textContent='Tokenlər saxlanıldı ✅';load()}
 function headers(){return{Authorization:'Bearer '+token.value.trim(),Accept:'application/vnd.github+json'}}
 async function tr(text,from,to){
- let clean=(text||'').trim().slice(0,450);if(!clean)return'';
+ let clean=(text||'').trim().slice(0,900);if(!clean)return'';
  let ok=t=>t&&t.trim()&&t.trim()!==clean&&!/MYMEMORY|WARNING|INVALID|QUERY LENGTH/i.test(t);
  try{
-  let r=await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=${from}&tl=${to}&dt=t&q=${encodeURIComponent(clean)}`);
+  let r=await fetchT(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=${from}&tl=${to}&dt=t&q=${encodeURIComponent(clean)}`,null,8000);
   let d=await r.json();let t=(d?.[0]||[]).map(x=>x[0]).join('');
   if(ok(t))return t;
  }catch(e){}
- for(let host of ['lingva.ml','lingva.thedaviddelta.com','translate.plausibility.cloud','lingva.lunar.icu']){
+ for(let host of ['lingva.ml','lingva.thedaviddelta.com']){
   try{
-   let r=await fetch(`https://${host}/api/v1/${from}/${to}/${encodeURIComponent(clean)}`);
+   let r=await fetchT(`https://${host}/api/v1/${from}/${to}/${encodeURIComponent(clean)}`,null,6000);
    let d=await r.json();let t=d?.translation||'';
    if(ok(t))return t;
   }catch(e){}
  }
  try{
-  let r=await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(clean)}&langpair=${from}|${to}&de=admin@watt.az`);
+  let r=await fetchT(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(clean.slice(0,450))}&langpair=${from}|${to}&de=admin@watt.az`,null,6000);
   let d=await r.json();let t=d?.responseData?.translatedText||'';
   if(ok(t))return t;
  }catch(e){}
- for(let host of ['translate.argosopentech.com','lt.vern.cc','libretranslate.de']){
-  try{
-   let r=await fetch(`https://${host}/translate`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q:clean,source:from,target:to,format:'text'})});
-   let d=await r.json();let t=d?.translatedText||'';
-   if(ok(t))return t;
-  }catch(e){}
- }
  return clean;
 }
 async function trLong(text,from,to){
  let tags=[];
  let safe=(text||'').replace(/\[C:#[0-9a-fA-F]{6}\]|\[\/C\]/g,m=>{tags.push(m);return ' ⟦'+(tags.length-1)+'⟧ '});
  let parts=safe.split(/\n+/).map(s=>s.trim()).filter(Boolean);
- let out=[];
- for(let p of parts){
-  if(p.startsWith('[IMG:')){out.push(p);continue}
+ let out=await Promise.all(parts.map(async p=>{
+  if(p.startsWith('[IMG:'))return p;
   let bold=p.startsWith('**')&&p.endsWith('**');
   let inner=bold?p.slice(2,-2):p;
-  let res=[];
-  while(inner.length>450){res.push(await tr(inner.slice(0,450),from,to));inner=inner.slice(450);}
-  if(inner)res.push(await tr(inner,from,to));
+  let chunks=[];
+  while(inner.length>900){chunks.push(inner.slice(0,900));inner=inner.slice(900);}
+  if(inner)chunks.push(inner);
+  let res=await Promise.all(chunks.map(c=>tr(c,from,to)));
   let joined=res.join(' ');
-  out.push(bold?'**'+joined+'**':joined);
- }
+  return bold?'**'+joined+'**':joined;
+ }));
  return out.join('\n\n').replace(/⟦\s*(\d+)\s*⟧/g,(m,i)=>tags[+i]||'');
 }
 function strip(h=''){let d=document.createElement('div');d.innerHTML=h;return(d.textContent||'').replace(/\s+/g,' ').trim()}
@@ -231,7 +229,7 @@ async function fetchFull(link,fallback){
  extra=[];
  let best=fallback;
  try{
-  let r=await fetch('https://r.jina.ai/'+link);
+  let r=await fetchT('https://r.jina.ai/'+link,null,10000);
   if(r.ok){
    let md=await r.text();
    let cut=md.search(/Читайте также|Похожие материалы|Похожие новости|Рекомендуем|Вам может быть интересно|Другие новости|Related articles|Read next|You may also like|More from/i);
@@ -245,60 +243,59 @@ async function fetchFull(link,fallback){
     })
     .filter(t=>t.startsWith('**')||(t.length>60&&!/^(Title|URL Source|Published Time|Markdown Content):/i.test(t)&&!/подпис|реклам|cookie|subscribe|advertis|sign up|newsletter|©/i.test(t)));
    ps=[...new Set(ps)];
-   let full=ps.join('\n\n').slice(0,3500);
+   let full=ps.join('\n\n').slice(0,2600);
    if(full.length>best.length)best=full;
-   if(best.length>800)return best;
+   if(best.length>500)return best;
   }
  }catch(e){}
  let proxies=[
   'https://api.allorigins.win/raw?url='+encodeURIComponent(link),
-  'https://corsproxy.io/?url='+encodeURIComponent(link),
-  'https://api.codetabs.com/v1/proxy/?quest='+encodeURIComponent(link),
-  'https://api.allorigins.win/get?url='+encodeURIComponent(link)
+  'https://api.codetabs.com/v1/proxy/?quest='+encodeURIComponent(link)
  ];
  for(let url of proxies){
   try{
-   let r=await fetch(url);
+   let r=await fetchT(url,null,8000);
    if(!r.ok)continue;
    let html=await r.text();
-   if(html.startsWith('{')){try{html=JSON.parse(html).contents||html}catch(e){}}
    if(html.length<3000)continue;
    let doc=new DOMParser().parseFromString(html,'text/html');
    doc.querySelectorAll('script,style,nav,footer,header,aside,form,iframe').forEach(e=>e.remove());
-   let junk='[class*="advert" i],[id*="advert" i],[class*="banner" i],[class*="promo" i],[class*="related" i],[class*="recommend" i],[class*="teaser" i],[class*="sidebar" i],[class*="share" i],[class*="social" i],[class*="newsletter" i],[class*="subscribe" i],[class*="popular" i],[class*="read-more" i],[class*="also" i],[class*="reklama" i]';
-   doc.querySelectorAll(junk).forEach(e=>e.remove());
-   let boxes=[...doc.querySelectorAll('article,[itemprop="articleBody"],.article-body,.article__body,.post-content,.entry-content,.text,.content,main')];
-   let box=boxes.sort((a,b)=>([...b.querySelectorAll('p')].reduce((s,p)=>s+p.textContent.length,0)-[...a.querySelectorAll('p')].reduce((s,p)=>s+p.textContent.length,0)))[0]||doc.body;
-   box.querySelectorAll(junk).forEach(e=>e.remove());
-   let pagePath='';try{pagePath=new URL(link).pathname}catch(e){}
-   let imgs=[];
-   box.querySelectorAll('img').forEach(i=>{
-    let a=i.closest('a');
-    if(a){
-     let href=a.getAttribute('href')||'';
-     if(href&&!href.startsWith('#')&&!/\.(jpg|jpeg|png|webp)(\?|$)/i.test(href)&&!href.includes(pagePath))return;
-    }
-    let srcset=i.getAttribute('srcset')||i.getAttribute('data-srcset')||'';
-    let big=srcset?srcset.split(',').map(s=>s.trim().split(/\s+/)).sort((x,y)=>(parseInt(y[1])||0)-(parseInt(x[1])||0))[0][0]:'';
-    let s=big||i.getAttribute('data-src')||i.getAttribute('data-original')||i.getAttribute('data-lazy-src')||i.getAttribute('src')||'';
-    try{s=new URL(s,link).href}catch(e){return}
-    let w=parseInt(i.getAttribute('width'))||0,h=parseInt(i.getAttribute('height'))||0;
-    if((w&&w<350)||(h&&h<150))return;
-    if(!goodImg(s))return;
-    if(!imgs.includes(s))imgs.push(s);
-   });
-   imgs=imgs.slice(0,6);
-   if(imgs.length>extra.length)extra=imgs;
    let ps=[...doc.querySelectorAll('article p,main p,p')]
     .map(p=>p.textContent.replace(/\s+/g,' ').trim())
     .filter(t=>t.length>60&&!/подпис|реклам|cookie|©|subscribe|advertis|sign up|newsletter/i.test(t));
    ps=[...new Set(ps)];
-   let full=ps.join('\n\n').slice(0,3500);
+   let full=ps.join('\n\n').slice(0,2600);
    if(full.length>best.length)best=full;
-   if(best.length>800&&extra.length>1)break;
+   if(best.length>500)break;
   }catch(e){}
  }
  return best;
+}
+function sourceLine(lang){
+ if(!pickedLink||!pickedLink.startsWith('http'))return'';
+ return lang==='ru'?'\n\n**Источник:** '+pickedSource+' — '+pickedLink:'\n\n**Mənbə:** '+pickedSource+' — '+pickedLink;
+}
+function addSource(text,lang){
+ text=(text||'').trim();
+ if(!text||text.includes(pickedLink))return text;
+ return text+sourceLine(lang);
+}
+async function aiRewrite(origTitle,full,lang){
+ let prompt=
+ 'You are a professional technology news editor for WATT.AZ. Based ONLY on the facts in the source text below, write a completely original news article in your own words. Do not copy sentences, do not invent facts, numbers, dates or quotes. Keep names, model names and numbers exact.\n'+
+ 'Write TWO versions: Azerbaijani and Russian. Each version: an original headline, then a body of 220-320 words with this structure: lead paragraph (2-3 sentences, the main news), then 1-2 short subheadings written exactly like **Subheading** on their own line, paragraphs under them, then a section **Əsas məqamlar** in Azerbaijani / **Главное** in Russian with 3 lines starting with • .\n'+
+ 'Use **bold** only for subheadings and for key names or numbers inside sentences, sparingly. Separate paragraphs with a blank line. Do NOT add a source line, it will be added automatically.\n'+
+ 'Return ONLY valid JSON, no markdown fences: {"titleAz":"...","bodyAz":"...","titleRu":"...","bodyRu":"..."}\n\n'+
+ 'Source headline: '+origTitle+'\nSource text:\n'+full.slice(0,2600);
+ try{
+  let r=await fetchT('https://text.pollinations.ai/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:[{role:'user',content:prompt}],model:'openai',private:true})},45000);
+  if(!r.ok)return null;
+  let t=await r.text();
+  let m=t.match(/\{[\s\S]*\}/);if(!m)return null;
+  let j=JSON.parse(m[0]);
+  if(j.titleAz&&j.bodyAz&&j.titleRu&&j.bodyRu&&j.bodyAz.length>300)return j;
+ }catch(e){}
+ return null;
 }
 function showExtra(){
  extraImgs.innerHTML=extra.length?'<b>🖼 Mətnə salmaq üçün şəklə bas (əvvəl mətndə yeri seç):</b><br>'+extra.map(u=>`<img src="${u}" onerror="this.remove()" onclick="insertImg('${u}')">`).join(''):'';
@@ -339,7 +336,7 @@ async function uploadPhoto(){
 }
 function clearForm(){
  title.value=body.value=image.value='';photo.value='';editorImg=null;
- pickedLink='';pickedSource='WATT.AZ';ruTitle='';ruBody='';sourceInfo.textContent='';extraImgs.innerHTML='';showOrig();
+ pickedLink='';pickedSource='WATT.AZ';ruTitle='';ruBody='';preparedTitleAz='';preparedBodyAz='';sourceInfo.textContent='';extraImgs.innerHTML='';showOrig();
  preview.style.display='none';editor.style.display='none';
  cat.value='0';color.value='#111111';talign.value='left';pin.value='0';
  editIdx=-1;formTitle.textContent='Yeni xəbər';pubBtn.textContent='Yayımla';
@@ -349,7 +346,7 @@ function edit(i){
  let a=data.xeberler[i];editIdx=i;
  document.getElementById('mine-'+i).after(formBox);
  title.value=a.titleAz||'';body.value=a.bodyAz||'';image.value=a.image||'';photo.value='';editorImg=null;editor.style.display='none';extraImgs.innerHTML='';
- ruTitle=a.titleRu||'';ruBody=a.bodyRu||'';pickedLink=a.link||'';pickedSource=a.source||'WATT.AZ';
+ ruTitle=a.titleRu||'';ruBody=a.bodyRu||'';preparedTitleAz=a.titleAz||'';preparedBodyAz=a.bodyAz||'';pickedLink=a.link||'';pickedSource=a.source||'WATT.AZ';
  sourceInfo.textContent='Mənbə: '+pickedSource;showOrig();
  if(a.image){preview.src=a.image;preview.style.display='block'}else preview.style.display='none';
  cat.value=String(a.cat||0);color.value=a.color||'#111111';talign.value=a.talign||'left';pin.value=a.pin?'1':'0';
@@ -361,18 +358,29 @@ async function pick(i){
  let a=inbox[i];editIdx=-1;formTitle.textContent='Yeni xəbər';pubBtn.textContent='Yayımla';
  document.getElementById('card-'+i).after(formBox);
  formBox.scrollIntoView({behavior:'smooth'});
- pickedLink=a.link;pickedSource=a.source;ruTitle='';ruBody='';extraImgs.innerHTML='';
- sourceInfo.textContent='Mənbə: '+a.source+' (saytda görünəcək)';showOrig();
+ pickedLink=a.link;pickedSource=a.source;ruTitle='';ruBody='';preparedTitleAz='';preparedBodyAz='';extraImgs.innerHTML='';
+ sourceInfo.textContent='Mənbə: '+a.source+' (mətnin sonunda görünəcək)';showOrig();
  image.value=a.image;photo.value='';editorImg=null;editor.style.display='none';
  if(a.image){preview.src=a.image;preview.style.display='block'}else preview.style.display='none';
- title.value='⏳ Gözlə...';body.value='⏳ Tam mətn götürülür və tərcümə olunur...';
+ title.value='⏳ Gözlə...';body.value='⏳ Xəbər hazırlanır: Azərbaycan və rus variantı öz sözlərimizlə yazılır...';
  let full=await fetchFull(a.link,a.body);
  showExtra();
  if(extra[0]){image.value=extra[0];preview.src=extra[0];preview.style.display='block'}
- if(a.lang==='ru'){ruTitle=a.title;ruBody=full;}
- title.value=await tr(a.title,a.lang,'az');
- body.value=await trLong(full,a.lang,'az');
- status.textContent=(title.value===a.title)?'⚠️ Tərcümə alınmadı, özün yaz':'✍️ İndi öz sözlərinlə bəzə, sonra Yayımla bas';
+ let ai=await aiRewrite(a.title,full,a.lang);
+ if(ai){
+  title.value=ai.titleAz.trim();
+  body.value=addSource(ai.bodyAz,'az');
+  ruTitle=ai.titleRu.trim();
+  ruBody=addSource(ai.bodyRu,'ru');
+  preparedTitleAz=title.value;preparedBodyAz=body.value;
+  status.textContent='✅ Hazırdır: Azərbaycan + rus variantı, mənbə sonda. Bax, sonra Yayımla bas';
+  return;
+ }
+ let pair=await Promise.all([tr(a.title,a.lang,'az'),trLong(full,a.lang,'az')]);
+ title.value=pair[0];
+ body.value=addSource(pair[1],'az');
+ if(a.lang==='ru'){ruTitle=a.title;ruBody=addSource(full,'ru');preparedTitleAz=title.value;preparedBodyAz=body.value;}
+ status.textContent=(title.value===a.title)?'⚠️ Alınmadı, özün yaz':'✍️ Tərcümə ilə gəldi, öz sözlərinlə bəzə, sonra Yayımla bas';
 }
 function escHtml(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function shortText(obj){
@@ -426,14 +434,21 @@ async function publish(){
   img=await uploadPhoto();
   if(!img){status.textContent='Şəkil yüklənmədi ❌';pubBtn.disabled=false;pubBtn.textContent=wasEdit?'Yadda saxla':'Yayımla';return}
  }
- pubBtn.textContent='🇷🇺 Rus variantı hazırlanır...';
- let tRu=await tr(title.value.trim(),'az','ru');
- let bRu=await trLong(body.value.trim(),'az','ru');
- if(tRu===title.value.trim()&&ruTitle)tRu=ruTitle;
- if(bRu===body.value.trim()&&ruBody)bRu=ruBody;
+ let bodyAz=addSource(body.value.trim(),'az');
+ let tRu=ruTitle,bRu=ruBody;
+ if(!tRu||title.value.trim()!==preparedTitleAz){
+  pubBtn.textContent='🇷🇺 Rus başlığı hazırlanır...';
+  tRu=await tr(title.value.trim(),'az','ru');
+  if(tRu===title.value.trim()&&ruTitle)tRu=ruTitle;
+ }
+ if(!bRu||bodyAz!==preparedBodyAz){
+  pubBtn.textContent='🇷🇺 Rus variantı hazırlanır...';
+  bRu=addSource(await trLong(bodyAz,'az','ru'),'ru');
+  if(bRu===bodyAz&&ruBody)bRu=ruBody;
+ }
  pubBtn.textContent='Göndərilir...';
  let d=new Date(),p=n=>String(n).padStart(2,'0');
- let obj={source:pickedSource,pubDate:d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes()),link:pickedLink||'manual-'+Date.now(),image:img,cat:+cat.value,color:color.value,talign:talign.value,pin:pin.value=='1',titleRu:tRu,bodyRu:bRu,titleAz:title.value.trim(),bodyAz:body.value.trim()};
+ let obj={source:pickedSource,pubDate:d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes()),link:pickedLink||'manual-'+Date.now(),image:img,cat:+cat.value,color:color.value,talign:talign.value,pin:pin.value=='1',titleRu:tRu,bodyRu:bRu,titleAz:title.value.trim(),bodyAz:bodyAz};
  if(wasEdit){obj.link=data.xeberler[editIdx].link;obj.pubDate=data.xeberler[editIdx].pubDate;data.xeberler[editIdx]=obj}
  else data.xeberler.unshift(obj);
  let ok=await save(wasEdit?'Xeber redakte edildi':'Yeni xeber');
