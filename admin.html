@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="az"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WATT.AZ Admin v18</title>
+<title>WATT.AZ Admin v19</title>
 <style>
 body{font-family:Arial,sans-serif;margin:14px;background:#f6f6f6;color:#111;overflow-x:hidden}
 h2{margin:18px 0 8px}input,textarea,select{width:100%;padding:12px;margin:5px 0;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box;background:#fff}
@@ -36,7 +36,7 @@ button:disabled{background:#888}
 #toast.ok{background:#00a86b}#toast.err{background:#e6003c}#toast.warn{background:#ff7a00}
 </style></head><body>
 <div id="toast"></div>
-<h1>WATT.AZ Admin v18</h1>
+<h1>WATT.AZ Admin v19</h1>
 <input id="token" type="password" placeholder="GitHub tokeni bura yapışdır">
 <input id="tgToken" type="password" placeholder="✈️ Telegram bot tokeni bura yapışdır">
 <input id="tgChannel" placeholder="Telegram kanalı" value="@wattazxeber">
@@ -203,6 +203,13 @@ function inlineHtml(s){
   .replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>')
   .replace(/\[C:(#[0-9a-fA-F]{6})\]([\s\S]*?)\[\/C\]/g,'<span style="color:$1;font-weight:700">$2</span>');
 }
+function boldPaths(p){
+ if(p.includes('**'))return p;
+ return p.replace(/([A-ZƏÖÜÇŞĞİ][\wƏəÖöÜüÇçŞşĞğİı\s\[\]]{0,40}(?:\s*>\s*[^\s.,;:!?]+(?:\s+[A-ZƏÖÜÇŞĞİ][\wƏəÖöÜüÇçŞşĞğİı]*)?){1,5})/g,m=>{
+  let t=m.trim();
+  return t.includes('>')?'**'+t+'**':m;
+ });
+}
 function renderPreview(){
  let t=title.value.trim(),b=body.value.trim();
  if(!t&&!b){livePreview.innerHTML='<span style="color:#999">Başlıq və mətn yazanda burada görünəcək</span>';return}
@@ -213,12 +220,54 @@ function renderPreview(){
   html+=ps.map(p=>{
    let im=p.match(/^\[IMG:(.+)\]$/);if(im)return '<img src="'+im[1]+'">';
    if(/^\[VIDEO:/.test(p))return '<p>▶️ Video</p>';
-   if(p.startsWith('**')&&p.endsWith('**')&&p.length<120)return '<div class="lp-head">'+inlineHtml(p.slice(2,-2))+'</div>';
+   if(p.startsWith('**')&&p.endsWith('**')&&p.length<140)return '<div class="lp-head">'+inlineHtml(p.slice(2,-2))+'</div>';
    return '<p>'+inlineHtml(p)+'</p>';
   }).join('');
  }else if(b)html+='<p>'+escHtml(b)+'</p>';
  livePreview.innerHTML=html;
 }
+body.addEventListener('paste',e=>{
+ let html=e.clipboardData.getData('text/html');
+ if(!html)return;
+ e.preventDefault();
+ let doc=new DOMParser().parseFromString(html,'text/html');
+ let out=[];
+ function walk(node){
+  node.childNodes.forEach(n=>{
+   if(n.nodeType===3){out.push(n.textContent);return}
+   if(n.nodeType!==1)return;
+   let tag=n.tagName.toLowerCase();
+   if(tag==='br'){out.push('\n');return}
+   if(tag==='script'||tag==='style')return;
+   let block=['p','div','li','h1','h2','h3','h4','tr'].includes(tag);
+   if(block)out.push('\n\n');
+   if(tag==='li'){
+    let parent=n.parentElement;
+    if(parent&&parent.tagName.toLowerCase()==='ol'){
+     let idx=[...parent.children].indexOf(n)+1;
+     out.push(idx+'. ');
+    }else out.push('• ');
+   }
+   if(['h1','h2','h3','h4'].includes(tag))out.push('**');
+   if(tag==='b'||tag==='strong')out.push('**');
+   walk(n);
+   if(tag==='b'||tag==='strong')out.push('**');
+   if(['h1','h2','h3','h4'].includes(tag))out.push('**');
+   if(block)out.push('\n\n');
+  });
+ }
+ walk(doc.body);
+ let text=out.join('')
+  .replace(/[ \t]+/g,' ')
+  .replace(/\*\*\s+/g,'**').replace(/\s+\*\*/g,'**')
+  .replace(/\*\*\*\*/g,'')
+  .replace(/\n{3,}/g,'\n\n').trim();
+ let s=body.selectionStart,en=body.selectionEnd;
+ body.value=body.value.slice(0,s)+text+body.value.slice(en);
+ body.selectionStart=body.selectionEnd=s+text.length;
+ status.textContent='Kopya olduğu kimi düşdü ✅';
+ renderPreview();
+});
 function choosePhoto(enc){
  let url=decodeURIComponent(enc);
  editorImg=null;editor.style.display='none';photo.value='';
@@ -311,7 +360,7 @@ async function trLong(text,from,to){
  let parts=safe.split(/\n+/).map(s=>s.trim()).filter(Boolean);
  let out=await Promise.all(parts.map(async p=>{
   if(p.startsWith('[IMG:')||p.startsWith('[VIDEO:'))return p;
-  let bold=p.startsWith('**')&&p.endsWith('**')&&p.length<120;
+  let bold=p.startsWith('**')&&p.endsWith('**')&&p.length<140;
   let inner=bold?p.slice(2,-2):p,chunks=[];
   while(inner.length>450){let cut=inner.lastIndexOf('. ',450);if(cut<200)cut=450;chunks.push(inner.slice(0,cut+1));inner=inner.slice(cut+1).trim();}
   if(inner)chunks.push(inner);
@@ -324,7 +373,8 @@ async function trLong(text,from,to){
 function strip(h=''){let d=document.createElement('div');d.innerHTML=h;return(d.textContent||'').replace(/\s+/g,' ').trim()}
 function goodImg(s){return s&&s.startsWith('http')&&/(jpg|jpeg|png|webp)/i.test(s)&&!/(logo|icon|avatar|author|profile|headshot|byline|staff|contributor|sprite|banner|advert|adsby|doubleclick|googlesyndication|placeholder|promo|teaser|related|recommend|thumb_small|_small|150x|200x|300x)/i.test(s)}
 function cleanPara(t){
- if(t.startsWith('**')&&t.endsWith('**'))return t.length>4&&t.length<100&&!JUNK.test(t);
+ if(t.startsWith('**')&&t.endsWith('**'))return t.length>4&&t.length<140&&!JUNK.test(t);
+ if(/^\d+[.)]\s/.test(t))return t.length>5&&!JUNK.test(t);
  if(t.length<80)return false;
  if(JUNK.test(t))return false;
  let digits=(t.match(/\d/g)||[]).length;
@@ -350,13 +400,19 @@ function formatBody(text,lang){
   cleaned.push(p);
  }
  ps=cleaned.map((p,i)=>{
-  p=p.replace(/^#{1,4}\s+/,'').replace(/^\*\*\d+[.)]\s+/,'**');
-  if(p.startsWith('**')||p.startsWith('[IMG:')||p.startsWith('[VIDEO:')||p.startsWith('•'))return p;
-  let numbered=/^\d+[.)]\s/.test(p);
-  if(numbered)p=p.replace(/^\d+[.)]\s+/,'');
+  p=p.replace(/^#{1,4}\s+/,'');
+  if(p.startsWith('[IMG:')||p.startsWith('[VIDEO:'))return p;
+  let num=p.match(/^(\d+[.)]\s+)(.+)$/);
+  if(num&&!p.startsWith('**')){
+   let rest=num[2];
+   if(rest.length<=90&&!rest.includes('. '))return '**'+p+'**';
+   return boldPaths(p);
+  }
+  if(p.startsWith('**')&&p.endsWith('**'))return p;
+  if(p.startsWith('•'))return boldPaths(p);
   let words=p.split(/\s+/).length;
   if(i>0&&p.length<=70&&words<=8&&!/[.!?…:;,]$/.test(p)&&!p.includes('. '))return '**'+p+'**';
-  return p;
+  return boldPaths(p);
  });
  if(ps.length<2)return ps.join('\n\n');
  let head=lang==='ru'?'**Подробности**':'**Təfərrüatlar**';
