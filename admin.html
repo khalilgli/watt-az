@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="az"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WATT.AZ Admin v17</title>
+<title>WATT.AZ Admin v18</title>
 <style>
 body{font-family:Arial,sans-serif;margin:14px;background:#f6f6f6;color:#111;overflow-x:hidden}
 h2{margin:18px 0 8px}input,textarea,select{width:100%;padding:12px;margin:5px 0;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box;background:#fff}
@@ -12,7 +12,7 @@ button:disabled{background:#888}
 .card button.edit{background:#0066ff}.card button.tg{background:#229ed9}.card button.wa{background:#25d366}
 .card img{width:100%;border-radius:8px;margin-bottom:8px}
 #status{font-weight:700;margin:10px 0;font-size:18px}
-#formBox{background:#eafff2;border:2px solid #00a86b;padding:12px;border-radius:14px;margin:10px 0}
+#formBox{display:none;background:#eafff2;border:2px solid #00a86b;padding:12px;border-radius:14px;margin:10px 0}
 #preview{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;display:none;margin:5px 0}
 #extraImgs img{width:31%;margin:1%;border-radius:8px;vertical-align:top}
 #photoResults img{width:48%;aspect-ratio:16/9;object-fit:cover;margin:1%;border-radius:8px;vertical-align:top}
@@ -36,7 +36,7 @@ button:disabled{background:#888}
 #toast.ok{background:#00a86b}#toast.err{background:#e6003c}#toast.warn{background:#ff7a00}
 </style></head><body>
 <div id="toast"></div>
-<h1>WATT.AZ Admin v17</h1>
+<h1>WATT.AZ Admin v18</h1>
 <input id="token" type="password" placeholder="GitHub tokeni bura yapışdır">
 <input id="tgToken" type="password" placeholder="✈️ Telegram bot tokeni bura yapışdır">
 <input id="tgChannel" placeholder="Telegram kanalı" value="@wattazxeber">
@@ -173,12 +173,17 @@ function parkForm(){
  let fb=document.getElementById('formBox');
  if(fb&&(fb.parentElement===mine||fb.parentElement===rss))formHome.after(fb);
 }
+function showForm(){formBox.style.display='block';newBtn.textContent='✖ Yeni xəbəri bağla'}
+function hideForm(){formBox.style.display='none';newBtn.textContent='➕ Yeni xəbər yaz'}
 function newNews(){
+ if(formBox.style.display==='block'&&formBox.previousElementSibling===newBtn){
+  hideForm();status.textContent='Yeni xəbər bağlandı ✅';return;
+ }
  clearForm();
  newBtn.after(formBox);
+ showForm();
  formBox.scrollIntoView({behavior:'smooth'});
  status.textContent='Yeni xəbər yeri açıldı ✅ Başlığı yaz';
- title.focus();
 }
 function showOrig(){
  if(pickedLink&&pickedLink.startsWith('http')){origLink.href=pickedLink;origLink.style.display='inline-block'}
@@ -466,11 +471,11 @@ function clearForm(){
  preview.style.display='none';editor.style.display='none';
  cat.value='0';color.value='#111111';talign.value='left';pin.value='0';
  editIdx=-1;formTitle.textContent='Yeni xəbər';pubBtn.textContent='Yayımla';
- formHome.after(formBox);renderPreview();
+ formHome.after(formBox);hideForm();renderPreview();
 }
 function edit(i){
  let a=data.xeberler[i];editIdx=i;
- document.getElementById('mine-'+i).after(formBox);
+ document.getElementById('mine-'+i).after(formBox);showForm();
  title.value=a.titleAz||'';body.value=a.bodyAz||'';image.value=a.image||'';photo.value='';editorImg=null;editor.style.display='none';extraImgs.innerHTML='';photoResults.innerHTML='';extra=[];extraVideos=[];
  ruTitle=a.titleRu||'';ruBody=a.bodyRu||'';preparedTitleAz=a.titleAz||'';preparedBodyAz=a.bodyAz||'';pickedLink=a.link||'';pickedSource=a.source||'WATT.AZ';
  sourceInfo.textContent='Mənbə: '+pickedSource;showOrig();
@@ -482,7 +487,7 @@ function edit(i){
 function cancelEdit(){clearForm();status.textContent='Bağlandı ✅'}
 async function pick(i){
  let a=inbox[i];editIdx=-1;formTitle.textContent='Yeni xəbər';pubBtn.textContent='Yayımla';
- document.getElementById('card-'+i).after(formBox);
+ document.getElementById('card-'+i).after(formBox);showForm();
  formBox.scrollIntoView({behavior:'smooth'});
  pickedLink=a.link;pickedSource=a.source;ruTitle='';ruBody='';preparedTitleAz='';preparedBodyAz='';extraImgs.innerHTML='';photoResults.innerHTML='';extra=[];extraVideos=[];
  sourceInfo.textContent='Mənbə: '+a.source+' (mətnin sonunda görünəcək)';showOrig();
