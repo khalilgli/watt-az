@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="az"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WATT.AZ Admin v3</title>
+<title>WATT.AZ Admin v4</title>
 <style>
 body{font-family:Arial,sans-serif;margin:14px;background:#f6f6f6;color:#111;overflow-x:hidden}
 h2{margin:18px 0 8px}input,textarea,select{width:100%;padding:12px;margin:5px 0;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box;background:#fff}
@@ -23,7 +23,7 @@ button:disabled{background:#888}
 .tools button{padding:9px 14px;font-size:15px}
 #origLink{display:none;background:#111;color:#fff;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:700;margin:5px 0}
 </style></head><body>
-<h1>WATT.AZ Admin v3</h1>
+<h1>WATT.AZ Admin v4</h1>
 <input id="token" type="password" placeholder="GitHub tokeni bura yapışdır">
 <input id="tgToken" type="password" placeholder="✈️ Telegram bot tokeni bura yapışdır">
 <input id="tgChannel" placeholder="Telegram kanalı" value="@wattazxeber">
@@ -212,7 +212,7 @@ function formatBody(text,lang){
  if(ps.length<2)return text;
  let head=lang==='ru'?'**Подробности**':'**Təfərrüatlar**';
  let key=lang==='ru'?'**Главное**':'**Əsas məqamlar**';
- let firsts=ps.slice(0,3).map(p=>{let m=p.match(/^[^.!?]+[.!?]/);return '• '+(m?m[0]:p.slice(0,140))});
+ let firsts=ps.slice(0,3).map(p=>{let m=p.match(/^.+?[.!?](?=\s|$)/);return '• '+(m?m[0]:p.slice(0,140))});
  return [ps[0],head,...ps.slice(1),key,...firsts].join('\n\n');
 }
 async function fetchFull(link,fallback,origTitle){
