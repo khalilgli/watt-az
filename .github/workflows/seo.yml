@@ -16,6 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
@@ -25,6 +26,24 @@ jobs:
           git config user.name "watt-bot"
           git config user.email "bot@watt.az"
           git add xeber sitemap.xml
-          git diff --cached --quiet || git commit -m "Xeber sehifeleri yenilendi"
-          git pull --rebase origin main
+          if git diff --cached --quiet; then
+            echo "Deyisiklik yoxdur"
+            exit 0
+          fi
+          git commit -m "Xeber sehifeleri yenilendi"
+          for i in 1 2 3; do
+            if git push; then
+              exit 0
+            fi
+            echo "Push alinmadi, en son veziyyetden yeniden yigiram"
+            git fetch origin main
+            git reset --hard origin/main
+            node generate.js
+            git add xeber sitemap.xml
+            if git diff --cached --quiet; then
+              echo "Sehifeler artiq hazirdir"
+              exit 0
+            fi
+            git commit -m "Xeber sehifeleri yenilendi"
+          done
           git push
