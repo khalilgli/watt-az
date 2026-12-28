@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="az"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WATT.AZ Admin v9</title>
+<title>WATT.AZ Admin v10</title>
 <style>
 body{font-family:Arial,sans-serif;margin:14px;background:#f6f6f6;color:#111;overflow-x:hidden}
 h2{margin:18px 0 8px}input,textarea,select{width:100%;padding:12px;margin:5px 0;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box;background:#fff}
@@ -25,7 +25,7 @@ button:disabled{background:#888}
 #origLink{display:none;background:#111;color:#fff;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:700;margin:5px 0}
 #genBtn{background:linear-gradient(90deg,#7b2ff7,#e6003c);width:100%}
 </style></head><body>
-<h1>WATT.AZ Admin v9</h1>
+<h1>WATT.AZ Admin v10</h1>
 <input id="token" type="password" placeholder="GitHub tokeni bura yapışdır">
 <input id="tgToken" type="password" placeholder="✈️ Telegram bot tokeni bura yapışdır">
 <input id="tgChannel" placeholder="Telegram kanalı" value="@wattazxeber">
@@ -473,7 +473,7 @@ async function publish(){
   pubBtn.textContent='Şəkil yüklənir...';img=await uploadPhoto();
   if(!img){status.textContent='Şəkil yüklənmədi ❌';pubBtn.disabled=false;pubBtn.textContent=wasEdit?'Yadda saxla':'Yayımla';return}
  }
- let bodyAz=addSource(body.value.trim(),'az');
+ let bodyAz=addSource(formatBody(body.value.trim(),'az'),'az');
  let tRu=ruTitle,bRu=ruBody;
  if(!tRu||title.value.trim()!==preparedTitleAz){
   pubBtn.textContent='🇷🇺 Rus başlığı hazırlanır...';
