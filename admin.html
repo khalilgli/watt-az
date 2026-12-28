@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="az"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WATT.AZ Admin v16</title>
+<title>WATT.AZ Admin v17</title>
 <style>
 body{font-family:Arial,sans-serif;margin:14px;background:#f6f6f6;color:#111;overflow-x:hidden}
 h2{margin:18px 0 8px}input,textarea,select{width:100%;padding:12px;margin:5px 0;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box;background:#fff}
@@ -24,6 +24,7 @@ button:disabled{background:#888}
 .tools button{padding:9px 14px;font-size:15px}
 #origLink{display:none;background:#111;color:#fff;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:700;margin:5px 0}
 #genBtn{background:linear-gradient(90deg,#7b2ff7,#e6003c);width:100%}
+#newBtn{background:#111;width:100%;font-size:18px;padding:14px}
 #livePreview{background:#fff;border:1px solid #ddd;border-radius:14px;padding:16px;margin:8px 0;font-size:17px;line-height:1.55}
 #livePreview .lp-title{font-size:23px;font-weight:900;line-height:1.25;margin-bottom:12px}
 #livePreview .lp-head{font-weight:900;font-size:19px;margin:16px 0 6px}
@@ -35,12 +36,13 @@ button:disabled{background:#888}
 #toast.ok{background:#00a86b}#toast.err{background:#e6003c}#toast.warn{background:#ff7a00}
 </style></head><body>
 <div id="toast"></div>
-<h1>WATT.AZ Admin v16</h1>
+<h1>WATT.AZ Admin v17</h1>
 <input id="token" type="password" placeholder="GitHub tokeni bura yapışdır">
 <input id="tgToken" type="password" placeholder="✈️ Telegram bot tokeni bura yapışdır">
 <input id="tgChannel" placeholder="Telegram kanalı" value="@wattazxeber">
 <button onclick="saveToken()">Tokenləri yadda saxla</button>
 <div id="status"></div>
+<button id="newBtn" onclick="newNews()">➕ Yeni xəbər yaz</button>
 <h2>Mənim xəbərlərim</h2>
 <input id="adminSearch" placeholder="🔍 Xəbərlərimdə axtar" oninput="render()">
 <div id="mine"></div>
@@ -167,6 +169,17 @@ function notify(msg){
  if(navigator.vibrate)navigator.vibrate(msg.includes('❌')?[80,50,80]:40);
 }
 new MutationObserver(()=>{let m=status.textContent.trim();if(m)notify(m)}).observe(status,{childList:true,characterData:true,subtree:true});
+function parkForm(){
+ let fb=document.getElementById('formBox');
+ if(fb&&(fb.parentElement===mine||fb.parentElement===rss))formHome.after(fb);
+}
+function newNews(){
+ clearForm();
+ newBtn.after(formBox);
+ formBox.scrollIntoView({behavior:'smooth'});
+ status.textContent='Yeni xəbər yeri açıldı ✅ Başlığı yaz';
+ title.focus();
+}
 function showOrig(){
  if(pickedLink&&pickedLink.startsWith('http')){origLink.href=pickedLink;origLink.style.display='inline-block'}
  else origLink.style.display='none';
@@ -421,17 +434,21 @@ function fmt(a,b){
  body.focus();body.setSelectionRange(s+a.length,e+a.length);
  status.textContent='Oldu ✅ Saytda belə görünəcək';renderPreview();
 }
-async function load(){
+async function load(retry){
  try{
-  let r=await fetch(API+'?ref=main&t='+Date.now(),{headers:headers()});
+  let r=await fetchT(API+'?ref=main&t='+Date.now(),{headers:headers()},12000);
   if(!r.ok)throw 0;
   let j=await r.json();sha=j.sha;
   data=JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g,'')))));
   status.textContent='Qoşuldu ✅';render();
- }catch(e){status.textContent='Token səhvdir və ya icazə yoxdur ❌'}
+ }catch(e){
+  if(!retry){status.textContent='⏳ Yenə cəhd olunur...';setTimeout(()=>load(true),2000);}
+  else status.textContent='Xəbərlər yüklənmədi ❌ Tokenləri yadda saxla düyməsini bas';
+ }
  loadRss();
 }
 async function save(msg){
+ parkForm();
  let r=await fetch(API,{method:'PUT',headers:headers(),body:JSON.stringify({message:msg,branch:'main',sha:sha,content:btoa(unescape(encodeURIComponent(JSON.stringify(data,null,2))))})});
  if(r.ok){let j=await r.json();sha=j.content.sha;status.textContent='Saxlanıldı ✅ Saytda 1 dəqiqəyə görünəcək';render();return true}
  status.textContent='Xəta oldu ❌ Tokeni yoxla';return false;
@@ -561,6 +578,7 @@ async function publish(){
  setTimeout(()=>{pubBtn.disabled=false;if(editIdx<0)pubBtn.textContent='Yayımla'},3000);
 }
 function render(){
+ parkForm();
  let q=(document.getElementById('adminSearch')?.value||'').toLowerCase();
  let list=data.xeberler.map((a,i)=>({a,i})).filter(({a})=>(a.titleAz||'').toLowerCase().includes(q));
  mine.innerHTML=list.length?list.map(({a,i})=>`<div class="card" id="mine-${i}"><b style="color:${a.color||'#111'}">${a.pin?'📌 ':''}${a.titleAz}</b><br>${CATS[a.cat||0]} · Mənbə: ${a.source||'WATT.AZ'}<br><button class="edit" onclick="edit(${i})">Redaktə</button><button class="tg" onclick="tgSend(${i})">✈️ Telegram</button><button class="wa" onclick="waSend(${i})">💬 WhatsApp</button><button onclick="del(${i})">Sil</button></div>`).join(''):'Xəbər tapılmadı';
@@ -572,6 +590,7 @@ async function del(i){
  status.textContent=ok?'Xəbər silindi ✅':'Silinmədi ❌ Tokeni yoxla';
 }
 async function loadRss(){
+ parkForm();
  inbox=[];rss.innerHTML='Yüklənir...';
  for(let [name,url,lang] of FEEDS){
   try{
@@ -587,10 +606,11 @@ async function loadRss(){
  }
  inbox=inbox.filter(a=>!data.gizledilen.includes(a.link));
  inbox.sort((a,b)=>b.date.localeCompare(a.date));
+ parkForm();
  rss.innerHTML=inbox.length?inbox.map((a,i)=>{
   let done=data.xeberler.some(x=>x.link===a.link);
   return `<div class="card" id="card-${i}">${a.image?`<img src="${a.image}">`:''}<b>${a.title}</b><br><span style="color:#888;font-size:13px">${a.source} · ${a.date}${done?' · ✅ Paylaşılıb':''}</span><br><button class="edit" onclick="pick(${i})">✍️ Düzəlt və paylaş</button><button onclick="hide('${encodeURIComponent(a.link)}')">🗑 Sil</button></div>`}).join(''):'Xəbərlər yüklənmədi';
- if(inbox.length)status.textContent='Xəbərlər yükləndi ✅';
+ if(inbox.length&&!status.textContent.includes('❌'))status.textContent='Xəbərlər yükləndi ✅';
 }
 async function hide(enc){
  let link=decodeURIComponent(enc);
@@ -600,5 +620,5 @@ async function hide(enc){
  loadRss();
 }
 renderPreview();
-if(token.value)load();else loadRss();
+if(token.value)load();else{status.textContent='Token yoxdur ❌ Əvvəl tokenləri yaz';loadRss();}
 </script></body></html>
