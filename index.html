@@ -76,8 +76,26 @@ body{background:#f7f9f7;color:#111;padding-bottom:76px}
 <script>
   window.OneSignalDeferred = window.OneSignalDeferred || [];
   OneSignalDeferred.push(async function(OneSignal) {
+    let dil = localStorage.getItem('lang') || 'az';
     await OneSignal.init({
       appId: "a95784d7-6bc0-4df7-b8e0-8700edd158fb",
+      promptOptions: {
+        slidedown: {
+          prompts: [{
+            type: "push",
+            autoPrompt: true,
+            text: dil == 'ru' ? {
+              actionMessage: "Узнавайте новости первыми! Подпишитесь на уведомления WATT.AZ",
+              acceptButton: "Подписаться",
+              cancelButton: "Не сейчас"
+            } : {
+              actionMessage: "Yeni xəbərlərdən ilk siz xəbər tutun! WATT.AZ bildirişlərinə abunə olun",
+              acceptButton: "Abunə ol",
+              cancelButton: "İndi yox"
+            }
+          }]
+        }
+      }
     });
   });
 </script>
