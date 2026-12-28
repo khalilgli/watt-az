@@ -22,6 +22,7 @@
     renderTop();
   }
   function bodyHtml(text=""){
+    text=String(text).split(/Не пропустите наши новости|Xəbərlərimizi qaçırmayın|Предыдущая статья|Əvvəlki yazı|Следующая статья|Növbəti yazı|\nКомментарии\s*\n/)[0];
     return esc(text)
       .replace(/\[IMG:\s*(https?:[^\]\s]+)\s*\]/g,'<img src="$1" loading="lazy" onerror="this.remove()" style="width:100%;border-radius:12px;margin:14px 0;display:block">')
       .replace(/\[C:(#[0-9a-fA-F]{6})\]([\s\S]*?)\[\/C\]/g,'<span style="color:$1;font-weight:700">$2</span>')
