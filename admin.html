@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="az"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WATT.AZ Admin v11</title>
+<title>WATT.AZ Admin v14</title>
 <style>
 body{font-family:Arial,sans-serif;margin:14px;background:#f6f6f6;color:#111;overflow-x:hidden}
 h2{margin:18px 0 8px}input,textarea,select{width:100%;padding:12px;margin:5px 0;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box;background:#fff}
@@ -31,7 +31,7 @@ button:disabled{background:#888}
 #livePreview img{width:100%;border-radius:10px;margin:6px 0}
 .lp-label{font-size:13px;font-weight:700;color:#888;margin-top:10px}
 </style></head><body>
-<h1>WATT.AZ Admin v11</h1>
+<h1>WATT.AZ Admin v14</h1>
 <input id="token" type="password" placeholder="GitHub tokeni bura yapışdır">
 <input id="tgToken" type="password" placeholder="✈️ Telegram bot tokeni bura yapışdır">
 <input id="tgChannel" placeholder="Telegram kanalı" value="@wattazxeber">
@@ -308,7 +308,16 @@ function cleanBlock(text){
 }
 function formatBody(text,lang){
  let ps=(text||'').split(/\n+/).map(s=>s.trim()).filter(Boolean);
- if(ps.length<2)return text;
+ ps=ps.map((p,i)=>{
+  p=p.replace(/^#{1,4}\s+/,'').replace(/^\*\*\d+[.)]\s+/,'**');
+  if(p.startsWith('**')||p.startsWith('[IMG:')||p.startsWith('[VIDEO:')||p.startsWith('•'))return p;
+  let numbered=/^\d+[.)]\s/.test(p);
+  if(numbered)p=p.replace(/^\d+[.)]\s+/,'');
+  let words=p.split(/\s+/).length;
+  if(i>0&&p.length<=70&&words<=8&&!/[.!?…:;,]$/.test(p)&&!p.includes('. '))return '**'+p+'**';
+  return numbered?p:p;
+ });
+ if(ps.length<2)return ps.join('\n\n');
  let head=lang==='ru'?'**Подробности**':'**Təfərrüatlar**';
  let key=lang==='ru'?'**Главное**':'**Əsas məqamlar**';
  if(ps.includes(key))return ps.join('\n\n');
