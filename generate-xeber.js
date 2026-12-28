@@ -2,6 +2,7 @@ const fs=require('fs');
 const data=JSON.parse(fs.readFileSync('xeberler.json','utf8'));
 const list=data.xeberler||[];
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clean=s=>String(s||'').split(/Не пропустите наши новости|Xəbərlərimizi qaçırmayın|Предыдущая статья|Əvvəlki yazı|Следующая статья|Növbəti yazı|\nКомментарии\s*\n/)[0];
 function slug(a){
   const map={'ə':'e','ı':'i','ö':'o','ü':'u','ğ':'g','ş':'s','ç':'c','Ə':'e','İ':'i','I':'i','Ö':'o','Ü':'u','Ğ':'g','Ş':'s','Ç':'c'};
   let t=(a.titleAz||a.titleRu||'xeber').split('').map(c=>map[c]||c).join('').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60).replace(/-$/,'');
@@ -13,7 +14,7 @@ fs.mkdirSync('xeber',{recursive:true});
 for(const f of fs.readdirSync('xeber'))fs.unlinkSync('xeber/'+f);
 for(const a of list){
   const title=a.titleAz||a.titleRu||'WATT.AZ';
-  let desc=String(a.bodyAz||a.bodyRu||'').replace(/\[IMG:[^\]]+\]/g,'').replace(/\[C:[^\]]+\]|\[\/C\]|\*\*/g,'').trim();
+  let desc=clean(a.bodyAz||a.bodyRu||'').replace(/\[IMG:[^\]]+\]/g,'').replace(/\[C:[^\]]+\]|\[\/C\]|\*\*/g,'').trim();
   if(desc.startsWith(title))desc=desc.slice(title.length).trim();
   desc=desc.slice(0,160);
   const img=a.image||'https://watt.az/Logo.jpg';
