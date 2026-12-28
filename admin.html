@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="az"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WATT.AZ Admin v10</title>
+<title>WATT.AZ Admin v11</title>
 <style>
 body{font-family:Arial,sans-serif;margin:14px;background:#f6f6f6;color:#111;overflow-x:hidden}
 h2{margin:18px 0 8px}input,textarea,select{width:100%;padding:12px;margin:5px 0;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box;background:#fff}
@@ -24,8 +24,14 @@ button:disabled{background:#888}
 .tools button{padding:9px 14px;font-size:15px}
 #origLink{display:none;background:#111;color:#fff;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:700;margin:5px 0}
 #genBtn{background:linear-gradient(90deg,#7b2ff7,#e6003c);width:100%}
+#livePreview{background:#fff;border:1px solid #ddd;border-radius:14px;padding:16px;margin:8px 0;font-size:17px;line-height:1.55}
+#livePreview .lp-title{font-size:23px;font-weight:900;line-height:1.25;margin-bottom:12px}
+#livePreview .lp-head{font-weight:900;font-size:19px;margin:16px 0 6px}
+#livePreview p{margin:0 0 14px}
+#livePreview img{width:100%;border-radius:10px;margin:6px 0}
+.lp-label{font-size:13px;font-weight:700;color:#888;margin-top:10px}
 </style></head><body>
-<h1>WATT.AZ Admin v10</h1>
+<h1>WATT.AZ Admin v11</h1>
 <input id="token" type="password" placeholder="GitHub tokeni bura yapışdır">
 <input id="tgToken" type="password" placeholder="✈️ Telegram bot tokeni bura yapışdır">
 <input id="tgChannel" placeholder="Telegram kanalı" value="@wattazxeber">
@@ -42,8 +48,10 @@ button:disabled{background:#888}
 <h2 id="formTitle">Yeni xəbər</h2>
 <div id="sourceInfo" style="font-size:14px;color:#555"></div>
 <a id="origLink" target="_blank" rel="noopener">🔗 Orijinalı aç</a>
-<input id="title" placeholder="Başlıq">
-<textarea id="body" rows="14" placeholder="Xəbərin mətni (öz sözlərinlə yaz)"></textarea>
+<input id="title" placeholder="Başlıq" oninput="renderPreview()">
+<textarea id="body" rows="14" placeholder="Xəbərin mətni (öz sözlərinlə yaz)" oninput="renderPreview()"></textarea>
+<div class="lp-label">👁 SAYTDA BELƏ GÖRÜNƏCƏK:</div>
+<div id="livePreview"></div>
 <div class="tools">
 <button type="button" onclick="fmt('**','**')" style="background:#111">B Qalın</button>
 <button type="button" onclick="fmt('\n\n**','**\n\n')" style="background:#111">Başlıq</button>
@@ -84,12 +92,12 @@ button:disabled{background:#888}
 <option value="6">Bölmə: Qadcetlər</option><option value="7">Bölmə: Avtomobil texnologiyaları</option>
 <option value="8">Bölmə: Kiber təhlükəsizlik</option><option value="9">Bölmə: Tikinti texnologiyaları</option>
 </select>
-<select id="color">
+<select id="color" onchange="renderPreview()">
 <option value="#111111">Başlıq rəngi: Qara</option><option value="#e6003c">Başlıq rəngi: Qırmızı</option>
 <option value="#00a86b">Başlıq rəngi: Yaşıl</option><option value="#0066ff">Başlıq rəngi: Göy</option>
 <option value="#ff7a00">Başlıq rəngi: Narıncı</option>
 </select>
-<select id="talign">
+<select id="talign" onchange="renderPreview()">
 <option value="left">Başlıq yeri: Sol</option><option value="center">Başlıq yeri: Mərkəz</option><option value="right">Başlıq yeri: Sağ</option>
 </select>
 <select id="pin">
@@ -156,6 +164,28 @@ async function fetchT(url,opt,ms){
 function findVideos(text){
  let ids=[...(text||'').matchAll(/(?:youtube\.com\/(?:watch\?[^"'\s]*v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/g)].map(m=>m[1]);
  return [...new Set(ids)].slice(0,3);
+}
+function escHtml(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function inlineHtml(s){
+ return escHtml(s)
+  .replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>')
+  .replace(/\[C:(#[0-9a-fA-F]{6})\]([\s\S]*?)\[\/C\]/g,'<span style="color:$1;font-weight:700">$2</span>');
+}
+function renderPreview(){
+ let t=title.value.trim(),b=body.value.trim();
+ if(!t&&!b){livePreview.innerHTML='<span style="color:#999">Başlıq və mətn yazanda burada görünəcək</span>';return}
+ let html='';
+ if(t)html+='<div class="lp-title" style="color:'+color.value+';text-align:'+talign.value+'">'+escHtml(t)+'</div>';
+ if(b&&!b.startsWith('⏳')){
+  let ps=formatBody(b,'az').split(/\n+/).map(s=>s.trim()).filter(Boolean);
+  html+=ps.map(p=>{
+   let im=p.match(/^\[IMG:(.+)\]$/);if(im)return '<img src="'+im[1]+'">';
+   if(/^\[VIDEO:/.test(p))return '<p>▶️ Video</p>';
+   if(p.startsWith('**')&&p.endsWith('**')&&p.length<120)return '<div class="lp-head">'+inlineHtml(p.slice(2,-2))+'</div>';
+   return '<p>'+inlineHtml(p)+'</p>';
+  }).join('');
+ }else if(b)html+='<p>'+escHtml(b)+'</p>';
+ livePreview.innerHTML=html;
 }
 function choosePhoto(enc){
  let url=decodeURIComponent(enc);
@@ -324,7 +354,7 @@ async function fetchFull(link,fallback,origTitle){
    ps=[...new Set(ps)];
    let full=ps.join('\n\n').slice(0,2600);
    if(full.length>best.length)best=full;
-   if(best.length>500)break;
+   if(full.length>500)break;
   }catch(e){}
  }
  return cleanBlock(best)||best;
@@ -349,19 +379,19 @@ function showExtra(){
 function insertImg(u){
  let s=body.selectionStart||body.value.length;
  body.value=body.value.slice(0,s)+'\n\n[IMG:'+u+']\n\n'+body.value.slice(s);
- status.textContent='Şəkil mətnə salındı ✅';
+ status.textContent='Şəkil mətnə salındı ✅';renderPreview();
 }
 function insertVideo(id){
  let s=body.selectionStart||body.value.length;
  body.value=body.value.slice(0,s)+'\n\n[VIDEO:'+id+']\n\n**Video ingilis dilində ola bilər, subtitri (CC) yandırmaq olar.**\n\n'+body.value.slice(s);
- status.textContent='Video mətnə salındı ▶️✅';
+ status.textContent='Video mətnə salındı ▶️✅';renderPreview();
 }
 function fmt(a,b){
  let s=body.selectionStart,e=body.selectionEnd;
  if(s===e){status.textContent='Əvvəl sözü və ya cümləni seç';body.focus();return}
  body.value=body.value.slice(0,s)+a+body.value.slice(s,e)+b+body.value.slice(e);
  body.focus();body.setSelectionRange(s+a.length,e+a.length);
- status.textContent='Oldu ✅ Saytda belə görünəcək';
+ status.textContent='Oldu ✅ Saytda belə görünəcək';renderPreview();
 }
 async function load(){
  try{
@@ -391,7 +421,7 @@ function clearForm(){
  preview.style.display='none';editor.style.display='none';
  cat.value='0';color.value='#111111';talign.value='left';pin.value='0';
  editIdx=-1;formTitle.textContent='Yeni xəbər';pubBtn.textContent='Yayımla';
- formHome.after(formBox);
+ formHome.after(formBox);renderPreview();
 }
 function edit(i){
  let a=data.xeberler[i];editIdx=i;
@@ -402,7 +432,7 @@ function edit(i){
  if(a.image){preview.src=a.image;preview.style.display='block'}else preview.style.display='none';
  cat.value=String(a.cat||0);color.value=a.color||'#111111';talign.value=a.talign||'left';pin.value=a.pin?'1':'0';
  formTitle.textContent='Xəbəri redaktə et';pubBtn.textContent='Yadda saxla';
- status.textContent='Redaktə olunur ✏️';formBox.scrollIntoView({behavior:'smooth'});
+ status.textContent='Redaktə olunur ✏️';formBox.scrollIntoView({behavior:'smooth'});renderPreview();
 }
 function cancelEdit(){clearForm();status.textContent='Bağlandı'}
 async function pick(i){
@@ -413,7 +443,7 @@ async function pick(i){
  sourceInfo.textContent='Mənbə: '+a.source+' (mətnin sonunda görünəcək)';showOrig();
  image.value=a.image;photo.value='';editorImg=null;editor.style.display='none';
  if(a.image){preview.src=a.image;preview.style.display='block'}else preview.style.display='none';
- title.value='⏳ Gözlə...';body.value='⏳ Xəbər tərcümə olunur, qalın başlıqlar saxlanılır...';
+ title.value='⏳ Gözlə...';body.value='⏳ Xəbər tərcümə olunur, qalın başlıqlar saxlanılır...';renderPreview();
  status.textContent='⏳ Hazırlanır...';
  let full=cleanBlock(await fetchFull(a.link,a.body,a.title))||a.body;
  showExtra();
@@ -422,8 +452,8 @@ async function pick(i){
  title.value=pair[0];body.value=addSource(formatBody(cleanBlock(pair[1])||pair[1],'az'),'az');
  if(a.lang==='ru'){ruTitle=a.title;ruBody=addSource(formatBody(full,'ru'),'ru');preparedTitleAz=title.value;preparedBodyAz=body.value;}
  status.textContent=(title.value===a.title)?'⚠️ Alınmadı, özün yaz':'✍️ Tərcümə hazırdır, qalın başlıqlar yerindədir, bax sonra Yayımla bas';
+ renderPreview();
 }
-function escHtml(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function shortText(obj){
  let t=(obj.bodyAz||'').replace(/\[IMG:[^\]]+\]/g,' ').replace(/\[VIDEO:[^\]]+\]/g,' ').replace(/\[C:#[0-9a-fA-F]{6}\]/g,'').replace(/\[\/C\]/g,'').replace(/\*\*/g,'').replace(/\s+/g,' ').trim();
  if(obj.titleAz&&t.toLowerCase().startsWith(obj.titleAz.toLowerCase()))t=t.slice(obj.titleAz.length).replace(/^[:.\s]+/,'');
@@ -528,5 +558,6 @@ async function hide(enc){
  if(!data.gizledilen.includes(link))data.gizledilen.push(link);
  await save('Gizledilen yenilendi');loadRss();
 }
+renderPreview();
 if(token.value)load();else loadRss();
 </script></body></html>
