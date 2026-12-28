@@ -7,11 +7,16 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: seo-sehifeleri
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -21,4 +26,5 @@ jobs:
           git config user.email "bot@watt.az"
           git add xeber sitemap.xml
           git diff --cached --quiet || git commit -m "Xeber sehifeleri yenilendi"
+          git pull --rebase origin main
           git push
