@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="az"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WATT.AZ Admin v8</title>
+<title>WATT.AZ Admin v9</title>
 <style>
 body{font-family:Arial,sans-serif;margin:14px;background:#f6f6f6;color:#111;overflow-x:hidden}
 h2{margin:18px 0 8px}input,textarea,select{width:100%;padding:12px;margin:5px 0;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box;background:#fff}
@@ -25,7 +25,7 @@ button:disabled{background:#888}
 #origLink{display:none;background:#111;color:#fff;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:700;margin:5px 0}
 #genBtn{background:linear-gradient(90deg,#7b2ff7,#e6003c);width:100%}
 </style></head><body>
-<h1>WATT.AZ Admin v8</h1>
+<h1>WATT.AZ Admin v9</h1>
 <input id="token" type="password" placeholder="GitHub tokeni bura yapışdır">
 <input id="tgToken" type="password" placeholder="✈️ Telegram bot tokeni bura yapışdır">
 <input id="tgChannel" placeholder="Telegram kanalı" value="@wattazxeber">
@@ -248,7 +248,7 @@ async function trLong(text,from,to){
  let parts=safe.split(/\n+/).map(s=>s.trim()).filter(Boolean);
  let out=await Promise.all(parts.map(async p=>{
   if(p.startsWith('[IMG:')||p.startsWith('[VIDEO:'))return p;
-  let bold=p.startsWith('**')&&p.endsWith('**');
+  let bold=p.startsWith('**')&&p.endsWith('**')&&p.length<120;
   let inner=bold?p.slice(2,-2):p,chunks=[];
   while(inner.length>450){let cut=inner.lastIndexOf('. ',450);if(cut<200)cut=450;chunks.push(inner.slice(0,cut+1));inner=inner.slice(cut+1).trim();}
   if(inner)chunks.push(inner);
@@ -261,7 +261,7 @@ async function trLong(text,from,to){
 function strip(h=''){let d=document.createElement('div');d.innerHTML=h;return(d.textContent||'').replace(/\s+/g,' ').trim()}
 function goodImg(s){return s&&s.startsWith('http')&&/(jpg|jpeg|png|webp)/i.test(s)&&!/(logo|icon|avatar|author|profile|headshot|byline|staff|contributor|sprite|banner|advert|adsby|doubleclick|googlesyndication|placeholder|promo|teaser|related|recommend|thumb_small|_small|150x|200x|300x)/i.test(s)}
 function cleanPara(t){
- if(t.startsWith('**'))return t.length>4&&t.length<100&&!JUNK.test(t);
+ if(t.startsWith('**')&&t.endsWith('**'))return t.length>4&&t.length<100&&!JUNK.test(t);
  if(t.length<80)return false;
  if(JUNK.test(t))return false;
  let digits=(t.match(/\d/g)||[]).length;
@@ -278,11 +278,14 @@ function cleanBlock(text){
 }
 function formatBody(text,lang){
  let ps=(text||'').split(/\n+/).map(s=>s.trim()).filter(Boolean);
- if(ps.some(p=>p.startsWith('**')))return ps.join('\n\n');
  if(ps.length<2)return text;
  let head=lang==='ru'?'**Подробности**':'**Təfərrüatlar**';
  let key=lang==='ru'?'**Главное**':'**Əsas məqamlar**';
- let firsts=ps.slice(0,3).map(p=>{let m=p.match(/^.+?[.!?](?=\s|$)/);return '• '+(m?m[0]:p.slice(0,140))});
+ if(ps.includes(key))return ps.join('\n\n');
+ let plain=ps.filter(p=>!(p.startsWith('**')&&p.endsWith('**')));
+ let firsts=plain.slice(0,3).map(p=>{let m=p.match(/^.+?[.!?](?=\s|$)/);return '• '+((m?m[0]:p.slice(0,140)).replace(/\*\*/g,''))});
+ let hasHead=ps.slice(1).some(p=>p.startsWith('**')&&p.endsWith('**'));
+ if(hasHead)return [...ps,key,...firsts].join('\n\n');
  return [ps[0],head,...ps.slice(1),key,...firsts].join('\n\n');
 }
 async function fetchFull(link,fallback,origTitle){
@@ -301,8 +304,8 @@ async function fetchFull(link,fallback,origTitle){
    extra=[...new Set(imgs)].slice(0,3);
    let ps=md.split(/\n+/).map(s=>{
      let h=/^#{2,3}\s+(.+)/.test(s.trim());
-     let t=s.replace(/!\[[^\]]*\]\([^)]*\)/g,'').replace(/\[([^\]]*)\]\([^)]*\)/g,'$1').replace(/^#+\s*/,'').replace(/\*\*/g,'').replace(/\s+/g,' ').trim();
-     return h&&t.length>2&&t.length<90?'**'+t+'**':t;
+     let t=s.replace(/!\[[^\]]*\]\([^)]*\)/g,'').replace(/\[([^\]]*)\]\([^)]*\)/g,'$1').replace(/^#+\s*/,'').replace(/\s+/g,' ').trim();
+     return h&&t.length>2&&t.length<90?'**'+t.replace(/\*\*/g,'')+'**':t;
     }).filter(cleanPara);
    ps=[...new Set(ps)];
    let full=ps.join('\n\n').slice(0,2600);
@@ -335,23 +338,7 @@ function addSource(text,lang){
  if(!text||text.includes('**Mənbə:**')||text.includes('**Источник:**'))return text;
  return text+sourceLine(lang);
 }
-async function aiRewrite(origTitle,full){
- let prompt=
- 'You are a professional technology news editor for WATT.AZ. Based ONLY on the facts in the source text below, write a completely original news article in your own words. Do not copy sentences, do not invent facts, numbers, dates or quotes. Ignore any menus, calendars, author bios, subscription offers or site navigation in the source. Keep names, model names and numbers exact.\n'+
- 'Write TWO versions: Azerbaijani and Russian. Each version: an original headline, then a body of 220-320 words with this structure: lead paragraph (2-3 sentences, the main news), then 1-2 short subheadings written exactly like **Subheading** on their own line, paragraphs under them, then a section **Əsas məqamlar** in Azerbaijani / **Главное** in Russian with 3 lines starting with • .\n'+
- 'Use **bold** only for subheadings and for key names or numbers inside sentences, sparingly. Separate paragraphs with a blank line. Do NOT add a source line, it will be added automatically.\n'+
- 'Return ONLY valid JSON, no markdown fences: {"titleAz":"...","bodyAz":"...","titleRu":"...","bodyRu":"..."}\n\n'+
- 'Source headline: '+origTitle+'\nSource text:\n'+full.slice(0,2600);
- try{
-  let r=await fetchT('https://text.pollinations.ai/openai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:[{role:'user',content:prompt}]})},60000);
-  if(!r.ok)return null;
-  let j=await r.json();
-  let t=j?.choices?.[0]?.message?.content||'';
-  let m=t.match(/\{[\s\S]*\}/);if(!m)return null;
-  let o=JSON.parse(m[0]);
-  if(o.titleAz&&o.bodyAz&&o.titleRu&&o.bodyRu&&o.bodyAz.length>300)return o;
- }catch(e){}
- return null;
+async function aiRewrite(origTitle,full){return null;
 }
 function showExtra(){
  let h='';
@@ -426,23 +413,15 @@ async function pick(i){
  sourceInfo.textContent='Mənbə: '+a.source+' (mətnin sonunda görünəcək)';showOrig();
  image.value=a.image;photo.value='';editorImg=null;editor.style.display='none';
  if(a.image){preview.src=a.image;preview.style.display='block'}else preview.style.display='none';
- title.value='⏳ Gözlə...';body.value='⏳ Xəbər hazırlanır: Azərbaycan və rus variantı öz sözlərimizlə yazılır...';
+ title.value='⏳ Gözlə...';body.value='⏳ Xəbər tərcümə olunur, qalın başlıqlar saxlanılır...';
  status.textContent='⏳ Hazırlanır...';
  let full=cleanBlock(await fetchFull(a.link,a.body,a.title))||a.body;
  showExtra();
  if(extra[0]){image.value=extra[0];preview.src=extra[0];preview.style.display='block'}
- let ai=await aiRewrite(a.title,full);
- if(ai){
-  title.value=ai.titleAz.trim();body.value=addSource(formatBody(cleanBlock(ai.bodyAz)||ai.bodyAz,'az'),'az');
-  ruTitle=ai.titleRu.trim();ruBody=addSource(formatBody(cleanBlock(ai.bodyRu)||ai.bodyRu,'ru'),'ru');
-  preparedTitleAz=title.value;preparedBodyAz=body.value;
-  status.textContent='✅ Hazırdır: Azərbaycan + rus variantı, mənbə sonda. Bax, sonra Yayımla bas';
-  return;
- }
  let pair=await Promise.all([tr(a.title,a.lang,'az'),trLong(full,a.lang,'az')]);
  title.value=pair[0];body.value=addSource(formatBody(cleanBlock(pair[1])||pair[1],'az'),'az');
  if(a.lang==='ru'){ruTitle=a.title;ruBody=addSource(formatBody(full,'ru'),'ru');preparedTitleAz=title.value;preparedBodyAz=body.value;}
- status.textContent=(title.value===a.title)?'⚠️ Alınmadı, özün yaz':'✍️ Tərcümə ilə gəldi, qalın başlıqlar əlavə olundu, bax sonra Yayımla bas';
+ status.textContent=(title.value===a.title)?'⚠️ Alınmadı, özün yaz':'✍️ Tərcümə hazırdır, qalın başlıqlar yerindədir, bax sonra Yayımla bas';
 }
 function escHtml(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function shortText(obj){
