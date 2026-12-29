@@ -15,6 +15,21 @@
     const em=document.getElementById("authEmail"); if(em){em.setAttribute("autocomplete","username");em.name="username";}
     const ps=document.getElementById("authPass"); if(ps){ps.setAttribute("autocomplete","current-password");ps.name="password";}
   }
+  function navFix(){
+    const left=document.querySelector(".left"),burger=document.querySelector(".burger");
+    if(left&&burger)left.prepend(burger);
+    const nav=document.querySelector("nav:not(#menu)"); if(!nav)return;
+    const home=document.getElementById("navHome"),ai=document.getElementById("navAi"),send=document.getElementById("navSend"),menuBtn=document.getElementById("navMenu"),up=nav.querySelector("button");
+    if(!home||!ai||!send||!menuBtn||!up)return;
+    nav.append(home,menuBtn,up,send,ai);
+    const ic=p=>`<svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:0 auto 2px">${p}</svg>`;
+    const ru=isRu();
+    home.innerHTML=ic('<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/>')+(ru?"Главная":"Ana səhifə");
+    menuBtn.innerHTML=ic('<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>')+(ru?"Разделы":"Bölmələr");
+    send.innerHTML=ic('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>')+(ru?"Отправить новость":"Xəbər göndər");
+    ai.innerHTML=ic('<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1"/><circle cx="9" cy="14" r=".6" fill="#333"/><circle cx="15" cy="14" r=".6" fill="#333"/><path d="M9.5 17.5h5"/>')+(ru?"AI советник":"AI məsləhətçi");
+    [home,menuBtn,send,ai].forEach(a=>{a.style.animation="none";a.style.fontSize="12px";});
+  }
   async function getDb(){for(let i=0;i<50;i++){try{if(db)return db}catch(_){}await new Promise(r=>setTimeout(r,200))}return null}
   async function fetchCounts(){
     const d=await getDb(); if(!d)return;
@@ -42,7 +57,6 @@
       .map(p=>p.startsWith('<img')?p:/^\*\*.+\*\*$/.test(p)?`<h3 style="margin:18px 0 8px;font-size:19px">${p.slice(2,-2)}</h3>`:`<p style="margin:0 0 14px">${p.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>')}</p>`).join('');
   }
   async function loadCurrency(){let bar=document.getElementById("watt-currency");if(!bar){bar=document.createElement("div");bar.id="watt-currency";bar.style.cssText="background:#111;color:#fff;text-align:center;padding:7px 4px;font-size:11px;font-weight:bold;font-family:system-ui,sans-serif;white-space:nowrap;overflow:hidden";document.body.prepend(bar);}try{const r=await fetch("https://open.er-api.com/v6/latest/AZN");const d=await r.json();const v=c=>(1/d.rates[c]).toFixed(c==="RUB"||c==="TRY"?4:2);bar.textContent=`USD ${v("USD")} ₼ · EUR ${v("EUR")} ₼ · RUB ${v("RUB")} ₼ · TRY ${v("TRY")} ₼`;}catch(_){bar.textContent="USD 1.70 ₼";}}
-  function shrinkAi(){if(!document.getElementById("watt-pulse")){const s=document.createElement("style");s.id="watt-pulse";s.textContent="@keyframes wattPulse{from{transform:scale(1)}to{transform:scale(1.08)}}";document.head.appendChild(s);}document.querySelectorAll("a").forEach(el=>{const t=(el.textContent||"").trim();if((t.includes("AI məsləhətçi")||t.includes("Xəbər göndər"))&&!el.dataset.pulse){el.dataset.pulse=1;el.style.animation="wattPulse .7s ease-in-out infinite alternate";el.style.transformOrigin=t.includes("Xəbər")?"bottom right":"bottom left";}});}
     function renderTop(){const list=document.getElementById("list");if(!list||!articles.length)return;let box=document.getElementById("watt-top5");if(!box){box=document.createElement("div");box.id="watt-top5";list.parentNode.insertBefore(box,list);}const q=norm(document.getElementById("search")?.value||"").trim();if(currentCat!=0||q){box.innerHTML="";box.style.display="none";return;}box.style.display="block";const ru=isRu();const top=[...articles].sort((a,b)=>viewCount(b)-viewCount(a)).slice(0,3);box.style.cssText="background:#fff;margin:12px;padding:14px;border-radius:14px;font-family:system-ui,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.08);overflow:hidden";box.innerHTML=`<div style="font-weight:900;font-size:17px;margin-bottom:10px">🔥 ${ru?"Самые читаемые":"Ən çox oxunanlar"}</div>`;top.forEach((a,i)=>{const row=document.createElement("div");row.style.cssText="display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid #eee;cursor:pointer";row.innerHTML=`<b style="color:#00a86b;font-size:18px">${i+1}</b>${a.image?`<img src="${esc(a.image)}" loading="lazy" style="width:54px;height:40px;object-fit:cover;border-radius:8px">`:""}<div style="flex:1;font-size:14px;font-weight:bold;line-height:1.3;overflow-wrap:anywhere">${esc(ru?a.titleRu:(a.titleAz||a.titleRu))}</div><span style="font-size:12px;color:#888;white-space:nowrap">👁 ${viewCount(a)}</span>`;row.onclick=()=>openArticle(a);box.appendChild(row);});}
   function shareHtml(title,a){
     const url=encodeURIComponent('https://watt.az/xeber/'+(()=>{const map={'ə':'e','ı':'i','ö':'o','ü':'u','ğ':'g','ş':'s','ç':'c','Ə':'e','İ':'i','I':'i','Ö':'o','Ü':'u','Ğ':'g','Ş':'s','Ç':'c'};let t=(a.titleAz||a.titleRu||'xeber').split('').map(c=>map[c]||c).join('').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60).replace(/-$/,'');let s=a.link||a.titleRu||t,h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return t+'-'+h.toString(36)})()+'.html');
@@ -108,10 +122,10 @@
   }
   document.addEventListener("click",e=>{const a=e.target.closest("#menu a");if(!a)return;e.preventDefault();currentCat=[...document.querySelectorAll("#menu a")].indexOf(a);shownCount=20;document.getElementById("menu").style.display="none";renderList();window.scrollTo(0,0);});
   document.getElementById("search")?.addEventListener("input",()=>{shownCount=20;renderList();});
-  const origSetLang=window.setLang;if(origSetLang)window.setLang=l=>{origSetLang(l);renderList();};
+  const origSetLang=window.setLang;if(origSetLang)window.setLang=l=>{origSetLang(l);navFix();renderList();};
   if(window.getWeather)setInterval(getWeather,600000);
   document.querySelector('.logo')?.addEventListener('click',()=>{currentCat=0;shownCount=20;renderList();window.scrollTo(0,0)});
-  fixInputs();loadCurrency();shrinkAi();setInterval(shrinkAi,2000);loadNews();setInterval(()=>{if(window.newsCount)newsCount.textContent=articles.length},1000);
+  fixInputs();navFix();loadCurrency();loadNews();setInterval(()=>{if(window.newsCount)newsCount.textContent=articles.length},1000);
   const ov=document.createElement("div");
   ov.style.cssText="position:fixed;inset:0;background:#fff;z-index:10002;display:none;overflow:auto;font-family:Arial,sans-serif";
   ov.innerHTML=`<div style="background:linear-gradient(90deg,#2fe66a,#00a86b);padding:14px 12px;display:flex;gap:10px;align-items:center"><input type="search" name="watt-q" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" placeholder="🔍 Axtar" style="flex:1;padding:12px 14px;border:0;border-radius:10px;font-size:16px;outline:none"><span id="watt-ov-cancel" style="color:#fff;font-weight:800;cursor:pointer;white-space:nowrap">Ləğv et</span></div><div id="watt-ov-chips" style="padding:12px 12px 2px;display:flex;flex-wrap:wrap;gap:8px"></div><div id="watt-ov-list" style="padding:6px 16px 90px"></div>`;
@@ -143,4 +157,5 @@
   }
   ovInp.addEventListener("input",()=>{mainSearch.value=ovInp.value;mainSearch.dispatchEvent(new Event("input"));sugg();});
   ov.querySelector("#watt-ov-cancel").onclick=()=>{ovInp.value="";mainSearch.value="";mainSearch.dispatchEvent(new Event("input"));ovClose();};
-  mainSearch.addEventListener("focus",()=>{ov.style.display="block";document.body.style.overflow="hidden";ovInp.value=mainSearch.value;sugg();setTimeout(()=>ovInp.focus(),50);});})(); 
+  mainSearch.addEventListener("focus",()=>{ov.style.display="block";document.body.style.overflow="hidden";ovInp.value=mainSearch.value;sugg();setTimeout(()=>ovInp.focus(),50);});
+})();
