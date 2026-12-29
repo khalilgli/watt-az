@@ -117,7 +117,7 @@ body{background:#f7f9f7;color:#111;padding-bottom:76px}
 <button id="authBtn">👤 Giriş</button>
 </div>
 </div>
-<div class="search"><input id="search" placeholder="🔍 Axtar"></div>
+<div class="search"><input id="search" type="search" name="watt-search" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="🔍 Axtar"></div>
 <div class="bar"><span id="weather">🌤️ Bakı --°</span><span id="date"></span></div>
 <nav class="menu" id="menu"></nav>
 <div class="tools">
@@ -206,7 +206,7 @@ src.after(b);
 <button id="googleBtn">G &nbsp; Google ilə giriş</button>
 <div class="or">və ya email ilə</div>
 <input id="authEmail" type="email" placeholder="Email">
-<input id="authPass" type="password" placeholder="Şifrə">
+<input id="authPass" type="text" placeholder="Şifrə" onfocus="this.type='password'" onblur="this.type='text'">
 <button id="loginBtn">Giriş et</button>
 <button id="registerBtn">Hesabım yoxdur, qeydiyyatdan keç</button>
 <div id="authError"></div>
