@@ -79,6 +79,8 @@ body{background:#f7f9f7;color:#111;padding-bottom:76px}
 #loginBtn{width:100%;padding:14px;border:0;background:linear-gradient(90deg,#2fe66a,#00a86b);color:#fff;border-radius:12px;font-size:16px;font-weight:800;cursor:pointer}
 #registerBtn{width:100%;padding:13px;border:0;background:#fff;color:#00a86b;border-radius:12px;font-size:15px;font-weight:800;cursor:pointer;margin-top:6px}
 #authError{color:#e6003c;text-align:center;font-size:14px;min-height:18px;margin-top:10px}
+#navHome,#navAi,#navSend,#navMenu{animation:none!important}
+.navic{display:block;margin:0 auto 2px}
 </style>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
@@ -110,8 +112,8 @@ body{background:#f7f9f7;color:#111;padding-bottom:76px}
 </head><body>
 <div class="logo"><img src="Logo.jpg" alt="WATT.AZ"></div>
 <div class="top">
-<div class="left"><div class="bolme" id="bolme" onclick="menu()">Bölmələr</div>
-<div class="burger" onclick="menu()">☰</div></div>
+<div class="left"><div class="burger" onclick="menu()">☰</div>
+<div class="bolme" id="bolme" onclick="menu()">Bölmələr</div></div>
 <div class="right">
 <div class="lang"><span id="laz" onclick="setLang('az')">AZ</span> | <span id="lru" onclick="setLang('ru')">RU</span></div>
 <button id="authBtn">👤 Giriş</button>
@@ -133,11 +135,11 @@ let T={
 az:{bolme:'Bölmələr',search:'🔍 Axtar',city:'Bakı',tools:'🧰 Alətlər',login:'👤 Giriş',home:'Ana səhifə',ai:'AI məsləhətçi',send:'Xəbər göndər',needLogin:'Xəbər göndərmək üçün əvvəl giriş et',
 cards:[['🧠','Günün texnologiya testi','Başla','/test.html'],['🏗️','Tikinti kalkulyatoru','Hesabla','/kalkulyator.html'],['📱','Telefon müqayisəsi','Müqayisə et','/telefon.html'],['⚡','İşıq pulu','Hesabla','/isiq.html'],['🔥','Qaz pulu','Hesabla','/qaz.html'],['🚀','Sürət testi','Yoxla','/suret.html'],['💱','Valyuta','Çevir','/valyuta.html']],
 menu:[['Xəbərlər','Son texnologiya xəbərləri'],['Süni intellekt','AI, neyron şəbəkələr'],['Telefonlar','Smartfonlar, rəylər'],['Kompüter və noutbuklar','PC, noutbuk, hissələr'],['İnternet və rabitə','Şəbəkə və mobil rabitə'],['Proqram və tətbiqlər','Proqram təminatı'],['Qadcetlər','Ağıllı cihazlar, aksesuarlar'],['Avtomobil texnologiyaları','Elektromobillər, avtotex'],['Kiber təhlükəsizlik','Təhlükəsizlik, məxfilik'],['Tikinti texnologiyaları','Tikinti yenilikləri']],
-news:['Yeni iPhone təqdim olundu: qiyməti açıqlandı','Süni intellekt insanları təəccübləndirdi','Azərbaycanda internet sürəti artdı']},
+news:[]},
 ru:{bolme:'Разделы',search:'🔍 Поиск',city:'Баку',tools:'🧰 Инструменты',login:'👤 Вход',home:'Главная',ai:'AI советник',send:'Отправить новость',needLogin:'Чтобы отправить новость, сначала войдите',
 cards:[['🧠','Тест дня по технологиям','Начать','/test.html'],['🏗️','Строительный калькулятор','Рассчитать','/kalkulyator.html'],['📱','Сравнение телефонов','Сравнить','/telefon.html'],['⚡','Калькулятор света','Рассчитать','/isiq.html'],['🔥','Калькулятор газа','Рассчитать','/qaz.html'],['🚀','Тест скорости','Проверь','/suret.html'],['💱','Валюта','Конвертировать','/valyuta.html']],
 menu:[['Новости','Последние новости технологий'],['Искусственный интеллект','AI, нейросети'],['Телефоны','Смартфоны, обзоры'],['Компьютеры и ноутбуки','PC, ноутбуки, детали'],['Интернет и связь','Сеть и мобильная связь'],['Программы и приложения','Программное обеспечение'],['Гаджеты','Умные устройства, аксессуары'],['Автотехнологии','Электромобили, автотех'],['Кибербезопасность','Безопасность, приватность'],['Строительные технологии','Новинки строительства']],
-news:['Представлен новый iPhone: объявлена цена','Искусственный интеллект удивил людей','В Азербайджане выросла скорость интернета']}};
+news:[]}};
 let times=['16:35','16:21','16:19'];
 function menu(){let m=document.getElementById('menu');m.style.display=m.style.display=='block'?'none':'block'}
 function updateAuth(){let u=window._user;authBtn.textContent=u?'👤 '+(u.displayName||u.email).charAt(0).toUpperCase():T[lang].login}
@@ -150,20 +152,25 @@ return false;
 location.href='https://wa.me/994709022404?text='+encodeURIComponent('Salam WATT.AZ! Xəbər göndərmək istəyirəm:\n\nBaşlıq: \nMətn: ');
 return false;
 }
+let IC={
+home:'<svg class="navic" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>',
+grid:'<svg class="navic" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>',
+pen:'<svg class="navic" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4L8 20l-5 1 1-5L17 3z"/><path d="M14.5 5.5l4 4"/></svg>',
+bot:'<svg class="navic" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round"><path d="M12 3v3"/><circle cx="12" cy="3" r="1" fill="#333"/><rect x="4" y="7" width="16" height="12" rx="3"/><circle cx="9" cy="13" r="1" fill="#333"/><circle cx="15" cy="13" r="1" fill="#333"/><path d="M9.5 16.5h5"/></svg>'};
 function render(){
 bolme.textContent=T[lang].bolme;
 search.placeholder=T[lang].search;
 toolsTitle.textContent=T[lang].tools;
 laz.innerHTML=lang=='az'?'<b>AZ</b>':'AZ';
 lru.innerHTML=lang=='ru'?'<b>RU</b>':'RU';
-navHome.innerHTML='🏠<br>'+T[lang].home;
-navAi.innerHTML='🤖<br>'+T[lang].ai;
-navSend.innerHTML='✍️<br>'+T[lang].send;
-navMenu.innerHTML='☰<br>'+T[lang].bolme;
+navHome.innerHTML=IC.home+T[lang].home;
+navAi.innerHTML=IC.bot+T[lang].ai;
+navSend.innerHTML=IC.pen+T[lang].send;
+navMenu.innerHTML=IC.grid+T[lang].bolme;
 updateAuth();
 calcs.innerHTML=T[lang].cards.map(c=>`<a href="${c[3]}"><span class="ic">${c[0]}</span><b>${c[1]}</b><span class="pill">${c[2]}</span></a>`).join('');
 document.getElementById('menu').innerHTML='<h2>'+T[lang].bolme+'</h2>'+T[lang].menu.map((x,i)=>`<a href="#"><span class="ic">${icons[i]}</span><span>${x[0]}<small>${x[1]}</small></span><span class="arr">›</span></a>`).join('');
-list.innerHTML=T[lang].news.map((t,i)=>`<article class="news"><div class="photo"><img src="https://picsum.photos/800/450?${i+1}"><span class="time">${times[i]}</span></div><div class="head ${i==1?'red':''}">${t}</div></article>`).join('');
+list.innerHTML='';
 date.textContent='📅 '+new Date().toLocaleDateString(lang=='az'?'az-AZ':'ru-RU',{day:'numeric',month:'long'});
 }
 function setLang(l){lang=l;localStorage.setItem('lang',l);render();getWeather()}
@@ -177,7 +184,7 @@ function getWeather(){fetch('https://api.open-meteo.com/v1/forecast?latitude=40.
 let v=+localStorage.getItem('views')||0;v++;localStorage.setItem('views',v);
 views.textContent=v;newsCount.textContent=T[lang].news.length;
 </script>
-<script src="xeber.js?v=10"></script>
+<script src="xeber.js?v=11"></script>
 <script>
 setInterval(()=>{
 let src=document.getElementById('watt-r-source');
@@ -192,11 +199,11 @@ src.after(b);
 },500);
 </script>
 <nav style="position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e5e5e5;box-shadow:0 -4px 16px rgba(0,0,0,.10);display:flex;align-items:flex-end;z-index:9999;padding:8px 4px 10px;font-family:Arial">
-<a id="navHome" href="/" style="flex:1;text-align:center;color:#333;text-decoration:none;font-size:12px;font-weight:800;line-height:1.3">🏠<br>Ana səhifə</a>
-<a id="navAi" href="/ai.html" style="flex:1;text-align:center;color:#333;text-decoration:none;font-size:12px;font-weight:800;line-height:1.3">🤖<br>AI məsləhətçi</a>
+<a id="navHome" href="/" style="flex:1;text-align:center;color:#333;text-decoration:none;font-size:12px;font-weight:800;line-height:1.3">Ana səhifə</a>
+<a id="navMenu" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});setTimeout(menu,400);return false" style="flex:1;text-align:center;color:#333;text-decoration:none;font-size:12px;font-weight:800;line-height:1.3">Bölmələr</a>
 <button onclick="window.scrollTo({top:0,behavior:'smooth'})" style="flex:0 0 58px;width:58px;height:58px;margin-top:-26px;border:4px solid #fff;border-radius:50%;background:linear-gradient(180deg,#2fe66a,#00a86b);cursor:pointer;box-shadow:0 5px 16px rgba(0,168,107,.45)"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:auto"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
-<a id="navSend" href="#" onclick="return sendNews()" style="flex:1.25;text-align:center;color:#333;text-decoration:none;font-size:11px;font-weight:800;line-height:1.3;white-space:nowrap">✍️<br>Xəbər göndər</a>
-<a id="navMenu" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});setTimeout(menu,400);return false" style="flex:1;text-align:center;color:#333;text-decoration:none;font-size:12px;font-weight:800;line-height:1.3">☰<br>Bölmələr</a>
+<a id="navSend" href="#" onclick="return sendNews()" style="flex:1.25;text-align:center;color:#333;text-decoration:none;font-size:11px;font-weight:800;line-height:1.3;white-space:nowrap">Xəbər göndər</a>
+<a id="navAi" href="/ai.html" style="flex:1;text-align:center;color:#333;text-decoration:none;font-size:12px;font-weight:800;line-height:1.3">AI məsləhətçi</a>
 </nav>
 <div id="authModal">
 <div class="authCard">
