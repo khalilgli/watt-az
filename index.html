@@ -296,4 +296,16 @@ function wattVideo(){
 new MutationObserver(wattVideo).observe(document.body,{childList:true,subtree:true});
 wattVideo();
 </script>
+<script>
+setInterval(()=>{
+document.querySelectorAll('button').forEach(b=>{
+let t=b.textContent.trim();
+if((t.includes('Bağla')||t.includes('Закрыть'))&&t.length<12){
+b.textContent=t.replace('✕','').trim();
+b.style.background='#f1f1f1';
+b.style.color='#111';
+}
+});
+},500);
+</script>
 </body></html>
