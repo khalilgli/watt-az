@@ -170,7 +170,7 @@ navMenu.innerHTML=IC.grid+T[lang].bolme;
 updateAuth();
 calcs.innerHTML=T[lang].cards.map(c=>`<a href="${c[3]}"><span class="ic">${c[0]}</span><b>${c[1]}</b><span class="pill">${c[2]}</span></a>`).join('');
 document.getElementById('menu').innerHTML='<h2>'+T[lang].bolme+'</h2>'+T[lang].menu.map((x,i)=>`<a href="#"><span class="ic">${icons[i]}</span><span>${x[0]}<small>${x[1]}</small></span><span class="arr">›</span></a>`).join('');
-list.innerHTML='';
+list.innerHTML='<style>@keyframes wsk{0%{opacity:1}50%{opacity:.45}100%{opacity:1}}.wsk{margin:0 10px 18px;background:#fff;border-radius:10px;overflow:hidden;animation:wsk 1.2s ease-in-out infinite}.wsk div{background:#e6e6e6}.wsk .p{aspect-ratio:16/9}.wsk .t{height:22px;margin:14px 12px 8px;border-radius:6px}.wsk .t2{height:22px;width:60%;margin:0 12px 16px;border-radius:6px}</style>'+'<div class="wsk"><div class="p"></div><div class="t"></div><div class="t2"></div></div>'.repeat(3);
 date.textContent='📅 '+new Date().toLocaleDateString(lang=='az'?'az-AZ':'ru-RU',{day:'numeric',month:'long'});
 }
 function setLang(l){lang=l;localStorage.setItem('lang',l);render();getWeather()}
