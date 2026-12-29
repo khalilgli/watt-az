@@ -35,6 +35,9 @@ h1{font-size:25px;margin:14px 0 4px}
 .btn{display:block;width:100%;border:0;border-radius:12px;padding:15px;font-size:16px;font-weight:800;cursor:pointer;margin-top:10px;text-decoration:none}
 .green{background:linear-gradient(90deg,#2fe66a,#00a86b);color:#fff}
 .white{background:#fff;color:#00a86b;border:1.5px solid #2fe66a}
+.tg{background:#229ED9;color:#fff}
+.fb{background:#1877F2;color:#fff}
+.xb{background:#000;color:#fff}
 </style></head><body>
 <a class="back" href="/">← WATT.AZ</a>
 <h1 id="title">🧠 Günün texnologiya testi</h1>
@@ -47,6 +50,9 @@ h1{font-size:25px;margin:14px 0 4px}
 <div id="msg"></div>
 <div id="streak2"></div>
 <button class="btn green" id="share"></button>
+<button class="btn tg" id="shareTg">✈️ Telegramda paylaş</button>
+<button class="btn fb" id="shareFb">Facebookda paylaş</button>
+<button class="btn xb" id="shareX">X-də paylaş</button>
 <a class="btn white" href="/" id="home"></a>
 </div>
 <script>
@@ -111,9 +117,21 @@ result.style.display='block';
 result.scrollIntoView({behavior:'smooth'});
 }
 }
+function shareText(){
+return (lang=='ru'?'✅ Тест дня на WATT.AZ: у меня ':'✅ WATT.AZ günün testində nəticəm: ')+points+'/5'+(streakCount>1?(lang=='ru'?' 🔥 '+streakCount+' дн. подряд':' 🔥 '+streakCount+' gün ardıcıl'):'');
+}
+let testUrl='https://watt.az/test.html';
 share.onclick=()=>{
-let text=(lang=='ru'?'✅ Тест дня на WATT.AZ: у меня ':'✅ WATT.AZ günün testində nəticəm: ')+points+'/5'+(streakCount>1?(lang=='ru'?' 🔥 '+streakCount+' дн. подряд':' 🔥 '+streakCount+' gün ardıcıl'):'')+'\nhttps://watt.az/test.html';
-location.href='https://wa.me/?text='+encodeURIComponent(text);
+location.href='https://wa.me/?text='+encodeURIComponent(shareText()+'\n'+testUrl);
+};
+shareTg.onclick=()=>{
+location.href='https://t.me/share/url?url='+encodeURIComponent(testUrl)+'&text='+encodeURIComponent(shareText());
+};
+shareFb.onclick=()=>{
+location.href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(testUrl);
+};
+shareX.onclick=()=>{
+location.href='https://twitter.com/intent/tweet?text='+encodeURIComponent(shareText())+'&url='+encodeURIComponent(testUrl);
 };
 </script>
 </body></html>
