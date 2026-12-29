@@ -40,6 +40,7 @@ h1{font-size:25px;margin:14px 0 4px}.sub{color:#777;margin-bottom:10px}
 <button class="btn" id="shareFb" style="background:#1877F2;color:#fff">Facebookda paylaş</button>
 <button class="btn" id="shareX" style="background:#000;color:#fff">X-də paylaş</button>
 <button class="btn" id="shareStory" style="background:linear-gradient(90deg,#feda75,#d62976,#962fbf);color:#fff">📸 İstoridə paylaş</button>
+<button class="btn" id="downloadImg" style="background:#fff;color:#111;border:1.5px solid #ccc">⬇️ Şəkli yüklə (Facebook istorisi üçün)</button>
 <a class="btn white" href="/" id="home"></a>
 </div>
 <script>
@@ -52,8 +53,7 @@ let Q=[
 ['Wi-Fi siqnalı nə ilə ötürülür?',['Səs dalğası','Radio dalğası','İşıq','Su'],'Как передаётся сигнал Wi-Fi?',['Звук','Радиоволны','Свет','Вода'],1],
 ['Kompüterin beyni hansıdır?',['RAM','Ekran','Prosessor','Batareya'],'Что является мозгом компьютера?',['RAM','Экран','Процессор','Батарея'],2],
 ['ChatGPT hansı şirkətindir?',['OpenAI','Meta','Tesla','Amazon'],'Кому принадлежит ChatGPT?',['OpenAI','Meta','Tesla','Amazon'],0],
-['Telefonun IMEI kodu neçə rəqəmdir?',['10','12','15','20'],'Сколько цифр в IMEI телефона?',['10','12','15','20'],2]
-  ,
+['Telefonun IMEI kodu neçə rəqəmdir?',['10','12','15','20'],'Сколько цифр в IMEI телефона?',['10','12','15','20'],2],
 ['5G nədir?',['5-ci nəsil mobil şəbəkə','5 GHz ekran','5 kameralı telefon','5 illik zəmanət'],'Что такое 5G?',['Мобильная сеть 5 поколения','Экран 5 ГГц','Телефон с 5 камерами','Гарантия 5 лет'],0],
 ['Bluetooth adı haradan gəlir?',['Rəngdən','Kralın adından','Şəhərdən','İxtiraçıdan'],'Откуда название Bluetooth?',['От цвета','От имени короля','От города','От изобретателя'],1],
 ['Ən çox istifadə olunan parol hansıdır?',['123456','qwerty','admin','parol'],'Какой пароль используют чаще всего?',['123456','qwerty','admin','parol'],0],
@@ -98,7 +98,7 @@ share.onclick=()=>location.href='https://wa.me/?text='+encodeURIComponent(shareT
 shareTg.onclick=()=>location.href='https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(shareText());
 shareFb.onclick=()=>location.href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url);
 shareX.onclick=()=>location.href='https://twitter.com/intent/tweet?text='+encodeURIComponent(shareText())+'&url='+encodeURIComponent(url);
-shareStory.onclick=()=>{
+function makeImg(cb){
 let c=document.createElement('canvas');c.width=1080;c.height=1920;
 let x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,1920);
 g.addColorStop(0,'#00a86b');g.addColorStop(1,'#063d2a');
@@ -110,11 +110,15 @@ x.font='900 300px Arial';x.fillText(points+'/5',540,900);
 x.font='700 58px Arial';x.fillText(msg.textContent,540,1080);
 if(streakCount>0)x.fillText(T[lang].streak(streakCount),540,1200);
 x.font='800 64px Arial';x.fillText('watt.az/test.html',540,1650);
-c.toBlob(async b=>{
+c.toBlob(cb);
+}
+shareStory.onclick=()=>makeImg(async b=>{
 let f=new File([b],'watt-test.png',{type:'image/png'});
 if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'WATT.AZ'})}catch(e){}}
 else{let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='watt-test.png';a.click()}
 });
-};
+downloadImg.onclick=()=>makeImg(b=>{
+let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='watt-test.png';a.click();
+});
 </script>
 </body></html>
