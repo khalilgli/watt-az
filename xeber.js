@@ -112,4 +112,35 @@
   if(window.getWeather)setInterval(getWeather,600000);
   document.querySelector('.logo')?.addEventListener('click',()=>{currentCat=0;shownCount=20;renderList();window.scrollTo(0,0)});
   fixInputs();loadCurrency();shrinkAi();setInterval(shrinkAi,2000);loadNews();setInterval(()=>{if(window.newsCount)newsCount.textContent=articles.length},1000);
-})(); 
+  const ov=document.createElement("div");
+  ov.style.cssText="position:fixed;inset:0;background:#fff;z-index:10002;display:none;overflow:auto;font-family:Arial,sans-serif";
+  ov.innerHTML=`<div style="background:linear-gradient(90deg,#2fe66a,#00a86b);padding:14px 12px;display:flex;gap:10px;align-items:center"><input type="search" name="watt-q" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" placeholder="🔍 Axtar" style="flex:1;padding:12px 14px;border:0;border-radius:10px;font-size:16px;outline:none"><span id="watt-ov-cancel" style="color:#fff;font-weight:800;cursor:pointer;white-space:nowrap">Ləğv et</span></div><div id="watt-ov-chips" style="padding:12px 12px 2px;display:flex;flex-wrap:wrap;gap:8px"></div><div id="watt-ov-list" style="padding:6px 16px 90px"></div>`;
+  document.body.appendChild(ov);
+  const ovInp=ov.querySelector("input"),ovList=ov.querySelector("#watt-ov-list"),ovChips=ov.querySelector("#watt-ov-chips"),mainSearch=document.getElementById("search");
+  function ovRow(label,fn,href){
+    const a=document.createElement("a");a.href=href||"#";
+    a.style.cssText="display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #f0f0f0;color:#111;font-size:16px;text-decoration:none";
+    a.innerHTML=`<span style="color:#aaa">🔍</span><span style="flex:1">${esc(label)}</span><span style="color:#ccc;font-size:20px">›</span>`;
+    if(fn)a.onclick=e=>{e.preventDefault();fn();};
+    ovList.appendChild(a);
+  }
+  function ovClose(){ov.style.display="none";document.body.style.overflow="";}
+  function sugg(){
+    const q=norm(ovInp.value).trim();
+    ovChips.innerHTML="";
+    ["İşıq pulu","Qaz pulu","Telefon","Valyuta","Sürət testi","Tikinti"].forEach(t=>{
+      const c=document.createElement("span");c.textContent=t;
+      c.style.cssText="background:#f2f2f2;padding:8px 13px;border-radius:9px;font-size:14px;cursor:pointer";
+      c.onclick=()=>{ovInp.value=t;ovInp.dispatchEvent(new Event("input"));ovInp.focus();};
+      ovChips.appendChild(c);
+    });
+    ovList.innerHTML="";
+    if(!q)return;
+    PAGES.filter(p=>norm(p[0]+" "+p[2]).includes(q)).forEach(p=>ovRow(p[0].replace(/^\S+\s/,''),null,p[1]));
+    CATS.map((c,i)=>[c,i]).filter(x=>norm(x[0]).includes(q)).forEach(x=>ovRow(x[0],()=>{currentCat=x[1];shownCount=20;mainSearch.value="";ovClose();renderList();window.scrollTo(0,0);}));
+    articles.filter(a=>norm((a.titleAz||"")+" "+(a.titleRu||"")).includes(q)).slice(0,8).forEach(a=>ovRow(isRu()?a.titleRu:(a.titleAz||a.titleRu),()=>{ovClose();openArticle(a);}));
+    if(!ovList.children.length)ovList.innerHTML=`<p style="padding:20px;text-align:center;color:#888">${isRu()?"Ничего не найдено":"Heç nə tapılmadı"}</p>`;
+  }
+  ovInp.addEventListener("input",()=>{mainSearch.value=ovInp.value;mainSearch.dispatchEvent(new Event("input"));sugg();});
+  ov.querySelector("#watt-ov-cancel").onclick=()=>{ovInp.value="";mainSearch.value="";mainSearch.dispatchEvent(new Event("input"));ovClose();};
+  mainSearch.addEventListener("focus",()=>{ov.style.display="block";document.body.style.overflow="hidden";ovInp.value=mainSearch.value;sugg();setTimeout(()=>ovInp.focus(),50);});})(); 
