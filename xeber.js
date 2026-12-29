@@ -8,15 +8,20 @@
   const esc = (s="") => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const fmtDate = (s="") => s.length>=16 ? `${s.slice(8,10)}.${s.slice(5,7)} ${s.slice(11,16)}` : s;
   const fixCss=document.createElement("style");fixCss.textContent="html,body{overflow-x:hidden!important;max-width:100%}img{max-width:100%}.news,.head{overflow-wrap:anywhere;word-break:break-word}";document.head.appendChild(fixCss);
+  async function getDb(){for(let i=0;i<50;i++){try{if(db)return db}catch(_){}await new Promise(r=>setTimeout(r,200))}return null}
   async function fetchCounts(){
-    await Promise.all(articles.slice(0,40).map(async a=>{
-      try{ const r=await fetch('https://api.counterapi.dev/v1/watt-az/'+keyOf(a)+'/'); if(r.ok){ const d=await r.json(); views[keyOf(a)]=d.count||0; } }catch(_){}
-    }));
+    const d=await getDb(); if(!d)return;
+    try{const s=await d.collection('views').get();s.forEach(doc=>views[doc.id]=doc.data().count||0)}catch(_){}
     renderList();
   }
   async function addView(a){
     const k=keyOf(a); views[k]=(views[k]||0)+1;
-    try{ const r=await fetch('https://api.counterapi.dev/v1/watt-az/'+k+'/up'); if(r.ok){ const d=await r.json(); views[k]=d.count||views[k]; } }catch(_){}
+    const d=await getDb();
+    if(d){try{
+      const ref=d.collection('views').doc(k);
+      await ref.set({count:firebase.firestore.FieldValue.increment(1)},{merge:true});
+      const doc=await ref.get(); views[k]=doc.data().count||views[k];
+    }catch(_){}}
     const m=document.getElementById("watt-r-meta");
     if(m) m.textContent=m.textContent.replace(/👁 \d+/,'👁 '+views[k]);
     renderTop();
