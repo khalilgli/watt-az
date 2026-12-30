@@ -1,6 +1,20 @@
 {
   "xeberler": [
     {
+      "source": "Engadget",
+      "pubDate": "2026-12-30 16:02",
+      "link": "https://www.engadget.com/2354142/reason-why-usb-ports-white/",
+      "image": "https://www.engadget.com/img/gallery/the-reason-why-some-usb-ports-are-white/intro-1797005346.jpg",
+      "cat": 3,
+      "color": "#111111",
+      "talign": "left",
+      "pin": false,
+      "titleRu": "Почему USB-порт белый? На то есть причина.",
+      "bodyRu": "Почему USB-порт белый? На то есть причина.\n\nНебольшая разница в цвете на задней панели компьютера на самом деле может указывать на скорость порта. Большинство USB-портов черные или синие, но иногда встречаются и белые.\n\nЕсли вы видите белый USB-порт, скорее всего, вы столкнулись со старой техникой. Потому что белый цвет обычно использовался для обозначения портов USB 1.0 первого поколения.\n\n**Почему сетевой порт работает медленно?**\n\nПорты USB 1.0 и 1.1 передают данные со скоростью всего 1,5–12 Мбит/с. Это очень медленно по сравнению с современными устройствами.\n\nУстройство памяти, подключенное к такому порту, также будет работать медленно, а зарядка будет происходить медленнее. Поэтому лучше использовать белый порт только для простых устройств, таких как мышь и клавиатура.\n\n**Но не каждый сетевой порт старый.**\n\nЦвет порта не является официальным правилом. Производители могут сделать порт любого цвета. Например, в новом белом корпусе компьютера порты могут быть белыми просто для красоты, но скорость у них будет высокой.\n\n**Как можно проверить?**\n\nОткройте **Диспетчер устройств** в Windows и посмотрите раздел **Контроллеры универсальной последовательной шины**. Там указано поколение контроллеров.\n\nЕсть и другой способ: подключить и проверить устройство памяти, скорость которого вам известна.\n\nТо есть, увидев белый USB-порт, не стоит сразу пугаться. Сначала проверьте, действительно ли он старый или просто белый из-за своего цвета. Если вам нужна скорость, используйте синий или более новый порт.\n\n**Источник:** Engadget",
+      "titleAz": "USB portu niyə ağ olur? Səbəbi var imiş",
+      "bodyAz": "USB portu niyə ağ olur? Səbəbi var imiş\n\nKompüterin arxa tərəfindəki kiçik rəng fərqi əslində portun nə qədər sürətli olduğunu göstərə bilər. USB portlarının çoxu qara və ya mavi olur, amma bəzən ağ rənglisinə də rast gəlmək olur.\n\nAğ USB portu görürsünüzsə, çox güman ki, köhnə texnika ilə qarşılaşmısınız. Çünki ağ rəng adətən ilk nəsil USB 1.0 portlarını göstərmək üçün istifadə olunub.\n\n**Ağ port niyə yavaşdır?**\n\nUSB 1.0 və 1.1 portları məlumatı cəmi 1,5-12 Mbps sürətlə ötürür. Bu, indiki cihazlarla müqayisədə çox yavaşdır.\n\nBelə porta qoşulan yaddaş cihazı da yavaş işləyəcək, doldurma da gec olacaq. Ona görə ağ portdan yalnız siçan və klaviatura kimi sadə cihazlar üçün istifadə etmək daha yaxşıdır.\n\n**Amma hər ağ port köhnə deyil**\n\nPortun rəngi rəsmi qayda deyil. İstehsalçılar portu istədikləri rəngdə edə bilərlər. Məsələn, yeni ağ kompüter korpusunda portlar sadəcə gözəllik üçün ağ ola bilər, amma sürəti yüksək olar.\n\n**Necə yoxlamaq olar?**\n\nWindows-da **Cihaz Meneceri**ni açın və **Universal Serial Bus controllers** bölməsinə baxın. Orada kontrollerin nəsli yazılır.\n\nBaşqa yolu da var: sürətini bildiyiniz yaddaş cihazını qoşub yoxlamaq.\n\nYəni ağ USB portu görəndə dərhal qorxmaq lazım deyil. Əvvəlcə onun həqiqətən köhnə, yoxsa sadəcə rənginə görə ağ olduğunu yoxlayın. Sürət lazımdırsa, mavi və ya daha yeni portdan istifadə edin.\n\n**Mənbə:** Engadget"
+    },
+    {
       "source": "The Verge",
       "pubDate": "2026-12-30 09:56",
       "link": "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording",
