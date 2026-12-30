@@ -11,6 +11,10 @@ gtag('config','GTM-WSWGW2BH');
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Telefon müqayisəsi - WATT.AZ</title>
 <meta name="description" content="WATT.AZ telefon müqayisəsi: iPhone, Samsung, Xiaomi, Honor və digər modelləri müqayisə edin.">
+<meta property="og:title" content="📱 Telefon müqayisəsi - WATT.AZ">
+<meta property="og:description" content="İki telefon seç, hansı güclüdür gör.">
+<meta property="og:image" content="https://watt.az/Logo.jpg">
+<meta property="og:url" content="https://watt.az/telefon.html">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#f2f5f3;color:#111;padding-bottom:100px}
@@ -33,6 +37,8 @@ select{width:100%;padding:13px 8px;border:1px solid #ddd;border-radius:12px;font
 .result{margin-top:18px;background:#eafff2;border:1px solid #b9f0cd;padding:14px;border-radius:14px;font-size:18px;line-height:1.6;text-align:center}
 .result b{color:#008a57}
 .note{font-size:13px;color:#666;margin-top:10px;line-height:1.5;text-align:center}
+.share{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.share a{text-align:center;color:#fff;padding:13px 4px;border-radius:12px;text-decoration:none;font-weight:800;font-size:14px}
 </style></head><body>
 <header>
 <div class="toprow"><a class="back" href="/" id="back"></a>
@@ -41,7 +47,7 @@ select{width:100%;padding:13px 8px;border:1px solid #ddd;border-radius:12px;font
 </header>
 <div class="card" id="app"></div>
 <script>
-let lang=localStorage.getItem('lang')||'az';
+let lang=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lang')||'az';
 let x=(a,b)=>lang=='az'?a:b;
 let P=[
 ['iPhone 18 Pro',6.3,120,12,256,48,4500,100,3300],
@@ -186,6 +192,9 @@ let F=[
 [8,'Təxmini qiymət','Примерная цена',' ₼',1]
 ];
 function render(){
+document.documentElement.lang=lang;
+document.title=x('Telefon müqayisəsi - WATT.AZ','Сравнение телефонов - WATT.AZ');
+back.href='/?lang='+lang;
 back.textContent=x('← Ana səhifə','← Главная');
 title.textContent=x('📱 Telefon müqayisəsi','📱 Сравнение телефонов');
 subtitle.textContent=x(P.length+' modeldən iki telefon seç, hansı güclüdür gör','Выберите два телефона из '+P.length+' моделей');
@@ -201,21 +210,37 @@ let rows=F.map(f=>{
  <div class="bar"><div class="track"><div class="fill ${winB?'win':''}" style="width:${vb/max*100}%"></div></div><div class="val ${winB?'win':''}">${vb}${f[3]}</div></div></div>`;
 }).join('');
 let winner=scoreA==scoreB?x('Bərabərdir 🤝','Ничья 🤝'):x('Qalib','Победитель')+': <b>'+(scoreA>scoreB?P[a][0]:P[b][0])+'</b> ('+scoreA+' - '+scoreB+')';
+let txt=encodeURIComponent(P[a][0]+' VS '+P[b][0]+' 📱 '+x('Hansı güclüdür?','Какой сильнее?'));
+let url=encodeURIComponent('https://watt.az/telefon.html?lang='+lang);
 app.innerHTML=`<div class="vs">
 <select onchange="a=+this.value;render()">${opts(a)}</select><b>VS</b>
 <select onchange="b=+this.value;render()">${opts(b)}</select></div>
 ${rows}
 <div class="result">🏆 ${winner}</div>
-<div class="note">${x('Qiymətlər təxminidir, mağazada dəyişə bilər. Kamera tək MP ilə ölçülmür.','Цены примерные. Камера измеряется не только в MP.')}</div>`;
+<div class="note">${x('Qiymətlər təxminidir, mağazada dəyişə bilər. Kamera tək MP ilə ölçülmür.','Цены примерные. Камера измеряется не только в MP.')}</div>
+<div class="share">
+<a style="background:#25d366" target="_blank" href="https://wa.me/?text=${txt}%20${url}">💬 WhatsApp</a>
+<a style="background:#229ed9" target="_blank" href="https://t.me/share/url?url=${url}&text=${txt}">✈️ Telegram</a>
+</div>`;
+if(window.navLang)navLang();
 }
-function setLang(l){lang=l;localStorage.setItem('lang',l);render()}
+function setLang(l){lang=l;localStorage.setItem('lang',l);history.replaceState(null,'','?lang='+l);render()}
 render();
 </script>
 <nav style="position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e5e5e5;box-shadow:0 -4px 16px rgba(0,0,0,.10);display:flex;align-items:flex-end;z-index:9999;padding:8px 4px 10px;font-family:Arial">
-<a href="/" style="flex:1;text-align:center;color:#555;text-decoration:none;font-size:12px;font-weight:800;line-height:1.3">🏠<br>Ana səhifə</a>
-<a href="/ai.html" style="flex:1;text-align:center;color:#555;text-decoration:none;font-size:12px;font-weight:800;line-height:1.3">🤖<br>AI məsləhətçi</a>
+<a id="n1" href="/" style="flex:1;text-align:center;color:#555;text-decoration:none;font-size:12px;font-weight:800;line-height:1.3"></a>
+<a id="n2" href="/ai.html" style="flex:1;text-align:center;color:#555;text-decoration:none;font-size:12px;font-weight:800;line-height:1.3"></a>
 <button onclick="window.scrollTo({top:0,behavior:'smooth'})" style="flex:0 0 58px;width:58px;height:58px;margin-top:-26px;border:4px solid #fff;border-radius:50%;background:linear-gradient(180deg,#2fe66a,#00a86b);cursor:pointer;box-shadow:0 5px 16px rgba(0,168,107,.45)"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:auto"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
-<a href="https://wa.me/994709022404?text=Salam%20WATT.AZ!%20X%C9%99b%C9%99r%20g%C3%B6nd%C9%99rm%C9%99k%20ist%C9%99yir%C9%99m%3A%0A%0ABa%C5%9Fl%C4%B1q%3A%20%0AM%C9%99tn%3A%20" style="flex:1;text-align:center;color:#555;text-decoration:none;font-size:12px;font-weight:800;line-height:1.3">✍️<br>Xəbər göndər</a>
-<a href="/" style="flex:1;text-align:center;color:#555;text-decoration:none;font-size:12px;font-weight:800;line-height:1.3">☰<br>Bölmələr</a>
+<a id="n3" href="https://wa.me/994709022404?text=Salam%20WATT.AZ!%20X%C9%99b%C9%99r%20g%C3%B6nd%C9%99rm%C9%99k%20ist%C9%99yir%C9%99m%3A%0A%0ABa%C5%9Fl%C4%B1q%3A%20%0AM%C9%99tn%3A%20" style="flex:1;text-align:center;color:#555;text-decoration:none;font-size:12px;font-weight:800;line-height:1.3"></a>
+<a id="n4" href="/" style="flex:1;text-align:center;color:#555;text-decoration:none;font-size:12px;font-weight:800;line-height:1.3"></a>
 </nav>
+<script>
+function navLang(){
+n1.href='/?lang='+lang;n1.innerHTML=x('🏠<br>Ana səhifə','🏠<br>Главная');
+n2.href='/ai.html?lang='+lang;n2.innerHTML=x('🤖<br>AI məsləhətçi','🤖<br>AI советник');
+n3.innerHTML=x('✍️<br>Xəbər göndər','✍️<br>Прислать новость');
+n4.href='/?lang='+lang;n4.innerHTML=x('☰<br>Bölmələr','☰<br>Разделы');
+}
+navLang();
+</script>
 </body></html>
