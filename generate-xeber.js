@@ -14,10 +14,11 @@ fs.mkdirSync('xeber',{recursive:true});
 for(const f of fs.readdirSync('xeber'))fs.unlinkSync('xeber/'+f);
 for(const a of list){
   const title=a.titleAz||a.titleRu||'WATT.AZ';
-  let desc=clean(a.bodyAz||a.bodyRu||'').replace(/\[IMG:[^\]]+\]/g,'').replace(/\[C:[^\]]+\]|\[\/C\]|\*\*/g,'').trim();
+  let desc=clean(a.bodyAz||a.bodyRu||'').replace(/\[IMG:[^\]]+\]/g,'').replace(/\[VIDEO:[^\]]+\]/g,'').replace(/\[C:[^\]]+\]|\[\/C\]|\*\*/g,'').replace(/\s+/g,' ').trim();
   if(desc.startsWith(title))desc=desc.slice(title.length).trim();
   desc=desc.slice(0,160);
-  const img=a.image||'https://watt.az/Logo.jpg';
+  let img=a.image||'https://watt.az/Logo.jpg';
+  if(!img.startsWith('http'))img='https://watt.az/'+img.replace(/^\//,'');
   const url='https://watt.az/xeber/'+slug(a)+'.html';
   const back='https://watt.az/?xeber='+encodeURIComponent(a.link||a.titleRu);
   const html=`<!DOCTYPE html>
@@ -30,6 +31,10 @@ for(const a of list){
 <meta property="og:image" content="${esc(img)}">
 <meta property="og:url" content="${esc(url)}">
 <meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(desc)}">
+<meta name="twitter:image" content="${esc(img)}">
 <meta http-equiv="refresh" content="0;url=${esc(back)}">
 </head><body>
 <h1>${esc(title)}</h1>
