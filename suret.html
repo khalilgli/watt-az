@@ -10,6 +10,11 @@ gtag('config','GTM-WSWGW2BH');
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>İnternet sürət testi - WATT.AZ</title>
+<meta name="description" content="İnternet sürətini ölç: yükləmə, göndərmə və ping.">
+<meta property="og:title" content="🚀 İnternet sürət testi - WATT.AZ">
+<meta property="og:description" content="İnternet sürətini ölç: yükləmə, göndərmə və ping.">
+<meta property="og:image" content="https://watt.az/Logo.jpg">
+<meta property="og:url" content="https://watt.az/suret.html">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#f2f5f3;color:#111;padding-bottom:100px}
@@ -29,6 +34,8 @@ button.go:disabled{background:#aaa;box-shadow:none}
 .box small{display:block;color:#666;font-weight:700;margin-bottom:5px}
 .box b{font-size:20px;color:#008a57}
 .note{font-size:13px;color:#666;margin-top:16px;line-height:1.5}
+.share{display:none;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.share a{text-align:center;color:#fff;padding:13px 4px;border-radius:12px;text-decoration:none;font-weight:800;font-size:14px}
 </style></head><body>
 <header>
 <div class="toprow"><a class="back" href="/" id="back"></a>
@@ -36,13 +43,16 @@ button.go:disabled{background:#aaa;box-shadow:none}
 <h1 id="title"></h1><p id="subtitle"></p>
 </header>
 <div class="card" id="app"></div>
-
 <script>
-let lang=localStorage.getItem('lang')||'az';
+let qlang=new URLSearchParams(location.search).get('lang');
+let lang=(qlang=='ru'||qlang=='az')?qlang:(localStorage.getItem('lang')||'az');
+localStorage.setItem('lang',lang);
 let x=(a,b)=>lang=='az'?a:b;
 let busy=false;
 function render(){
 back.textContent=x('← Ana səhifə','← Главная');
+back.href='/?lang='+lang;
+document.title=x('İnternet sürət testi - WATT.AZ','Тест скорости интернета - WATT.AZ');
 title.textContent=x('🚀 İnternet sürət testi','🚀 Тест скорости интернета');
 subtitle.textContent=x('Düyməni bas, sürətini ölç','Нажмите кнопку и измерьте скорость');
 laz.innerHTML=lang=='az'?'<b>AZ</b>':'AZ';lru.innerHTML=lang=='ru'?'<b>RU</b>':'RU';
@@ -55,10 +65,13 @@ app.innerHTML=`
 <div class="box"><small>⬆️ ${x('Göndərmə','Отдача')}</small><b id="up">-</b></div>
 <div class="box"><small>📶 Ping</small><b id="ping">-</b></div>
 </div>
+<div class="share" id="shareBox">
+<a id="shWa" target="_blank" style="background:#25D366">WhatsApp</a>
+<a id="shTg" target="_blank" style="background:#229ED9">Telegram</a>
+</div>
 <div class="note">${x('Test təxminən 10-20 MB internet işlədə bilər. Wi-Fi-a yaxın dayan, nəticə daha dəqiq olar.','Тест может потратить 10-20 MB. Встаньте ближе к Wi-Fi.')}</div>`;
 }
-function setLang(l){if(busy)return;lang=l;localStorage.setItem('lang',l);render()}
-let wait=ms=>new Promise(r=>setTimeout(r,ms));
+function setLang(l){if(busy)return;lang=l;localStorage.setItem('lang',l);render();navLang()}
 async function measureDown(){
  let total=0,start=performance.now(),sizes=[100000,500000,1000000,5000000,10000000];
  for(let s of sizes){
@@ -80,16 +93,23 @@ async function measureUp(){
 async function start(){
  if(busy)return;busy=true;
  go.disabled=true;down.textContent='-';up.textContent='-';ping.textContent='-';big.textContent='0';
+ shareBox.style.display='none';
  try{
   status.textContent=x('Ping ölçülür...','Измеряем ping...');
   let times=[];
   for(let i=0;i<5;i++){let t=performance.now();await fetch('https://speed.cloudflare.com/__down?bytes=0&r='+Math.random());times.push(performance.now()-t)}
-  ping.textContent=Math.round(Math.min(...times))+' ms';
+  let p=Math.round(Math.min(...times));
+  ping.textContent=p+' ms';
   status.textContent=x('⬇️ Yükləmə ölçülür...','⬇️ Измеряем загрузку...');
   let d=await measureDown();down.textContent=d.toFixed(1);big.textContent=d.toFixed(1);
   status.textContent=x('⬆️ Göndərmə ölçülür...','⬆️ Измеряем отдачу...');
   let u=await measureUp();up.textContent=u.toFixed(1);
   status.textContent=x('✅ Bitdi! Yenə ölçmək üçün bas','✅ Готово! Нажмите ещё раз');
+  let txt=encodeURIComponent(x('🚀 İnternet sürətim: ','🚀 Моя скорость: ')+'⬇️ '+d.toFixed(1)+' Mbit/s, ⬆️ '+u.toFixed(1)+' Mbit/s, ping '+p+' ms\n'+x('Sən də ölç: ','Измерь и ты: '));
+  let url=encodeURIComponent('https://watt.az/suret.html?lang='+lang);
+  shWa.href='https://wa.me/?text='+txt+url;
+  shTg.href='https://t.me/share/url?url='+url+'&text='+txt;
+  shareBox.style.display='grid';
  }catch(e){
   status.textContent=x('❌ Alınmadı, interneti yoxlayıb yenə bas','❌ Не получилось, проверьте интернет');
  }
@@ -97,12 +117,20 @@ async function start(){
 }
 render();
 </script>
-
 <nav style="position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e5e5e5;box-shadow:0 -4px 16px rgba(0,0,0,.10);display:flex;align-items:flex-end;z-index:9999;padding:8px 4px 10px;font-family:Arial">
-<a href="/" style="flex:1;text-align:center;color:#555;text-decoration:none;font-size:12px;font-weight:800;line-height:1.3">🏠<br>Ana səhifə</a>
-<a href="/ai.html" style="flex:1;text-align:center;color:#555;text-decoration:none;font-size:12px;font-weight:800;line-height:1.3">🤖<br>AI məsləhətçi</a>
+<a id="nHome" href="/" style="flex:1;text-align:center;color:#555;text-decoration:none;font-size:12px;font-weight:800;line-height:1.3"></a>
+<a id="nAi" href="/ai.html" style="flex:1;text-align:center;color:#555;text-decoration:none;font-size:12px;font-weight:800;line-height:1.3"></a>
 <button onclick="window.scrollTo({top:0,behavior:'smooth'})" style="flex:0 0 58px;width:58px;height:58px;margin-top:-26px;border:4px solid #fff;border-radius:50%;background:linear-gradient(180deg,#2fe66a,#00a86b);cursor:pointer;box-shadow:0 5px 16px rgba(0,168,107,.45)"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:auto"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
-<a href="https://wa.me/994709022404?text=Salam%20WATT.AZ!%20X%C9%99b%C9%99r%20g%C3%B6nd%C9%99rm%C9%99k%20ist%C9%99yir%C9%99m%3A%0A%0ABa%C5%9Fl%C4%B1q%3A%20%0AM%C9%99tn%3A%20" style="flex:1;text-align:center;color:#555;text-decoration:none;font-size:12px;font-weight:800;line-height:1.3">✍️<br>Xəbər göndər</a>
-<a href="/" style="flex:1;text-align:center;color:#555;text-decoration:none;font-size:12px;font-weight:800;line-height:1.3">☰<br>Bölmələr</a>
+<a id="nSend" href="https://wa.me/994709022404?text=Salam%20WATT.AZ!%20X%C9%99b%C9%99r%20g%C3%B6nd%C9%99rm%C9%99k%20ist%C9%99yir%C9%99m%3A%0A%0ABa%C5%9Fl%C4%B1q%3A%20%0AM%C9%99tn%3A%20" style="flex:1;text-align:center;color:#555;text-decoration:none;font-size:12px;font-weight:800;line-height:1.3"></a>
+<a id="nMenu" href="/" style="flex:1;text-align:center;color:#555;text-decoration:none;font-size:12px;font-weight:800;line-height:1.3"></a>
 </nav>
+<script>
+function navLang(){
+nHome.innerHTML='🏠<br>'+x('Ana səhifə','Главная');nHome.href='/?lang='+lang;
+nAi.innerHTML='🤖<br>'+x('AI məsləhətçi','AI советник');nAi.href='/ai.html?lang='+lang;
+nSend.innerHTML='✍️<br>'+x('Xəbər göndər','Отправить новость');
+nMenu.innerHTML='☰<br>'+x('Bölmələr','Разделы');nMenu.href='/?lang='+lang;
+}
+navLang();
+</script>
 </body></html>
