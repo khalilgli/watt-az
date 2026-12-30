@@ -29,7 +29,7 @@ h1{font-size:25px;margin:14px 0 4px}.sub{color:#777;margin-bottom:10px}
 .green{background:linear-gradient(90deg,#2fe66a,#00a86b);color:#fff}
 .white{background:#fff;color:#00a86b;border:1.5px solid #2fe66a}
 </style></head><body>
-<a class="back" href="/">← WATT.AZ</a>
+<a class="back" id="back" href="/">← WATT.AZ</a>
 <h1 id="title">🧠 Günün texnologiya testi</h1>
 <p class="sub" id="sub"></p><div id="streak"></div><div id="quiz"></div>
 <div class="card" id="result">
@@ -44,7 +44,9 @@ h1{font-size:25px;margin:14px 0 4px}.sub{color:#777;margin-bottom:10px}
 <a class="btn white" href="/" id="home"></a>
 </div>
 <script>
-let lang=localStorage.getItem('lang')||'az';
+let qlang=new URLSearchParams(location.search).get('lang');
+let lang=(qlang=='ru'||qlang=='az')?qlang:(localStorage.getItem('lang')||'az');
+localStorage.setItem('lang',lang);
 let Q=[
 ['İlk iPhone hansı ildə təqdim olunub?',['2005','2007','2010','2012'],'В каком году представили первый iPhone?',['2005','2007','2010','2012'],1],
 ['WWW nə deməkdir?',['World Wide Web','Web World Wide','World Web Window','Wide World Web'],'Что значит WWW?',['World Wide Web','Web World Wide','World Web Window','Wide World Web'],0],
@@ -63,10 +65,14 @@ let Q=[
 ['Ekranın ölçüsü nə ilə ölçülür?',['Kiloqram','Düyüm','Litr','Metr'],'В чём измеряют размер экрана?',['Килограмм','Дюйм','Литр','Метр'],1]
 ];
 let T={
-az:{title:'🧠 Günün texnologiya testi',sub:'5 sual, hər gün yenisi. Görək neçəsini düz tapacaqsan?',done:'Test bitdi!',share:'📲 WhatsApp-da paylaş',home:'Ana səhifəyə qayıt',streak:n=>'🔥 '+n+' gün ardıcıl oynayırsan!',msgs:['Bir az da məşq lazımdır 😅','Pis deyil, davam et 👍','Yaxşısan! 🔥','Əla nəticə! 🏆','Sən texnologiya ustasısan! 👑']},
-ru:{title:'🧠 Тест дня по технологиям',sub:'5 вопросов, каждый день новые. Сколько угадаешь?',done:'Тест завершён!',share:'📲 Поделиться в WhatsApp',home:'На главную',streak:n=>'🔥 Ты играешь '+n+' дн. подряд!',msgs:['Нужно ещё потренироваться 😅','Неплохо, продолжай 👍','Хорошо! 🔥','Отличный результат! 🏆','Ты мастер технологий! 👑']}};
+az:{title:'🧠 Günün texnologiya testi',sub:'5 sual, hər gün yenisi. Görək neçəsini düz tapacaqsan?',done:'Test bitdi!',share:'📲 WhatsApp-da paylaş',tg:'✈️ Telegramda paylaş',fb:'Facebookda paylaş',x:'X-də paylaş',story:'📸 İstoridə paylaş',dl:'⬇️ Şəkli yüklə (Facebook istorisi üçün)',home:'Ana səhifəyə qayıt',streak:n=>'🔥 '+n+' gün ardıcıl oynayırsan!',msgs:['Bir az da məşq lazımdır 😅','Pis deyil, davam et 👍','Yaxşısan! 🔥','Əla nəticə! 🏆','Sən texnologiya ustasısan! 👑']},
+ru:{title:'🧠 Тест дня по технологиям',sub:'5 вопросов, каждый день новые. Сколько угадаешь?',done:'Тест завершён!',share:'📲 Поделиться в WhatsApp',tg:'✈️ Поделиться в Telegram',fb:'Поделиться в Facebook',x:'Поделиться в X',story:'📸 Поделиться в истории',dl:'⬇️ Скачать картинку (для истории Facebook)',home:'На главную',streak:n=>'🔥 Ты играешь '+n+' дн. подряд!',msgs:['Нужно ещё потренироваться 😅','Неплохо, продолжай 👍','Хорошо! 🔥','Отличный результат! 🏆','Ты мастер технологий! 👑']}};
+document.title=T[lang].title+' — WATT.AZ';
+back.href='/?lang='+lang;home.href='/?lang='+lang;
 title.textContent=T[lang].title;sub.textContent=T[lang].sub;
 done.textContent=T[lang].done;share.textContent=T[lang].share;home.textContent=T[lang].home;
+shareTg.textContent=T[lang].tg;shareFb.textContent=T[lang].fb;shareX.textContent=T[lang].x;
+shareStory.textContent=T[lang].story;downloadImg.textContent=T[lang].dl;
 function dayStr(o){let x=new Date();x.setDate(x.getDate()+o);return x.getFullYear()+'-'+(x.getMonth()+1)+'-'+x.getDate()}
 let streakCount=+localStorage.getItem('streak')||0,lastDay=localStorage.getItem('streakDay')||'';
 if(lastDay!=dayStr(0)&&lastDay!=dayStr(-1))streakCount=0;
@@ -93,7 +99,7 @@ msg.textContent=T[lang].msgs[points==5?4:points>=4?3:points>=3?2:points>=1?1:0];
 result.style.display='block';result.scrollIntoView({behavior:'smooth'});
 }}
 function shareText(){return (lang=='ru'?'✅ Тест дня на WATT.AZ: у меня ':'✅ WATT.AZ günün testində nəticəm: ')+points+'/5'+(streakCount>1?(lang=='ru'?' 🔥 '+streakCount+' дн. подряд':' 🔥 '+streakCount+' gün ardıcıl'):'')}
-let url='https://watt.az/test.html';
+let url='https://watt.az/test.html?lang='+lang;
 share.onclick=()=>location.href='https://wa.me/?text='+encodeURIComponent(shareText()+'\n'+url);
 shareTg.onclick=()=>location.href='https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(shareText());
 shareFb.onclick=()=>location.href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url);
