@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="az"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WATT.AZ Admin v20</title>
+<title>WATT.AZ Admin v21</title>
 <style>
 body{font-family:Arial,sans-serif;margin:14px;background:#f6f6f6;color:#111;overflow-x:hidden}
 h2{margin:18px 0 8px}input,textarea,select{width:100%;padding:12px;margin:5px 0;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box;background:#fff}
@@ -38,7 +38,7 @@ button:disabled{background:#888}
 #toast.ok{background:#00a86b}#toast.err{background:#e6003c}#toast.warn{background:#ff7a00}
 </style></head><body>
 <div id="toast"></div>
-<h1>WATT.AZ Admin v20</h1>
+<h1>WATT.AZ Admin v21</h1>
 <input id="token" type="password" placeholder="GitHub tokeni bura yapışdır">
 <input id="tgToken" type="password" placeholder="✈️ Telegram bot tokeni bura yapışdır">
 <input id="tgChannel" placeholder="Telegram kanalı" value="@wattazxeber">
@@ -342,12 +342,20 @@ async function findPhotos(){
   return `<img src="${thumb}" onerror="this.remove()" onclick="choosePhoto('${encodeURIComponent(x.url)}')">`;
  }).join('');
 }
-photo.onchange=async()=>{
- if(!photo.files[0])return;
- editorImg=new Image();editorImg.src=URL.createObjectURL(photo.files[0]);
- await editorImg.decode();
- preview.style.display='none';editor.style.display='block';resetEditor();
- status.textContent='Şəkil yükləndi ✅';
+photo.onchange=()=>{
+ let f=photo.files[0];if(!f)return;
+ status.textContent='⏳ Şəkil açılır...';
+ let im=new Image();
+ im.onload=()=>{
+  editorImg=im;
+  preview.style.display='none';
+  editor.style.display='block';
+  resetEditor();
+  status.textContent='Şəkil yükləndi ✅';
+  editor.scrollIntoView({behavior:'smooth'});
+ };
+ im.onerror=()=>{status.textContent='Şəkil açılmadı ❌ Başqa şəkil seç'};
+ im.src=URL.createObjectURL(f);
 };
 function resetEditor(){offX=0;offY.value=0;zoom.value=100;bright.value=100;contrast.value=100;satur.value=100;effect.value='';draw()}
 function draw(){
@@ -361,7 +369,9 @@ function draw(){
  y=h>450?Math.min(0,Math.max(450-h,y)):(450-h)/2;
  ctx.fillStyle='#000';ctx.fillRect(0,0,800,450);ctx.drawImage(editorImg,x,y,w,h);ctx.filter='none';
  ctx.font='900 30px Arial';let tw=ctx.measureText('WATT.AZ').width;
- ctx.fillStyle='rgba(0,0,0,0.55)';ctx.beginPath();ctx.roundRect(800-tw-36,450-58,tw+24,44,10);ctx.fill();
+ ctx.fillStyle='rgba(0,0,0,0.55)';ctx.beginPath();
+ if(ctx.roundRect)ctx.roundRect(800-tw-36,450-58,tw+24,44,10);else ctx.rect(800-tw-36,450-58,tw+24,44);
+ ctx.fill();
  ctx.fillStyle='#2fe66a';ctx.fillText('WATT',800-tw-24,450-26);
  let ww=ctx.measureText('WATT').width;ctx.fillStyle='#fff';ctx.fillText('.AZ',800-tw-24+ww,450-26);
 }
