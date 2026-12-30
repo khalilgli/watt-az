@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="az"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WATT.AZ Admin v22</title>
+<title>WATT.AZ Admin v23</title>
 <style>
 body{font-family:Arial,sans-serif;margin:14px;background:#f6f6f6;color:#111;overflow-x:hidden}
 h2{margin:18px 0 8px}input,textarea,select{width:100%;padding:12px;margin:5px 0;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box;background:#fff}
@@ -38,7 +38,7 @@ button:disabled{background:#888}
 #toast.ok{background:#00a86b}#toast.err{background:#e6003c}#toast.warn{background:#ff7a00}
 </style></head><body>
 <div id="toast"></div>
-<h1>WATT.AZ Admin v22</h1>
+<h1>WATT.AZ Admin v23</h1>
 <input id="token" type="password" placeholder="GitHub tokeni bura yapışdır">
 <input id="tgToken" type="password" placeholder="✈️ Telegram bot tokeni bura yapışdır">
 <input id="tgChannel" placeholder="Telegram kanalı" value="@wattazxeber">
@@ -146,33 +146,38 @@ const FEEDS=[
 ];
 const BAD=/росси|роскомнадзор|госдум|путин|москв|рунет|минцифр|рф\b|russia|russian government/i;
 const JUNK=/конференц|блоги|игры|маркет|другие проекты|продукты ixbt|все темы|предыдущая публикация|следующая публикация|комментарии|не пропустите|добавьте сайт|источники:|подпис|реклам|рассылк|cookie|subscribe|advertis|sign up|newsletter|related articles|read next|you may also like|more from|stories by|from this author|email digest|homepage feed|this author|author page|writer and editor|consumer tech|follow the author|конфранс|bloqlar|oyunlar|əvvəlki yazı|növbəti yazı|şərhlər|mənbələr:|bu mövzudan|e-poçt həzm|müəllifin yazıları|ana səhifə lent|©/i;
-const TOPICS=[
+const NAMES={
+ 'aleksandr vanq':'Alexandr Wang','alexandr wang':'Alexandr Wang',
+ 'ilon mask':'Elon Musk','elon musk':'Elon Musk',
+ 'sem altman':'Sam Altman','sam altman':'Sam Altman',
+ 'mark zukerberq':'Mark Zuckerberg','mark zuckerberg':'Mark Zuckerberg',
+ 'tim kuk':'Tim Cook','tim cook':'Tim Cook',
+ 'sundar piçai':'Sundar Pichai','sundar pichai':'Sundar Pichai',
+ 'satya nadella':'Satya Nadella','censen huanq':'Jensen Huang','jensen huang':'Jensen Huang',
+ 'ceff bezos':'Jeff Bezos','jeff bezos':'Jeff Bezos',
+ 'bill qeyts':'Bill Gates','bill gates':'Bill Gates',
+ 'donald tramp':'Donald Trump','donald trump':'Donald Trump'
+};
+const THEMES=[
+ [/usb/,'usb port close up'],[/rtx|geforce|videokart/,'graphics card gpu'],
  [/çip|prosessor|yarımkeçirici|chip/,'computer chip circuit board'],
  [/süni intellekt|neyron|chatgpt/,'artificial intelligence technology'],
- [/telefon|smartfon|iphone|android/,'smartphone'],
- [/noutbuk|laptop/,'laptop computer'],
- [/kompüter|monitor|klaviatura/,'computer desk setup'],
- [/elektromobil|avtomobil|maşın/,'electric car'],
+ [/iphone/,'iphone smartphone'],[/samsung|galaxy/,'samsung smartphone'],
+ [/telefon|smartfon|android/,'smartphone'],[/noutbuk|laptop|macbook/,'laptop computer'],
+ [/elektromobil|tesla/,'electric car'],[/avtomobil|maşın/,'modern car'],
  [/oyun|konsol|playstation|xbox/,'video game controller'],
- [/kosmos|raket|peyk|mars|ay /,'rocket launch space'],
- [/günəş panel/,'solar panels'],
- [/külək turbin/,'wind turbine'],
- [/batareya|akkumulyator/,'battery technology'],
- [/kamera|fotoaparat/,'camera photography'],
- [/qulaqlıq/,'headphones'],
- [/ağıllı saat|smartwatch/,'smartwatch'],
- [/haker|kiber|parol|təhlükəsizlik/,'cyber security'],
- [/robot/,'robot technology'],
- [/dron/,'drone flying'],
- [/televizor/,'television living room'],
- [/printer|çap/,'3d printer'],
- [/internet|wi-fi|5g|6g|şəbəkə/,'internet network technology'],
- [/tikinti|bina|körpü/,'construction site crane'],
- [/təyyarə|aviasiya/,'airplane airport'],
- [/qatar|dəmir yolu/,'modern train'],
- [/gəmi/,'cargo ship sea'],
- [/ekran|displey/,'computer screen display'],
- [/proqram|tətbiq|əməliyyat sistemi/,'software code screen']
+ [/kosmos|raket|peyk|mars/,'rocket launch space'],
+ [/günəş panel/,'solar panels'],[/külək turbin/,'wind turbine'],
+ [/batareya|akkumulyator/,'battery technology'],[/kamera|fotoaparat/,'camera photography'],
+ [/qulaqlıq|airpods/,'headphones'],[/ağıllı saat|smartwatch/,'smartwatch'],
+ [/haker|kiber|parol/,'cyber security'],[/robot/,'robot technology'],
+ [/dron/,'drone flying'],[/televizor/,'television living room'],
+ [/printer/,'3d printer'],[/internet|wi-fi|5g|6g/,'internet network technology'],
+ [/tikinti|bina|körpü/,'construction site crane'],[/təyyarə/,'airplane airport'],
+ [/qatar/,'modern train'],[/gəmi/,'cargo ship sea'],
+ [/ekran|displey|monitor/,'computer screen display'],
+ [/klaviatura/,'computer keyboard'],[/siçan/,'computer mouse'],
+ [/kompüter/,'computer technology'],[/proqram|tətbiq/,'software code screen']
 ];
 let data={xeberler:[],gizledilen:[]},sha='',editIdx=-1,editorImg=null,offX=0,extra=[],extraVideos=[];
 let pickedLink='',pickedSource='WATT.AZ',ruTitle='',ruBody='',inbox=[];
@@ -201,9 +206,7 @@ function newNews(){
  if(formBox.style.display==='block'&&formBox.previousElementSibling===newBtn){
   hideForm();status.textContent='Yeni xəbər bağlandı ✅';return;
  }
- clearForm();
- newBtn.after(formBox);
- showForm();
+ clearForm();newBtn.after(formBox);showForm();
  formBox.scrollIntoView({behavior:'smooth'});
  status.textContent='Yeni xəbər yeri açıldı ✅ Başlığı yaz';
 }
@@ -246,8 +249,7 @@ function inlineHtml(s){
 function boldPaths(p){
  if(p.includes('**'))return p;
  return p.replace(/([A-ZƏÖÜÇŞĞİ][\wƏəÖöÜüÇçŞşĞğİı\s\[\]]{0,40}(?:\s*>\s*[^\s.,;:!?]+(?:\s+[A-ZƏÖÜÇŞĞİ][\wƏəÖöÜüÇçŞşĞğİı]*)?){1,5})/g,m=>{
-  let t=m.trim();
-  return t.includes('>')?'**'+t+'**':m;
+  let t=m.trim();return t.includes('>')?'**'+t+'**':m;
  });
 }
 function renderPreview(){
@@ -284,8 +286,7 @@ body.addEventListener('paste',e=>{
    if(tag==='li'){
     let parent=n.parentElement;
     if(parent&&parent.tagName.toLowerCase()==='ol'){
-     let idx=[...parent.children].indexOf(n)+1;
-     out.push(idx+'. ');
+     let idx=[...parent.children].indexOf(n)+1;out.push(idx+'. ');
     }else out.push('• ');
    }
    if(['h1','h2','h3','h4'].includes(tag))out.push('**');
@@ -297,37 +298,35 @@ body.addEventListener('paste',e=>{
   });
  }
  walk(doc.body);
- let text=out.join('')
-  .replace(/[ \t]+/g,' ')
-  .replace(/\*\*\s+/g,'**').replace(/\s+\*\*/g,'**')
-  .replace(/\*\*\*\*/g,'')
-  .replace(/\n{3,}/g,'\n\n').trim();
+ let text=out.join('').replace(/[ \t]+/g,' ').replace(/\*\*\s+/g,'**').replace(/\s+\*\*/g,'**').replace(/\*\*\*\*/g,'').replace(/\n{3,}/g,'\n\n').trim();
  let s=body.selectionStart,en=body.selectionEnd;
  body.value=body.value.slice(0,s)+text+body.value.slice(en);
  body.selectionStart=body.selectionEnd=s+text.length;
- status.textContent='Kopya olduğu kimi düşdü ✅';
- renderPreview();
+ status.textContent='Kopya olduğu kimi düşdü ✅';renderPreview();
 });
 function choosePhoto(enc){
  let url=decodeURIComponent(enc);
  editorImg=null;editor.style.display='none';photo.value='';
  image.value=url;preview.src=url;preview.style.display='block';
- photoResults.innerHTML='';
- status.textContent='Foto seçildi 📷✅';
+ photoResults.innerHTML='';status.textContent='Foto seçildi 📷✅';
  preview.scrollIntoView({behavior:'smooth'});
 }
 function personNames(t){
+ let hay=(t+' '+body.value.slice(0,400)).toLowerCase(),found=[];
+ for(let k in NAMES){if(hay.includes(k))found.push(NAMES[k])}
  let m=(t+' '+body.value.slice(0,300)).match(/[A-Z][a-z]+(?:\s+[A-Z][a-z]+)+/g)||[];
- let bad=/^(Meta AI|Open AI|Google|Apple|Microsoft|Samsung|TechCrunch|The Verge)/;
- return [...new Set(m)].filter(n=>!bad.test(n)).slice(0,2);
+ let bad=/^(Meta AI|Open AI|Google|Apple|Microsoft|Samsung|TechCrunch|The Verge|USB|Windows)/;
+ m.filter(n=>!bad.test(n)).forEach(n=>{if(!found.includes(n))found.push(n)});
+ return found.slice(0,2);
 }
 async function wikiPhotos(name){
- let out=[];
+ let out=[],surname=name.split(' ').pop().toLowerCase();
  for(let lang of ['en','az','ru']){
   try{
-   let r=await fetchT('https://'+lang+'.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent(name)+'&gsrlimit=3&prop=pageimages&piprop=original%7Cthumbnail&pithumbsize=800&format=json&origin=*',null,8000);
+   let r=await fetchT('https://'+lang+'.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent(name)+'&gsrlimit=5&prop=pageimages&piprop=original%7Cthumbnail&pithumbsize=800&format=json&origin=*',null,8000);
    let j=await r.json();
    Object.values(j.query?.pages||{}).forEach(p=>{
+    if(!(p.title||'').toLowerCase().includes(surname))return;
     let u=p.original?.source||p.thumbnail?.source;
     if(u&&/(jpg|jpeg|png)/i.test(u))out.push(u);
    });
@@ -347,10 +346,21 @@ function showPhotos(urls,label){
  photoResults.innerHTML='<b>'+label+' Bəyəndiyinə bas:</b><br>'+urls.slice(0,8).map(u=>
   `<img src="${u}" onerror="this.remove()" onclick="choosePhoto('${encodeURIComponent(u)}')">`).join('');
 }
+async function themeQueries(t){
+ let hay=(t+' '+body.value.slice(0,500)).toLowerCase(),qs=[];
+ for(let [re,q] of THEMES){if(re.test(hay))qs.push(q)}
+ let en=await tr(t,'az','en');
+ let stop=new Set('the a an and or of to in on for with is are was were be been this that it its as at by from why how what when new says said will can could has have had not but you your'.split(' '));
+ let words=(en||'').toLowerCase().replace(/[^a-z0-9\s-]/g,' ').split(/\s+/).filter(w=>w.length>2&&!stop.has(w));
+ if(words.length)qs.push(words.slice(0,4).join(' '));
+ if(words.length>2)qs.push(words.slice(0,2).join(' '));
+ qs.push('technology');
+ return [...new Set(qs)];
+}
 async function findPhotos(){
  let t=title.value.trim();
  if(!t||t.includes('⏳')){status.textContent='Əvvəl başlıq hazır olsun ❌';return}
- genBtn.disabled=true;genBtn.textContent='📷 Foto axtarılır...';
+ genBtn.disabled=true;genBtn.textContent='📷 Mövzuya uyğun foto axtarılır...';
  photoResults.innerHTML='Axtarılır...';
  for(let name of personNames(t)){
   let urls=await wikiPhotos(name);
@@ -358,21 +368,19 @@ async function findPhotos(){
   if(urls.length){
    genBtn.disabled=false;genBtn.textContent='📷 Logosuz foto tap';
    status.textContent='📷 '+name+' tapıldı ✅';
-   showPhotos(urls,'👤 '+name+':');
-   return;
+   showPhotos(urls,'👤 '+name+':');return;
   }
  }
- let hay=(t+' '+body.value.slice(0,600)).toLowerCase();
- let topic='technology';
- for(let [re,q] of TOPICS){if(re.test(hay)){topic=q;break}}
- let found=[];
- for(let q of [...new Set([topic,topic.split(' ').slice(0,2).join(' '),'technology'])]){
+ let found=[],used='';
+ for(let q of await themeQueries(t)){
   found=await openversePhotos(q);
-  if(found.length>=4){status.textContent='📷 Fotolar tapıldı ✅ Mövzu: '+q;break}
+  if(found.length>=4){used=q;break}
+  if(found.length&&!used){used=q}
  }
  genBtn.disabled=false;genBtn.textContent='📷 Logosuz foto tap';
  if(!found.length){photoResults.innerHTML='Foto tapılmadı ❌ Yenə bas';status.textContent='Foto tapılmadı ❌ Yenə bas';return}
- showPhotos(found,'📷 Mövzu şəkilləri:');
+ status.textContent='📷 Mövzuya uyğun fotolar tapıldı ✅';
+ showPhotos(found,'📷 Mövzu: '+used);
 }
 photo.addEventListener('change',()=>{
  let f=photo.files[0];if(!f)return;
@@ -381,11 +389,8 @@ photo.addEventListener('change',()=>{
  rd.onload=()=>{
   let im=new Image();
   im.onload=()=>{
-   editorImg=im;
-   preview.style.display='none';
-   editor.style.display='block';
-   resetEditor();
-   status.textContent='Şəkil yükləndi ✅';
+   editorImg=im;preview.style.display='none';editor.style.display='block';
+   resetEditor();status.textContent='Şəkil yükləndi ✅';
    editor.scrollIntoView({behavior:'smooth'});
   };
   im.onerror=()=>{status.textContent='Şəkil açılmadı ❌ Başqa şəkil seç'};
@@ -556,8 +561,6 @@ function addSource(text,lang){
  text=(text||'').trim();
  if(!text||text.includes('**Mənbə:**')||text.includes('**Источник:**'))return text;
  return text+sourceLine(lang);
-}
-async function aiRewrite(origTitle,full){return null;
 }
 function showExtra(){
  let h='';
@@ -776,8 +779,9 @@ async function loadRss(){
  }
  inbox=inbox.filter(a=>!data.gizledilen.includes(a.link));
  inbox.sort((a,b)=>b.date.localeCompare(a.date));
- renderInbox();
- if(inbox.length&&!status.textContent.includes('❌'))status.textContent='Xəbərlər yükləndi ✅';
+ rss.innerHTML=inbox.length?inbox.map((a,i)=>{
+  let done=data.xeberler.some(x=>x.link===a.link);
+  return `<div class="card" id="card-${i}">${a.image?`<img src="${a.image}">`:''}<b>${a.title}</b><br><span style="color:#888;font-size:13px">${a.source} · ${a.date}${done?' · ✅ Paylaşılıb':''}</span><br><button class="edit" onclick="pick(${i})">✍️ Düzəlt və paylaş</button><button onclick="hide('${encodeURIComponent(a.link)}')">🗑 Sil</button></div>`}).join(''):'Xəbərlər yüklənmədi';
 }
 async function hide(enc){
  let link=decodeURIComponent(enc);
