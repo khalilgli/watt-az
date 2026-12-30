@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="az"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WATT.AZ Admin v21</title>
+<title>WATT.AZ Admin v22</title>
 <style>
 body{font-family:Arial,sans-serif;margin:14px;background:#f6f6f6;color:#111;overflow-x:hidden}
 h2{margin:18px 0 8px}input,textarea,select{width:100%;padding:12px;margin:5px 0;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box;background:#fff}
@@ -38,7 +38,7 @@ button:disabled{background:#888}
 #toast.ok{background:#00a86b}#toast.err{background:#e6003c}#toast.warn{background:#ff7a00}
 </style></head><body>
 <div id="toast"></div>
-<h1>WATT.AZ Admin v21</h1>
+<h1>WATT.AZ Admin v22</h1>
 <input id="token" type="password" placeholder="GitHub tokeni bura yapışdır">
 <input id="tgToken" type="password" placeholder="✈️ Telegram bot tokeni bura yapışdır">
 <input id="tgChannel" placeholder="Telegram kanalı" value="@wattazxeber">
@@ -78,7 +78,7 @@ button:disabled{background:#888}
 <div id="extraImgs"></div>
 <button type="button" id="genBtn" onclick="findPhotos()">📷 Logosuz foto tap</button>
 <div id="photoResults"></div>
-<input id="photo" type="file" accept="image/*">
+<input id="photo" type="file" accept="image/*" onclick="this.value=''">
 <img id="preview">
 <div id="editor">
 <canvas id="cv" width="800" height="450"></canvas>
@@ -99,7 +99,7 @@ button:disabled{background:#888}
 </select>
 <button type="button" onclick="resetEditor()" style="background:#888">Sıfırla</button>
 </div>
-<input id="image" placeholder="Və ya şəkil linki (istəyə bağlı)">
+<input id="image" placeholder="Və ya şəkil linki (istəyə bağlı)" oninput="if(this.value.startsWith('http')){preview.src=this.value;preview.style.display='block'}">
 <div class="flabel">Bölmə</div>
 <select id="cat">
 <option value="0">Xəbərlər</option><option value="1">Süni intellekt</option>
@@ -316,52 +316,89 @@ function choosePhoto(enc){
  status.textContent='Foto seçildi 📷✅';
  preview.scrollIntoView({behavior:'smooth'});
 }
+function personNames(t){
+ let m=(t+' '+body.value.slice(0,300)).match(/[A-Z][a-z]+(?:\s+[A-Z][a-z]+)+/g)||[];
+ let bad=/^(Meta AI|Open AI|Google|Apple|Microsoft|Samsung|TechCrunch|The Verge)/;
+ return [...new Set(m)].filter(n=>!bad.test(n)).slice(0,2);
+}
+async function wikiPhotos(name){
+ let out=[];
+ for(let lang of ['en','az','ru']){
+  try{
+   let r=await fetchT('https://'+lang+'.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent(name)+'&gsrlimit=3&prop=pageimages&piprop=original%7Cthumbnail&pithumbsize=800&format=json&origin=*',null,8000);
+   let j=await r.json();
+   Object.values(j.query?.pages||{}).forEach(p=>{
+    let u=p.original?.source||p.thumbnail?.source;
+    if(u&&/(jpg|jpeg|png)/i.test(u))out.push(u);
+   });
+   if(out.length)break;
+  }catch(e){}
+ }
+ return [...new Set(out)];
+}
+async function openversePhotos(q){
+ try{
+  let r=await fetchT('https://api.openverse.org/v1/images/?q='+encodeURIComponent(q)+'&page_size=12&license_type=all&filter_dead=false&aspect_ratio=wide',null,10000);
+  let j=await r.json();
+  return (j.results||[]).filter(x=>x.url&&x.url.startsWith('http')&&/(jpg|jpeg|png|webp)/i.test(x.url)).map(x=>x.url);
+ }catch(e){return[]}
+}
+function showPhotos(urls,label){
+ photoResults.innerHTML='<b>'+label+' Bəyəndiyinə bas:</b><br>'+urls.slice(0,8).map(u=>
+  `<img src="${u}" onerror="this.remove()" onclick="choosePhoto('${encodeURIComponent(u)}')">`).join('');
+}
 async function findPhotos(){
  let t=title.value.trim();
  if(!t||t.includes('⏳')){status.textContent='Əvvəl başlıq hazır olsun ❌';return}
  genBtn.disabled=true;genBtn.textContent='📷 Foto axtarılır...';
  photoResults.innerHTML='Axtarılır...';
+ for(let name of personNames(t)){
+  let urls=await wikiPhotos(name);
+  if(!urls.length)urls=await openversePhotos(name);
+  if(urls.length){
+   genBtn.disabled=false;genBtn.textContent='📷 Logosuz foto tap';
+   status.textContent='📷 '+name+' tapıldı ✅';
+   showPhotos(urls,'👤 '+name+':');
+   return;
+  }
+ }
  let hay=(t+' '+body.value.slice(0,600)).toLowerCase();
  let topic='technology';
  for(let [re,q] of TOPICS){if(re.test(hay)){topic=q;break}}
- let queries=[topic,topic.split(' ').slice(0,2).join(' '),'technology'];
- queries=[...new Set(queries)];
  let found=[];
- for(let q of queries){
-  try{
-   let r=await fetchT('https://api.openverse.org/v1/images/?q='+encodeURIComponent(q)+'&page_size=12&license_type=all&filter_dead=false&aspect_ratio=wide',null,10000);
-   let j=await r.json();
-   found=(j.results||[]).filter(x=>x.url&&x.url.startsWith('http')&&/(jpg|jpeg|png|webp)/i.test(x.url));
-   if(found.length>=4){status.textContent='📷 Fotolar tapıldı ✅ Mövzu: '+q;break}
-  }catch(e){}
+ for(let q of [...new Set([topic,topic.split(' ').slice(0,2).join(' '),'technology'])]){
+  found=await openversePhotos(q);
+  if(found.length>=4){status.textContent='📷 Fotolar tapıldı ✅ Mövzu: '+q;break}
  }
  genBtn.disabled=false;genBtn.textContent='📷 Logosuz foto tap';
  if(!found.length){photoResults.innerHTML='Foto tapılmadı ❌ Yenə bas';status.textContent='Foto tapılmadı ❌ Yenə bas';return}
- photoResults.innerHTML='<b>Bəyəndiyin fotoya bas:</b><br>'+found.slice(0,8).map(x=>{
-  let thumb=x.thumbnail||x.url;
-  return `<img src="${thumb}" onerror="this.remove()" onclick="choosePhoto('${encodeURIComponent(x.url)}')">`;
- }).join('');
+ showPhotos(found,'📷 Mövzu şəkilləri:');
 }
-photo.onchange=()=>{
+photo.addEventListener('change',()=>{
  let f=photo.files[0];if(!f)return;
  status.textContent='⏳ Şəkil açılır...';
- let im=new Image();
- im.onload=()=>{
-  editorImg=im;
-  preview.style.display='none';
-  editor.style.display='block';
-  resetEditor();
-  status.textContent='Şəkil yükləndi ✅';
-  editor.scrollIntoView({behavior:'smooth'});
+ let rd=new FileReader();
+ rd.onload=()=>{
+  let im=new Image();
+  im.onload=()=>{
+   editorImg=im;
+   preview.style.display='none';
+   editor.style.display='block';
+   resetEditor();
+   status.textContent='Şəkil yükləndi ✅';
+   editor.scrollIntoView({behavior:'smooth'});
+  };
+  im.onerror=()=>{status.textContent='Şəkil açılmadı ❌ Başqa şəkil seç'};
+  im.src=rd.result;
  };
- im.onerror=()=>{status.textContent='Şəkil açılmadı ❌ Başqa şəkil seç'};
- im.src=URL.createObjectURL(f);
-};
+ rd.onerror=()=>{status.textContent='Şəkil oxunmadı ❌ Başqa şəkil seç'};
+ rd.readAsDataURL(f);
+});
 function resetEditor(){offX=0;offY.value=0;zoom.value=100;bright.value=100;contrast.value=100;satur.value=100;effect.value='';draw()}
 function draw(){
  if(!editorImg)return;
  let ctx=cv.getContext('2d');
- ctx.filter=`brightness(${bright.value}%) contrast(${contrast.value}%) saturate(${satur.value}%) ${effect.value}`;
+ try{ctx.filter=`brightness(${bright.value}%) contrast(${contrast.value}%) saturate(${satur.value}%) ${effect.value}`}catch(e){}
  let s=Math.max(800/editorImg.width,450/editorImg.height)*(zoom.value/100);
  let w=editorImg.width*s,h=editorImg.height*s;
  let x=(800-w)/2+offX,y=(450-h)/2+(+offY.value);
