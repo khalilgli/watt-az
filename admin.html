@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="az"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WATT.AZ Admin v19</title>
+<title>WATT.AZ Admin v20</title>
 <style>
 body{font-family:Arial,sans-serif;margin:14px;background:#f6f6f6;color:#111;overflow-x:hidden}
 h2{margin:18px 0 8px}input,textarea,select{width:100%;padding:12px;margin:5px 0;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box;background:#fff}
@@ -25,29 +25,38 @@ button:disabled{background:#888}
 #origLink{display:none;background:#111;color:#fff;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:700;margin:5px 0}
 #genBtn{background:linear-gradient(90deg,#7b2ff7,#e6003c);width:100%}
 #newBtn{background:#111;width:100%;font-size:18px;padding:14px}
+#draftBtn{background:#ff7a00;width:100%;font-size:16px;padding:12px;display:none}
 #livePreview{background:#fff;border:1px solid #ddd;border-radius:14px;padding:16px;margin:8px 0;font-size:17px;line-height:1.55}
 #livePreview .lp-title{font-size:23px;font-weight:900;line-height:1.25;margin-bottom:12px}
 #livePreview .lp-head{font-weight:900;font-size:19px;margin:16px 0 6px}
 #livePreview p{margin:0 0 14px}
 #livePreview img{width:100%;border-radius:10px;margin:6px 0}
 .lp-label{font-size:13px;font-weight:700;color:#888;margin-top:10px}
+.flabel{font-size:14px;font-weight:800;color:#555;margin:10px 0 0}
 #toast{position:fixed;top:14px;left:14px;right:14px;z-index:9999;padding:16px;border-radius:14px;font-size:17px;font-weight:800;color:#fff;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.35);opacity:0;pointer-events:none;transform:translateY(-16px);transition:.25s}
 #toast.show{opacity:1;transform:none}
 #toast.ok{background:#00a86b}#toast.err{background:#e6003c}#toast.warn{background:#ff7a00}
 </style></head><body>
 <div id="toast"></div>
-<h1>WATT.AZ Admin v19</h1>
+<h1>WATT.AZ Admin v20</h1>
 <input id="token" type="password" placeholder="GitHub tokeni bura yapışdır">
 <input id="tgToken" type="password" placeholder="✈️ Telegram bot tokeni bura yapışdır">
 <input id="tgChannel" placeholder="Telegram kanalı" value="@wattazxeber">
 <button onclick="saveToken()">Tokenləri yadda saxla</button>
 <div id="status"></div>
 <button id="newBtn" onclick="newNews()">➕ Yeni xəbər yaz</button>
+<button id="draftBtn" onclick="openDraft()">📝 Qaralamanı aç</button>
 <h2>Mənim xəbərlərim</h2>
 <input id="adminSearch" placeholder="🔍 Xəbərlərimdə axtar" oninput="render()">
 <div id="mine"></div>
 <h2>📥 Dünya texnologiya xəbərləri</h2>
 <div style="font-size:14px;color:#555">Xəbəri seç, düzəliş həmin xəbərin altında açılacaq.</div>
+<div class="flabel">Mənbə</div>
+<select id="srcFilter" onchange="renderInbox()">
+<option value="">Hamısı</option>
+<option>TechCrunch</option><option>The Verge</option><option>Engadget</option><option>3DNews</option><option>iXBT</option>
+</select>
+<button onclick="deleteOld()" style="background:#e6003c;width:100%">🗑 Köhnələri sil (bu gündən əvvəlkilər)</button>
 <div id="rss">Yüklənir...</div>
 <div id="formHome"></div>
 <div id="formBox">
@@ -91,28 +100,41 @@ button:disabled{background:#888}
 <button type="button" onclick="resetEditor()" style="background:#888">Sıfırla</button>
 </div>
 <input id="image" placeholder="Və ya şəkil linki (istəyə bağlı)">
+<div class="flabel">Bölmə</div>
 <select id="cat">
-<option value="0">Bölmə: Xəbərlər</option><option value="1">Bölmə: Süni intellekt</option>
-<option value="2">Bölmə: Telefonlar</option><option value="3">Bölmə: Kompüter və noutbuklar</option>
-<option value="4">Bölmə: İnternet və rabitə</option><option value="5">Bölmə: Proqram və tətbiqlər</option>
-<option value="6">Bölmə: Qadcetlər</option><option value="7">Bölmə: Avtomobil texnologiyaları</option>
-<option value="8">Bölmə: Kiber təhlükəsizlik</option><option value="9">Bölmə: Tikinti texnologiyaları</option>
+<option value="0">Xəbərlər</option><option value="1">Süni intellekt</option>
+<option value="2">Telefonlar</option><option value="3">Kompüter və noutbuklar</option>
+<option value="4">İnternet və rabitə</option><option value="5">Proqram və tətbiqlər</option>
+<option value="6">Qadcetlər</option><option value="7">Avtomobil texnologiyaları</option>
+<option value="8">Kiber təhlükəsizlik</option><option value="9">Tikinti texnologiyaları</option>
 </select>
+<div class="flabel">Başlıq rəngi</div>
 <select id="color" onchange="renderPreview()">
-<option value="#111111">Başlıq rəngi: Qara</option><option value="#e6003c">Başlıq rəngi: Qırmızı</option>
-<option value="#00a86b">Başlıq rəngi: Yaşıl</option><option value="#0066ff">Başlıq rəngi: Göy</option>
-<option value="#ff7a00">Başlıq rəngi: Narıncı</option>
+<option value="#111111">Qara</option><option value="#e6003c">Qırmızı</option>
+<option value="#00a86b">Yaşıl</option><option value="#0066ff">Göy</option>
+<option value="#ff7a00">Narıncı</option>
 </select>
+<div class="flabel">Başlıq yeri</div>
 <select id="talign" onchange="renderPreview()">
-<option value="left">Başlıq yeri: Sol</option><option value="center">Başlıq yeri: Mərkəz</option><option value="right">Başlıq yeri: Sağ</option>
+<option value="left">Sol</option><option value="center">Mərkəz</option><option value="right">Sağ</option>
 </select>
+<div class="flabel">📌 Bərkitmə</div>
 <select id="pin">
-<option value="0">📌 Bərkitmə: Yox</option><option value="1">📌 Bərkitmə: Hə, yuxarıda qalsın</option>
+<option value="0">Yox</option><option value="1">Hə, yuxarıda qalsın</option>
 </select>
 <button id="pubBtn" onclick="publish()">Yayımla</button>
+<button onclick="saveDraft()" style="background:#ff7a00">📝 Qaralama saxla</button>
 <button id="cancelBtn" onclick="cancelEdit()" style="background:#888">Bağla</button>
 </div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
+try{firebase.initializeApp({apiKey:"AIzaSyDN5Vr-j2HDJpYW2e1nLKjhiSGNMSqlsak",authDomain:"watt-az.firebaseapp.com",projectId:"watt-az",storageBucket:"watt-az.firebasestorage.app",messagingSenderId:"757929926522",appId:"1:757929926522:web:f9dbe120470ef6312780c3"})}catch(e){}
+let views={};
+const keyOf=a=>{let s=a.link||a.titleRu||'x',h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return 'w'+h.toString(36)};
+async function fetchViews(){
+ try{let s=await firebase.firestore().collection('views').get();s.forEach(d=>views[d.id]=d.data().count||0);render()}catch(e){}
+}
 const API='https://api.github.com/repos/khalilgli/watt-az/contents/xeberler.json';
 const CATS=['Xəbərlər','Süni intellekt','Telefonlar','Kompüter və noutbuklar','İnternet və rabitə','Proqram və tətbiqlər','Qadcetlər','Avtomobil texnologiyaları','Kiber təhlükəsizlik','Tikinti texnologiyaları'];
 const FEEDS=[
@@ -184,6 +206,24 @@ function newNews(){
  showForm();
  formBox.scrollIntoView({behavior:'smooth'});
  status.textContent='Yeni xəbər yeri açıldı ✅ Başlığı yaz';
+}
+function updateDraftBtn(){draftBtn.style.display=localStorage.getItem('watt_draft')?'block':'none'}
+function saveDraft(){
+ if(!title.value.trim()&&!body.value.trim()){status.textContent='Qaralama boşdur ❌ Əvvəl nəsə yaz';return}
+ localStorage.setItem('watt_draft',JSON.stringify({title:title.value,body:body.value,image:image.value,cat:cat.value,color:color.value,talign:talign.value,pin:pin.value,pickedLink,pickedSource,ruTitle,ruBody}));
+ updateDraftBtn();status.textContent='Qaralama saxlanıldı 📝✅';
+}
+function openDraft(){
+ let d;try{d=JSON.parse(localStorage.getItem('watt_draft'))}catch(e){}
+ if(!d){status.textContent='Qaralama yoxdur ❌';return}
+ clearForm();newBtn.after(formBox);showForm();
+ title.value=d.title||'';body.value=d.body||'';image.value=d.image||'';
+ cat.value=d.cat||'0';color.value=d.color||'#111111';talign.value=d.talign||'left';pin.value=d.pin||'0';
+ pickedLink=d.pickedLink||'';pickedSource=d.pickedSource||'WATT.AZ';ruTitle=d.ruTitle||'';ruBody=d.ruBody||'';
+ sourceInfo.textContent='📝 Qaralama · Mənbə: '+pickedSource;showOrig();
+ if(image.value){preview.src=image.value;preview.style.display='block'}
+ formBox.scrollIntoView({behavior:'smooth'});renderPreview();
+ status.textContent='Qaralama açıldı 📝✅';
 }
 function showOrig(){
  if(pickedLink&&pickedLink.startsWith('http')){origLink.href=pickedLink;origLink.style.display='inline-block'}
@@ -501,7 +541,7 @@ async function load(retry){
   if(!r.ok)throw 0;
   let j=await r.json();sha=j.sha;
   data=JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g,'')))));
-  status.textContent='Qoşuldu ✅';render();
+  status.textContent='Qoşuldu ✅';render();fetchViews();
  }catch(e){
   if(!retry){status.textContent='⏳ Yenə cəhd olunur...';setTimeout(()=>load(true),2000);}
   else status.textContent='Xəbərlər yüklənmədi ❌ Tokenləri yadda saxla düyməsini bas';
@@ -527,7 +567,7 @@ function clearForm(){
  preview.style.display='none';editor.style.display='none';
  cat.value='0';color.value='#111111';talign.value='left';pin.value='0';
  editIdx=-1;formTitle.textContent='Yeni xəbər';pubBtn.textContent='Yayımla';
- formHome.after(formBox);hideForm();renderPreview();
+ formHome.after(formBox);hideForm();renderPreview();updateDraftBtn();
 }
 function edit(i){
  let a=data.xeberler[i];editIdx=i;
@@ -542,7 +582,9 @@ function edit(i){
 }
 function cancelEdit(){clearForm();status.textContent='Bağlandı ✅'}
 async function pick(i){
- let a=inbox[i];editIdx=-1;formTitle.textContent='Yeni xəbər';pubBtn.textContent='Yayımla';
+ let a=inbox[i];
+ if(data.xeberler.some(x=>x.link===a.link)){status.textContent='⚠️ Bu xəbər artıq paylaşılıb, təkrar getməz';return}
+ editIdx=-1;formTitle.textContent='Yeni xəbər';pubBtn.textContent='Yayımla';
  document.getElementById('card-'+i).after(formBox);showForm();
  formBox.scrollIntoView({behavior:'smooth'});
  pickedLink=a.link;pickedSource=a.source;ruTitle='';ruBody='';preparedTitleAz='';preparedBodyAz='';extraImgs.innerHTML='';photoResults.innerHTML='';extra=[];extraVideos=[];
@@ -604,6 +646,7 @@ function waSend(i){
 async function publish(){
  if(!title.value.trim()||title.value.includes('⏳')){status.textContent='Başlıq yoxdur ❌ Əvvəl başlıq yaz';title.focus();title.scrollIntoView({behavior:'smooth'});return}
  if(title.value.trim().length<10){status.textContent='Başlıq çox qısadır ❌ Bir az uzun yaz';title.focus();return}
+ if(editIdx<0&&data.xeberler.some(x=>(pickedLink&&x.link===pickedLink)||(x.titleAz||'').trim().toLowerCase()===title.value.trim().toLowerCase())){status.textContent='⚠️ Bu xəbər artıq var, təkrar getməz';return}
  if(!body.value.trim()||body.value.includes('⏳')){status.textContent='Mətn yoxdur ❌ Əvvəl mətn yaz';body.focus();body.scrollIntoView({behavior:'smooth'});return}
  if(body.value.trim().length<100){status.textContent='Mətn çox qısadır ❌ Ən azı bir neçə cümlə yaz';body.focus();return}
  if(!editorImg&&!image.value.trim()){status.textContent='Foto yoxdur ❌ Əvvəl foto seç, sonra Yayımla';genBtn.scrollIntoView({behavior:'smooth'});return}
@@ -633,7 +676,7 @@ async function publish(){
  let ok=await save(wasEdit?'Xeber redakte edildi':'Yeni xeber');
  let tgRes={ok:false,error:''};
  if(ok&&!wasEdit){pubBtn.textContent='✈️ Telegrama göndərilir...';tgRes=await sendTelegram(obj);}
- if(ok){clearForm();loadRss();status.textContent=wasEdit?'Saxlanıldı ✅':(tgRes.ok?'Yayımlandı ✅ Telegrama da getdi ✈️':'Yayımlandı ✅ Telegrama getmədi ❌ Səbəb: '+tgRes.error);}
+ if(ok){localStorage.removeItem('watt_draft');clearForm();loadRss();status.textContent=wasEdit?'Saxlanıldı ✅':(tgRes.ok?'Yayımlandı ✅ Telegrama da getdi ✈️':'Yayımlandı ✅ Telegrama getmədi ❌ Səbəb: '+tgRes.error);}
  else status.textContent='Yayımlanmadı ❌ Tokeni və interneti yoxla';
  pubBtn.textContent=ok?(wasEdit?'Yadda saxlanıldı ✅':'Yayımlandı ✅'):'Xəta oldu ❌';
  setTimeout(()=>{pubBtn.disabled=false;if(editIdx<0)pubBtn.textContent='Yayımla'},3000);
@@ -642,13 +685,32 @@ function render(){
  parkForm();
  let q=(document.getElementById('adminSearch')?.value||'').toLowerCase();
  let list=data.xeberler.map((a,i)=>({a,i})).filter(({a})=>(a.titleAz||'').toLowerCase().includes(q));
- mine.innerHTML=list.length?list.map(({a,i})=>`<div class="card" id="mine-${i}"><b style="color:${a.color||'#111'}">${a.pin?'📌 ':''}${a.titleAz}</b><br>${CATS[a.cat||0]} · Mənbə: ${a.source||'WATT.AZ'}<br><button class="edit" onclick="edit(${i})">Redaktə</button><button class="tg" onclick="tgSend(${i})">✈️ Telegram</button><button class="wa" onclick="waSend(${i})">💬 WhatsApp</button><button onclick="del(${i})">Sil</button></div>`).join(''):'Xəbər tapılmadı';
+ mine.innerHTML=list.length?list.map(({a,i})=>`<div class="card" id="mine-${i}"><b style="color:${a.color||'#111'}">${a.pin?'📌 ':''}${a.titleAz}</b><br>${CATS[a.cat||0]} · Mənbə: ${a.source||'WATT.AZ'} · 👁 ${views[keyOf(a)]||0}<br><button class="edit" onclick="edit(${i})">Redaktə</button><button class="tg" onclick="tgSend(${i})">✈️ Telegram</button><button class="wa" onclick="waSend(${i})">💬 WhatsApp</button><button onclick="del(${i})">Sil</button></div>`).join(''):'Xəbər tapılmadı';
 }
 async function del(i){
  if(!confirm('Bu xəbər silinsin?')){status.textContent='Silinmədi ⚠️ Ləğv etdin';return}
  data.xeberler.splice(i,1);
  let ok=await save('Xeber silindi');
  status.textContent=ok?'Xəbər silindi ✅':'Silinmədi ❌ Tokeni yoxla';
+}
+function renderInbox(){
+ parkForm();
+ let src=document.getElementById('srcFilter')?.value||'';
+ let list=inbox.map((a,i)=>({a,i})).filter(({a})=>!src||a.source===src);
+ rss.innerHTML=list.length?list.map(({a,i})=>{
+  let done=data.xeberler.some(x=>x.link===a.link);
+  return `<div class="card" id="card-${i}">${a.image?`<img src="${a.image}">`:''}<b>${a.title}</b><br><span style="color:#888;font-size:13px">${a.source} · ${a.date}${done?' · ✅ Paylaşılıb':''}</span><br><button class="edit" onclick="pick(${i})">✍️ Düzəlt və paylaş</button><button onclick="hide('${encodeURIComponent(a.link)}')">🗑 Sil</button></div>`}).join(''):'Bu mənbədən xəbər yoxdur';
+}
+async function deleteOld(){
+ let d=new Date(),p=n=>String(n).padStart(2,'0');
+ let today=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());
+ let old=inbox.filter(a=>(a.date||'').slice(0,10)<today);
+ if(!old.length){status.textContent='Köhnə xəbər yoxdur ✅';return}
+ if(!confirm(old.length+' köhnə xəbər silinsin?')){status.textContent='Silinmədi ⚠️ Ləğv etdin';return}
+ old.forEach(a=>{if(!data.gizledilen.includes(a.link))data.gizledilen.push(a.link)});
+ let ok=await save('Kohneler silindi');
+ status.textContent=ok?old.length+' köhnə xəbər silindi ✅':'Silinmədi ❌ Tokeni yoxla';
+ if(ok)loadRss();
 }
 async function loadRss(){
  parkForm();
@@ -667,10 +729,7 @@ async function loadRss(){
  }
  inbox=inbox.filter(a=>!data.gizledilen.includes(a.link));
  inbox.sort((a,b)=>b.date.localeCompare(a.date));
- parkForm();
- rss.innerHTML=inbox.length?inbox.map((a,i)=>{
-  let done=data.xeberler.some(x=>x.link===a.link);
-  return `<div class="card" id="card-${i}">${a.image?`<img src="${a.image}">`:''}<b>${a.title}</b><br><span style="color:#888;font-size:13px">${a.source} · ${a.date}${done?' · ✅ Paylaşılıb':''}</span><br><button class="edit" onclick="pick(${i})">✍️ Düzəlt və paylaş</button><button onclick="hide('${encodeURIComponent(a.link)}')">🗑 Sil</button></div>`}).join(''):'Xəbərlər yüklənmədi';
+ renderInbox();
  if(inbox.length&&!status.textContent.includes('❌'))status.textContent='Xəbərlər yükləndi ✅';
 }
 async function hide(enc){
@@ -680,6 +739,6 @@ async function hide(enc){
  status.textContent=ok?'Siyahıdan silindi ✅':'Silinmədi ❌ Tokeni yoxla';
  loadRss();
 }
-renderPreview();
+renderPreview();updateDraftBtn();
 if(token.value)load();else{status.textContent='Token yoxdur ❌ Əvvəl tokenləri yaz';loadRss();}
 </script></body></html>
