@@ -36,16 +36,16 @@ h1{font-size:25px;margin:14px 0 4px}.sub{color:#777;margin-bottom:10px}
 <div id="done" style="font-weight:800"></div><div id="score"></div>
 <div id="msg"></div><div id="streak2"></div>
 <button class="btn green" id="share"></button>
-<button class="btn" id="shareTg" style="background:#229ED9;color:#fff">✈️ Telegramda paylaş</button>
-<button class="btn" id="shareFb" style="background:#1877F2;color:#fff">Facebookda paylaş</button>
-<button class="btn" id="shareX" style="background:#000;color:#fff">X-də paylaş</button>
-<button class="btn" id="shareStory" style="background:linear-gradient(90deg,#feda75,#d62976,#962fbf);color:#fff">📸 İstoridə paylaş</button>
-<button class="btn" id="downloadImg" style="background:#fff;color:#111;border:1.5px solid #ccc">⬇️ Şəkli yüklə (Facebook istorisi üçün)</button>
+<button class="btn" id="shareTg" style="background:#229ED9;color:#fff"></button>
+<button class="btn" id="shareFb" style="background:#1877F2;color:#fff"></button>
+<button class="btn" id="shareX" style="background:#000;color:#fff"></button>
+<button class="btn" id="shareStory" style="background:linear-gradient(90deg,#feda75,#d62976,#962fbf);color:#fff"></button>
+<button class="btn" id="downloadImg" style="background:#fff;color:#111;border:1.5px solid #ccc"></button>
 <a class="btn white" href="/" id="home"></a>
 </div>
 <script>
-let qlang=new URLSearchParams(location.search).get('lang');
-let lang=(qlang=='ru'||qlang=='az')?qlang:(localStorage.getItem('lang')||'az');
+let lang=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lang')||'az';
+if(lang!='ru')lang='az';
 localStorage.setItem('lang',lang);
 let Q=[
 ['İlk iPhone hansı ildə təqdim olunub?',['2005','2007','2010','2012'],'В каком году представили первый iPhone?',['2005','2007','2010','2012'],1],
@@ -66,7 +66,7 @@ let Q=[
 ];
 let T={
 az:{title:'🧠 Günün texnologiya testi',sub:'5 sual, hər gün yenisi. Görək neçəsini düz tapacaqsan?',done:'Test bitdi!',share:'📲 WhatsApp-da paylaş',tg:'✈️ Telegramda paylaş',fb:'Facebookda paylaş',x:'X-də paylaş',story:'📸 İstoridə paylaş',dl:'⬇️ Şəkli yüklə (Facebook istorisi üçün)',home:'Ana səhifəyə qayıt',streak:n=>'🔥 '+n+' gün ardıcıl oynayırsan!',msgs:['Bir az da məşq lazımdır 😅','Pis deyil, davam et 👍','Yaxşısan! 🔥','Əla nəticə! 🏆','Sən texnologiya ustasısan! 👑']},
-ru:{title:'🧠 Тест дня по технологиям',sub:'5 вопросов, каждый день новые. Сколько угадаешь?',done:'Тест завершён!',share:'📲 Поделиться в WhatsApp',tg:'✈️ Поделиться в Telegram',fb:'Поделиться в Facebook',x:'Поделиться в X',story:'📸 Поделиться в истории',dl:'⬇️ Скачать картинку (для истории Facebook)',home:'На главную',streak:n=>'🔥 Ты играешь '+n+' дн. подряд!',msgs:['Нужно ещё потренироваться 😅','Неплохо, продолжай 👍','Хорошо! 🔥','Отличный результат! 🏆','Ты мастер технологий! 👑']}};
+ru:{title:'🧠 Тест дня по технологиям',sub:'5 вопросов, каждый день новые. Сколько угадаешь?',done:'Тест завершён!',share:'📲 Поделиться в WhatsApp',tg:'✈️ Поделиться в Telegram',fb:'Поделиться в Facebook',x:'Поделиться в X',story:'📸 Поделиться в сторис',dl:'⬇️ Скачать картинку (для сторис Facebook)',home:'На главную',streak:n=>'🔥 Ты играешь '+n+' дн. подряд!',msgs:['Нужно ещё потренироваться 😅','Неплохо, продолжай 👍','Хорошо! 🔥','Отличный результат! 🏆','Ты мастер технологий! 👑']}};
 document.title=T[lang].title+' — WATT.AZ';
 back.href='/?lang='+lang;home.href='/?lang='+lang;
 title.textContent=T[lang].title;sub.textContent=T[lang].sub;
