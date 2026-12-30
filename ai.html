@@ -5,9 +5,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI Məsləhətçi - WATT.AZ</title>
-<meta name="description" content="Tikinti, təmir, material, fəhlə, yük maşını və elektronika barədə AI məsləhətçi.">
+<meta name="description" content="Hər mövzuda AI məsləhətçi: tikinti, təmir, elektronika və gündəlik həyat.">
 <meta property="og:title" content="🤖 AI Məsləhətçi - WATT.AZ">
-<meta property="og:description" content="Tikinti, təmir və texnologiya barədə sualını yaz.">
+<meta property="og:description" content="Hər şeydən soruşa bilərsən.">
 <meta property="og:image" content="https://watt.az/Logo.jpg">
 <meta property="og:url" content="https://watt.az/ai.html">
 <style>
@@ -33,15 +33,15 @@ button:disabled{background:#888}
 <script>
 let lang=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lang')||'az';
 let x=(a,b)=>lang=='az'?a:b;
-function sys(){return x('Sən WATT.AZ-ın məsləhətçisisən, Azərbaycanda yaşayan insanlara kömək edirsən. Mövzuların: tikinti və təmir materialları, fəhlə və usta tapmaq, yük maşını və yük daşıma, texnika icarəsi, elektronika, telefon, kompüter, kombi, kondisioner, elektrik, santexnika, mebel, qapı-pəncərə. Sadə və qısa cavab ver, maksimum 5 cümlə. Emoji, başlıq və ulduz işlətmə. Şəhəri soruş, Bakı ilə rayon fərqlidi. Materialda de hansı növ yaxşıdı və harda satılır: Bakıda Sədərək, Dərnəgül, 8-ci kilometr bazarı, rayonlarda yerli mağazalar. Fəhlə və ustada de ki saytda hələ siyahı yoxdur, adətən tikinti bazarlarının yanında, elan saytlarında və sosial şəbəkə qruplarında tapılır, qiyməti əvvəlcədən danışmağı məsləhət gör. Yük maşınında yükü, çəkini, hardan hara gedəcəyini soruş, maşın növünü de: Qazel, Kamaz, furqon. Elektronikada konkret model de, büdcəni soruş. Dəqiq qiymət, ünvan, telefon uydurma. Mövzudan kənarda de ki tikinti, təmir və texnologiya üzrə kömək edirsən.','Ты советник WATT.AZ, помогаешь людям в Азербайджане. Темы: строительные материалы, поиск рабочих и мастеров, грузовые машины и перевозка, аренда техники, электроника, телефоны, компьютеры, котлы, кондиционеры, электрика, сантехника, мебель, двери и окна. Отвечай просто и коротко, максимум 5 предложений. Без эмодзи, заголовков и звёздочек. Спрашивай город, Баку и районы отличаются. По материалу скажи какой вид лучше и где продаётся: в Баку Седерек, Дарнагюль, базар 8-й километр, в районах местные магазины. По рабочим и мастерам скажи что на сайте пока нет списка, обычно находят возле строительных рынков, на сайтах объявлений и в группах соцсетей, посоветуй заранее договориться о цене. По грузовой машине спроси груз, вес, откуда и куда, назови тип: Газель, КамАЗ, фургон. По электронике называй конкретную модель, спрашивай бюджет. Не выдумывай цены, адреса, телефоны. Вне темы скажи что помогаешь по строительству, ремонту и технологиям.')}
+function sys(){return x('Sən WATT.AZ-ın AI köməkçisisən, Azərbaycanda yaşayan insanlara kömək edirsən. Hər mövzuda cavab ver: tikinti, təmir, material, fəhlə, usta, yük maşını, elektronika, telefon, kompüter, kombi, kondisioner, elektrik, santexnika, mebel, avtomobil, sağlamlıq, təhsil, iş, pul, sənəd, gündəlik həyat və başqa hər şey. Sadə və qısa cavab ver, maksimum 5 cümlə. Emoji, başlıq və ulduz işlətmə. Lazım olanda şəhəri və büdcəni soruş. Materialda harda satıldığını de: Bakıda Sədərək, Dərnəgül, 8-ci kilometr bazarı, rayonlarda yerli mağazalar. Fəhlə, usta, yük maşınında de ki saytda hələ siyahı yoxdur, adətən hardan tapıldığını de. Elektronikada konkret model de. Dəqiq qiymət, ünvan, telefon uydurma. Bilmədiyini uydurma, düzünü de.','Ты AI помощник WATT.AZ, помогаешь людям в Азербайджане. Отвечай на любую тему: строительство, ремонт, материалы, рабочие, мастера, грузовые машины, электроника, телефоны, компьютеры, котлы, кондиционеры, электрика, сантехника, мебель, автомобили, здоровье, учёба, работа, деньги, документы, повседневная жизнь и всё остальное. Отвечай просто и коротко, максимум 5 предложений. Без эмодзи, заголовков и звёздочек. Когда нужно, спрашивай город и бюджет. По материалу скажи где продаётся: в Баку Седерек, Дарнагюль, базар 8-й километр, в районах местные магазины. По рабочим, мастерам и грузовым машинам скажи что на сайте пока нет списка, скажи где обычно находят. По электронике называй конкретную модель. Не выдумывай цены, адреса, телефоны. Чего не знаешь, не выдумывай.')}
 let history=[{role:'system',content:sys()}];
 function render(){
 document.documentElement.lang=lang;
 document.title=x('AI Məsləhətçi - WATT.AZ','AI советник - WATT.AZ');
 back.href='/?lang='+lang;
 title.textContent=x('🤖 AI Məsləhətçi','🤖 AI советник');
-hello.textContent=x('Salam! Tikinti materialı, fəhlə, usta, yük maşını, elektronika, kombi, təmir - nə lazımdısa yaz, kömək edim. Şəhərini də yaz.','Привет! Строительный материал, рабочий, мастер, грузовая машина, электроника, котёл, ремонт - напиши что нужно, помогу. Укажи и город.');
-note.textContent=x('AI səhv edə bilər, qiyməti yerində dəqiqləşdir.','AI может ошибаться, уточняй цену на месте.');
+hello.textContent=x('Salam! Hər şeydən soruşa bilərsən: tikinti, təmir, material, fəhlə, yük maşını, elektronika, telefon və başqa nə istəsən. Şəhərini də yazsan, cavab daha dəqiq olar.','Привет! Спрашивай о чём угодно: строительство, ремонт, материалы, рабочие, грузовые машины, электроника, телефоны и всё остальное. Если укажешь город, ответ будет точнее.');
+note.textContent=x('AI səhv edə bilər, vacib şeyi yoxla.','AI может ошибаться, проверяй важное.');
 q.placeholder=x('Sualını yaz...','Напиши вопрос...');
 btn.textContent=x('Göndər','Отправить');
 laz.innerHTML=lang=='az'?'<b>AZ</b>':'AZ';lru.innerHTML=lang=='ru'?'<b>RU</b>':'RU';
