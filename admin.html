@@ -1,131 +1,100 @@
-<!DOCTYPE html>
-<html lang="az"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WATT.AZ Admin v23</title>
+<!DOCTYPE html><html lang="az"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WATT.AZ Admin v24</title>
 <style>
-body{font-family:Arial,sans-serif;margin:14px;background:#f6f6f6;color:#111;overflow-x:hidden}
-h2{margin:18px 0 8px}input,textarea,select{width:100%;padding:12px;margin:5px 0;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box;background:#fff}
-button{background:linear-gradient(90deg,#35e065,#00a86b);color:#fff;border:0;padding:12px 18px;border-radius:10px;font-size:16px;font-weight:700;margin:5px 0}
-button:disabled{background:#888}
-.card{background:#fff;padding:12px;border-radius:10px;margin:8px 0}
-.card button{background:#e6003c;padding:8px 12px;font-size:14px;margin-right:6px}
-.card button.edit{background:#0066ff}.card button.tg{background:#229ed9}.card button.wa{background:#25d366}
-.card img{width:100%;border-radius:8px;margin-bottom:8px}
-#status{font-weight:700;margin:10px 0;font-size:18px}
-#formBox{display:none;background:#eafff2;border:2px solid #00a86b;padding:12px;border-radius:14px;margin:10px 0}
-#preview{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;display:none;margin:5px 0}
-#extraImgs img{width:31%;margin:1%;border-radius:8px;vertical-align:top}
-#photoResults img{width:48%;aspect-ratio:16/9;object-fit:cover;margin:1%;border-radius:8px;vertical-align:top}
-#editor{display:none;background:#fff;padding:10px;border-radius:10px;margin:5px 0}
-#cv{width:100%;aspect-ratio:16/9;border-radius:10px;touch-action:none;display:block}
-#editor label{font-size:14px;font-weight:700;display:block;margin-top:8px}
-#editor input[type=range]{padding:0;border:0}
-.tools{display:flex;flex-wrap:wrap;gap:6px;margin:5px 0}
-.tools button{padding:9px 14px;font-size:15px}
-#origLink{display:none;background:#111;color:#fff;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:700;margin:5px 0}
-#genBtn{background:linear-gradient(90deg,#7b2ff7,#e6003c);width:100%}
-#newBtn{background:#111;width:100%;font-size:18px;padding:14px}
-#draftBtn{background:#ff7a00;width:100%;font-size:16px;padding:12px;display:none}
-#livePreview{background:#fff;border:1px solid #ddd;border-radius:14px;padding:16px;margin:8px 0;font-size:17px;line-height:1.55}
-#livePreview .lp-title{font-size:23px;font-weight:900;line-height:1.25;margin-bottom:12px}
-#livePreview .lp-head{font-weight:900;font-size:19px;margin:16px 0 6px}
-#livePreview p{margin:0 0 14px}
-#livePreview img{width:100%;border-radius:10px;margin:6px 0}
-.lp-label{font-size:13px;font-weight:700;color:#888;margin-top:10px}
-.flabel{font-size:14px;font-weight:800;color:#555;margin:10px 0 0}
-#toast{position:fixed;top:14px;left:14px;right:14px;z-index:9999;padding:16px;border-radius:14px;font-size:17px;font-weight:800;color:#fff;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.35);opacity:0;pointer-events:none;transform:translateY(-16px);transition:.25s}
-#toast.show{opacity:1;transform:none}
-#toast.ok{background:#00a86b}#toast.err{background:#e6003c}#toast.warn{background:#ff7a00}
+body{font-family:Arial;margin:12px;background:#f4f4f4;color:#111}
+h1{font-size:22px}h2{font-size:18px;margin-top:26px}
+input,textarea,select{width:100%;box-sizing:border-box;padding:12px;margin:6px 0;font-size:16px;border:1px solid #bbb;border-radius:10px;background:#fff}
+textarea{min-height:220px}
+button{padding:11px 16px;margin:5px 5px 5px 0;font-size:16px;border:0;border-radius:10px;background:#111;color:#fff}
+.edit{background:#0a8a3a}.tg{background:#229ed9}.wa{background:#25d366;color:#fff}
+.card{background:#fff;padding:14px;margin:12px 0;border-radius:14px;line-height:1.45;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.card img{width:100%;border-radius:10px;margin-bottom:8px}
+#status{background:#fff;padding:12px;border-radius:10px;font-weight:bold}
+#toast{position:fixed;left:12px;right:12px;bottom:18px;z-index:9999;padding:14px 16px;border-radius:14px;background:#111;color:#fff;font-size:16px;font-weight:bold;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.28);opacity:0;transform:translateY(20px);pointer-events:none;transition:.25s}
+#toast.show{opacity:1;transform:translateY(0)}
+#toast.ok{background:#0a8a3a}#toast.err{background:#d32f2f}#toast.warn{background:#f59e0b;color:#111}
+#preview{width:100%;border-radius:10px;display:none}
+#cv{width:100%;border-radius:10px;touch-action:none;background:#000}
+#extraImgs img,#photoResults img{width:48%;margin:1%;border-radius:10px;vertical-align:top}
+.fmt{padding:9px 12px;font-size:15px}
+#livePreview{background:#fff;border:1px solid #ddd;border-radius:14px;padding:16px;margin:8px 0;line-height:1.65;font-size:17px}
+#livePreview img{width:100%;border-radius:10px}
+.lp-title{font-size:24px;font-weight:900;line-height:1.25;margin-bottom:12px}
+.lp-head{font-size:20px;font-weight:900;margin:18px 0 8px}
+#origLink{display:none;background:#fff;border:2px solid #111;color:#111;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:bold;margin:6px 0}
+label{font-weight:bold}
 </style></head><body>
+<h1>⚡ WATT.AZ Admin v24</h1>
+<p id="status">Yüklənir...</p>
 <div id="toast"></div>
-<h1>WATT.AZ Admin v23</h1>
-<input id="token" type="password" placeholder="GitHub tokeni bura yapışdır">
-<input id="tgToken" type="password" placeholder="✈️ Telegram bot tokeni bura yapışdır">
-<input id="tgChannel" placeholder="Telegram kanalı" value="@wattazxeber">
+<details><summary><b>Tokenlər</b></summary>
+<input id="token" type="password" placeholder="GitHub tokeni">
+<input id="tgToken" type="password" placeholder="Telegram bot tokeni">
+<input id="tgChannel" placeholder="Telegram kanalı, məsələn @wattazxeber">
 <button onclick="saveToken()">Tokenləri yadda saxla</button>
-<div id="status"></div>
-<button id="newBtn" onclick="newNews()">➕ Yeni xəbər yaz</button>
-<button id="draftBtn" onclick="openDraft()">📝 Qaralamanı aç</button>
-<h2>Mənim xəbərlərim</h2>
-<input id="adminSearch" placeholder="🔍 Xəbərlərimdə axtar" oninput="render()">
-<div id="mine"></div>
-<h2>📥 Dünya texnologiya xəbərləri</h2>
-<div style="font-size:14px;color:#555">Xəbəri seç, düzəliş həmin xəbərin altında açılacaq.</div>
-<div class="flabel">Mənbə</div>
-<select id="srcFilter" onchange="renderInbox()">
-<option value="">Hamısı</option>
-<option>TechCrunch</option><option>The Verge</option><option>Engadget</option><option>3DNews</option><option>iXBT</option>
-</select>
-<button onclick="deleteOld()" style="background:#e6003c;width:100%">🗑 Köhnələri sil (bu gündən əvvəlkilər)</button>
-<div id="rss">Yüklənir...</div>
-<div id="formHome"></div>
-<div id="formBox">
+</details>
+<button id="newBtn" class="edit" onclick="newNews()" style="width:100%;font-size:18px">➕ Yeni xəbər yaz</button>
+<button id="draftBtn" onclick="openDraft()" style="width:100%;display:none;background:#f59e0b;color:#111">📝 Qaralamanı aç</button>
+<span id="formHome"></span>
+<div id="formBox" style="display:none">
 <h2 id="formTitle">Yeni xəbər</h2>
-<div id="sourceInfo" style="font-size:14px;color:#555"></div>
-<a id="origLink" target="_blank" rel="noopener">🔗 Orijinalı aç</a>
+<p id="sourceInfo"></p>
+<a id="origLink" target="_blank" rel="noopener">🔗 Orijinal xəbəri aç</a>
+<label>Başlıq</label>
 <input id="title" placeholder="Başlıq" oninput="renderPreview()">
-<textarea id="body" rows="14" placeholder="Xəbərin mətni (öz sözlərinlə yaz)" oninput="renderPreview()"></textarea>
-<div class="lp-label">👁 SAYTDA BELƏ GÖRÜNƏCƏK:</div>
-<div id="livePreview"></div>
-<div class="tools">
-<button type="button" onclick="fmt('**','**')" style="background:#111">B Qalın</button>
-<button type="button" onclick="fmt('\n\n**','**\n\n')" style="background:#111">Başlıq</button>
-<button type="button" onclick="fmt('[C:#e6003c]','[/C]')" style="background:#e6003c">Qırmızı</button>
-<button type="button" onclick="fmt('[C:#00a86b]','[/C]')" style="background:#00a86b">Yaşıl</button>
-<button type="button" onclick="fmt('[C:#0066ff]','[/C]')" style="background:#0066ff">Göy</button>
-<button type="button" onclick="fmt('[C:#ff7a00]','[/C]')" style="background:#ff7a00">Narıncı</button>
+<label>Mətn</label>
+<div>
+<button class="fmt" onclick="fmt('**','**')"><b>Qalın</b></button>
+<button class="fmt" onclick="fmt('[C:#d32f2f]','[/C]')" style="color:#ff6b6b">Qırmızı</button>
+<button class="fmt" onclick="fmt('[C:#0a8a3a]','[/C]')" style="color:#2fe66a">Yaşıl</button>
+<button class="fmt" onclick="fmt('[C:#1565c0]','[/C]')" style="color:#64b5f6">Göy</button>
+<button class="fmt" onclick="fmt('[C:#f59e0b]','[/C]')" style="color:#fbbf24">Narıncı</button>
 </div>
+<textarea id="body" placeholder="Xəbərin mətni" oninput="renderPreview()"></textarea>
 <div id="extraImgs"></div>
-<button type="button" id="genBtn" onclick="findPhotos()">📷 Logosuz foto tap</button>
-<div id="photoResults"></div>
-<input id="photo" type="file" accept="image/*" onclick="this.value=''">
+<label>👁 Saytda belə görünəcək</label>
+<div id="livePreview"></div>
+<label>Foto linki</label>
+<input id="image" placeholder="Foto linki">
 <img id="preview">
-<div id="editor">
+<button id="genBtn" class="edit" onclick="findPhotos()" style="width:100%">📷 Logosuz foto tap</button>
+<div id="photoResults"></div>
+<label>Öz şəklini yüklə</label>
+<input id="photo" type="file" accept="image/*">
+<div id="editor" style="display:none">
 <canvas id="cv" width="800" height="450"></canvas>
-<div style="font-size:13px;color:#555;margin-top:4px">Şəkli barmağınla sürüşdür. WATT.AZ yazısı özü düşəcək. Yalnız öz şəklin üçün istifadə et.</div>
-<label>Yuxarı - aşağı</label><input id="offY" type="range" min="-225" max="225" value="0">
+<p>Şəkli barmağınla sürüşdür</p>
+<label>Yuxarı / aşağı</label><input id="offY" type="range" min="-225" max="225" value="0">
 <label>Yaxınlaşdır</label><input id="zoom" type="range" min="100" max="250" value="100">
 <label>Parlaqlıq</label><input id="bright" type="range" min="50" max="150" value="100">
 <label>Kontrast</label><input id="contrast" type="range" min="50" max="150" value="100">
-<label>Rəng doyğunluğu</label><input id="satur" type="range" min="0" max="200" value="100">
+<label>Rəng</label><input id="satur" type="range" min="0" max="200" value="100">
 <label>Effekt</label>
-<select id="effect">
-<option value="">Normal</option>
-<option value="saturate(1.5) contrast(1.1)">Canlı</option>
-<option value="sepia(0.35) saturate(1.3)">İsti</option>
-<option value="hue-rotate(15deg) saturate(1.1)">Soyuq</option>
-<option value="grayscale(1)">Ağ-qara</option>
-<option value="sepia(0.7) contrast(0.9)">Köhnə foto</option>
-</select>
-<button type="button" onclick="resetEditor()" style="background:#888">Sıfırla</button>
+<select id="effect"><option value="">Normal</option><option value="grayscale(100%)">Ağ-qara</option><option value="sepia(70%)">Köhnə foto</option><option value="hue-rotate(90deg)">Rəng dəyiş</option></select>
+<button onclick="resetEditor()">Sıfırla</button>
 </div>
-<input id="image" placeholder="Və ya şəkil linki (istəyə bağlı)" oninput="if(this.value.startsWith('http')){preview.src=this.value;preview.style.display='block'}">
-<div class="flabel">Bölmə</div>
+<label>Bölmə</label>
 <select id="cat">
-<option value="0">Xəbərlər</option><option value="1">Süni intellekt</option>
-<option value="2">Telefonlar</option><option value="3">Kompüter və noutbuklar</option>
-<option value="4">İnternet və rabitə</option><option value="5">Proqram və tətbiqlər</option>
-<option value="6">Qadcetlər</option><option value="7">Avtomobil texnologiyaları</option>
-<option value="8">Kiber təhlükəsizlik</option><option value="9">Tikinti texnologiyaları</option>
+<option value="0">Xəbərlər</option><option value="1">Süni intellekt</option><option value="2">Telefonlar</option><option value="3">Kompüter və noutbuklar</option><option value="4">İnternet və rabitə</option><option value="5">Proqram və tətbiqlər</option><option value="6">Qadcetlər</option><option value="7">Avtomobil texnologiyaları</option><option value="8">Kiber təhlükəsizlik</option><option value="9">Tikinti texnologiyaları</option>
 </select>
-<div class="flabel">Başlıq rəngi</div>
-<select id="color" onchange="renderPreview()">
-<option value="#111111">Qara</option><option value="#e6003c">Qırmızı</option>
-<option value="#00a86b">Yaşıl</option><option value="#0066ff">Göy</option>
-<option value="#ff7a00">Narıncı</option>
-</select>
-<div class="flabel">Başlıq yeri</div>
-<select id="talign" onchange="renderPreview()">
-<option value="left">Sol</option><option value="center">Mərkəz</option><option value="right">Sağ</option>
-</select>
-<div class="flabel">📌 Bərkitmə</div>
-<select id="pin">
-<option value="0">Yox</option><option value="1">Hə, yuxarıda qalsın</option>
-</select>
-<button id="pubBtn" onclick="publish()">Yayımla</button>
-<button onclick="saveDraft()" style="background:#ff7a00">📝 Qaralama saxla</button>
-<button id="cancelBtn" onclick="cancelEdit()" style="background:#888">Bağla</button>
+<label>Başlıq rəngi</label><input id="color" type="color" value="#111111" oninput="renderPreview()">
+<label>Başlıq yeri</label>
+<select id="talign" onchange="renderPreview()"><option value="left">Sol</option><option value="center">Orta</option><option value="right">Sağ</option></select>
+<label>Sabitlə</label>
+<select id="pin"><option value="0">Yox</option><option value="1">📌 Ən üstdə saxla</option></select>
+<button id="pubBtn" class="edit" onclick="publish()" style="width:100%;font-size:18px">Yayımla</button>
+<button onclick="saveDraft()" style="width:100%;background:#f59e0b;color:#111">📝 Qaralama saxla</button>
+<button onclick="cancelEdit()" style="width:100%">Bağla</button>
 </div>
+<h2>Mənim xəbərlərim</h2>
+<input id="adminSearch" placeholder="🔍 Xəbərlərimdə axtar" oninput="render()">
+<div id="mine"></div>
+<h2>Dünya xəbərləri</h2>
+<select id="srcFilter" onchange="renderInbox()">
+<option value="">Bütün mənbələr</option><option>TechCrunch</option><option>The Verge</option><option>Engadget</option><option>3DNews</option><option>iXBT</option>
+</select>
+<button onclick="loadRss()">🔄 Yenilə</button>
+<button onclick="deleteOld()">🧹 Köhnələri sil</button>
+<div id="rss"></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
@@ -534,7 +503,7 @@ async function fetchFull(link,fallback,origTitle){
    ps=[...new Set(ps)];
    let full=ps.join('\n\n').slice(0,2600);
    if(full.length>300)best=full;
-   if(best.length>500)return best;
+   if(full.length>500)return best;
   }
  }catch(e){}
  for(let url of ['https://api.allorigins.win/raw?url='+encodeURIComponent(link),'https://api.codetabs.com/v1/proxy/?quest='+encodeURIComponent(link)]){
@@ -660,7 +629,14 @@ function shortText(obj){
  if(s.length>280)s=s.slice(0,280).trim()+'...';
  return s;
 }
-function newsUrl(obj){return 'https://watt.az/?xeber='+encodeURIComponent(obj.link)}
+function slugOf(a){
+ const map={'ə':'e','ı':'i','ö':'o','ü':'u','ğ':'g','ş':'s','ç':'c','Ə':'e','İ':'i','I':'i','Ö':'o','Ü':'u','Ğ':'g','Ş':'s','Ç':'c'};
+ let t=(a.titleAz||a.titleRu||'xeber').split('').map(c=>map[c]||c).join('').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60).replace(/-$/,'');
+ let s=a.link||a.titleRu||t,h=0;
+ for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;
+ return t+'-'+h.toString(36);
+}
+function newsUrl(obj){return 'https://watt.az/xeber/'+slugOf(obj)+'.html'}
 async function sendTelegram(obj){
  let t=tgToken.value.trim(),ch=tgChannel.value.trim()||'@wattazxeber';
  if(!t)return{ok:false,error:'Telegram tokeni boşdur'};
@@ -687,11 +663,16 @@ async function tgSend(i){
  status.textContent=res.ok?'Telegrama getdi ✈️✅':'Telegrama getmədi ❌ Səbəb: '+res.error;
  window.scrollTo({top:0,behavior:'smooth'});
 }
-function waSend(i){
+async function waSend(i){
  let obj=data.xeberler[i];
  let text='⚡ '+obj.titleAz+'\n\n'+shortText(obj)+'\n\n👉 '+newsUrl(obj);
- status.textContent='WhatsApp açılır ✅';
- location.href='https://wa.me/?text='+encodeURIComponent(text);
+ try{
+  await navigator.clipboard.writeText(text);
+  status.textContent='Kanal üçün kopyalandı 📋✅ WhatsApp kanalına yapışdır';
+ }catch(e){
+  prompt('Bunu kopyala:',text);
+  status.textContent='Kopyalama pəncərəsi açıldı 📋';
+ }
 }
 async function publish(){
  if(!title.value.trim()||title.value.includes('⏳')){status.textContent='Başlıq yoxdur ❌ Əvvəl başlıq yaz';title.focus();title.scrollIntoView({behavior:'smooth'});return}
@@ -735,7 +716,7 @@ function render(){
  parkForm();
  let q=(document.getElementById('adminSearch')?.value||'').toLowerCase();
  let list=data.xeberler.map((a,i)=>({a,i})).filter(({a})=>(a.titleAz||'').toLowerCase().includes(q));
- mine.innerHTML=list.length?list.map(({a,i})=>`<div class="card" id="mine-${i}"><b style="color:${a.color||'#111'}">${a.pin?'📌 ':''}${a.titleAz}</b><br>${CATS[a.cat||0]} · Mənbə: ${a.source||'WATT.AZ'} · 👁 ${views[keyOf(a)]||0}<br><button class="edit" onclick="edit(${i})">Redaktə</button><button class="tg" onclick="tgSend(${i})">✈️ Telegram</button><button class="wa" onclick="waSend(${i})">💬 WhatsApp</button><button onclick="del(${i})">Sil</button></div>`).join(''):'Xəbər tapılmadı';
+ mine.innerHTML=list.length?list.map(({a,i})=>`<div class="card" id="mine-${i}"><b style="color:${a.color||'#111'}">${a.pin?'📌 ':''}${a.titleAz}</b><br>${CATS[a.cat||0]} · Mənbə: ${a.source||'WATT.AZ'} · 👁 ${views[keyOf(a)]||0}<br><button class="edit" onclick="edit(${i})">Redaktə</button><button class="tg" onclick="tgSend(${i})">✈️ Telegram</button><button class="wa" onclick="waSend(${i})">📋 Kanal</button><button onclick="del(${i})">Sil</button></div>`).join(''):'Xəbər tapılmadı';
 }
 async function del(i){
  if(!confirm('Bu xəbər silinsin?')){status.textContent='Silinmədi ⚠️ Ləğv etdin';return}
