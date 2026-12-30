@@ -73,10 +73,12 @@ back.textContent=x('← Ana səhifə','← Главная');
 title.textContent=x('⚡ İşıq pulu kalkulyatoru','⚡ Калькулятор света');
 subtitle.textContent=x('Neçə kVt işlətmisən, pulunu hesabla','Введите кВт, посчитаем сумму');
 laz.innerHTML=lang=='az'?'<b>AZ</b>':'AZ';lru.innerHTML=lang=='ru'?'<b>RU</b>':'RU';
+if(document.getElementById('navHome')){
 navHome.innerHTML='🏠<br>'+x('Ana səhifə','Главная');
 navAi.innerHTML='🤖<br>'+x('AI məsləhətçi','AI советник');
 navSend.innerHTML='✍️<br>'+x('Xəbər göndər','Отправить новость');
 navMenu.innerHTML='☰<br>'+x('Bölmələr','Разделы');
+}
 app.innerHTML=`
 <div class="card"><h2>🧾 ${x('Aylıq işıq pulu','Счёт за месяц')}</h2>
 <div class="field"><label>${x('Bu ay neçə kVt işlətmisən?','Сколько кВт за месяц?')}</label>
@@ -115,7 +117,7 @@ function calc(){
  `${x('Təxmini pul','Примерно')}: <b>${(k*.084).toFixed(2)} - ${(k*.15).toFixed(2)} ₼</b><br>`+
  `<small>${x('Dəqiq pul ümumi sərfiyyatdan asılıdır.','Точная сумма зависит от общего расхода.')}</small>`;
 }
-render();
+render();setTimeout(render,100);
 </script>
 
 <nav style="position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e5e5e5;box-shadow:0 -4px 16px rgba(0,0,0,.10);display:flex;align-items:flex-end;z-index:9999;padding:8px 4px 10px;font-family:Arial">
