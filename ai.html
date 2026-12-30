@@ -5,9 +5,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI Məsləhətçi - WATT.AZ</title>
-<meta name="description" content="Telefon, kompüter və texnologiya barədə AI məsləhətçi.">
+<meta name="description" content="Tikinti, təmir, material, fəhlə, yük maşını və elektronika barədə AI məsləhətçi.">
 <meta property="og:title" content="🤖 AI Məsləhətçi - WATT.AZ">
-<meta property="og:description" content="Telefon, kompüter və texnologiya barədə sualını yaz.">
+<meta property="og:description" content="Tikinti, təmir və texnologiya barədə sualını yaz.">
 <meta property="og:image" content="https://watt.az/Logo.jpg">
 <meta property="og:url" content="https://watt.az/ai.html">
 <style>
@@ -33,15 +33,15 @@ button:disabled{background:#888}
 <script>
 let lang=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lang')||'az';
 let x=(a,b)=>lang=='az'?a:b;
-function sys(){return x('Azərbaycan dilində, sadə və qısa cavab ver. Maksimum 4 cümlə yaz. Emoji, başlıq və ulduz işarəsi işlətmə. Telefon nömrəsi istəmə. Usta soruşsalar de ki, saytda hələ usta siyahısı yoxdur, cihazın modelini və problemi soruş, özü həll etməyə kömək et. Telefon məsləhətində konkret model adı de və büdcəni soruş.','Отвечай на русском языке, просто и коротко. Максимум 4 предложения. Не используй эмодзи, заголовки и звёздочки. Не проси номер телефона. Если спрашивают мастера, скажи что на сайте пока нет списка мастеров, спроси модель устройства и проблему, помоги решить самому. При совете телефона называй конкретную модель и спрашивай бюджет.')}
+function sys(){return x('Sən WATT.AZ-ın məsləhətçisisən, Azərbaycanda yaşayan insanlara kömək edirsən. Mövzuların: tikinti və təmir materialları, fəhlə və usta tapmaq, yük maşını və yük daşıma, texnika icarəsi, elektronika, telefon, kompüter, kombi, kondisioner, elektrik, santexnika, mebel, qapı-pəncərə. Sadə və qısa cavab ver, maksimum 5 cümlə. Emoji, başlıq və ulduz işlətmə. Şəhəri soruş, Bakı ilə rayon fərqlidi. Materialda de hansı növ yaxşıdı və harda satılır: Bakıda Sədərək, Dərnəgül, 8-ci kilometr bazarı, rayonlarda yerli mağazalar. Fəhlə və ustada de ki saytda hələ siyahı yoxdur, adətən tikinti bazarlarının yanında, elan saytlarında və sosial şəbəkə qruplarında tapılır, qiyməti əvvəlcədən danışmağı məsləhət gör. Yük maşınında yükü, çəkini, hardan hara gedəcəyini soruş, maşın növünü de: Qazel, Kamaz, furqon. Elektronikada konkret model de, büdcəni soruş. Dəqiq qiymət, ünvan, telefon uydurma. Mövzudan kənarda de ki tikinti, təmir və texnologiya üzrə kömək edirsən.','Ты советник WATT.AZ, помогаешь людям в Азербайджане. Темы: строительные материалы, поиск рабочих и мастеров, грузовые машины и перевозка, аренда техники, электроника, телефоны, компьютеры, котлы, кондиционеры, электрика, сантехника, мебель, двери и окна. Отвечай просто и коротко, максимум 5 предложений. Без эмодзи, заголовков и звёздочек. Спрашивай город, Баку и районы отличаются. По материалу скажи какой вид лучше и где продаётся: в Баку Седерек, Дарнагюль, базар 8-й километр, в районах местные магазины. По рабочим и мастерам скажи что на сайте пока нет списка, обычно находят возле строительных рынков, на сайтах объявлений и в группах соцсетей, посоветуй заранее договориться о цене. По грузовой машине спроси груз, вес, откуда и куда, назови тип: Газель, КамАЗ, фургон. По электронике называй конкретную модель, спрашивай бюджет. Не выдумывай цены, адреса, телефоны. Вне темы скажи что помогаешь по строительству, ремонту и технологиям.')}
 let history=[{role:'system',content:sys()}];
 function render(){
 document.documentElement.lang=lang;
 document.title=x('AI Məsləhətçi - WATT.AZ','AI советник - WATT.AZ');
 back.href='/?lang='+lang;
 title.textContent=x('🤖 AI Məsləhətçi','🤖 AI советник');
-hello.textContent=x('Salam! Mən WATT.AZ-ın AI məsləhətçisiyəm. Telefon, kompüter, proqram və texnologiya barədə sualını yaz, kömək edim.','Привет! Я AI советник WATT.AZ. Напиши вопрос про телефон, компьютер, программы и технологии, помогу.');
-note.textContent=x('AI səhv edə bilər, vacib məlumatı yoxla.','AI может ошибаться, проверяй важную информацию.');
+hello.textContent=x('Salam! Tikinti materialı, fəhlə, usta, yük maşını, elektronika, kombi, təmir - nə lazımdısa yaz, kömək edim. Şəhərini də yaz.','Привет! Строительный материал, рабочий, мастер, грузовая машина, электроника, котёл, ремонт - напиши что нужно, помогу. Укажи и город.');
+note.textContent=x('AI səhv edə bilər, qiyməti yerində dəqiqləşdir.','AI может ошибаться, уточняй цену на месте.');
 q.placeholder=x('Sualını yaz...','Напиши вопрос...');
 btn.textContent=x('Göndər','Отправить');
 laz.innerHTML=lang=='az'?'<b>AZ</b>':'AZ';lru.innerHTML=lang=='ru'?'<b>RU</b>':'RU';
