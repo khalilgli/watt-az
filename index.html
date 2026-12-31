@@ -308,4 +308,9 @@ b.style.color='#111';
 });
 },500);
 </script>
+<script>
+let p=new URLSearchParams(location.search);
+if(p.get('menu'))setTimeout(()=>{menu();scrollTo(0,0)},600);
+if(p.get('send'))setTimeout(sendNews,1500);
+</script>
 </body></html>
