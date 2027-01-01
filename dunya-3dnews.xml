@@ -5,8 +5,8 @@
 		<link>https://3dnews.ru/</link>
 		<description>3DNews: </description>
 		<language>ru</language>
-		<pubDate>Fri, 01 Jan 2027 22:12:00 +0300</pubDate>
-		<lastBuildDate>Fri, 01 Jan 2027 22:12:00 +0300</lastBuildDate>
+		<pubDate>Fri, 01 Jan 2027 23:02:40 +0300</pubDate>
+		<lastBuildDate>Fri, 01 Jan 2027 23:02:40 +0300</lastBuildDate>
 		<docs>https://3dnews.ru//rss</docs>
 		<generator>3DNews</generator>
 		<managingEditor>nivnikov@3dnews.ru (Денис Нивников)</managingEditor>
@@ -15,6 +15,15 @@
 		<url>https://3dnews.ru/assets/images/logo.png</url>
 		</image>
 		<atom:link href="https://3dnews.ru//rss" rel="self" type="application/rss+xml" />
+		<item>
+			<title>Apple сняла с поддержки все 15-дюймовые MacBook Pro с панелью Touch Bar</title>
+			<link>https://3dnews.ru/1153331/apple-snyala-s-poddergki-vse-15dyuymovie-macbook-pro-s-panelyu-touch-bar</link>
+			<guid>https://3dnews.ru/1153331/apple-snyala-s-poddergki-vse-15dyuymovie-macbook-pro-s-panelyu-touch-bar</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2027/01/01/1153331/macbook.jpg?no-transform" length="531523" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2027/01/01/1153331/macbook.jpg?no-transform" border="0" width="120" />Apple обновила список устаревших и снятых с поддержки продуктов, переведя 15-дюймовый MacBook Pro 2019 года во вторую категорию. Таким образом, с поддержки теперь сняты все 15-дюймовые MacBook Pro с панелью Touch Bar.   Источник изображения: apple.com]]></description>
+			<pubDate>Fri, 01 Jan 2027 21:34:55 +0300</pubDate>
+			<category> - ноутбуки и нетбуки</category>
+		</item>
 		<item>
 			<title>Вращение Земли становится всё более нестабильным, обнаружили учёные</title>
 			<link>https://3dnews.ru/1153326/vrashchenie-zemli-stanovitsya-vsyo-bolee-nestabilnim-obnarugili-uchyonie</link>
@@ -232,22 +241,13 @@
 			<category> - рынок IT</category>
 		</item>
 		<item>
-			<title>Ubisoft пригласила фанатов на новое тестирование ремейка «Героев Меча и Магии III» и раскрыла системные требования для игры с апскейлерами</title>
-			<link>https://3dnews.ru/1153247/ubisoft-priglasila-fanatov-na-novoe-testirovanie-remeyka-geroev-mecha-i-magii-iii-i-raskrila-sistemnie-trebovaniya-dlya-igri-s-apskeylerami</link>
-			<guid>https://3dnews.ru/1153247/ubisoft-priglasila-fanatov-na-novoe-testirovanie-remeyka-geroev-mecha-i-magii-iii-i-raskrila-sistemnie-trebovaniya-dlya-igri-s-apskeylerami</guid>
-		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/29/1153247/0.jpg?no-transform" length="1320184" type="image/jpeg" />
-			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/29/1153247/0.jpg?no-transform" border="0" width="120" />Издатель Ubisoft с разработчиками из Ubisoft Chengdu и Shanghai пригласил игроков вновь опробовать Heroes of Might &amp; Magic III Remake &mdash; ремейк легендарной пошаговой стратегии &laquo;Герои Меча и Магии III&raquo; образца 1999 года.   Источник изображений: Ubisoft]]></description>
-			<pubDate>Tue, 29 Dec 2026 22:00:00 +0300</pubDate>
-			<category> - игры</category>
-		</item>
-		<item>
-			<title>Apple сняла с поддержки все 15-дюймовые MacBook Pro с панелью Touch Bar</title>
-			<link>https://3dnews.ru/1153331/apple-snyala-s-poddergki-vse-15dyuymovie-macbook-pro-s-panelyu-touch-bar</link>
-			<guid>https://3dnews.ru/1153331/apple-snyala-s-poddergki-vse-15dyuymovie-macbook-pro-s-panelyu-touch-bar</guid>
-		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2027/01/01/1153331/macbook.jpg?no-transform" length="531523" type="image/jpeg" />
-			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2027/01/01/1153331/macbook.jpg?no-transform" border="0" width="120" />Apple обновила список устаревших и снятых с поддержки продуктов, переведя 15-дюймовый MacBook Pro 2019 года во вторую категорию. Таким образом, с поддержки теперь сняты все 15-дюймовые MacBook Pro с панелью Touch Bar.   Источник изображения: apple.com]]></description>
-			<pubDate>Fri, 01 Jan 2027 21:34:55 +0300</pubDate>
-			<category> - ноутбуки и нетбуки</category>
+			<title>Google встретила Новый год резким повышением цен на смартфоны Pixel 11</title>
+			<link>https://3dnews.ru/1153333/google-vstretila-noviy-god-rezkim-povisheniem-tsen-na-smartfoni-pixel-11</link>
+			<guid>https://3dnews.ru/1153333/google-vstretila-noviy-god-rezkim-povisheniem-tsen-na-smartfoni-pixel-11</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2027/01/01/1153333/google_pixel_11_pro_1600x1067.jpg?no-transform" length="310762" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2027/01/01/1153333/google_pixel_11_pro_1600x1067.jpg?no-transform" border="0" width="120" />Google повысила цены на смартфоны семейства Pixel 11 менее чем через пять месяцев после их выхода на рынок. Наибольший рост стоимости пришелся на модификации с максимальным объемом встроенной памяти, за которые покупателям теперь придется доплатить до $350.   Источник изображения: Google]]></description>
+			<pubDate>Fri, 01 Jan 2027 22:47:00 +0300</pubDate>
+			<category> - мобильные телефоны, смартфоны, сотовая связь, коммуникаторы, КПК</category>
 		</item>
 		<item>
 			<title>США готовят новый удар по китайским полупроводникам — без западных запчастей и инженеров не обойтись</title>
@@ -358,13 +358,13 @@
 			<category> - рынок IT</category>
 		</item>
 		<item>
-			<title>Астронавты завершили ремонт отказавшего контура охлаждения МКС — теперь там снова комфортно и безопасно</title>
-			<link>https://3dnews.ru/1153253/astronavti-zavershili-remont-otkazavshego-kontura-ohlagdeniya-mks-teper-tam-snova-komfortno-i-bezopasno</link>
-			<guid>https://3dnews.ru/1153253/astronavti-zavershili-remont-otkazavshego-kontura-ohlagdeniya-mks-teper-tam-snova-komfortno-i-bezopasno</guid>
-		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153253/iss075e0330129large.jpg?no-transform" length="496845" type="image/jpeg" />
-			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153253/iss075e0330129large.jpg?no-transform" border="0" width="120" />NASA сообщило об благополучном завершении выхода американских астронавтов в открытый космос, в ходе которого удалось восстановить работоспособность системы охлаждения Международной космической станции. Работы проводились для устранения неисправности одного из двух внешних контуров терморегулирования, обеспечивающего отвод избыточного тепла от оборудования станции и жилых отсеков.   Источник изображения: NASA]]></description>
-			<pubDate>Wed, 30 Dec 2026 09:17:00 +0300</pubDate>
-			<category> - космос</category>
+			<title>Claude делился секретами пользователей с посторонними — Anthropic призналась, что передавала данные подрядчику</title>
+			<link>https://3dnews.ru/1153329/claude-delilsya-sekretami-polzovateley-s-postoronnimi-anthropic-peredavala-dannie-podryadchiku</link>
+			<guid>https://3dnews.ru/1153329/claude-delilsya-sekretami-polzovateley-s-postoronnimi-anthropic-peredavala-dannie-podryadchiku</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2027/01/01/1153329/markus-spiske-iar-afB0QQw-unsplash.jpg?no-transform" length="1217552" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2027/01/01/1153329/markus-spiske-iar-afB0QQw-unsplash.jpg?no-transform" border="0" width="120" />Anthropic случайно раскрывала стороннему поставщику данные пользователей Claude, включая названия чатов и в некоторых случаях местоположение. После обнаружения проблемы компания пообещала пересмотреть правила сбора информации, проверить всех внешних подрядчиков и отказаться от накопления лишних пользовательских данных. Об этом сообщает Reuters.   Источник изображения: Markus Spiske/unsplash.com]]></description>
+			<pubDate>Fri, 01 Jan 2027 22:46:00 +0300</pubDate>
+			<category> - вирусы, трояны, уязвимости в ПО, вопросы безопасности</category>
 		</item>
 		<item>
 			<title>Китай тоже задумался о рисках и регулировании ИИ</title>

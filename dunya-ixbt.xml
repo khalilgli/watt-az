@@ -8,7 +8,7 @@
     xmlns:ixbt="http://www.ixbt.com/export/"
 >
         <channel>
-        <lastBuildDate>Fri, 01 Jan 2027 22:03:00 +0300</lastBuildDate>
+        <lastBuildDate>Fri, 01 Jan 2027 22:57:00 +0300</lastBuildDate>
                     <title>iXBT.com</title>
                             <description>Все о технике и технологиях</description>
                 <link>https://www.ixbt.com</link>
@@ -17,6 +17,66 @@
         <ixbt:brand-color>#552EC7</ixbt:brand-color>
                     <ixbt:logo-url>https://cdn.ixbt.com/objects/images/ixbt/logo.png</ixbt:logo-url>
         
+                    <item>
+                
+                <guid isPermaLink="false">a20ac7b1930c2683ae31ca11be55b1c0</guid>
+                <pubDate>Fri, 01 Jan 2027 22:57:00 +0300</pubDate>
+                <title>Покупатель Amazon заказал GeForce RTX 5070 за $950, а получил кулер от GeForce RTX 5090</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850980/media-5f8b8c1a4de38d452db38a22f747ed135aef92a33299310f74ad25b826eb3dfd.jpg" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850980/media-5f8b8c1a4de38d452db38a22f747ed135aef92a33299310f74ad25b826eb3dfd.jpg"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>Ещё один пример недешёвого обмана</h2><p> Покупатель Amazon Canada с ником SirNicolasTV на форуме Reddit заплатил $950 за видеокарту MSI GeForce RTX 5070 Gaming Trio OC, но вместо неё обнаружил в запечатанной коробке муляж с надписью GeForce RTX 5090. При этом заказ был оформлен непосредственно у Amazon, без участия стороннего продавца. О муляже написал сам SirNicolasTV, но судя по фото, он получил кулер от GeForce RTX 5090 внутри антистатического пакета. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850980/media-5f8b8c1a4de38d452db38a22f747ed135aef92a33299310f74ad25b826eb3dfd.jpg" alt=""/> <figcaption>Изображение: Reddit/SirNicolasTV // https://www.reddit.com/r/pcmasterrace/comments/1yywtvl/paid_amazonca_136999_for_an_rtx_5070_and_got_a/</figcaption> </figure><p> На упаковке обнаружили наклейку Amazon LPN — такие метки используют для учёта возвращённых товаров на складах компании. По версии WCCF, предыдущий покупатель мог заменить настоящую видеокарту муляжом (или просто положить кулер вместо целой видеокарты), вернуть коробку ради возмещения денег, после чего Amazon приняла товар обратно и выставила его на продажу как новый, не проверив содержимое. </p><p> Покупатель провёл больше часа на линии поддержки, но ему предложили лишь вернуть товар и дождаться стандартного возврата денег. Обменять посылку на настоящую RTX 5070 не получилось: нужной модели MSI на тот момент не было в наличии. </p> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>Dexter</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/01/pokupatel-amazon-zakazal-geforce-rtx-5070-za-950-a-polucil-kuler-ot-geforce-rtx-5090.html</link>
+            </item>
+                    <item>
+                
+                <guid isPermaLink="false">c22380a2505453b9aeb5c852deaddab2</guid>
+                <pubDate>Fri, 01 Jan 2027 22:43:00 +0300</pubDate>
+                <title>В Telegram Desktop появились секретные чаты со сквозным шифрованием</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850979/c11345b6-476d-4c6f-ae49-40cc08b1b96e.webp" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850979/c11345b6-476d-4c6f-ae49-40cc08b1b96e.webp"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>На данный момент новшество реализовано в бета-версии</h2><p> В бета-версии Telegram Desktop 7.6.1 появилась поддержка секретных чатов, которые раньше были доступны только в мобильных приложениях и в клиенте Telegram для macOS. Теперь пользователи Windows, Linux и macOS смогут вести переписку со сквозным шифрованием непосредственно в настольной версии мессенджера. В пользовательской сборке функции пока нет. Чтобы воспользоваться нововведением, нужно установить бета-версию Telegram Desktop. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850978/media-c89c9d487ad029fd5c2cf2faf25eb78fe621072b8241dce529920b792e27f234.webp" alt=""/> <figcaption>Изображение: ИИ Gemini // https://gemini.google.com/</figcaption> </figure><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850976/media-ba5bc6bf4f613a20847c703babfba82a18eaec259515dfc701f6654233c1188b.webp" alt=""/> <figcaption>Изображение: Код.ру // https://kod.ru/telegram-desktop-sekretnye-chaty</figcaption> </figure><p> Секретные чаты защищены сквозным шифрованием: прочитать сообщения могут только участники переписки, на серверах Telegram они не хранятся. История сохраняется в отдельной зашифрованной базе непосредственно на компьютере. Пользователи могут включить автоматическое удаление сообщений по таймеру, пересылка сообщений из таких диалогов запрещена. Текст переписки также не отображается в уведомлениях. При этом защита от создания скриншотов работает исключительно в версии для macOS — в Windows и Linux можно без ограничений делать снимки экрана. </p><p> Пока неизвестно, когда секретные чаты будут реализованы в пользовательской версии Telegram Desktop. </p> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>Dexter</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/01/v-telegram-desktop-poiavilis-sekretnye-caty-so-skvoznym-sifrovaniem.html</link>
+            </item>
+                    <item>
+                
+                <guid isPermaLink="false">376a0178485dd7ad8b2fd6ff9bade4d1</guid>
+                <pubDate>Fri, 01 Jan 2027 22:23:00 +0300</pubDate>
+                <title>AMD не бросает владельцев старых Ryzen — поддержка AM4 продлится ещё как минимум год</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850974/media-24db0c058045d454c5723fb8caa96d93c02fc5c8d2874010062004b71f2e290c.jpg" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850974/media-24db0c058045d454c5723fb8caa96d93c02fc5c8d2874010062004b71f2e290c.jpg"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>В 2027 году платформе AM4 исполняется 11 лет</h2><p> AMD не собирается отказываться от поддержки платформы AM4 даже несмотря на то, что ей уже больше 10 лет: компания подтвердила намерение продолжить поддержку старого сокета в 2027 году. Более того, AMD намерена расширить ассортимент процессоров для AM4. Об этом рассказал представитель AMD Japan Ёсиаки Сато в новогоднем опросе японского издания AKIBA PC Hotline. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850974/media-24db0c058045d454c5723fb8caa96d93c02fc5c8d2874010062004b71f2e290c.jpg" alt=""/> <figcaption>Изображение: AMD // https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-5-5600xt.html</figcaption> </figure><p> AM4 вышла в 2016 году и за это время получила поддержку нескольких поколений процессоров Ryzen. Несмотря на то, что на рынке давно присутствует AM5 с поддержкой памяти DDR5, старые системы востребованы благодаря возможности обновить процессор без замены материнской платы и ОЗУ. Интерес к AM4 подогревает и сильное подорожание DDR5. </p><p> В 2026 году AMD уже вернула на рынок Ryzen 7 5800X3D в юбилейном исполнении и выпустила шестиядерный Ryzen 5 5500F — на архитектуре Zen 3 и за $100. Компания также продолжает продавать другие процессоры Ryzen 5000, в том числе популярные модели Ryzen 5 5600 и Ryzen 7 5700. </p><p> Увы, Сато не уточнил, какие именно новые модели на AM4 готовит AMD. Что касается AM5, то AMD подтвердила поддержку этой платформы как минимум до 2029 года. </p><h2>Читайте ещё материалы по теме:</h2> <ul> <li> <a href="https://www.ixbt.com/news/2026/12/28/iaponcy-toze-vybiraiut-ryzen-v-nekotoryx-magazinax-v-etom-godu-dolia-amd-dostigala-90.html">Японцы тоже выбирают Ryzen. В некоторых магазинах в этом году доля AMD достигала 90%</a> </li> </ul> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>Dexter</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/01/amd-ne-brosaet-vladelcev-staryx-ryzen-podderzka-am4-prodlitsia-eshhe-kak-minimum-god.html</link>
+            </item>
                     <item>
                 
                 <guid isPermaLink="false">8cf2b83ac0b54bcb75404b6dc4c4fadc</guid>
@@ -956,66 +1016,6 @@
                         
                                     
                 <link>https://www.ixbt.com/news/2027/01/01/zdat-ostalos-47-dnei-raskryta-data-premery-lineiki-samsung-galaxy-s27.html</link>
-            </item>
-                    <item>
-                
-                <guid isPermaLink="false">080875ff04d638b00c0bcf346d4bf0cb</guid>
-                <pubDate>Fri, 01 Jan 2027 03:00:00 +0300</pubDate>
-                <title>iPhone 3G из 2008 года получил вторую жизнь: энтузиаст сделал из него веб-сервер</title>
-                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850759/media-f22fd4cd3f0d37533e8750fb133db1bff90cd8895086035ffa016d817e0e3895.jpg" width="1600" height="1200" />
-                                                    <enclosure
-                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850759/media-f22fd4cd3f0d37533e8750fb133db1bff90cd8895086035ffa016d817e0e3895.jpg"
-                        length="0"
-                        type="image/jpeg"
-                    />
-                                <content:encoded>
-                                            <![CDATA[<h2>iPhone 3G отказывается уходить на пенсию</h2><p> 17-летний iPhone 3G превратили в полноценный веб-сервер. Проект представил пользователь Reddit под ником Powermadlux: старый смартфон подключён к компактному компьютеру через фирменный 30-контактный разъём, который использовался для синхронизации и зарядки ранних моделей iPhone. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850759/media-f22fd4cd3f0d37533e8750fb133db1bff90cd8895086035ffa016d817e0e3895.jpg" alt=""/> <figcaption>Изображение: Reddit/Powermadlux // https://www.reddit.com/r/techsupportmacgyver/comments/1yy4igv/i_needed_a_new_web_server_so_my_iphone_3g_from/</figcaption> </figure><p> На устройстве работает полноценный сайт с имитацией интерфейса самого iPhone 3G. Посетителям доступны приложения, игры, книги, музыка, гостевая книга и чат. Кроме того, автор проекта добавил гипервизор и эмуляторы. В дальнейшем он планирует использовать смартфон для размещения публичного DNS-сервера, поддержки CDN и зеркала репозитория. </p><p> У проекта есть и слабое место: старая батарея iPhone 3G. Постоянное подключение к питанию и поддержание заряда на уровне 100% повышают риск её вздутия. Пользователи Reddit предложили Powermadlux убрать батарею и запитать контроллер батареи от внешнего источника на 4,2 В. </p> ]]>
-                                    </content:encoded>
-                                                            
-                        <dc:creator>Dexter</dc:creator>
-                        
-                                    
-                <link>https://www.ixbt.com/news/2027/01/01/iphone-3g-iz-2008-goda-polucil-vtoruiu-zizn-entuziast-sdelal-iz-nego-veb-server.html</link>
-            </item>
-                    <item>
-                
-                <guid isPermaLink="false">3171f5d8038b2b93efcb34016c9db57c</guid>
-                <pubDate>Fri, 01 Jan 2027 02:58:00 +0300</pubDate>
-                <title>Когда RTX 5090 слишком дорогая: Painkiller запустили на 27-летней 3dfx Voodoo 5 5500 на максимальных настройках и с кадровой частотой 44 FPS</title>
-                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850758/media-917282215c79222d3890b718bad0d42b89096d8e6bcd0934c0f13b5d73a7c3ae.webp" width="1600" height="1200" />
-                                                    <enclosure
-                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850758/media-917282215c79222d3890b718bad0d42b89096d8e6bcd0934c0f13b5d73a7c3ae.webp"
-                        length="0"
-                        type="image/jpeg"
-                    />
-                                <content:encoded>
-                                            <![CDATA[<h2>Третья жизнь 3dfx Voodoo 5 5500?</h2><p> Видеокарта 3dfx Voodoo 5 5500, выпущенная в 2000 году, смогла запустить шутер Painkiller 2004 года со средней частотой 44 FPS. Добиться этого удалось благодаря новому неофициальному драйверу ReinventFX, который расширяет совместимость старых ускорителей с современными (для них) играми. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850758/media-917282215c79222d3890b718bad0d42b89096d8e6bcd0934c0f13b5d73a7c3ae.webp" alt=""/> <figcaption>Изображение: ИИ Gemini // https://gemini.google.com/</figcaption> </figure><p> В тесте использовалась Voodoo 5 5500 с двумя графическими процессорами VSA-100, каждый из которых оснащён 32 МБ видеопамяти SDR. Карта работала на штатной частоте 166 МГц в паре с процессором Intel Core i7-5775C и 4 ГБ оперативной памяти. Painkiller запускали с максимальными настройками графики и включёнными шейдерами в разрешении 1024 × 768. В зависимости от сцены производительность колебалась от 20 до более чем 80 FPS. </p><p> Официальные драйверы 3dfx не поддерживают Painkiller, а прежние неофициальные решения обеспечивали лишь ограниченную совместимость и низкую кадровую частоту даже при разрешении 640 × 480. ReinventFX разрабатывают Микеле Педини и Чарли Йоханскис при помощи ИИ-инструментов для написания кода. Драйвер предназначен для видеокарт Voodoo 4 и Voodoo 5 с интерфейсами PCI и AGP. </p><p> ReinventFX поручает процессору выполнять расчёты, которые обычно делает видеокарта при обработке шейдеров. Для ускорения используются специальные SIMD-инструкции, а результаты вычислений затем передаются видеокарте в виде текстур для дальнейшей обработки. Также разработчики оптимизировали отсечение невидимой геометрии, объединение текстур, сжатие FXT1 и управление видеопамятью. Эти методы позволяют старому оборудованию справляться с задачами, для которых изначально не предназначалось. </p><p> Параллельно команда готовит отдельную модификацию Doom 3, адаптированную для видеокарт Voodoo. Разработку ведут на GPU Voodoo 5. Выход модифицированной версии Doom 3 намечен на январь 2027 года, а драйвер ReinventFX пока ещё не добрался до стадии публичного бета-тестирования. </p> ]]>
-                                    </content:encoded>
-                                                            
-                        <dc:creator>Dexter</dc:creator>
-                        
-                                    
-                <link>https://www.ixbt.com/news/2027/01/01/kogda-rtx-5090-sliskom-dorogaia-painkiller-zapustili-na-27-letnei-3dfx-voodoo-5-5500-na-maksimalnyx-nastroikax-i-s-kadrovoi-castotoi-44-fps.html</link>
-            </item>
-                    <item>
-                
-                <guid isPermaLink="false">5e1f7c0217645afa8e7211107e48b5a6</guid>
-                <pubDate>Fri, 01 Jan 2027 02:54:00 +0300</pubDate>
-                <title>Claude шпионил за пользователями — владельцы платных и бесплатных аккаунтов подали в суд</title>
-                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850757/media-40bdc350fb558ab19e2d98d3f21da2972299fa50e390410d71e215badf1cf948.webp" width="1600" height="1200" />
-                                                    <enclosure
-                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850757/media-40bdc350fb558ab19e2d98d3f21da2972299fa50e390410d71e215badf1cf948.webp"
-                        length="0"
-                        type="image/jpeg"
-                    />
-                                <content:encoded>
-                                            <![CDATA[<h2>Anthropic получила иск из-за функции Umber Finch</h2><p> Пользователи Claude подали коллективный иск против Anthropic из-за скрытого компонента Umber Finch, который собирал данные о компьютерах и действиях пользователей без их согласия. Истцы считают, что программа фактически выполняла функции шпионского ПО. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850757/media-40bdc350fb558ab19e2d98d3f21da2972299fa50e390410d71e215badf1cf948.webp" alt=""/> <figcaption>Изображение: ИИ Gemini // https://gemini.google.com/</figcaption> </figure><p> Иск подали 30 декабря Райан Босвелл из Техаса и Джеймс Дауни из Мичигана. Ответчиками выступает Anthropic. По данным истцов, Umber Finch собирал аппаратные идентификаторы, сведения о сетевых подключениях и активности пользователя — движения мыши и нажатия клавиш. Компонент появился в обновлении Claude Desktop от 15 декабря и запускался удалённо по команде Anthropic. При этом компания не запрашивала у пользователей разрешения на такой сбор данных. </p><p> В Anthropic объяснили, что Umber Finch был экспериментом для выявления ферм аккаунтов и посредников, перепродающих доступ к Claude в обход условий использования. По утверждению компании, проверка затронула менее 10% всех аккаунтов и проводилась с 15 по 27 декабря. Anthropic также признала, что возможности компонента оказались шире, чем требовалось для эксперимента: технически он мог получить доступ к данным, которые компания не собиралась собирать. После огласки Umber Finch отключили, а собранную информацию пообещали удалить с учётом обязательств по её хранению в рамках закона. </p><p> Жалоба объёмом 56 страниц подана в федеральный суд Северного округа Калифорнии. В ней перечислены 11 оснований для претензий, в том числе нарушение неприкосновенности частной жизни, сокрытие информации и нарушение подразумеваемых обязательств добросовестности. Истцы предлагают сформировать две группы пострадавших: пользователей, понёсших финансовые расходы из-за проверки, и тех, чьи системные идентификаторы и настройки приватности — например, использование VPN или прокси — могли попасть к Anthropic. </p><p> Иск касается пользователей настольного приложения Claude на тарифах Free, Pro, Max и Ultra. Владельцы корпоративных аккаунтов Team и Enterprise, а также те, кто пользовался Claude только через браузер, мобильное приложение или API, в него не включены. Судебное разбирательство началось на фоне другого скандала: ранее выяснилось, что Claude Desktop <a href="https://gemini.google.com/">передавал стороннему сервису Sift</a> названия приватных чатов и другие сведения об активности пользователей через скрытый механизм маршрутизации данных. </p><h2>Читайте ещё материалы по теме:</h2> <ul> <li> <a href="https://www.ixbt.com/news/2026/12/29/anthropic-priznala-skrytuiu-proverku-i-v-smartfonax-cerez-claude-i-izvinilas-pered-polzovateliami.html">Anthropic признала скрытую слежку через Claude даже в смартфонах и извинилась перед пользователями</a> </li> </ul> ]]>
-                                    </content:encoded>
-                                                            
-                        <dc:creator>Dexter</dc:creator>
-                        
-                                    
-                <link>https://www.ixbt.com/news/2027/01/01/claude-spionil-za-polzovateliami-vladelcy-platnyx-i-besplatnyx-akkauntov-podali-v-sud.html</link>
             </item>
             </channel>
 </rss>
