@@ -1,0 +1,24 @@
+name: RSS
+on:
+  schedule:
+    - cron: '0 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rss:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p rss
+          curl -L -A "Mozilla/5.0" -o rss/techcrunch.xml "https://techcrunch.com/feed/"
+          curl -L -A "Mozilla/5.0" -o rss/verge.xml "https://www.theverge.com/rss/index.xml"
+          curl -L -A "Mozilla/5.0" -o rss/engadget.xml "https://www.engadget.com/rss.xml"
+          curl -L -A "Mozilla/5.0" -o rss/3dnews.xml "https://3dnews.ru/news/rss/"
+          curl -L -A "Mozilla/5.0" -o rss/ixbt.xml "https://www.ixbt.com/export/news.rss"
+          git config user.name "watt"
+          git config user.email "watt@watt.az"
+          git add rss
+          git commit -m "RSS yenilendi" || echo "deyisiklik yoxdur"
+          git push
