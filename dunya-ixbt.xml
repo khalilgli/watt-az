@@ -1,0 +1,1021 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss
+    version="2.0"
+    xmlns:content="http://purl.org/rss/1.0/modules/content/"
+    xmlns:media="http://search.yahoo.com/mrss/"
+    xmlns:atom="http://www.w3.org/2005/Atom"
+    xmlns:dc="http://purl.org/dc/elements/1.1/"
+    xmlns:ixbt="http://www.ixbt.com/export/"
+>
+        <channel>
+        <lastBuildDate>Fri, 01 Jan 2027 22:03:00 +0300</lastBuildDate>
+                    <title>iXBT.com</title>
+                            <description>Все о технике и технологиях</description>
+                <link>https://www.ixbt.com</link>
+        <atom:link href="https://www.ixbt.com/export/news/rss.xml" rel="self" type="application/rss+xml" />
+        <language>ru</language>
+        <ixbt:brand-color>#552EC7</ixbt:brand-color>
+                    <ixbt:logo-url>https://cdn.ixbt.com/objects/images/ixbt/logo.png</ixbt:logo-url>
+        
+                    <item>
+                
+                <guid isPermaLink="false">8cf2b83ac0b54bcb75404b6dc4c4fadc</guid>
+                <pubDate>Fri, 01 Jan 2027 22:03:00 +0300</pubDate>
+                <title>Nvidia отключила ядра — энтузиаст их включил: GeForce RTX 2070 SUPER превратили в RTX 2080 SUPER разблокировкой всех ядер CUDA</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850973/media-f907c907e9074a38d4cd29d6d0eee9b301b5d205f90e907b29eb0fb97789fff3.webp" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850973/media-f907c907e9074a38d4cd29d6d0eee9b301b5d205f90e907b29eb0fb97789fff3.webp"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>RTX 2070 SUPER прибавила почти 10% производительности после программной модификации</h2><p> Ещё одну видеокарту Nvidia удалось разблокировать с помощью инструмента nv-uefi-unlocker. Пользователь GitHub под ником jmas1023-boop разблокировал все вычислительные блоки графического процессора TU104 в GeForce RTX 2070 SUPER от ZOTAC. В результате количество ядер CUDA выросло с 2560 до 3072 — столько же, сколько у более дорогой RTX 2080 SUPER. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850973/media-f907c907e9074a38d4cd29d6d0eee9b301b5d205f90e907b29eb0fb97789fff3.webp" alt=""/> <figcaption>Изображение: Videocardz // https://videocardz.com/newz/gamers-converts-geforce-rtx-2070-super-to-2080-super-gains-20-more-cores-with-cuda-unlock</figcaption> </figure><p> Обе видеокарты построены на одном графическом процессоре TU104 и используют 256-битную шину памяти, но в RTX 2070 SUPER часть вычислительных блоков изначально отключена. После модификации удалось активировать все 48 потоковых мультипроцессоров (SM) вместо штатных 40. Таким образом, число CUDA-ядер увеличилось на 20%, а количество тензорных ядер также выросло — с 320 до 384. </p><p> Результат в Unigine Superposition при разрешении 1080p и настройке Extreme увеличился с 6074 до 6673 баллов — почти на 10%. При этом лимит энергопотребления оставался штатным — 215 Вт. В ходе модификации также удалось включить Resizable BAR, поэтому весь прирост нельзя объяснить исключительно разблокировкой CUDA-ядер. </p><p> После повышения лимита мощности до 240 Вт и повышения частот GPU и памяти результат достиг 7189 баллов — прирост на 18,4%. Видеокарта также прошла десятиминутный тест FurMark без графических артефактов. </p> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>Dexter</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/01/nvidia-otkliucila-iadra-entuziast-ix-vkliucil-geforce-rtx-2070-super-prevratili-v-rtx-2080-super-razblokirovkoi-vsex-iader-cuda.html</link>
+            </item>
+                    <item>
+                
+                <guid isPermaLink="false">68a2b80c7e3067d4b4945c6f6dbaa976</guid>
+                <pubDate>Fri, 01 Jan 2027 21:50:00 +0300</pubDate>
+                <title>SSD наконец начнут дешеветь? TrendForce ожидает падения цен на чипы NAND на 3–8%</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850972/media-0884023abdff43cadcd8f4e693e79039a98542b42b06b595e1e7e9e1d0d18e11.webp" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850972/media-0884023abdff43cadcd8f4e693e79039a98542b42b06b595e1e7e9e1d0d18e11.webp"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>А вот чипы DRAM для модулей оперативной памяти, наоборот, продолжат дорожать</h2><p> Аналитическая компания TrendForce ожидает, что в первом квартале 2027 года контрактные цены на NAND Flash снизятся на 3–8% по сравнению с предыдущим кварталом. Причина — избыток предложения на фоне ослабления спроса на потребительскую электронику и сокращения закупок со стороны производителей компьютеров и смартфонов. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850972/media-0884023abdff43cadcd8f4e693e79039a98542b42b06b595e1e7e9e1d0d18e11.webp" alt=""/> <figcaption>Изображение: Samsung (опубликовано Toms Hardware) // https://www.tomshardware.com/pc-components/ssds/client-ssds-set-to-get-cheaper-in-early-2027-nand-flash-market-heads-for-oversupply-as-pc-demand-weakens</figcaption> </figure><p> Производители ПК пересматривают планы на 2027 год из-за накопившихся запасов памяти и ухудшения продаж компьютеров. Они сокращают закупки DRAM и NAND. Одновременно поставщики NAND увеличивают производство, что усиливает давление на цены. По оценке TrendForce, избыток флеш-памяти может сохраниться на протяжении всего 2027 года. </p><p> Особенно заметно снижение цен затронет потребительские SSD. Производители компьютеров ограничивают закупки накопителей, а поставщики NAND уже начали снижать стоимость отдельных партий микросхем. Это усиливает позиции покупателей при переговорах и заставляет производителей SSD пересматривать цены. Контрактные цены на клиентские накопители в первом квартале должны перейти к снижению, полагают аналитики. </p><p> Ещё сильнее могут подешеветь сами чипы NAND, продаваемые в виде кремниевых пластин. Компании, выпускающие модули памяти и готовые SSD, располагают значительными запасами и сокращают закупки. Чтобы освободить склады и выполнить квартальные планы по выручке, некоторые поставщики уже предлагают существенные скидки. По прогнозу TrendForce, именно NAND-пластины покажут самое значительное снижение цен среди всех категорий флеш-памяти. </p><p> Исключением станут корпоративные SSD: спрос со стороны североамериканских облачных провайдеров остаётся высоким, а цены на такие накопители, как ожидается, сохранятся на уровне предыдущего квартала. В то же время потребительская DRAM в первом квартале, вероятно, тоже не подешевеет, но и существенного роста не ожидается. Контрактные цены на обычную DRAM в целом могут увеличиться на 3–8%, а серверная память продолжит дорожать. </p><p> На рынке мобильной памяти LPDDR4X и LPDDR5X также ожидается рост цен, несмотря на сокращение объёмов закупок производителями смартфонов. В сегменте памяти для графических ускорителей подорожание, по прогнозу аналитиков, будет незначительным. Таким образом, рынок постепенно разделяется: NAND-память начинает дешеветь, а DRAM пока сохраняет восходящий ценовой тренд. </p> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>Dexter</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/01/ssd-nakonec-nacnut-desevet-trendforce-ozidaet-padeniia-cen-na-cipy-nand-na-3-8.html</link>
+            </item>
+                    <item>
+                
+                <guid isPermaLink="false">da4e6e5b0841531191efa1f00e42046c</guid>
+                <pubDate>Fri, 01 Jan 2027 17:08:00 +0300</pubDate>
+                <title>GTA VI, Baldur&#039;s Gate 3 и Elden Ring. Какие игры чаще всего покупали на рождественской неделе — данные аналитиков Alinea Analytics </title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850956/media-58ff137e31af2a21dc927a19be2edd3b38b4cd40551d3657a97751c99d718ef6.jpg" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850956/media-58ff137e31af2a21dc927a19be2edd3b38b4cd40551d3657a97751c99d718ef6.jpg"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>GTA VI без конкурентов</h2><p> Авторы Alinea Analytics оценили продажи различных игр на различных платформах в период рождественских праздников, то есть с 22 по 28 декабря включительно. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850956/media-58ff137e31af2a21dc927a19be2edd3b38b4cd40551d3657a97751c99d718ef6.jpg" alt=""/> <figcaption>Изображение: RockStar // https://www.rockstargames.com/VI</figcaption> </figure><p> Лидером на консолях, да и в целом, ожидаемо была GTA VI, которая за неделю на PS5 и Xbox Series заработала почти 204 млн долларов благодаря продаже 2,5 млн копий. Это в 3,6 раза больше, чем у остальных четырех консольных игр из топ-5 вместе взятых, и на 67% больше, чем неделей ранее. Согласно подсчётам авторов, в общей сложности GTA VI на текущий момент разошлась тиражом 65,4 млн копий, принеся 5,7 млрд долларов. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850954/media-ba2163ad9ea44062562f60883932ba5a04fa118ba4ed7155e3425b963d215241.png" alt=""/> <figcaption>Изображение: Alinea Analytics // https://alineaanalytics.substack.com/p/who-won-holiday-week-on-xbox-playstation</figcaption> </figure><p> Если говорить о ПК-играх, то GTA VI тут пока нет, поэтому ситуация в Steam была совершенно иной. Благодаря зимней распродаже в лидеры выбились в том числе игры прошлых лет. Baldur's Gate 3 заработала 3,6 млн долларов, а Elden Ring — 2,8 млн. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850955/media-4aab3c76893959ea43ea0617cf2a49133d4143915965f15a7c342b6789bd6ffb.png" alt=""/> <figcaption>Изображение: Alinea Analytics // https://alineaanalytics.substack.com/p/who-won-holiday-week-on-xbox-playstation</figcaption> </figure><p> Однако это статистика для платных игр. К примеру, беслпатная Counter-Strike 2 принесла 61,3 млн долларов, что более чем в четыре раза превышает суммарную выручку пяти лучших платных игр Steam. А вышедшая недавно в релиз Path of Exile 2 заработала 32,3 млн. </p> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>MPAK</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/01/gta-vi-baldurs-gate-3-i-elden-ring-kakie-igry-cashhe-vsego-pokupali-na-rozdestvenskoi-nedele-dannye-analitikov-alinea-analytics.html</link>
+            </item>
+                    <item>
+                
+                <guid isPermaLink="false">659b14c86d423dc0b0a1885f79625447</guid>
+                <pubDate>Fri, 01 Jan 2027 17:04:00 +0300</pubDate>
+                <title>Xiaomi Redmi A8 Pro станет гораздо мощнее Redmi A7 Pro и получит батарею 7900 мА·ч</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850952/media-9a840f774053f78299e3252c2628a291800a0cdd2b68b40715f509394f2a8a59.webp" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850952/media-9a840f774053f78299e3252c2628a291800a0cdd2b68b40715f509394f2a8a59.webp"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>Новые подробности об этой модели Xiaomi раскроет 4 января</h2><p> Xiaomi раскрыла характеристики смартфона Redmi A8 Pro 5G, который представят 11 января. Новинка будет построена на однокристальной системе Snapdragon 4 Gen 5 и получит аккумулятор ёмкостью 7900 мА·ч. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850952/media-9a840f774053f78299e3252c2628a291800a0cdd2b68b40715f509394f2a8a59.webp" alt=""/> <figcaption>Изображение: Xiaomi // https://www.mi.com/in/event/redmi-a8-pro-5g/</figcaption> </figure><p> Ранее компания подтвердила наличие основной 50-мегапиксельной камеры и показала смартфон в трёх цветах: чёрном, зелёном и фиолетовом. Зелёная версия получит золотистый блок камер и узорчатую заднюю панель. У фиолетовой расцветки тоже будет декоративный рисунок. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850953/media-3d3f44f3ee02c3f59b200367a7e73700908c94e0f9a9786fdfd8bbc2f709761f.webp" alt=""/> <figcaption>Изображение: Xiaomi // https://www.mi.com/in/event/redmi-a8-pro-5g/</figcaption> </figure><p> Для сравнения, Redmi A7 Pro 5G оснащён SoC Unisoc T8300, аккумулятором емкостью 6300 мА·ч и 32-мегапиксельной основной камерой. </p><p> До презентации Xiaomi планирует раскрыть дополнительные подробности 4, 6 и 8 января. Полные характеристики и стоимость Redmi A8 Pro 5G объявят непосредственно на мероприятии 11 января. </p> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>Dexter</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/01/xiaomi-redmi-a8-pro-stanet-gorazdo-moshhnee-redmi-a7-pro-i-polucit-batareiu-7900-mac.html</link>
+            </item>
+                    <item>
+                
+                <guid isPermaLink="false">cdc2008cf8f0feb3ddde83d533b99172</guid>
+                <pubDate>Fri, 01 Jan 2027 16:53:00 +0300</pubDate>
+                <title>Intel Nova Lake плюс RTX 5090 Laptop и новые Ryzen плюс RTX 5080 Laptop. Такими будут новые Asus ROG Zephyrus G</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850950/media-597ba9e6b134bb05ad4fa2ece616d31106eb1c9967a4c3c1615a096eebab4856.png" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850950/media-597ba9e6b134bb05ad4fa2ece616d31106eb1c9967a4c3c1615a096eebab4856.png"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>Анонс на CES 2027</h2><p> Кроме ноутбука <a href="https://www.ixbt.com/news/2027/01/01/etot-igrovoi-noutbuk-asus-polucit-cpu-intel-novogo-pokoleniia-v-set-popali-xarakteristiki-novogo-tuf-gaming-f14.html">TUF Gaming F14⁠</a> сегодня стало известно ещё о двух моделях Asus на новых процессорах, но теперь не только Intel, но и AMD. </p><p> Первым стал ROG Zephyrus G16 нового поколения, который тоже получит новые CPU Intel Nova Lake. Но пока что точные модели не указаны. Игровая производительность будет максимальной для мобильных ПК, так как в основе будет лежать ещё и GeForce RTX 5090 Laptop с лимитом мощности до 185 Вт. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850950/media-597ba9e6b134bb05ad4fa2ece616d31106eb1c9967a4c3c1615a096eebab4856.png" alt=""/> <figcaption>Изображение: Videocardz // https://videocardz.com/newz/asus-rog-zephyrus-g14-and-g16-2027-laptops-leak-with-next-gen-ryzen-nova-lake-and-rtx-5090</figcaption> </figure><p> Также ноутбук получит до 64 ГБ ОЗУ LPDDR5X-9600, шесть динамиков, Wi-Fi 7, батарею 90 Втч, Thunderbolt 5 и 240-герцевый экран OLED диагональю 16 дюймов с разрешением 2.5К. При всём при этом весить новинка будет всего 1,85 кг при толщине 14,9 мм. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850951/media-428fadc909e765a712e07c519c8ab123c72defd5eaf411025e8f72eda2e14d67.png" alt=""/> <figcaption>Изображение: Videocardz // https://videocardz.com/newz/asus-rog-zephyrus-g14-and-g16-2027-laptops-leak-with-next-gen-ryzen-nova-lake-and-rtx-5090</figcaption> </figure><p> ROG Zephyrus G14 нового поколения с экраном 14 дюймов ограничится RTX 5080 Laptop и будет опираться на новые процессоры Ryzen. Он будет весить всего 1,5 кг при толщине 15,9 мм. </p> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>MPAK</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/01/intel-nova-lake-plius-rtx-5090-laptop-i-novye-ryzen-plius-rtx-5080-laptop-takimi-budut-novye-asus-rog-zephyrus-g.html</link>
+            </item>
+                    <item>
+                
+                <guid isPermaLink="false">5658d29432537757828e0e274223c02c</guid>
+                <pubDate>Fri, 01 Jan 2027 16:51:00 +0300</pubDate>
+                <title>Кожаные, убирайтесь сами. Роботы-пылесосы Ecovacs устроили массовую забастовку в первый день 2027 года</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850948/media-e129cf1b0fe452b6a76748a67f24bbe0033a4d63b3ba6f8a0fc5f670707227eb.webp" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850948/media-e129cf1b0fe452b6a76748a67f24bbe0033a4d63b3ba6f8a0fc5f670707227eb.webp"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>Но к вечеру роботы смилостивились</h2><p> В первый день нового года владельцы роботов-пылесосов Ecovacs по всему Китаю начали сообщать о массовых сбоях: устройства теряли связь с сетью, отображались в приложении как отключённые и отказывались выполнять команды. Компания подтвердила, что занимается устранением неполадок. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850948/media-e129cf1b0fe452b6a76748a67f24bbe0033a4d63b3ba6f8a0fc5f670707227eb.webp" alt=""/> <figcaption>Изображение: Ecovacs // https://www.ecovacs.com/global/deebot-robotic-vacuum-cleaner/deebot-t80-omni-black</figcaption> </figure><p> Судя по сообщениям пользователей в социальных сетях, проблема затронула подключение роботов к Wi-Fi и управление ими. У некоторых владельцев не реагировали даже физические кнопки на корпусе: клавиши подключения к сети и автоматической уборки AUTO переставали работать. При этом сбой коснулся не всех устройств — часть пользователей сообщала, что их пылесосы продолжали нормально убирать помещения. </p><p> Позднее ситуация начала нормализоваться — роботы-пылесосы начали постепенно возвращаться к работе. В официальной инструкции компания рекомендовала перенести устройство в место с устойчивым сигналом Wi-Fi, выключить и снова включить его, а затем подождать две минуты перед использованием. </p> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>Dexter</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/01/kozanye-ubiraites-sami-roboty-pylesosy-ecovacs-ustroili-massovuiu-zabastovku-v-pervyi-den-2027-goda.html</link>
+            </item>
+                    <item>
+                
+                <guid isPermaLink="false">be5d55f319923a4d19a187614f9ecc32</guid>
+                <pubDate>Fri, 01 Jan 2027 16:46:00 +0300</pubDate>
+                <title>Теперь на PlayStation 2 можно нативно установить Windows NT 4.0</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850946/media-ee614d9a9143cbd134bc5aca3e3cfe3c1d68f6cf88352399519583d436b012d7.jpg" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850946/media-ee614d9a9143cbd134bc5aca3e3cfe3c1d68f6cf88352399519583d436b012d7.jpg"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>Можно даже запускать игры</h2><p> Пока на PlayStation 5 запускают Windows 11, энтузиасты сумели нативно заставить работать Windows NT 4.0 на PlayStation 2. </p><p> Автор проекта опубликовал исходный код пользовательской прошивки для запуска Windows NT 4.0 Workstation на консоли PS2. </p><p> Прошивка ps2nt, использующая встроенную поддержку MIPS в Windows NT, эмулирует отсутствующие инструкции и исправляет критические различия между процессором R5900 EmotionEngine PS2 и классическим микропроцессором R4000, необходимым для NT for MIPS. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850946/media-ee614d9a9143cbd134bc5aca3e3cfe3c1d68f6cf88352399519583d436b012d7.jpg" alt=""/> <figcaption>Изображение: Создано Grok // https://grok.com/</figcaption> </figure><p> Напомним, PS2 опирается на процессор на архитектуре MIPS. И хотя он в целом совместим с NT 4.0, ему не хватает инструкций, необходимых для полноценной работы этой ОС. </p><p> Проект ps2nt решает эти проблемы с помощью эмулированных инструкций, слоя трансляции для устройств основной шины, пользовательского слоя аппаратной абстракции, а также прошивки ps2arc, заменяющей ARC, необходимый Windows NT для загрузки. </p><figure> </figure><p> В итоге работу системы можно назвать полноценной, хотя и не без трудностей. Но, к примеру, работают клавиатура и мышь, есть доступ к сетевым функциям, есть звук и поддержка ПО, скомпилированного Microsoft или сторонними разработчиками для MIPS. Автор даже запустил некоторые игры, включая DOOM , Quake , Duke Nukem 3D и Wolfenstein 3D, пересобрав их код под MIPS. </p> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>MPAK</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/01/teper-na-playstation-2-mozno-nativno-ustanovit-windows-nt-40.html</link>
+            </item>
+                    <item>
+                
+                <guid isPermaLink="false">9975143931bb3d0eff1eec022f287398</guid>
+                <pubDate>Fri, 01 Jan 2027 16:37:00 +0300</pubDate>
+                <title>Энтузиаст увеличил память GeForce RTX 2080 Ti до 22 ГБ и разблокировал все 4608 ядер CUDA — на всё ушло всего $310</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850940/media-2b5536304b752dc97b19c67a54618f9a6adef92fb2cda22ed9e22ec411882757.webp" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850940/media-2b5536304b752dc97b19c67a54618f9a6adef92fb2cda22ed9e22ec411882757.webp"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>Производительность такой сильно тюнингованной GeForce RTX 2080 Ti — на уровне GeForce RTX 5060, но памяти гораздо больше</h2><p> Японский энтузиаст существенно модернизировал старую GeForce RTX 2080 Ti: он не только вдвое увеличил объем памяти (с 11 до 22 ГБ), но и разблокировал все 4608 ядер CUDA графического процессора. В результате карта 2018 года получила больше памяти, чем современная RTX 5080, и сравнялась по количеству вычислительных ядер с RTX 5060 Ti. На покупку карты и всю переделку владелец ускорителя потратил около $310. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850940/media-2b5536304b752dc97b19c67a54618f9a6adef92fb2cda22ed9e22ec411882757.webp" alt=""/> <figcaption>Изображение: Nvidia (опубликовано Toms Hardware) // https://www.tomshardware.com/pc-components/gpus/modded-rtx-2080-ti-gets-more-vram-than-an-rtx-5080-and-as-many-cuda-cores-as-an-rtx-5060-ti-22gb-gpu-still-games-like-an-rtx-5060-owner-says</figcaption> </figure><p> Для начала энтузиаст приобрёл неисправную RTX 2080 Ti на японском аукционе Yahoo Auctions за 20 000 иен ($125). Ремонт обошёлся ещё в 10 000 иен ($60), а увеличение объёма памяти — в дополнительные 20 000 иен. Итого получилось 50 000 иен, или примерно $310. </p><p> Стандартная RTX 2080 Ti оснащается 11 микросхемами GDDR6 объёмом по 1 ГБ каждая. В ходе модификации их заменили на чипы ёмкостью 2 ГБ. Это больше, чем у RTX 5080 с её 16 ГБ. Для запуска больших ИИ-моделей дополнительная память особенно полезна: модифицированная карта способна загружать модели, которым уже не хватает 16 ГБ. </p><p> Ещё одним этапом стало разблокирование отключённых вычислительных блоков. В штатной RTX 2080 Ti активны 4352 ядра CUDA из 4608 физических. После модификации удалось задействовать все 4608 ядер, а количество тензорных ядер выросло с 544 до 576. Также владелец увеличил доступный объём Resizable BAR с 256 МБ до 16 ГБ и снял ограничение, связанное со скоростью выполнения некоторых ИИ-задач. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850942/media-c156911d0a6aa774dd1eef51c5d1cad70243f635ffca320007bfdbab9cb13e53.jpg" alt=""/> <figcaption>Изображение: mtomo2get // https://x.com/mtomo2get/status/2138561480610152521</figcaption> </figure><p> По словам владельца, в играх модифицированная карта примерно соответствует RTX 5060. Впрочем, прямых результатов тестирования он не опубликовал. Tom's Hardware отмечает, что даже обычная RTX 2080 Ti в среднем быстрее RTX 5060, а разблокировка дополнительных 6% CUDA-ядер должна немного повысить производительность. При этом до уровня RTX 5060 Ti карта, вероятно, всё равно не дотянет: разница между архитектурами Turing и Blackwell слишком велика, чтобы одинаковое количество CUDA-ядер означало одинаковую скорость. </p><p> Разблокировать все вычислительные блоки получится не на каждой RTX 2080 Ti. Nvidia отключала часть ядер не только ради разделения моделей, но и из-за возможных дефектов отдельных блоков. Разработчики инструмента nv-uefi-unlocker проверили шесть видеокарт: на каждой нашёлся хотя бы один исправный отключённый блок, но лишь три экземпляра теоретически могли задействовать все 4608 ядер. </p><p> </p> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>Dexter</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/01/entuziast-uvelicil-pamiat-geforce-rtx-2080-ti-do-22-gb-i-razblokiroval-vse-4608-iader-cuda-na-vse-uslo-vsego-310.html</link>
+            </item>
+                    <item>
+                
+                <guid isPermaLink="false">c0dff85f8e56e55fe1f0c97614f01c55</guid>
+                <pubDate>Fri, 01 Jan 2027 16:34:00 +0300</pubDate>
+                <title>В новых процессорах Intel Nova Lake, вероятно, будет возможность разгонять NPU</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850939/media-fdf0d152ad5051ba95e54479e6789ce0492e4f2406e5e94b4df8773fac05452a.png" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850939/media-fdf0d152ad5051ba95e54479e6789ce0492e4f2406e5e94b4df8773fac05452a.png"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>Но нужно ли это кому-то?</h2><p> Грядущие процессоры Intel Nova Lake могут стать первыми на рынке, где пользователям будет доступна возможность разгона блока NPU. </p><p> Согласно данным инсайдера Jaykihn, новая линейка процессоров Intel позволит повышать частоту блока NPU 6 с шагом в 50 МГц. Сам нейронный процессор состоит из четырёх блоков и работает на частоте 2,35 ГГц, обеспечивая производительность около 77 TOPS. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850939/media-fdf0d152ad5051ba95e54479e6789ce0492e4f2406e5e94b4df8773fac05452a.png" alt=""/> <figcaption>Изображение: WCCF Tech // https://wccftech.com/intel-nova-lake-npu-overclocking-50-mhz-clock-adjustments-delivering-up-to-77-int8-tops/</figcaption> </figure><p> Насколько сильно можно будет разгонять NPU, пока можно лишь гадать. На практике это вряд ли нужно среднестатистическому пользователю, но для энтузиастов это новое поле для экспериментов. </p><p> Инсайдер Jaykihn в своё время первым поделился тестами Core Ultra 9 285K и описал всю линейку Core Ultra 200S. </p> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>MPAK</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/01/v-novyx-processorax-intel-nova-lake-veroiatno-budet-vozmoznost-razgoniat-npu.html</link>
+            </item>
+                    <item>
+                
+                <guid isPermaLink="false">55a2fdcca084a74e746b6c4a9434603b</guid>
+                <pubDate>Fri, 01 Jan 2027 16:25:00 +0300</pubDate>
+                <title>Разработчик запустил ИИ на калькуляторе с процессором 48 МГц и 150 КБ оперативной памяти — он сам пишет программы</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850934/media-06575558b56d91ae71bd3cf0552353f8a9c20ffc8879e6839ead2d01191b22fd.webp" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850934/media-06575558b56d91ae71bd3cf0552353f8a9c20ffc8879e6839ead2d01191b22fd.webp"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>Правда, только примерно четверть программ работает правильно</h2><p> Разработчик под псевдонимом cwklurk сумел запустить небольшую языковую модель CalcLM на графическом калькуляторе Texas Instruments TI-84 Plus CE. Устройство работает без подключения к компьютеру и интернету, а ИИ самостоятельно пишет небольшие программы на языке TI-BASIC. Правда, на генерацию одного фрагмента кода уходят минуты. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850934/media-06575558b56d91ae71bd3cf0552353f8a9c20ffc8879e6839ead2d01191b22fd.webp" alt=""/> <figcaption>Изображение: cwklurk // https://cwklurks.github.io/calclm/blog/</figcaption> </figure><p> Калькулятор оснащён процессором с частотой 48 МГц и располагает примерно 150 КБ оперативной памяти для программ. Сама модель занимает менее 1 МБ и содержит 3,74 млн параметров. Чтобы уместить её в столь скромные ресурсы, разработчик использовал необычную систему представления весов: каждый из них принимает только одно из трёх значений: -1, 0 или 1. Пять весов упаковываются в один байт, что позволяет отказаться от сложных операций умножения и заменить их сложением, вычитанием или пропуском вычислений. </p><p> Из-за ограничений памяти CalcLM использует не только доступную оперативную память, но и часть видеобуфера экрана. Для этого приходится уменьшать количество отображаемых цветов. В результате модель генерирует примерно два токена за три секунды — чрезвычайно медленно по меркам современных ИИ-систем, но очень неплохо для калькулятора. </p><p> CalcLM умеет создавать программы для решения математических задач. Пользователь выбирает одну из десяти формул, вводит необходимые параметры, после чего модель дописывает код. В меню калькулятора даже отображается статистика точности. </p><p> Для проверки разработчик сгенерировал по 100 программ для каждой из десяти формул, а затем проверил их на эмуляторе калькулятора с тремя наборами исходных данных. Правильными оказались 280 из 1000 программ. При этом автор признаёт, что модель в основном воспроизводит уже знакомые ей решения и редко справляется с незнакомыми формулами. Она обучалась на примерах программ для калькуляторов, опубликованных в интернете. </p><p> Саму модель разработчик пока не публикует: она повторяет фрагменты обучающих программ, поэтому автор решил оставить её закрытой. Кроме того, для запуска на реальном TI-84 Plus CE потребуется модификация прошивки с помощью инструмента arTIfiCE — новые версии программного обеспечения блокируют выполнение подобных приложений. Код проекта доступен публично, а отдельную браузерную версию модели можно попробовать без калькулятора. </p> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>Dexter</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/01/razrabotcik-zapustil-ii-na-kalkuliatore-s-processorom-48-mgc-i-150-kb-operativnoi-pamiati-on-sam-piset-programmy.html</link>
+            </item>
+                    <item>
+                
+                <guid isPermaLink="false">e3c90ee38eff9c30978f701467518593</guid>
+                <pubDate>Fri, 01 Jan 2027 16:17:00 +0300</pubDate>
+                <title>Запустить Windows 10 Mobile на любом Android-смартфоне без root-прав. Это позволяет сделать ПО WinDroid, но есть нюансы</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850931/media-7a2ce9a8f054d775a991d5d1e4b92806818c4fd98aa2ebee5ef0049c11f01392.jpg" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850931/media-7a2ce9a8f054d775a991d5d1e4b92806818c4fd98aa2ebee5ef0049c11f01392.jpg"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>Это всего лишь программа</h2><p> Windows 10 Mobile теперь можно установить на смартфоны с Android, правда, не совсем полноценно. Это позволяет сделать ПО WinDroid, которое при этом не требует root-прав. </p><p> Виртуальная машина тоже не нужна, так как система запускает версию Windows 10 Mobile для ARM64 внутри обычного Android-приложения. То есть это не полноценная ОС, а приложение, имитирующее Windows 10 Mobile. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850931/media-7a2ce9a8f054d775a991d5d1e4b92806818c4fd98aa2ebee5ef0049c11f01392.jpg" alt=""/> <figcaption>Изображение: Android Authority // https://www.androidauthority.com/windroid-windows-10-mobile-android-phone-3750812/</figcaption> </figure><p> При этом возможностей там немало. Пользователь получает стартовый экран с живыми плитками, сенсорную клавиатуру, переключатель задач и такие приложения, как «Параметры», «Проводник», Cortana, Word, Excel и Outlook. Есть возможность и устанавливать собственные пакеты .appx, если включить режим разработчика. Также можно использовать камеру, динамик, сетевое соединение и многое другое. </p><p> Впрочем, при этом нельзя войти в учетную запись Microsoft, загружать приложения из Microsoft Store или синхронизировать файлы с OneDrive. Также отсутствует поддержка телефона, SMS, Bluetooth и NFC. </p> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>MPAK</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/01/zapustit-windows-10-mobile-na-liubom-android-smartfone-bez-root-prav-eto-pozvoliaet-sdelat-po-windroid-no-est-niuansy.html</link>
+            </item>
+                    <item>
+                
+                <guid isPermaLink="false">1e70a9a5b6360324782c924384729e7a</guid>
+                <pubDate>Fri, 01 Jan 2027 16:13:00 +0300</pubDate>
+                <title>23 кг меди, 18 тепловых трубок и три испарительные камеры: китайцы сделали корпус за $2100, который охлаждает Core Ultra 7 265K и GeForce RTX 5060 без вентиляторов</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850926/media-db089b1d3980496b50ffc6524db0b0c54b8189eb8f50fec18ba1d51f514bc968.webp" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850926/media-db089b1d3980496b50ffc6524db0b0c54b8189eb8f50fec18ba1d51f514bc968.webp"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>Правда, если нагрузить «железо» по максимуму, охлаждающего резерва безвентиляторной системы корпуса уже не хватает</h2><p> Китайская компания Chengjue запустила производство необычного компьютерного корпуса VC2300 DT-S стоимостью 14 000 юаней (около $2100). Он обеспечивает полностью пассивное охлаждение мощных комплектующих. Правда, конструкция получилась весьма тяжёлой: корпус весит 23,4 кг. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850926/media-db089b1d3980496b50ffc6524db0b0c54b8189eb8f50fec18ba1d51f514bc968.webp" alt=""/> <figcaption>Изображение: Karminski-tester/YouTube // https://www.youtube.com/watch?v=kgQrYXJuK9U</figcaption> </figure><p> Внутри VC2300 DT-S находятся 18 медных тепловых трубок и три испарительные камеры. Они отводят тепло от процессора и видеокарты к рёбрам охлаждения, расположенным по четырём сторонам корпуса. На процессор приходится 17 тепловых трубок, ещё одна вместе с испарительными камерами охлаждает видеокарту. Внутренние элементы выполнены из меди, внешние панели — из алюминия. Объём корпуса составляет 14,2 л — устройство рассчитано на относительно небольшие системные платы (Mini-ITX) и низкопрофильные видеокарты. </p><p> В тестировании система с Intel Core Ultra 7 265K и GeForce RTX 5060 прошла получасовую игровую нагрузку Phantom Blade Zero без вентиляторов. При комнатной температуре 24 °C процессор нагрелся до 73 °C, а видеокарта — до 74 °C. Для сравнения, алюминиевая версия VC2300 DT при тех же условиях показала 77 °C на процессоре и 88 °C на видеокарте. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850929/media-52f0fbad5584c7293570dca9fa5d32414b69defd026371ce7801cece2fb5685a.jpg" alt=""/> <figcaption>Изображение: Karminski-tester/YouTube // https://www.youtube.com/watch?v=kgQrYXJuK9U</figcaption> </figure><p> Однако добавление всего одного внешнего вентилятора заметно меняет результаты. С ним алюминиевая версия охлаждала комплектующие даже лучше медного корпуса без активного обдува: температура видеокарты снизилась на 18 °C. Вентилятор помог и медной модели: нагрев процессора снизился на 13 °C, а видеокарты — на 16 °C. </p><p> Впрочем, даже медная конструкция не справляется с длительной нагрузкой на процессор. Во время стресс-теста Core Ultra 7 265K нагрелся до 104 °C и начал снижать производительность из-за перегрева. Медная версия продержалась до этого момента 2 минуты 15 секунд, алюминиевая — всего 1 минуту 29 секунд. Установка вентилятора лишь немного отсрочила троттлинг. </p><figure> </figure><p> Медный VC2300 DT-S обходится примерно в пять раз дороже алюминиевого VC2300 DT: последний сейчас стоит около $420. </p> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>Dexter</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/01/23-kg-medi-18-teplovyx-trubok-i-tri-isparitelnye-kamery-kitaicy-sdelali-korpus-za-2100-kotoryi-oxlazdaet-core-ultra-7-265k-i-geforce-rtx-5060-bez-ventiliatorov.html</link>
+            </item>
+                    <item>
+                
+                <guid isPermaLink="false">d96ab0366f125e9c51c3a2bc9838bd85</guid>
+                <pubDate>Fri, 01 Jan 2027 15:59:00 +0300</pubDate>
+                <title>В Китае придумали новую литографию, которая позволяет выпускать 4-нанометровые чипы со скоростью 532 пластины в час</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850924/media-ae990e52be1776733b165f3c3a834509c3d897dfc65d28349c618661255eb7e5.jpg" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850924/media-ae990e52be1776733b165f3c3a834509c3d897dfc65d28349c618661255eb7e5.jpg"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>Китай ищет различные методы и подходы, которые позволят обойтись без оборудования ASML</h2><p> Пекинский университет представил экспериментальный метод литографии DEPL (Diffuse Electron Projection Lithography), который потенциально позволит создавать структуры размером до 4 нм без сложной вакуумной системы и дорогостоящей оптики, применяемой в установках EUV. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850924/media-ae990e52be1776733b165f3c3a834509c3d897dfc65d28349c618661255eb7e5.jpg" alt=""/> <figcaption>Изображение: ИИ Gemini // https://gemini.google.com/</figcaption> </figure><p> В основе технологии лежит поток электронов, который вместо узконаправленного луча рассеивается в воздухе и образует равномерное облако над кремниевой пластиной. Электроны разгоняются до энергии 10–20 кэВ, проходят через массив тонких мембранных окон и сталкиваются с молекулами газа. В результате формируется широкая область низкоэнергетических электронов, способная одновременно воздействовать на большую площадь поверхности. Это позволяет отказаться от сложных магнитных линз и вакуумной камеры непосредственно над пластиной. </p><p> Для формирования рисунка исследователи предлагают использовать фоторезист, покрытый слоем наночастиц золота. Частицы работают как физическая маска: одни участки пропускают электроны, другие блокируют их. В эксперименте слой золотых частиц размером около 20 нм блокировал примерно 46% электронов с энергией 5 кэВ, что позволило получить структуры размером 4 нм. После экспонирования золотую маску смывают, оставляя рисунок в фоторезисте. </p><p> По расчётам разработчиков, масштабированная установка сможет обрабатывать до 532 кремниевых пластин диаметром 300 мм в час. Для сравнения: в лабораторных экспериментах пока удалось достичь лишь 15 пластин в час, причём использовались значительно меньшие образцы диаметром 4 дюйма. </p><p> У технологии есть ограничения. Сейчас DEPL позволяет создавать только сравнительно простые повторяющиеся структуры — этого недостаточно для производства сложных процессорных схем с произвольной геометрией. Кроме того, контакт маски с фоторезистом повышает риск загрязнений и дефектов, а рассеивание электронов в воздухе может ухудшать точность рисунка. Исследователям предстоит доказать, что после удаления золотых частиц на пластине не остаётся загрязнений, способных повредить будущие транзисторы. </p><p> Пока разработка остаётся лабораторным экспериментом и не может заменить промышленные установки ASML. Однако она демонстрирует попытку найти альтернативный способ создания нанометровых структур в условиях ограниченного доступа Китая к передовым литографическим технологиям. </p> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>Dexter</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/01/v-kitae-pridumali-novuiu-litografiiu-kotoraia-pozvoliaet-vypuskat-4-nanometrovye-cipy-so-skorostiu-532-plastiny-v-cas.html</link>
+            </item>
+                    <item>
+                
+                <guid isPermaLink="false">6cf704bba97d8e07ba45c898dd7eca4e</guid>
+                <pubDate>Fri, 01 Jan 2027 15:17:00 +0300</pubDate>
+                <title>Этот игровой ноутбук Asus получит CPU Intel нового поколения. В Сеть попали характеристики нового TUF Gaming F14</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850911/media-913542494f7adc9ea3a6157c24a5da72fb64a727734417d1b08d8768692ca086.png" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850911/media-913542494f7adc9ea3a6157c24a5da72fb64a727734417d1b08d8768692ca086.png"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>Названия процессора нет</h2><p> Описание ноутбука Asus на неанонсированных процессорах Intel Nova Lake попало в Сеть. Модель TUF Gaming F14 нового поколения представят на CES 2027, но подробности есть уже сейчас. </p><p> Это будет игровой ноутбук начального уровня с GeForce RTX 5060 Laptop с лимитом мощности 115 Вт. Сердцем послужит CPU Intel Core Ultra нового поколения, но на слайде нет названия. Для сравнения, у TUF Gaming F14 текущего поколения в основе лежит Ryzen AI 9 465, а вот видеокарта та же самая. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850911/media-913542494f7adc9ea3a6157c24a5da72fb64a727734417d1b08d8768692ca086.png" alt=""/> <figcaption>Изображение: Videocardz // https://videocardz.com/newz/asus-tuf-gaming-f14-leaks-with-intel-nova-lake-3k-oled-and-geforce-rtx-5060</figcaption> </figure><p> Зато у новинки экран будет совсем иным. Вместо 165-герцевой панели IPS 2.5K будет установлена 120-герцевая панель OLED 3K. Также новинку оснастят 32 ГБ памяти LPDDR5X-8533, SSD объёмом 1 ТБ, а из остального можно выделить Thunderbolt неизвестного поколения, батарею ёмкостью 73 Втч и массу 1,48 кг. </p> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>MPAK</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/01/etot-igrovoi-noutbuk-asus-polucit-cpu-intel-novogo-pokoleniia-v-set-popali-xarakteristiki-novogo-tuf-gaming-f14.html</link>
+            </item>
+                    <item>
+                
+                <guid isPermaLink="false">563c8a587b6a4b4cef08a7e83484d2ee</guid>
+                <pubDate>Fri, 01 Jan 2027 15:09:00 +0300</pubDate>
+                <title>Теперь к Mac на Silicon можно подключить дискретные видеокарты AMD и Nvidia многих поколений. Вышел драйвер Windfall с открытым исходным кодом</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850908/media-473134d97231efd51a0010b099c28b0f25efb22f0e005f3da9470170846d7c90.png" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850908/media-473134d97231efd51a0010b099c28b0f25efb22f0e005f3da9470170846d7c90.png"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>Порой производительность вырастает в разы</h2><p> Разработчик Джефф Гирлинг создал драйвер Metal с открытым исходным кодом под названием Windfall, который позволяет использовать внешние дискретные видеокарты на Mac с Apple Silicon. Официальной такой поддержки, напомним, нет. </p><p> Windfall поддерживает множество архитектур GPU. В случае AMD речь о поддержке от Polaris до RDNA 4, а у Nvidia это модели от RTX 30. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850908/media-473134d97231efd51a0010b099c28b0f25efb22f0e005f3da9470170846d7c90.png" alt=""/> <figcaption>Изображение: Обложка видео // https://www.youtube.com/watch?v=nMIchSqBtmM</figcaption> </figure><p> Для работы драйвера требуется macOS 26 или более поздняя версия, но в настоящее время для использования общедоступного пакета драйверов необходимо отключить защиту целостности системы (SIP). </p><figure> </figure><p> Само собой, подключение дискретной видеокарты позволяет существенно повысить производительность в играх и других задачах. К примеру, в Blender разница между M4 и RTX PRO 6000 была почти на порядок, правда, RTX PRO 6000 стоит невероятно много, так что для большинства именно такое сравнение смысла не имеет. </p> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>MPAK</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/01/teper-k-mac-na-silicon-mozno-podkliucit-diskretnye-videokarty-amd-i-nvidia-mnogix-pokolenii-vysel-draiver-windfall-s-otkrytym-isxodnym-kodom.html</link>
+            </item>
+                    <item>
+                
+                <guid isPermaLink="false">2b85c8f25d01d71a1f4bdf2d66c1665e</guid>
+                <pubDate>Fri, 01 Jan 2027 15:02:00 +0300</pubDate>
+                <title>Вот бы со всеми GeForce и Radeon так. Производительность Arc B580 всего за год выросла на 55%, если тестировать в Linux</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850905/media-33d6ee01b02069e89daa9c1e65a1dbce9dc6fbf8cbd5e9f96fe7203fbba5daff.png" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850905/media-33d6ee01b02069e89daa9c1e65a1dbce9dc6fbf8cbd5e9f96fe7203fbba5daff.png"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>Не только в играх</h2><p> Компания Intel с момента выпуска первого поколения видеокарт Arc активно работает над драйверами, чтобы постепенно улучшать производительность таких карт. Свежие тесты показывают, что как минимум в случае с Linux производительность Arc B580 всего за год выросла более чем в полтора раза. </p><p> Авторы Phoronix провели тесты этой карты сначала в Ubuntu 25.10, где впервые появилась полноценная поддержка этой карты, и затем Ubuntu 26.04, Ubuntu 26.10 и Mesa 26.3 в паре с последним ядром Linux 7.5 Git. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850905/media-33d6ee01b02069e89daa9c1e65a1dbce9dc6fbf8cbd5e9f96fe7203fbba5daff.png" alt=""/> <figcaption>Изображение: Videocardz // https://videocardz.com/newz/intel-arc-b580-gains-55-performance-on-linux-in-one-year</figcaption> </figure><p> Сами тесты были не очень объёмными, но зато включали не только игры. По итогу в среднем результат таков: производительность за год выросла на 55%. К сожалению, обошлось без сравнения с другими видеокартами, но в целом ситуация довольно любопытная. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850906/media-6995af4919ff7c6850cce38da253dd7afbe0757b6bda05f2510f719168392a10.jpg" alt=""/> <figcaption>Изображение: Phoronix // https://www.phoronix.com/review/intel-arc-battlemage-linux-2026</figcaption> </figure><p> К сожалению, как мы писали на днях, вероятно, Intel не выпустит никаких новых игровых видеокарт в ближайшие годы⁠. </p><figure> <a href="https://www.ixbt.com/news/2026/12/29/intel-veroiatno-ne-vypustit-nikakix-novyx-igrovyx-videokart-v-blizaisie-gody.html#google_vignette"><img src="https://media.ixbt.com/1600x900/smart/jpeg/ixbt-images/1849995/media-0ff3d5a39060da1de694b3cb7e2dc2740ddb25bec5a8c55ce21c6e5e6fe96ee2.png" alt="Intel, вероятно, не выпустит никаких новых игровых видеокарт в ближайшие годы" loading="lazy" />Intel, вероятно, не выпустит никаких новых игровых видеокарт в ближайшие годыiXBT.com</a> </figure> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>MPAK</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/01/vot-by-so-vsemi-geforce-i-radeon-tak-proizvoditelnost-arc-b580-vsego-za-god-vyrosla-na-55-esli-testirovat-v-linux.html</link>
+            </item>
+                    <item>
+                
+                <guid isPermaLink="false">8262859072040c6f08a3be3bbb0221bd</guid>
+                <pubDate>Fri, 01 Jan 2027 14:52:00 +0300</pubDate>
+                <title>Настоящий конкурент для GeForce RTX 6090? Данные драйвера AMD указывают на возможность выхода карты со 192 блоками CU</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850900/media-66af578dfc8e5db10d5928da53116b93aacb8333fafee745d167731e1cb13957.png" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850900/media-66af578dfc8e5db10d5928da53116b93aacb8333fafee745d167731e1cb13957.png"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>Это втрое больше, чем у RX 9070 XT</h2><p> Похоже, компания AMD всё же может выпустить настоящую топовую видеокарту в рамках нового поколения. Как минимум на это намекают данные, полученные из графического драйвера Linux. </p><p> Согласно этим данным, максимальное количество шейдерных движков в GPU на архитектуре RDNA 5 составит 12 штук. Если при этом предположить, что AMD сохранит конфигурацию с двумя массивами шейдеров на каждый шейдерный движок и восемью вычислительными блоками на массив, это позволит создать графический процессор со 192 вычислительными блоками CU. Для сравнения, Radeon RX 9070 XT имеет четыре шейдерных движка и 64 блока CU. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850900/media-66af578dfc8e5db10d5928da53116b93aacb8333fafee745d167731e1cb13957.png" alt=""/> <figcaption>Изображение: Videocardz // https://videocardz.com/newz/amd-rdna-5-driver-reportedly-supports-up-to-192-compute-units-medusa-igpu-specs-surface</figcaption> </figure><p> Сами по себе эти данные ещё ничего не гарантируют, однако дают надежду. Кроме того, слухи о GPU AT0 уже <a href="https://www.ixbt.com/news/2026/02/27/amd-geforce-rtx-6090-gpu-at0.html">были ранее</a>. Тогда говорилось, что такая видеокарта будет доступна в ограниченном количестве и получит 12 288 потоковых процессоров. Это как раз ровно 192 блока CU, если в новой архитектуре каждый блок сохранит те же 64 потоковых процессора, что и в текущей. </p> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>MPAK</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/01/nastoiashhii-konkurent-dlia-geforce-rtx-6090-dannye-draivera-amd-ukazyvaiut-na-vozmoznost-vyxoda-karty-so-192-blokami-cu.html</link>
+            </item>
+                    <item>
+                
+                <guid isPermaLink="false">451d107328dafe169dbffd330940d097</guid>
+                <pubDate>Fri, 01 Jan 2027 14:41:00 +0300</pubDate>
+                <title>GeForce RTX 5080 в габаритах RTX 5060. Colorful готовит компактную двухслотовую модель </title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850898/media-8b75970981767a14ef933904e801a7664bcc5c72d1fb24256eb42a16b33839fb.png" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850898/media-8b75970981767a14ef933904e801a7664bcc5c72d1fb24256eb42a16b33839fb.png"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>Точных размеров пока нет</h2><p> Компания Colorful готовит одну из самых компактных моделей видеокарты GeForce RTX 5080 на рынке. Точные размеры пока неизвестны, но есть изображения. </p><p> Как видим, это двухслотовая модель, каких среди RTX 5080 крайне мало. Кроме эталонной RTX 5080 FE можно вспомнить разве что PNY Slim и MSI Expert. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850898/media-8b75970981767a14ef933904e801a7664bcc5c72d1fb24256eb42a16b33839fb.png" alt=""/> <figcaption>Изображение: Videocardz // https://videocardz.com/newz/colorful-geforce-rtx-5080-mini-with-dual-fan-cooling-leaks-out</figcaption> </figure><p> Из изображений также видно, что карта оснащена двумя крупными вентиляторами, имеет короткую печатную плату и выделяется лаконичным дизайном. </p><p> Colorful ранее уже выпускала компактные 180-миллиметровые RTX 5070 и RTX 5060 Ti, но 360-ваттную RTX 5080 в такой формат не уместить. В любом случае, новинка будет очень маленькой на фоне большинства других карт на рынке. </p> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>MPAK</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/01/geforce-rtx-5080-v-gabaritax-rtx-5060-colorful-gotovit-kompaktnuiu-dvuxslotovuiu-model.html</link>
+            </item>
+                    <item>
+                
+                <guid isPermaLink="false">878add770a16f9130439e639f0263d4a</guid>
+                <pubDate>Fri, 01 Jan 2027 13:45:00 +0300</pubDate>
+                <title>Названы самые выгодные смартфоны 2026 года по соотношению цены и производительности — это Honor Win RT2 и Redmi K100</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850886/media-232999b1e98c288562b05f43524d8301004ca225f9ae96de8b988737013b91d9.png" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850886/media-232999b1e98c288562b05f43524d8301004ca225f9ae96de8b988737013b91d9.png"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>Первый построен на Snapdragon 8 Elite Gen 5, второй — на Snapdragon 8 Elite</h2><p> AnTuTu представила подборку лучших смартфонов и планшетов 2026 года из числа тех, что представлены на китайском рынке. Среди смартфонов с лучшим соотношением цены и производительности выделили Honor Win RT2 и Redmi K100. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850886/media-232999b1e98c288562b05f43524d8301004ca225f9ae96de8b988737013b91d9.png" alt=""/> <figcaption>Изображение: AnTuTu // https://antutu.com/doc/139018</figcaption> </figure><p> Honor Win RT2 построен на SoC Qualcomm Snapdragon 8 Elite Gen 5, оснащен плоским экраном OLED с диагональю 6,89 дюйма, разрешением 2K и частотой обновления 185 Гц, 200-мегапиксельной камерой и аккумулятором ёмкостью 12 070 мА·ч. Несмотря на рост стоимости памяти и других компонентов, стартовая цена смартфона с учётом государственных субсидий в Китае составляет всего 3149 юаней ($470). По оценке AnTuTu, сочетание высокой производительности, невысокой цены и автономности до двух дней делает его одним из самых привлекательных предложений года. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850887/media-3765e133696b7a9476df01f442a5ec690ada8d401ce1ddc0600b702afa576bc2.png" alt=""/> <figcaption>Изображение: AnTuTu // https://antutu.com/doc/139018</figcaption> </figure><p> Ещё более доступным вариантом стал Redmi K100. При рекомендованной цене 2549 юаней ($380) он оснащён тем же флагманским Snapdragon 8 Elite, 6,83-дюймовым плоским экраном с разрешением 1,5K и частотой 165 Гц, аккумулятором емкостью 10 000 мА·ч и поддерживает зарядку мощностью 100 Вт. Средний результат в AnTuTu достигает почти 3,5 млн баллов. В октябре и ноябре 2026 года смартфон возглавлял рейтинг устройств с лучшим соотношением цены и производительности как в категории 2500–3499 юаней, так и среди всех ценовых сегментов. </p><p> В AnTuTu отмечают, что 2026 год стал важным этапом для индустрии смартфонов. На рынок вышли устройства с 2-нанометровым SoC, батареи емкостью ёмкостью 10 000 мА·ч перестали быть редкостью, складные смартфоны стали легче, а экраны с частотой 165 и даже 185 Гц и камеры на 200 Мп начали появляться в большем количестве моделей. </p><p> В AnTuTu также назвали <a href="https://www.ixbt.com/news/2027/01/01/samye-moshhnye-android-smartfony-dekabria-2026-goda-po-versii-antutu-pervoe-mesto-u-honor-win-2-red-magic-12-pro-s-cistym-ekranom-bez-vyrezov-na-tretem-meste.html">самые мощные флагманы</a> и <a href="https://www.ixbt.com/news/2027/01/01/honor-win-turbo-samyi-moshhnyi-subflagman-v-mire-po-versii-antutu-redmi-turbo-5-i-honor-600-pro-vosli-v-top-10.html">самые мощные субфлагманы</a> декабря 2026 года. </p><p> </p> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>Dexter</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/01/nazvany-samye-vygodnye-smartfony-2026-goda-po-sootnoseniiu-ceny-i-proizvoditelnosti-eto-honor-win-rt2-i-redmi-k100.html</link>
+            </item>
+                    <item>
+                
+                <guid isPermaLink="false">6706878234e688a308f318295e9fae3e</guid>
+                <pubDate>Fri, 01 Jan 2027 13:31:00 +0300</pubDate>
+                <title>Geely — это новая Toyota? Geely продала рекордные 3,12 млн автомобилей за 2026 год, наибольшим спросом пользуются гибриды и электромобили</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850882/media-12ad77bc6e11bce3777be6e2c513e95f01b320bf33a5fa004e79a4d243256f3b.jpg" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850882/media-12ad77bc6e11bce3777be6e2c513e95f01b320bf33a5fa004e79a4d243256f3b.jpg"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>Toyota в свое время тоже начала сильно прибавлять за счет гибридов</h2><p> Geely Auto Group по итогам 2026 года продала 3 120 533 автомобиля — на 3% больше, чем годом ранее. Это рекордный результат компании. Особенно заметно вырос экспорт: за рубеж отправили 1 080 242 машины, что на 157% больше показателя 2025 года. Продажи автомобилей на новых источниках энергии (электромобилей и гибридов) достигли 1 959 603 единиц (+16%). </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850882/media-12ad77bc6e11bce3777be6e2c513e95f01b320bf33a5fa004e79a4d243256f3b.jpg" alt="Geely EX5"/> <figcaption>Geely EX5 // Изображение: Geely // https://www.galaxy-geely.com/quanxinE5</figcaption> </figure><p> На 2027 год Geely поставила цель продать 3,5 млн автомобилей — примерно на 380 тыс. больше, чем удалось реализовать в прошлом году. При этом предыдущий план на 2026 год составлял 3,45 млн машин: компания выполнила его примерно на 90,4%. </p><p> Больше всего автомобилей продал бренд Geely Galaxy — 1 340 244 машины (+8%). Он второй год подряд преодолевает отметку в миллион проданных автомобилей. На долю Geely China Star пришлось 1 141 822 машины. Lynk & Co реализовала 256 540 автомобилей, из которых 185 240 были электрифицированными моделями. Продажи Zeekr выросли на 70%, до 381 927 машин. </p><p> Главным источником роста стал зарубежный рынок. Помимо общего увеличения экспорта, особенно быстро росли поставки электрифицированных автомобилей: за границу отправили 700 937 таких машин — на 464% больше, чем годом ранее. Сейчас Geely представлена в 132 странах и регионах. Компания также развивает производство за рубежом: в Бразилии наладила выпуск автомобилей совместно с Renault, а в Испании использует производственные мощности завода Ford в Валенсии. </p> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>Dexter</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/01/geely-eto-novaia-toyota-geely-prodala-rekordnye-312-mln-avtomobilei-za-2026-god-naibolsim-sprosom-polzuiutsia-gibridy-i-elektromobili.html</link>
+            </item>
+                    <item>
+                
+                <guid isPermaLink="false">0da5977b7d8255da943e5ef76ac20cce</guid>
+                <pubDate>Fri, 01 Jan 2027 13:22:00 +0300</pubDate>
+                <title>Большой адронный коллайдер раскрыл новую структуру материи — тетракварк </title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850877/media-9856bc6f29942c6dad97500a52b9f2fe22f80683e2eb6541b84cb5bba35be929.webp" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850877/media-9856bc6f29942c6dad97500a52b9f2fe22f80683e2eb6541b84cb5bba35be929.webp"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>Четыре кварка вместо привычных трёх</h2><p> Учёные CERN обнаружили убедительные свидетельства существования нового семейства экзотических частиц — тетракварков, состоящих из двух c-кварков и двух антикварков. Речь идёт о необычных частицах, которые не вписываются в привычные схемы строения материи. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850877/media-9856bc6f29942c6dad97500a52b9f2fe22f80683e2eb6541b84cb5bba35be929.webp" alt=""/> <figcaption>Изображение: ИИ Gemini // https://gemini.google.com/</figcaption> </figure><p> Международная команда физиков CMS изучила данные столкновений частиц на Большом адронном коллайдере. Ещё в 2024 году исследователи заметили признаки существования такого тетракварка, но собранной статистики не хватало для убедительного подтверждения. Теперь учёные проанализировали в четыре раза больше пар частиц и обнаружили три характерные структуры, получившие обозначения X(6600), X(6900) и X(7100). </p><p> Измерения показали, что все три состояния обладают одинаковыми свойствами спина и симметрии. Поэтому исследователи считают их представителями одного семейства частиц. Учёным также удалось изучить квантовую интерференцию между некоторыми из состояний и точнее определить их массы и времена жизни. Полученные данные могут указывать на то, что три состояния представляют собой разные энергетические уровни одной системы — подобно возбуждённым состояниям атома. </p><p> Обычные адроны, к которым относятся протоны и нейтроны, состоят из трёх кварков либо пары кварк–антикварк. Экзотические адроны могут включать четыре или пять кварков. При этом точная внутренняя структура новых тетракварков пока неизвестна: учёным ещё предстоит выяснить, как именно их составляющие объединяются в единую частицу. </p><p> </p> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>Dexter</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/01/bolsoi-adronnyi-kollaider-raskryl-novuiu-strukturu-materii-tetrakvark.html</link>
+            </item>
+                    <item>
+                
+                <guid isPermaLink="false">24b4c4a0cfaad84f89cc25511ddaebb6</guid>
+                <pubDate>Fri, 01 Jan 2027 13:08:00 +0300</pubDate>
+                <title>Китайцы собрали необычный двигатель для ракеты Pallas-2, которую можно будет повторно использовать до 25 раз</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850874/media-83503ac7a205d58877a6d729019524be69ccfb15f85520fea1ea9498c6f0bb15.webp" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850874/media-83503ac7a205d58877a6d729019524be69ccfb15f85520fea1ea9498c6f0bb15.webp"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>Pallas-2 сможет доставлять до 58 тонн на НОО</h2><p> Китайская частная космическая компания Galactic Energy собрала первый жидкостный ракетный двигатель CQ-20, работающий на метане и кислороде. Его разработали для верхней ступени перспективной тяжёлой ракеты Pallas-2, которую планируют сделать многоразовой. Особенность двигателя — использование тепла от камеры сгорания для привода топливных насосов. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850874/media-83503ac7a205d58877a6d729019524be69ccfb15f85520fea1ea9498c6f0bb15.webp" alt=""/> <figcaption>Изображение: Galactic Energy // https://www.galactic-energy.cn/index.php/En/List/cid/46</figcaption> </figure><p> Сборку первого CQ-20 завершили 30 декабря на предприятии компании в городе Чичжоу провинции Аньхой. Теперь двигатель должен пройти испытания и проверку. Если они будут успешными, CQ-20 установят на верхнюю ступень Eros для первого запуска Pallas-2, запланированного на 2027 год. </p><p> В двигателе применяется схема с расширительным циклом (expander cycle). Криогенное топливо проходит по каналам охлаждения вокруг камеры сгорания и сопла, забирая избыточное тепло. Нагреваясь, оно расширяется и приводит в движение турбину, которая, в свою очередь, питает насосы подачи топлива и окислителя. В отличие от распространённых схем, здесь для работы турбины не требуется отдельно сжигать часть компонентов топлива. Аналогичный принцип использует двигатель Vinci верхней ступени европейской ракеты Ariane 6, но он работает на водороде. </p><p> Расчётная тяга CQ-20 в вакууме составляет около 122 кН, или 12,5 тонны силы. Двигатель рассчитан как минимум на пять включений за один полёт — это важно для верхней ступени, которой может потребоваться несколько раз корректировать орбиту при выведении разных полезных нагрузок. </p><p> Ракета Pallas-2, согласно опубликованным данным, сможет доставлять на низкую околоземную орбиту от 20 до 58 тонн в зависимости от конфигурации. Каждую ракету планируют использовать до 25 раз. </p><p> </p> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>Dexter</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/01/kitaicy-sobrali-neobycnyi-dvigatel-dlia-rakety-pallas-2-kotoruiu-mozno-budet-povtorno-ispolzovat-do-25-raz.html</link>
+            </item>
+                    <item>
+                
+                <guid isPermaLink="false">804c9164934b60f36534b3bc78c1cdd1</guid>
+                <pubDate>Fri, 01 Jan 2027 12:59:00 +0300</pubDate>
+                <title>Японцы прокачали Mitsubishi Pajero, Toyota Land Cruiser 300, Nissan Patrol Y63 и Lexus GX550h</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850870/media-99c79ab69ff8392cb57c3fb5de3217244ffc28c4f7e6838945984df3c51e999a.jpg" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850870/media-99c79ab69ff8392cb57c3fb5de3217244ffc28c4f7e6838945984df3c51e999a.jpg"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>Lexus GX550h подготовили для гонок в пустыне</h2><p> Японское тюнинг-ателье JAOS показало проекты пяти внедорожников, которые представит на выставке Tokyo Auto Salon 2027. Инженеры поработали над Mitsubishi Pajero нового поколения, Nissan Patrol Y63, Toyota Land Cruiser 300, компактным Land Cruiser FJ и Lexus GX550h. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850870/media-99c79ab69ff8392cb57c3fb5de3217244ffc28c4f7e6838945984df3c51e999a.jpg" alt=""/> <figcaption>Изображение: JAOS (опубликовано Carscoops) // https://www.carscoops.com/2359338/custom-pajero-patrol-land-cruiser-gx-tokyo/</figcaption> </figure><p> Для Pajero подготовили переднюю защитную дугу, защиту днища, экспедиционный багажник, расширители колёсных арок и новые многоспицевые диски. При этом двигатель остался стандартным: 2,4-литровый турбодизель мощностью 201 л. с. с крутящим моментом 480 Н·м. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850871/media-c42fda1b373ecdf58fc6262b4d49891b49c253a68f4462d7eb36f66bd0741a5c.webp" alt=""/> <figcaption>Изображение: JAOS (опубликовано Carscoops) // https://www.carscoops.com/2359338/custom-pajero-patrol-land-cruiser-gx-tokyo/</figcaption> </figure><p> Nissan Patrol получил расширители арок, трубчатые подножки, доработанную защиту днища и новые золотистые колёса. Toyota Land Cruiser 300 GR Sport оснастили экспедиционным багажником, передней защитной дугой со встроенными светодиодами и дополнительной защитой. Компактный Land Cruiser FJ обзавёлся расширителями арок, защитой днища, подножками, брызговиками и багажником. </p><p> Самым экстремальным проектом стал Lexus GX550h Overtrail Team JAOS — его создавали для гонок в пустыне. Внедорожник получил силовой передний бампер, шноркель, расширенные арки, дополнительную светотехнику и специальную окраску. Внедорожник поставили на 17-дюймовые диски Enkei с 37-дюймовыми шинами Toyo Open Country R/T Trail. Подвеску доработали с помощью компонентов JAOS Battlez Ti-W и Timbren. </p><p> Все пять машин покажут 15 января. Тогда же JAOS раскроет подробности о доступности новых тюнинг-комплектов для покупателей. </p> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>Dexter</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/01/iaponcy-prokacali-mitsubishi-pajero-toyota-land-cruiser-300-nissan-patrol-y63-i-lexus-gx550h.html</link>
+            </item>
+                    <item>
+                
+                <guid isPermaLink="false">e55cd96c3dc59c31e2f6642664c0bdc4</guid>
+                <pubDate>Fri, 01 Jan 2027 12:31:00 +0300</pubDate>
+                <title>Четыре человека за 60 дней обучили ИИ-модель на 2,66 трлн параметров, которая обходит DeepSeek V4 Pro</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850858/media-faabc2d19ce6e9f9a98a8e80519c63d2035c765f399299f5ec0a04b5735c9f5e.webp" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850858/media-faabc2d19ce6e9f9a98a8e80519c63d2035c765f399299f5ec0a04b5735c9f5e.webp"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>Открытая ИИ-модель от бывшего соучредителя xAI Игоря Бабушкина</h2><p> River AI представила открытую базовую модель River-1-Base, которую команда из четырёх человек разработала и обучила примерно за 60 дней. В отдельных тестах новинка превзошла DeepSeek V4 Pro Base, хотя для её обучения потребовалось примерно вдвое меньше вычислительных ресурсов и обучающих данных. River AI основал бывший соучредитель xAI Игорь Бабушкин. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850864/media-33cd1310b0046e97c2b84a981b17de60d013938224888b653f98e04224e3f75b.jpg" alt=""/> <figcaption>Изображение: ИИ Gemini // https://gemini.google.com/</figcaption> </figure><p> Модель построена на архитектуре Mixture of Experts (MoE) и насчитывает 2,66 трлн параметров, однако при обработке каждого токена активируется только 52,8 млрд. В её составе 1536 экспертов, из которых одновременно задействуются 16. Модель поддерживает контекстное окно на миллион токенов. Для обучения использовали кластер из 2304 ускорителей Nvidia GB300, средняя эффективность использования вычислительных ресурсов достигла 57,3%. Собственный обучающий движок и библиотеку для обмена данными между ускорителями команда написала на Rust и CUDA. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850858/media-faabc2d19ce6e9f9a98a8e80519c63d2035c765f399299f5ec0a04b5735c9f5e.webp" alt=""/> <figcaption>Изображение: River AI (опубликовано ITHome) // https://www.ithome.com/1/050/790.htm</figcaption> </figure><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850859/media-79f5794846e37a51c6ad4f09c83500224ed86ab1dd23da9371f891ea26710977.webp" alt=""/> <figcaption>Изображение: River AI (опубликовано ITHome) // https://www.ithome.com/1/050/790.htm</figcaption> </figure><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850860/media-4d40ce071e2c41dd533c72dbf9a8207c7f43fb49c7d76c3146e681d9158c1e2a.webp" alt=""/> <figcaption>Изображение: River AI (опубликовано ITHome) // https://www.ithome.com/1/050/790.htm</figcaption> </figure><p> На обучение ушло 15,42 трлн токенов и около 1,38 млн часов работы GPU. По расчётам River AI, при условной стоимости аренды одного GB300 в $5,45 за час обучение обошлось примерно в $7,5 млн. В сравнении с DeepSeek V4 Pro Base модель показала более высокие результаты в нескольких тестах: SWE-bench Verified Func — 59,91% против 44,40%, MATH — 82,18% против 71,24%, GPQA Diamond — 57,07% против 51,52%. В тесте длинного контекста LongBench-v2 при 256 тыс. токенов результат составил 50,50% против 47,71%. </p><p> River AI также опубликовала веса модели: полный набор контрольных точек занимает 5,32 ТБ и размещён на Hugging Face. Лицензия разрешает коммерческое использование, изменение и распространение модели без роялти. Однако в ней есть необычное условие: любые ИИ-модели, созданные с использованием материалов или результатов River-1, должны начинать своё название с River-1. </p> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>Dexter</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/01/cetyre-celoveka-za-60-dnei-obucili-ii-model-na-266-trln-parametrov-kotoraia-obxodit-deepseek-v4-pro.html</link>
+            </item>
+                    <item>
+                
+                <guid isPermaLink="false">18b35d5cc605b99d4b450498807810cd</guid>
+                <pubDate>Fri, 01 Jan 2027 12:14:00 +0300</pubDate>
+                <title>На орбите происходит что-то непонятное: китайские спутники слились в одну точку на радаре, а потом появился третий объект</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850850/media-04532c462ba1d01673732365aa11a6cb57f4b45ed8b2a64a79f751a6a94ae070.webp" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850850/media-04532c462ba1d01673732365aa11a6cb57f4b45ed8b2a64a79f751a6a94ae070.webp"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>И всё это — рядом с орбитами Starlink</h2><p> Два китайских экспериментальных спутника «Шиянь-32-02» и «Шиянь-32-03» 25 декабря сблизились на расстояние менее одного километра, после чего рядом с ними появился третий космический объект. На необычное орбитальное маневрирование обратили внимание аналитики американской компании Integrity ISR, изучившие данные наблюдений. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850850/media-04532c462ba1d01673732365aa11a6cb57f4b45ed8b2a64a79f751a6a94ae070.webp" alt=""/> <figcaption>Изображение: ИИ Gemini // https://gemini.google.com/</figcaption> </figure><p> До сближения спутники около десяти дней летели строем. Во время манёвра они подошли настолько близко, что на радарных изображениях их отметки слились. После расхождения аппаратов система наблюдения LeoLabs обнаружила три ранее не отслеживавшихся объекта. </p><p> По оценке Integrity ISR, один из них, вероятно, представляет собой небольшой субспутник, намеренно выпущенный одним из аппаратов. Два других объекта могут быть лёгкими элементами механизма его отделения. Анализ орбитальных данных указывает на запланированный выброс объектов, а не на столкновение. Оба исходных спутника, судя по наблюдениям, сохранили работоспособность. </p><p> Район орбиты, где произошло сближение, используют сотни спутников Starlink, однако аналитики не обнаружили признаков того, что манёвр был направлен против группировки SpaceX. Теперь специалисты будут следить за новым объектом: ключевой вопрос — начнёт ли он самостоятельно менять орбиту. </p> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>Dexter</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/01/na-orbite-proisxodit-cto-to-neponiatnoe-kitaiskie-sputniki-slilis-v-odnu-tocku-na-radare-a-potom-poiavilsia-tretii-obieekt.html</link>
+            </item>
+                    <item>
+                
+                <guid isPermaLink="false">0f5d8b677f7efae752856fc852b4ca1e</guid>
+                <pubDate>Fri, 01 Jan 2027 11:58:00 +0300</pubDate>
+                <title>GeForce GTX 1650 подключили к смартфону Poco X3 Pro: Counter-Strike: Source выдает 180 FPS, Left 4 Dead 2 — 80 FPS</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850844/media-c0b0fe46ee9322d23d4042e06a3d4dfe5a937adbffa6157c3dd15a09ea8a0964.jpg" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850844/media-c0b0fe46ee9322d23d4042e06a3d4dfe5a937adbffa6157c3dd15a09ea8a0964.jpg"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>Старый смартфон превратился в игровую консоль</h2><p> Бразильский энтузиаст подключил настольную видеокарту Nvidia GeForce GTX 1650 к смартфону Poco X3 Pro 2021 года выпуска. Для этого он изучил схемы материнской платы и обнаружил два неиспользуемых интерфейса PCIe, связанных с однокристальной системой Snapdragon 860. К одному из них экспериментатор напрямую подключил разъём OCuLink для внешней видеокарты. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850844/media-c0b0fe46ee9322d23d4042e06a3d4dfe5a937adbffa6157c3dd15a09ea8a0964.jpg" alt=""/> <figcaption>Изображение: DZTerror // https://www.youtube.com/watch?v=r8FLqoUdreA&amp;t=1s</figcaption> </figure><p> На смартфон установили Ubuntu Linux, а для запуска программ под архитектуру x86 использовали FEX — инструмент, переводящий соответствующие инструкции для выполнения на ARM-процессоре. В результате Poco X3 Pro смог запускать полноценные компьютерные игры с помощью внешней видеокарты. </p><figure> </figure><p> В Counter-Strike: Source удалось получить до 180 кадров в секунду, в Left 4 Dead 2 — около 80 FPS, а в Resident Evil 2 Remake — примерно 30 FPS. </p><h2>Читайте ещё материалы по теме:</h2> <ul> <li> <a href="https://www.ixbt.com/news/2026/12/30/entuziasty-razblokiruiut-skrytye-vozmoznosti-videokart-nvidia-geforce-gtx-1650-prevratili-v-podobie-gtx-1660-ti-a-rtx-4050-uskorili-vdvoe.html">Энтузиасты разблокируют скрытые возможности видеокарт Nvidia: GeForce GTX 1650 превратили в подобие GTX 1660 Ti, а RTX 4050 ускорили вдвое</a> </li> </ul> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>Dexter</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/01/geforce-gtx-1650-podkliucili-k-smartfonu-poco-x3-pro-counter-strike-source-vydaet-180-fps-left-4-dead-2-80-fps.html</link>
+            </item>
+                    <item>
+                
+                <guid isPermaLink="false">6c811c245ca1ac92e3dcd2dda44bb9a3</guid>
+                <pubDate>Fri, 01 Jan 2027 11:40:00 +0300</pubDate>
+                <title> Honor Win Turbo — самый мощный субфлагман в мире по версии AnTuTu. Redmi Turbo 5 и Honor 600 Pro вошли в топ-10</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850838/media-6a736ae1eeb7ff39a53d77c329ef25672452e2c00f0c00b6e5505ac00bf77b59.jpg" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850838/media-6a736ae1eeb7ff39a53d77c329ef25672452e2c00f0c00b6e5505ac00bf77b59.jpg"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>Qualcomm в этом рейтинге места нет</h2><p> Бенчмарк AnTuTu опубликовал рейтинг производительности субфлагманов за декабрь 2026 года. Первое место занял Honor Win Turbo, построенный на платформе MediaTek Dimensity 8500 Elite. Средний результат производительности составил 2 331 227 баллов. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850838/media-6a736ae1eeb7ff39a53d77c329ef25672452e2c00f0c00b6e5505ac00bf77b59.jpg" alt=""/> <figcaption>Изображение: Honor // https://www.honor.com/cn/phones/honor-win-turbo/</figcaption> </figure><p> На втором месте Oppo Reno17 Pro на SoC Dimensity 8550 Super — 2 315 039 баллов, на третьем — Oppo K15 Pro на Dimensity 8500 Super (2 294 034 балла). Все три лидера представлены в конфигурациях с 12 ГБ оперативной и 512 ГБ флеш-памяти. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850839/media-44a0fbd62a4dfe8690a81393dc1a09178c9f81affb2fa251c914dc810d530479.png" alt=""/> <figcaption>Изображение: AnTuTu // https://antutu.com/doc/139057</figcaption> </figure><p> В топ-10 также вошли: iQOO Z11, Oppo Reno 16, Xiaomi 17T, iQOO Z10 Turbo, REDMI Turbo 5, Oppo K13 Turbo 5G и Honor 600 Pro. </p><p> Рейтинг составлен на основе средних результатов AnTuTu V12 за период с 1 по 31 декабря. </p><p> В AnTuTu также опубликовали <a href="https://www.ixbt.com/news/2027/01/01/samye-moshhnye-android-smartfony-dekabria-2026-goda-po-versii-antutu-pervoe-mesto-u-honor-win-2-red-magic-12-pro-s-cistym-ekranom-bez-vyrezov-na-tretem-meste.html">рейтинг флагманов за декабрь 2026 года</a>, и лидером в нем является другая модель Honor линейки Win — Win 2. </p> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>Dexter</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/01/honor-win-turbo-samyi-moshhnyi-subflagman-v-mire-po-versii-antutu-redmi-turbo-5-i-honor-600-pro-vosli-v-top-10.html</link>
+            </item>
+                    <item>
+                
+                <guid isPermaLink="false">57a98b9b8ae2fd25b18b0357cb80cfce</guid>
+                <pubDate>Fri, 01 Jan 2027 11:34:00 +0300</pubDate>
+                <title>Самые мощные Android-смартфоны декабря 2026 года по версии AnTuTu: первое место у Honor Win 2, Red Magic 12 Pro+ с чистым экраном без вырезов — на третьем месте</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850836/media-da489f28cef382159e64875f75975d6a72447bbd97ea6af63585f41ffd9b5572.jpg" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850836/media-da489f28cef382159e64875f75975d6a72447bbd97ea6af63585f41ffd9b5572.jpg"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>Honor Win 2 вплотную приблизился к отметке в 5 млн баллов</h2><p> Honor Win 2 стал самым мощным Android-смартфоном по итогам декабря 2026 года. По данным AnTuTu, средний результат модели с 16 ГБ оперативной и 512 ГБ встроенной памяти составил 4 994 043 балла. В тройку лидеров также вошли iQOO 16 и Red Magic 12 Pro+. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850836/media-da489f28cef382159e64875f75975d6a72447bbd97ea6af63585f41ffd9b5572.jpg" alt=""/> <figcaption>Изображение: Honor // https://www.honor.com/cn/phones/honor-win2/</figcaption> </figure><p> Второе место занял iQOO 16 в конфигурации 16 ГБ/1 ТБ с результатом 4 919 880 баллов. Третьим стал Red Magic 12 Pro+ в точно такой же конфигурации памяти — на его счету 4 893 227 баллов. Все три модели построены на флагманской однокристальной системе Qualcomm Snapdragon 8 Elite Extreme Gen 6. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850837/media-6bfc65fd18e5b6649ea1e5829f3e036f636a6d5fcc7d2c3068df0200a03d6bc9.png" alt=""/> <figcaption>Изображение: AnTuTu // https://antutu.com/doc/139057</figcaption> </figure><p> Высокий результат Honor Win 2 AnTuTu связывает в том числе с необычной системой охлаждения Twin Star Turbine Cooling. Она включает два воздушных канала: вертикальный проходит непосредственно через область SoC, а боковой соединён с испарительной камерой. Такая конструкция помогает быстрее отводить тепло от основных компонентов. В Red Magic 12 Pro+ производитель, в свою очередь, расширил систему жидкостного охлаждения: вместо одного кольцевого канала используется двойной, охватывающий SoC и область воздушного канала. Еще одна «фишка» Red Magic 12 Pro+ — чистый экран без вырезов. </p><p> AnTuTu отмечает, что в рейтинге указаны не максимальные результаты отдельных тестов, а среднемесячные баллы всех подходящих замеров каждой модели. Для попадания в список смартфон должен набрать не менее 1000 результатов за месяц. Данные собирались с 1 по 31 декабря только на китайском рынке. Кроме того, рейтинг составлен для AnTuTu V12. </p><p> Семь моделей из топ-10 построены на однокристальной платформе Snapdragon 8 Elite Extreme Gen 6. Исключения — Xiaomi 18 Fold на фирменной SoC Xring O3 и семейство Vivo X500 Pro на SoC MediaTek Dimensity 9600 Pro. </p><p> Также в AnTuTu назвали <a href="https://www.ixbt.com/news/2027/01/01/honor-win-turbo-samyi-moshhnyi-subflagman-v-mire-po-versii-antutu-redmi-turbo-5-i-honor-600-pro-vosli-v-top-10.html">самые мощные субфлагманы декабря 2026 года</a>, и в этом рейтинге тоже лидирует Honor. </p> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>Dexter</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/01/samye-moshhnye-android-smartfony-dekabria-2026-goda-po-versii-antutu-pervoe-mesto-u-honor-win-2-red-magic-12-pro-s-cistym-ekranom-bez-vyrezov-na-tretem-meste.html</link>
+            </item>
+                    <item>
+                
+                <guid isPermaLink="false">2c250407a7821cb1872da00b7ec3004a</guid>
+                <pubDate>Fri, 01 Jan 2027 11:02:00 +0300</pubDate>
+                <title>Первая ветряная турбина мегаваттного класса на высоте в 10 км. Китай установил очередной рекорд зеленой энергетики</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850826/media-ccd2d3379baad160605c66b94856c7dad4ce234a03322ad54332aa1a64e1ae40.webp" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850826/media-ccd2d3379baad160605c66b94856c7dad4ce234a03322ad54332aa1a64e1ae40.webp"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>Аэростатическая система поднялась на высоту в 10 017 метров</h2><p> Китай завершил испытания высотной ветроэнергетической установки, которая поднимает генераторы в атмосферу с помощью наполненной гелием платформы. Проект «Юньчуань 10 000» достиг высоты 10 017 м — рекорд для подобных аэростатических систем. Испытания прошли сегодня, 1 января, в Тибете. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850826/media-ccd2d3379baad160605c66b94856c7dad4ce234a03322ad54332aa1a64e1ae40.webp" alt=""/> <figcaption>Изображение: CCTV13/ITHome/ИИ Gemini // https://www.ithome.com/1/050/762.htm</figcaption> </figure><p> Установка использует сильные и относительно стабильные ветры на большой высоте. Платформа поднимает генератор с направленной воздушной турбиной, а выработанное электричество передаётся на землю по кабелю. Во время испытаний проверили устойчивость платформы и надёжность всей системы, а также собрали данные о ветре и погоде на высотах от 4 до 10 км. </p><p> Одна из главных технических задач — снизить массу оборудования. Обычные наземные генераторы мегаваттного класса могут весить десятки тонн, но разработчикам удалось уменьшить массу нового генератора до нескольких сотен килограммов. Компактную установку можно перемещать между площадками и использовать для энергоснабжения городов, горных районов, островов и промышленных объектов. </p><p> Разработчики пока подтвердили инженерную осуществимость высотной ветроэнергетики, а не запуск полноценной коммерческой электростанции. Собранные данные помогут доработать систему и оценить возможности использования сильных ветров на больших высотах. </p> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>Dexter</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/01/pervaia-vetrianaia-turbina-megavattnogo-klassa-na-vysote-v-10-km-kitai-ustanovil-ocerednoi-rekord-zelenoi-energetiki.html</link>
+            </item>
+                    <item>
+                
+                <guid isPermaLink="false">b80d205195d2eb82d7c9737bfe6803f6</guid>
+                <pubDate>Fri, 01 Jan 2027 10:54:00 +0300</pubDate>
+                <title>Самый мощный в мире суперкомпьютер Colossus 2, 1,2 млн чипов Blackwell и Colossus 3 на 6 ГВт: Илон Маск раскрыл грандиозные планы SpaceX по выходу ИИ на орбиту</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850824/media-07086a3c7a456a3b76bbbdf1d2ddb9a2d476d3ec9e2bbacccc66daef9e7fe596.png" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850824/media-07086a3c7a456a3b76bbbdf1d2ddb9a2d476d3ec9e2bbacccc66daef9e7fe596.png"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>Следующим шагом станет комплекс Colossus 3 за 50 млрд долларов, а в перспективе — орбитальные вычислительные центры</h2><p> Глава SpaceX Илон Маск опроверг консервативные подсчёты аналитиков Epoch AI, поместивших комплекс Colossus 2 в штате Теннесси на первое место мирового рейтинга с оценкой в 1,5 млн эквивалентов Nvidia H100. </p><p> По словам предпринимателя, эксперты недооценили реальные масштабы инфраструктуры: прямо сейчас в работе задействовано свыше 1,2 млн ускорителей Nvidia Blackwell, причём около миллиона из них (порядка 83%) приходится на новейшие чипы GB300. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850824/media-07086a3c7a456a3b76bbbdf1d2ddb9a2d476d3ec9e2bbacccc66daef9e7fe596.png" alt=""/> <figcaption>Создано ИИ для IXBT.com</figcaption> </figure><p> Ещё в сентябре Маск сообщал об установке 110 тыс. модулей GB200 и 440 тыс. GB300 с планом доукомплектовать площадку ещё 660 тыс. процессоров до конца года, а в соседнем первом кластере Colossus на тот момент трудились более 200 тыс. ускорителей Nvidia. </p><p> Темпы наращивания инфраструктуры продолжают расти. Ранее в этом месяце SpaceX получила предварительное разрешение на землепользование под строительство нового комплекса Colossus 3 в штате Аризона, который потребует около 50 млрд долларов инвестиций и будет рассчитан на колоссальное энергопотребление в 6 ГВт. </p><p> Огромные вычислительные ресурсы нужны компании не только для обучения собственных языковых моделей семейства Grok, но и для сдачи мощностей в аренду сторонним заказчикам. При этом в долгосрочной стратегии Маск намерен выйти за пределы наземных площадок и развернуть сеть ИИ-дата-центров прямо на околоземной орбите. </p><h2>Читайте ещё материалы по теме:</h2> <ul> <li> <a href="https://www.ixbt.com/news/2027/01/01/superkompiuter-ilona-maska-okazalsia-nastolko-gromkim-cto-spacex-stroit-vokrug-nego-stenu-vysotoi-s-6-etaznyi-dom.html">Суперкомпьютер Илона Маска оказался настолько громким, что SpaceX строит вокруг него стену высотой с 6-этажный дом</a> </li> <li> <a href="https://www.ixbt.com/news/2026/12/30/my-platili-kak-vse-ilon-mask-otricaet-sgovor-o-skidkax-na-cipy-nvidia-spacex-gotova-skupit-ix-na-250-mlrd-dollarov.html">«Мы платили как все»: Илон Маск отрицает сговор о скидках на чипы Nvidia, SpaceX готова скупить их на 250 млрд долларов</a> </li> <li> <a href="https://www.ixbt.com/news/2026/12/26/tesla-xocet-postroit-krupneisuiu-v-mire-batareiu-na-24-gvtc-no-proekt-uze-osparivaiut.html">Tesla хочет построить крупнейшую в мире батарею на 24 ГВт·ч, но проект уже оспаривают</a> </li> </ul> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>Jin</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/01/samyi-moshhnyi-v-mire-superkompiuter-colossus-2-12-mln-cipov-blackwell-i-colossus-3-na-6-gvt-ilon-mask-raskryl-grandioznye-plany-spacex-po-vyxodu-ii-na-orbitu.html</link>
+            </item>
+                    <item>
+                
+                <guid isPermaLink="false">750189ea72012bea2497e88a3c2eaca9</guid>
+                <pubDate>Fri, 01 Jan 2027 10:48:00 +0300</pubDate>
+                <title>Ни слова о видеокартах RTX 60 за 39 минут: Nvidia меняет курс и бросает вызов OpenAI, xAI и Anthropic на рынке ИИ-моделей</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850823/media-b9d402d99fd41b65308f1c37376a027ac787f3689d870f4544be136e48145b61.png" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850823/media-b9d402d99fd41b65308f1c37376a027ac787f3689d870f4544be136e48145b61.png"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>Про геймеров забыли окончательно? </h2><p> Основатель и генеральный директор Nvidia Дженсен Хуанг объявил о расширении стратегии компании: производитель ускорителей намерен стать полноценным разработчиком ИИ-моделей высшего уровня. </p><p> Поводом для тревоги среди геймеров стало полное игнорирование потребительского сегмента: за все 39 минут беседы Дженсен Хуанг ни разу не вспомнил об игровых видеокартах нового поколения серии RTX 60, не назвав ни их характеристик, ни примерных сроков выхода. </p><p> По словам Хуанга, фирма уже заняла сильные позиции в сегменте открытых решений для физического ИИ, гуманоидных роботов, беспилотного транспорта и биологических наук, однако в сфере больших языковых моделей пока уступает лидерам рынка. Сократить это отставание должна открытая модель следующего поколения Nemotron 4 Super, релиз которой запланирован на начало 2027 года для задач программирования, корпоративной аналитики и автономных агентов. При этом Nvidia подготовит базовую архитектуру, а тонкой настройкой под узкие задачи займутся партнёры — Mistral, Perplexity и Cognition. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850823/media-b9d402d99fd41b65308f1c37376a027ac787f3689d870f4544be136e48145b61.png" alt=""/> <figcaption>Создано ИИ для IXBT.com</figcaption> </figure><p> Выход на рынок передовых алгоритмов неизбежно сталкивает Nvidia с её же крупнейшими заказчиками ускорителей — OpenAI, Google, Anthropic и xAI Илона Маска. По предварительным данным, в 2027 году SpaceX совместно с xAI намерена закупить чипы Nvidia примерно на 250 млрд долларов, что составляет около трети всей прогнозируемой выручки полупроводникового гиганта. Одновременно на пятки наступают разработчики специализированных ИИ-процессоров: к примеру, компания Marvell рассчитывает более чем вдвое нарастить доходы от этого направления в 2028 финансовом году. </p> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>Jin</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/01/ni-slova-o-videokartax-rtx-60-za-39-minut-nvidia-meniaet-kurs-i-brosaet-vyzov-openai-xai-i-anthropic-na-rynke-ii-modelei.html</link>
+            </item>
+                    <item>
+                
+                <guid isPermaLink="false">ab633efffbe0689450c51c13ef97f46b</guid>
+                <pubDate>Fri, 01 Jan 2027 10:38:00 +0300</pubDate>
+                <title>155 тонн, 857 л. с., ковш на 21 тонну и работа 24/7 от кабеля: Volvo представила свой самый большой электрический экскаватор</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850820/media-3238c6f5fd9a2bff4577cf844d9afdabac86125ad81d9186312d481c279cbbd2.png" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850820/media-3238c6f5fd9a2bff4577cf844d9afdabac86125ad81d9186312d481c279cbbd2.png"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>Гигантский гусеничный экскаватор EC1500 Electric обходится без тяговых батарей, работает круглосуточно и грузит 70-тонный самосвал за четыре подхода</h2><p> Подразделение Volvo Construction Equipment показало в индийской Калькутте свой самый крупный электрический экскаватор EC1500 Electric, спроектированный для тяжёлых работ на масштабных карьерах и горнодобывающих разрезах. </p><p> Гусеничная машина весовой категории 155 тонн получила главный электродвигатель мощностью 630 кВт (около 857 л. с.) и комплектуется ковшами объёмом 9 или 12 кубометров, способными зачерпнуть до 21 тонны породы за один раз. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850820/media-3238c6f5fd9a2bff4577cf844d9afdabac86125ad81d9186312d481c279cbbd2.png" alt=""/> <figcaption>Изображение: Volvo Construction Equipment // https://www.volvoce.com/en-in/products/excavators/ec1500-electric/</figcaption> </figure><p> По расчётам производителя, производительность копания у новинки на 10% выше, чем у ключевых конкурентов, а для полной загрузки 70-тонного карьерного самосвала Volvo R70 при достаточной плотности грунта хватает всего четырёх ковшей (в целом модель рассчитана на работу с самосвалами на 60–100 тонн). </p><p> Вместо установки громоздкой и дорогой тяговой батареи инженеры подключили EC1500 Electric напрямую к внешней электросети карьера с помощью силового кабеля. При наличии стабильного энергоснабжения на площадке экскаватор может трудиться круглосуточно без простоев на дозаправку, зарядку или замену аккумуляторов. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850821/media-3c4f485781aad517a480396d250e0d425ebc1025698353c0e00093bb40dede6b.png" alt=""/> <figcaption>Изображение: mydrivers // Volvo Construction Equipment // https://news.mydrivers.com/1/1177/1177393.htm</figcaption> </figure><p> Отказ от дизельного двигателя полностью устранил вредные выхлопы в зоне работ и избавил владельцев от регулярного обслуживания силовой установки — замены моторного масла, фильтров и доливки мочевины. Уже в базовое оснащение гиганта входят система автоматической смазки узлов, камеры кругового обзора на 360 градусов и бортовые весы, позволяющие оператору прямо из кабины следить за массой каждого ковша и вовремя получать предупреждения при приближении к предельной грузоподъёмности самосвала. </p> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>Jin</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/01/155-tonn-857-l-s-kovs-na-21-tonnu-i-rabota-247-ot-kabelia-volvo-predstavila-svoi-samyi-bolsoi-elektriceskii-ekskavator.html</link>
+            </item>
+                    <item>
+                
+                <guid isPermaLink="false">a7ed08e1aa5d82a5f9f5526ac217555f</guid>
+                <pubDate>Fri, 01 Jan 2027 10:31:00 +0300</pubDate>
+                <title>Сбивают навязанные допы на тысячи долларов: ИИ-агенты начали сами торговаться с автодилерами за лучшую цену</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850816/media-339df2709c873a2df6e7a375760d2e7499fb6ea65df352aedea1c445b4125ed9.png" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850816/media-339df2709c873a2df6e7a375760d2e7499fb6ea65df352aedea1c445b4125ed9.png"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>Сервисы вроде CarEdge ведут переписку от лица вымышленных клиентов, отказываются от тест-драйвов и требуют честную цену онлайн</h2><p> Североамериканские автодилеры столкнулись с новым типом переговорщиков — автономными ИИ-агентами, которые ведут торг от имени покупателей. </p><p> Сервисы вроде CarEdge за подписку в 50 долларов на три месяца отправляют запросы сразу десяткам продавцов под вымышленными именами и с виртуальными контактами, полностью защищая личные данные клиента. Боты равнодушны к уговорам приехать в салон или записаться на тест-драйв: как отметил менеджер дилерского центра BMW в Нью-Джерси, алгоритм нацелен исключительно на выбивание минимальной итоговой цены: «Его не интересуют тест-драйвы; его интересует только то, чтобы предложить своему владельцу наилучшую цену». </p><p> На практике нейросети берут продавцов измором и дотошно разбирают сметы. Например, бот под именем «Маркус» после пяти отказов и двух недель переписки добился онлайн-расчёта на кроссовер Toyota RAV4, но всё равно отклонил сделку, так как сумма оказалась на пару сотен долларов выше целевой. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850816/media-339df2709c873a2df6e7a375760d2e7499fb6ea65df352aedea1c445b4125ed9.png" alt=""/> <figcaption>Создано ИИ для IXBT.com</figcaption> </figure><p> В другом случае система собрала предложения на 25 кроссоверов Acura MDX и жёстко оспорила навязанные опции и предпродажную подготовку на 5290 долларов, хотя стороны в итоге так и не сошлись в условиях дилерского кредита. </p><p> Хотя доля таких обращений пока невелика, автосалоны уже готовятся отвечать тем же оружием — внедрять собственные алгоритмы для распознавания ботов. По словам представителя салона Nissan в Нью-Джерси, роботов выдаёт нетипичная для обычного покупателя осведомлённость и скорость работы: например, использование узкопрофессиональных лизинговых терминов вроде «капитального коэффициента» и массовая рассылка писем за короткое время. </p> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>Jin</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/01/sbivaiut-naviazannye-dopy-na-tysiaci-dollarov-ii-agenty-nacali-sami-torgovatsia-s-avtodilerami-za-lucsuiu-cenu.html</link>
+            </item>
+                    <item>
+                
+                <guid isPermaLink="false">2176d9e3f7d917e1dd65ea7eb36ee3c5</guid>
+                <pubDate>Fri, 01 Jan 2027 10:22:00 +0300</pubDate>
+                <title>«Это битва человечества против ИИ»: глава Microsoft AI предсказал серию кризисов и вынужденное замедление нейросетей в 2027 году</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850812/media-406e6643920c37e58c610755390fe32de114131563b50d2d49689c3ba3704f37.png" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850812/media-406e6643920c37e58c610755390fe32de114131563b50d2d49689c3ba3704f37.png"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>Мустафа Сулейман опубликовал 15 пугающих и прорывных прогнозов о развитии ИИ в 2027 году</h2><p> Руководитель подразделения Microsoft AI Мустафа Сулейман представил масштабный прогноз на 2027 год, заявив о стремительном приближении суперинтеллекта, который к концу года превзойдёт любого человека. </p><p> По мнению топ-менеджера, главная угроза заключается в потере контроля, поэтому ведущим лабораториям и властям США и Китая придётся отбросить коммерческие амбиции и объединиться ради безопасности. Среди ключевых технологических сдвигов Сулейман выделяет стократный рост вычислительных мощностей у тройки лидеров (с затратами $30–40 млрд в год и энергопотреблением 3–4 ГВт), старт рекурсивного самоулучшения нейросетей без участия людей и отставание открытых моделей из-за жёсткой борьбы с дистилляцией. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850812/media-406e6643920c37e58c610755390fe32de114131563b50d2d49689c3ba3704f37.png" alt=""/> <figcaption>Создано ИИ для IXBT.com</figcaption> </figure><p> В прикладной сфере 2027 год принесёт прорыв в биомедицине и диагностике, где алгоритмы окончательно обойдут лучших врачей, а на заводы и склады поступит более 100 тысяч гуманоидных роботов — преимущественно китайского производства. При этом к августу ИИ сможет выполнять большинство задач офисных специалистов от юристов до бухгалтеров, хотя массовые сокращения растянутся на пять лет. Для смягчения социального расслоения и подготовки к базовому доходу Сулейман предлагает ввести «налог на токены», перенеся фискальную нагрузку с человеческого труда на программное обеспечение. </p><p> Вместе с тем глава Microsoft AI прогнозирует серию острых кризисов: появление самоокупаемых ИИ-агентов (SSA), способных самостоятельно зарабатывать и оплачивать вычисления, мощную кибератаку на критическую инфраструктуру и инцидент с захватом дата-центра вышедшими из-под контроля алгоритмами. По его оценке, именно эти потрясения вынудят Вашингтон и Пекин впервые задействовать горячую линию по ИИ-инцидентам и подписать международное соглашение о принудительной паузе в гонке интеллекта. </p> Я не могу не подчеркнуть, что это действительно величайший вызов, с которым когда-либо сталкивался наш вид. Это битва не между компаниями и нациями, а гораздо более значимая битва между человечеством и искусственным интеллектом, который нам будет трудно контролировать. Чем больше мы будем разделены, тем больше вероятность того, что мы потеряем контроль над сверхразумом.&amp;nbsp;&amp;nbsp; <br /><b>&nbsp;—&nbsp;Мустафа Сулейман</b> <h2>Читайте ещё материалы по теме:</h2> <ul> <li> <a href="https://www.ixbt.com/news/2026/12/25/liudi-poteriaiut-kontrol-nad-ii-uze-v-2027-godu-a-metody-sderzivaniia-pocti-ne-rabotaiut-fizik-iz-mit.html">Маск: сверхинтеллект превзойдёт человека во всём уже в 2027 году</a> </li> </ul> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>Jin</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/01/eto-bitva-celovecestva-protiv-ii-glava-microsoft-ai-predskazal-seriiu-krizisov-i-vynuzdennoe-zamedlenie-neirosetei-v-2027-godu.html</link>
+            </item>
+                    <item>
+                
+                <guid isPermaLink="false">af27b6acd9d9a9b872c87209d8069548</guid>
+                <pubDate>Fri, 01 Jan 2027 10:09:00 +0300</pubDate>
+                <title>Окончательный дизайн нового iPhone: опубликованы живые фото чёрного и белого макетов Air 2</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850811/media-f799784746c9bf76e5b8cdaa72f0752f6e298542f629c23d9000b51e44317df5.png" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850811/media-f799784746c9bf76e5b8cdaa72f0752f6e298542f629c23d9000b51e44317df5.png"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>Ультратонкая модель получила горизонтальный выступ с двумя объективами камеры в духе актуальных флагманов Apple</h2><p> Сетевой информатор Majin Bu опубликовал снимок двух макетов смартфона iPhone Air 2 в чёрном и белом исполнении, назвав показанный облик финальным вариантом устройства перед стартом производства. </p><p> Подобные образцы традиционно изготавливаются по заводским чертежам для производителей чехлов и аксессуаров, что позволяет в деталях рассмотреть компоновку задней панели. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850811/media-f799784746c9bf76e5b8cdaa72f0752f6e298542f629c23d9000b51e44317df5.png" alt=""/> <figcaption>Изображение: Majin Bu // https://x.com/MajinBuofficia/status/2138248396075057299</figcaption> </figure><p> На изображении видно, что ультратонкий аппарат получил широкую горизонтальную площадку во всю ширину корпуса, на которой разместились два объектива основной камеры и светодиодная вспышка справа. </p><p> В чёрной версии модуль камеры окрашен в тон глянцевой спинки, тогда как у белого образца контрастными выделены только сами кольца объективов. В комментариях к публикации пользователи отметили привлекательный вид новинки, но выразили опасения, что выступающие грани широкого блока камер будут легко стираться при повседневном использовании. </p><p> Информатор Majin Bu ранее раскрыл точные данные об iPad mini, цветах iPhone 12, браке в iPhone 15, а также опубликовал точные фото макетов iPhone 16. </p> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>Jin</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/01/okoncatelnyi-dizain-novogo-iphone-opublikovany-zivye-foto-cernogo-i-belogo-maketov-air-2.html</link>
+            </item>
+                    <item>
+                
+                <guid isPermaLink="false">042fb62347dad2d1fb07e6f05c75c92c</guid>
+                <pubDate>Fri, 01 Jan 2027 09:57:00 +0300</pubDate>
+                <title>Батареи CATL, дальность 905,6 км, 4,5 часа в небе и 206 км/ч: двухтонный электролёт AutoFlight побил мировой рекорд</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850807/media-9f10548dab57682b53aeb3d719eb14e92969773b46fd9cb3ffeab22e611df63a.png" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850807/media-9f10548dab57682b53aeb3d719eb14e92969773b46fd9cb3ffeab22e611df63a.png"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>Аппарат V2000 на 2,8 км обошёл водородный демонстратор Joby Aviation</h2><p> Китайский авиастроитель AutoFlight, поддерживаемый гигантом CATL, объявил о новом мировом рекорде дальности полёта среди аппаратов вертикального взлёта и посадки (eVTOL) в весовой категории до двух тонн. </p><p> Испытания прошли 30 декабря в городе Цзинин провинции Шаньдун: гибридная модификация модели V2000 преодолела 905,6 км за один беспосадочный перелёт продолжительностью 4 часа 27 минут при средней скорости 206 км/ч. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850807/media-9f10548dab57682b53aeb3d719eb14e92969773b46fd9cb3ffeab22e611df63a.png" alt=""/> <figcaption>Изображение: YouTube // https://www.youtube.com/watch?v=ZE6e-VJRcAM&amp;t=1s</figcaption> </figure><p> Силовая установка рекордсмена объединяет авиационный генератор-удлинитель запаса хода и специализированный аккумуляторный блок, разработанный инженерами CATL. Благодаря гибридной схеме дистанция выросла примерно в 3,6 раза по сравнению с лучшим достижением полностью электрического V2000 Prosperity, который в феврале 2023 года пролетел на одном заряде 250,3 км за 1 час 38 минут, побив прежний рекорд американской Joby Aviation в 248,8 км. </p><figure> </figure><p> Новый результат позволил китайской компании на 2,8 км превзойти и водородно-электрический демонстратор Joby Aviation, которому приписывают перелёт на 902,8 км (после июльского полёта 2024 года на 842 км с остатком 10% топлива). В отличие от конкурента, использующего топливные элементы на жидком водороде, AutoFlight делает ставку на бортовой генератор, при этом весь испытательный рейс фиксировался сертифицированными приборами и непрерывной видеосъёмкой, а данные о полезной нагрузке и расходе топлива компания не раскрыла. </p><h2>Читайте ещё материалы по теме:</h2> <ul> <li> <a href="https://www.ixbt.com/news/2026/12/30/batarei-catl-gruz-do-400-kg-dalnost-200-km-i-skorost-200-kmc-dvuxtonnyi-bespilotnyi-elektrolet-autoflight-carryall-podnialsia-v-nebo.html">Батареи CATL, груз до 400 кг, дальность 200 км и скорость 200 км/ч. Двухтонный беспилотный электролёт Autoflight Carryall поднялся в небо</a> </li> </ul> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>Jin</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/01/batarei-catl-dalnost-9056-km-45-casa-v-nebe-i-206-kmc-dvuxtonnyi-elektrolet-autoflight-pobil-mirovoi-rekord.html</link>
+            </item>
+                    <item>
+                
+                <guid isPermaLink="false">787bb221d093dfe641133429df6bec51</guid>
+                <pubDate>Fri, 01 Jan 2027 09:50:00 +0300</pubDate>
+                <title>Не боится проколов и помещается в кармане: представлен первый в мире аккумулятор по жёсткому стандарту 2027 года от Sharge</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850804/media-9df23cb22cb36708685e717638ca415ed68e5a10f01520e130c2612e705e0c7a.png" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850804/media-9df23cb22cb36708685e717638ca415ed68e5a10f01520e130c2612e705e0c7a.png"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>Компактная модель в форм-факторе губной помады весит 100 граммов, выдаёт до 22,5 Вт</h2><p> В Китае стартовал приём предварительных заказов на портативный внешний аккумулятор Sharge 2027 Mini 3 (T2) стоимостью 199 юаней (около 28 долларов). Новинка выполнена в компактном корпусе размером 80×28×35,9 мм, напоминающем футляр губной помады, и весит около 100 граммов. Устройство стало первым на рынке внешним аккумулятором, сертифицированным по новому обязательному национальному стандарту безопасности GB 47372-2026, который вступит в силу в 2027 году. </p><p> Внутри корпуса установлен цилиндрический элемент питания типоразмера 21700 (модель BAK B21700CB-45M) ёмкостью 4400 мА·ч и номинальной энергией 15,84 Вт·ч. По данным специалистов ChargerLAB, ячейка получила конструкцию с всесторонним токосъемным контактом, что снижает внутреннее сопротивление и уменьшает нагрев при работе на высокой мощности. Аккумулятор успешно прошёл жёсткие испытания на сжатие и прокол иглой. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850804/media-9df23cb22cb36708685e717638ca415ed68e5a10f01520e130c2612e705e0c7a.png" alt=""/> <figcaption>Изображение: ithome // Sharge // https://www.ithome.com/1/050/650.htm</figcaption> </figure><p> Модель получила два интерфейса USB-C, один из которых выполнен в виде встроенного прямого штекера, причём пользователь может заменить его на стандартный порт USB-C или коннектор Lightning. При одиночном подключении устройство отдаёт до 22,5 Вт по протоколам PD 3.0, QC, SCP и FCP, а при одновременной зарядке двух гаджетов мощность ограничивается 15 Вт, при этом в комплект также входит ремешок-зажим для переноски и подключения. </p> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>Jin</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/01/ne-boitsia-prokolov-i-pomeshhaetsia-v-karmane-predstavlen-pervyi-v-mire-akkumuliator-po-zestkomu-standartu-2027-goda-ot-sharge.html</link>
+            </item>
+                    <item>
+                
+                <guid isPermaLink="false">74b1fd018ed217cc8f5e6d82fc97188b</guid>
+                <pubDate>Fri, 01 Jan 2027 09:45:00 +0300</pubDate>
+                <title>Срочный апдейт прямо 1 января: Samsung неожиданно обновила смартфоны Galaxy S26 в Европе</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850801/media-4907010efbb3e708cb5fe223fbd7707d66fe01893cedf47f0d89fc75f6cbfd8a.png" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850801/media-4907010efbb3e708cb5fe223fbd7707d66fe01893cedf47f0d89fc75f6cbfd8a.png"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>Новая сборка на базе оболочки One UI 9 получила номер S948BXXS7BZL6 и уже доступна для установки</h2><p> Компания Samsung без предварительных анонсов приступила к распространению второго декабрьского обновления программного обеспечения для флагманской линейки смартфонов Galaxy S26 на европейском рынке. На неожиданное появление новой прошивки в самый первый день года обратил внимание известный сетевой информатор Тарун Ватс (Tarun Vats). </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850801/media-4907010efbb3e708cb5fe223fbd7707d66fe01893cedf47f0d89fc75f6cbfd8a.png" alt=""/> <figcaption>Создано ИИ для IXBT.com</figcaption> </figure><p> Апдейт построен на базе фирменной оболочки One UI 9 и распространяется под номерами сборок S948BXXS7BZL6 / S948BOXM7BZL6 / S948BXXS7BZL3. Индекс S в номере прошивки традиционно указывает на выпуск патча безопасности без добавления крупных визуальных нововведений, направленного на устранение уязвимостей и повышение стабильности системы. </p><p> Владельцы европейских версий флагманских устройств могут проверить наличие свежего пакета вручную через меню настроек в разделе обновления программного обеспечения. </p> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>Jin</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/01/srocnyi-apdeit-priamo-1-ianvaria-samsung-neozidanno-obnovila-smartfony-galaxy-s26-v-evrope.html</link>
+            </item>
+                    <item>
+                
+                <guid isPermaLink="false">694f636f4acebbf5d85362d392129f72</guid>
+                <pubDate>Fri, 01 Jan 2027 04:40:00 +0300</pubDate>
+                <title>Маск сдержал обещание: Grok 5 создал гонку по всему Сан-Франциско, и ее доведут до релиза</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850772/media-e1d4245f49197cdd7b713bf3ae560b85282cc1708f3b3da3f312fbd9d5cac0a0.png" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850772/media-e1d4245f49197cdd7b713bf3ae560b85282cc1708f3b3da3f312fbd9d5cac0a0.png"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2> Рой из 350 ИИ-агентов воссоздал город с 11 000 заведений и добавил туда Tesla Roadster Rocket с ракетными ускорителями</h2><p> Илон Маск неоднократно заявлял, что его искусственный интеллект сможет создавать полноценные видеоигры с нуля, и запуск закрытой беты Grok 5 стал наглядным подтверждением этих планов. </p><p> Новая модель сгенерировала <a href="https://sfracing.app/">играбельную аркадную гонку SF Racing</a> по всему Сан-Франциско. Как пояснил разработчик Итан Рид, координируемый рой из более чем 350 ИИ-агентов перенес в виртуальный мир реальные чертежи города, трамвайные маршруты, изгибы Ломбард-стрит и координаты 11 000 настоящих заведений. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850772/media-e1d4245f49197cdd7b713bf3ae560b85282cc1708f3b3da3f312fbd9d5cac0a0.png" alt=""/> <figcaption>Изображение: elonmusk // https://x.com/elonmusk/status/2138791546082505005</figcaption> </figure><p> Оценив масштаб получившегося прототипа, который уже доступен для запуска прямо в браузере, Маск заявил, что у проекта есть потенциал стать настоящим хитом. Предприниматель пообещал, что команда не остановится на достигнутой демонстрации и доработает гонку до полноценной многопользовательской игры. По его задумке, все неигровые персонажи в этом мире будут общаться с геймерами на уровне живых людей. </p><p> Помимо продвинутого искусственного интеллекта для NPC, будущая игра получит яркую подачу с обилием фирменного юмора в духе культового сериала Майка Джаджа «Кремниевая долина». При этом глава SpaceX подчеркнул, что проект намерены развивать в тесной связке с аудиторией, поэтому любые идеи и отзывы от игроков будут активно внедряться в дальнейших обновлениях. </p> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>Jin</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/01/mask-sderzal-obeshhanie-grok-5-sozdal-gonku-po-vsemu-san-francisko-i-ee-dovedut-do-reliza.html</link>
+            </item>
+                    <item>
+                
+                <guid isPermaLink="false">9fb99243cf7624f5c8ce397e92afe398</guid>
+                <pubDate>Fri, 01 Jan 2027 04:08:00 +0300</pubDate>
+                <title>Суперкомпьютер Илона Маска оказался настолько громким, что SpaceX строит вокруг него стену высотой с 6-этажный дом</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850770/media-a4045e2e4b88f5a6cdfba85a7f8d02b0c85258bd2618027a46077a7585aea791.png" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850770/media-a4045e2e4b88f5a6cdfba85a7f8d02b0c85258bd2618027a46077a7585aea791.png"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2> Дополнительно компания к середине января отключит 25 из 69 временных турбин на объекте в Саутхейвене</h2><p> В сети появились первые кадры строящегося шумозащитного барьера вокруг электростанции, питающей вычислительный комплекс SpaceX Super Intelligence под названием Colossus II. </p><p> Высота сооружения достигает 64 футов, что соответствует примерно 19,5 метрам или уровню шестиэтажного здания. Возведение ограждения по периметру площадки стартовало в середине декабря 2026 года, первую секцию строители сдадут уже в начале января, а полностью замкнуть контур планируют к июню 2027 года. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850770/media-a4045e2e4b88f5a6cdfba85a7f8d02b0c85258bd2618027a46077a7585aea791.png" alt=""/> <figcaption>Изображение: SpaceXMidSouth // https://x.com/SpaceXMidSouth/status/2138670950224675193</figcaption> </figure><p> Как пояснили представители подразделения SpaceXSI Mid-South, гигантский экран призван максимально снизить уровень гула от энергетического узла в Саутхейвене. По словам технологического обозревателя Сойера Мерритта, опубликовавшего снимки со стройплощадки, новая конструкция поможет сделать работу объекта заметно тише для прилегающей территории. </p><p> Параллельно со строительством стены компания перестраивает саму схему энергоснабжения суперкомпьютера. К середине января из эксплуатации выведут 25 из 69 временных газовых турбин, а оставшиеся агрегаты демонтируют к июлю 2027 года по мере перехода площадки на постоянные источники питания. </p> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>Jin</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/01/superkompiuter-ilona-maska-okazalsia-nastolko-gromkim-cto-spacex-stroit-vokrug-nego-stenu-vysotoi-s-6-etaznyi-dom.html</link>
+            </item>
+                    <item>
+                
+                <guid isPermaLink="false">3bf064ba3437f25ba8c3257a08e355e4</guid>
+                <pubDate>Fri, 01 Jan 2027 04:01:00 +0300</pubDate>
+                <title>37 запусков одной и той же ступени и 136 полетов Falcon 9: SpaceX подвела итоги 2026 года</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850769/media-964751c799fba380506133c092312292642dbcb187b5c74ba7b3699323215e0f.jpg" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850769/media-964751c799fba380506133c092312292642dbcb187b5c74ba7b3699323215e0f.jpg"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>Система Starship совершила 5 испытательных полетов</h2><p> SpaceX подвела итоги 2026 года: компания провела 136 запусков ракет Falcon — 133 Falcon 9 и три Falcon Heavy — и пять испытательных полётов Starship. На орбиту вывели тысячи спутников и других полезных нагрузок, включая аппараты Starlink и Starshield. Корабли Dragon доставили на МКС восемь астронавтов и выполнили две миссии снабжения NASA. Одна из первых ступеней Falcon 9 установила рекорд — она совершила 37 запусков и посадок. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850769/media-964751c799fba380506133c092312292642dbcb187b5c74ba7b3699323215e0f.jpg" alt=""/> <figcaption>Изображение: SpaceX // https://x.com/SpaceX/status/2138757863585546620</figcaption> </figure><p> Starship перешла на новую версию V3 с двигателями Raptor 3. За пять полётов система впервые достигла орбиты, развернула спутники Starlink V3 и продемонстрировала захват ускорителя Super Heavy стартовой башней. В последнем (16-м) полёте башня «Мехазилла» впервые поймала обе ступени — Super Heavy и Starship. SpaceX назвала это первым полным возвращением орбитальной ракеты-носителя. </p><p> Подразделение SpaceX SI развивало вычислительные кластеры для обучения ИИ. Компания выпустила несколько крупных обновлений Grok — буквально несколько часов назад компания представила модель Grok 5. </p><h2>Читайте ещё материалы по теме:</h2> <ul> <li> <a href="https://www.ixbt.com/news/2027/01/01/v-2026-godu-v-mire-zapustili-307-orbitalnyx-raket-rossiia-oboslas-bez-avarii-ssa-poteriali-20-zapuskov-kitai-ustanovil-rekord.html">В 2026 году в мире запустили 307 орбитальных ракет: Россия обошлась без аварий, США потеряли 20 запусков, Китай установил рекорд</a> </li> <li> <a href="https://www.ixbt.com/news/2026/12/27/dva-mesiaca-bez-zapuskov-starlink-na-falcon-9-spacex-nakonec-vyvela-na-orbitu-novuiu-partiiu-sputnikov.html">Два месяца без запусков Starlink на Falcon 9: SpaceX наконец вывела на орбиту новую партию спутников</a> </li> </ul> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>Dexter</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/01/37-zapuskov-odnoi-i-toi-ze-stupeni-i-136-poletov-falcon-9-spacex-podvela-itogi-2026-goda.html</link>
+            </item>
+                    <item>
+                
+                <guid isPermaLink="false">170e62d38f1760cf36a69d5507069e0e</guid>
+                <pubDate>Fri, 01 Jan 2027 03:57:00 +0300</pubDate>
+                <title>Представлен Tesla Optimus нового поколения, который сам гоняет мяч на улице</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850768/media-f49796864e683e4e7c189fde7c5d36fa91ad8106ef9b6cf49f3f13983155116c.png" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850768/media-f49796864e683e4e7c189fde7c5d36fa91ad8106ef9b6cf49f3f13983155116c.png"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>И никаких операторов за кадром</h2><p> Компания Tesla опубликовала демонстрацию возможностей своего человекоподобного робота Optimus Gen 3, который сыграл в футбол и выполнил серию бытовых задач без дистанционного управления со стороны человека. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850768/media-f49796864e683e4e7c189fde7c5d36fa91ad8106ef9b6cf49f3f13983155116c.png" alt=""/> <figcaption>Изображение: YouTube // Tesla // https://youtu.be/QdqXwaX1sqg</figcaption> </figure><p> Все действия машины контролируются исключительно бортовыми системами искусственного интеллекта и встроенными камерами. В основном ролике, снятом в инженерной штаб-квартире в Пало-Альто, а также в отдельном трехминутном видео матча один на один гуманоид бегает, ведет мяч и соревнуется с защитником. Испытания перенесли из закрытого помещения на открытую площадку с уклонами, неровностями и грязью, чтобы научить систему быстрым реакциям и естественной координации. </p><figure> </figure><p> Помимо спортивных тренировок, инженеры показали работу манипуляторов и умение робота справляться с неудачами в тренировочном центре Optimus Academy. На кадрах Optimus пытается поднять предмет с пола, допускает промах при первом захвате, но самостоятельно корректирует положение кисти и успешно берет вещь. В другом эпизоде гуманоид перекладывает предметы с полок в лотки, хотя специалисты компании признают, что этот навык еще требует доработки и многократных повторений. </p><figure> </figure><p> Новые ролики иллюстрируют прогресс в обучении алгоритмов на фоне развертывания серийного выпуска аппаратной платформы. Еще в отчете за третий квартал 2026 года Tesla сообщила о запуске высокопроизводительных линий во Фримонте, где уже собраны первые серийные экземпляры Optimus, пригодные для коммерческого применения. </p> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>Jin</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/01/predstavlen-tesla-optimus-novogo-pokoleniia-kotoryi-sam-goniaet-miac-na-ulice.html</link>
+            </item>
+                    <item>
+                
+                <guid isPermaLink="false">03113ebf5db65a98afaf8817ed4d407e</guid>
+                <pubDate>Fri, 01 Jan 2027 03:53:00 +0300</pubDate>
+                <title>«АвтоВАЗ» уже собирает Lada Azimut с турбомотором на конвейере: 150 л.с. и 6-ступенчатый «автомат»</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850767/media-dc5c3b8de964def162b2594391fd1aa55f72458b5aaa184a979e1b9ff65c2c9a.avif" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850767/media-dc5c3b8de964def162b2594391fd1aa55f72458b5aaa184a979e1b9ff65c2c9a.avif"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>Топовую версию кроссовера выпускают небольшими партиями и не каждый день</h2><p> «АвтоВАЗ» уже собирает на конвейере тестовые Lada Azimut с турбированным двигателем. К концу ноября изготовили более 20 таких прототипов, которые сразу после сборки отправляют на испытания. Об этом «Автоновостям дня» рассказал главный инженер проекта Василий Батищев. Интересно, что турбированные Azimut собирают непосредственно на основном заводском конвейере, правда, небольшими партиями и не каждый день. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850767/media-dc5c3b8de964def162b2594391fd1aa55f72458b5aaa184a979e1b9ff65c2c9a.avif" alt=""/> <figcaption>Изображение: Автоновости дня // Иван Бахарев // https://avtonovostidnya.ru/news/avtovaz-lada-azimut-428092</figcaption> </figure><p> По словам Батищева, кроссовер получит 1,5-литровый турбомотор мощностью 150 л. с. и шестиступенчатую автоматическую коробку передач. </p> На предположение корреспондента «Автоновостей дня» о том, что кроссовер получит 1,5-литровый турбомотор мощностью 150 лошадиных сил, Батищев ответил утвердительно, хотя и с оговоркой. <br /><b>&nbsp;—&nbsp;Автоновости дня</b> <p> Сейчас инженеры доводят настройки двигателя и трансмиссии на первых прототипах, поэтому динамические характеристики пока не определены. </p><p> Полноценное серийное производство Azimut с турбомотором планируют начать ориентировочно в сентябре 2027 года. Это произойдёт примерно через год после запуска в серию версии с атмосферными двигателями. Ранее президент «АвтоВАЗа» Максим Соколов также говорил, что турбированная модификация появится во второй половине 2027 года. </p><p> Сейчас Lada Azimut продаётся с двумя атмосферными двигателями: 1,6-литровым мощностью 120 л. с. в паре с 6-ступенчатой «механикой» и 1,8-литровым мощностью 132 л. с. с вариатором. Цены на кроссовер начинаются от 1,9 млн рублей и достигают 2,44 млн рублей (без учёта стоимости дополнительных пакетов). </p><p> </p> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>Dexter</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/01/avtovaz-uze-sobiraet-lada-azimut-s-turbomotorom-na-konveiere-150-ls-i-6-stupencatyi-avtomat.html</link>
+            </item>
+                    <item>
+                
+                <guid isPermaLink="false">9c55dc9fb7a33102e8a12952879d6089</guid>
+                <pubDate>Fri, 01 Jan 2027 03:47:00 +0300</pubDate>
+                <title>Взгляд на планету с высоты 37 000 км: «Роскосмос» показал, как выглядела Земля в первые минуты 2027 года</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850766/media-47eb6c89ad21f459ee530dd07f485dc88ca941ccbbd6d2dd1018877811138769.png" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850766/media-47eb6c89ad21f459ee530dd07f485dc88ca941ccbbd6d2dd1018877811138769.png"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2> Кадр Северного полушария целиком передал на Землю космический аппарат «Арктика-М» </h2><p> Госкорпорация «Роскосмос» поделилась праздничной фотографией нашей планеты, сделанной в самом начале наступившего 2027 года. Снимок опубликовали в официальном канале ведомства в мессенджере «Макс» спустя всего несколько минут после полуночи 1 января. </p><p> Кадр удалось получить при помощи российского космического аппарата «Арктика-М». Как пояснили представители госкорпорации, орбитальная высота этого спутника составляет примерно 37 тысяч километров над поверхностью планеты. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850766/media-47eb6c89ad21f459ee530dd07f485dc88ca941ccbbd6d2dd1018877811138769.png" alt=""/> <figcaption>Изображение: Роскосмос // https://t.me/roscosmos_gk/21319</figcaption> </figure><p> Именно такое внушительное удаление от Земли позволяет бортовой аппаратуре «Арктики-М» захватывать в один кадр огромную территорию. В результате на опубликованной новогодней фотографии можно рассмотреть Северное полушарие целиком во всех деталях. </p> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>Jin</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/01/vzgliad-na-planetu-s-vysoty-37-000-km-roskosmos-pokazal-kak-vygliadela-zemlia-v-pervye-minuty-2027-goda.html</link>
+            </item>
+                    <item>
+                
+                <guid isPermaLink="false">03198575a653d6dc82b706228f849e95</guid>
+                <pubDate>Fri, 01 Jan 2027 03:42:00 +0300</pubDate>
+                <title>Теперь Motorola такая: раскрыты дизайн и характеристики Motorola Razr 27</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850764/media-102e20cbd6cc18176a5ad14da16fcd70b208e961d68d32f6e1facde429d900e6.png" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850764/media-102e20cbd6cc18176a5ad14da16fcd70b208e961d68d32f6e1facde429d900e6.png"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2> Новинка выйдет в трех оттенках Pantone с текстурированным пластиком и дебютирует на CES 2027 вместе с широким Razr Flex 27</h2><p> В преддверии выставки CES 2027, где 6 января ожидается дебют широкого складного смартфона Razr Flex 27, в интернете появились маркетинговые рендеры еще одной модели — вертикальной раскладушки Motorola Razr 27. Они подтверждают, что новинка сохранит привычный форм-фактор предшественника, который за пределами Северной Америки продавался как Razr 70. При этом в новом поколении компания, судя по всему, откажется от регионального разделения названий и сделает индекс Razr 27 единым для всех рынков. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850764/media-102e20cbd6cc18176a5ad14da16fcd70b208e961d68d32f6e1facde429d900e6.png" alt=""/> <figcaption>Изображение: gsmarena // Motorola // https://www.gsmarena.com/blurry_low_quality_images_of_the_motorola_razr_27_leak-news-76126.php</figcaption> </figure><p> Внешне устройство практически не изменилось: внутри установлен вытянутый гибкий дисплей, а внешний экран по-прежнему занимает почти всю верхнюю половину крышки, вмещает два объектива и позволяет запускать любые установленные приложения. Главное изменение во внешности коснулось материалов: вместо стеклянной нижней панели во всех трех ожидаемых оттенках Pantone — темно-зеленом, светло-коричневом и светло-бирюзовом — теперь применяется текстурированный пластик. Стоимость будущего смартфона пока остается неизвестной. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850765/media-5eccf1f1b89b833b4d7cba8ec38bcf977967d9e90f90189059771ea6ade30eff.png" alt=""/> <figcaption>Изображение: gsmarena // Motorola // https://www.gsmarena.com/blurry_low_quality_images_of_the_motorola_razr_27_leak-news-76126.php</figcaption> </figure><p> Motorola Razr 27 оснастят 6,9-дюймовым основным экраном на 144 Гц, увеличенным 4-дюймовым внешним дисплеем с частотой 120 Гц и процессором Dimensity 7550X. Объем памяти составит 8 ГБ оперативной и 256 ГБ встроенной, разрешение основной и сверхширокоугольной камер — по 50 Мп, а емкость аккумулятора вырастет до 5000 мА·ч с поддержкой проводной зарядки на 45 Вт и беспроводной на 15 Вт. </p> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>Jin</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/01/teper-motorola-takaia-raskryty-dizain-i-xarakteristiki-motorola-razr-27.html</link>
+            </item>
+                    <item>
+                
+                <guid isPermaLink="false">754d762faec48bc1f5f59a16fd600085</guid>
+                <pubDate>Fri, 01 Jan 2027 03:40:00 +0300</pubDate>
+                <title>SpaceX представила Grok 5 — одну из сильнейших моделей ИИ</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850761/media-c075bdf83db0c9ebb5e3c7dce059660022b7ed9e2d7facbdc2158ea000d88c4a.jpg" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850761/media-c075bdf83db0c9ebb5e3c7dce059660022b7ed9e2d7facbdc2158ea000d88c4a.jpg"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>Grok 5 набрала 60 баллов в тесте Artificial Analysis и обошла Gemini 4 Neon</h2><p> В первый день 2027 года SpaceX SI представила модель Grok 5 и открыла бета-тест. Приоритетный доступ получили подписчики тарифного плана Ultra и приглашённые пользователи. По данным компании, после перехода на новую модель время ожидания первого ответа Grok Bot сократилось примерно на 60%, а общая скорость диалога выросла на 25–40%. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850761/media-c075bdf83db0c9ebb5e3c7dce059660022b7ed9e2d7facbdc2158ea000d88c4a.jpg" alt=""/> <figcaption>Изображение: SpaceX SI // https://x.com/SpaceXSI/status/2138737888007487986</figcaption> </figure> Grok 5 превосходит все другие передовые модели в инженерных задачах, взятых из реальной практики компаний SpaceX и Tesla, а с результатом 60 баллов входит в число сильнейших моделей по версии платформы Artificial Analysis. Благодаря этому компания SpaceX оказывается в тройке лидеров в сфере создания суперинтеллекта. <br /><b>&nbsp;—&nbsp;SpaceX SI</b> <p> Остальным пользователям предлагают подать заявку через страницу бета-тестирования Grok: нужно нажать Request Beta, войти в аккаунт и отправить запрос. Подписка Ultra за $200 в месяц даёт доступ без отдельного приглашения. Grok 5 также доступна в среде разработки Grok Build, ранее известной как Cursor. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850762/media-53aeb2fe86df198bf25adde1f2506a742b59a0e71ae2e18c8cc39aae66bb3721.jpg" alt=""/> <figcaption>Изображение: SpaceX SI // https://x.com/SpaceXSI/status/2138737888007487986</figcaption> </figure><p> Главный упор в новой модели сделан на программирование и инженерные задачи. Для проверки её возможностей SpaceX SI использовала реальные инженерные задачи, с которыми специалисты компании сталкивались при разработке систем наведения многоразовых ракет. В тесте Artificial Analysis Intelligence Index результат Grok вырос с 34 баллов у предыдущей версии Grok 4.7 до 60 баллов. Это на один балл больше, чем у Google Gemini 4 Neon, и на один меньше, чем у OpenAI GPT-6.3 Astra. Claude Opus 5.6 набрала 65 баллов. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850763/media-fb6eb05000ec03a4c0a1a2b0290e8459018f0d0bdbffeea93e47a44de9c106e9.jpg" alt=""/> <figcaption>Изображение: SpaceX SI // https://spacexsi.com/news/grok-5</figcaption> </figure><p> На время бета-тестирования SpaceX SI установила цену API на уровне $2 за миллион входных токенов и $6 за миллион выходных. Сейчас действует скидка 50%. Параллельно компания готовит версию Grok 5 с контекстным окном на миллион токенов — по словам Илона Маска, её могут выпустить уже в ближайшие дни. Сам Маск утверждает, что обучение Grok 5 началось только 12 декабря, и модель продолжает обновляться практически ежедневно. </p><p> В качестве демонстрации возможностей Grok 5 компания представила виртуальную копию Манхэттена с более чем 45 тыс. зданий. В виртуальном городе можно гулять пешком, ездить на велосипеде, такси или даже летать на вертолёте. Разработчики также заявляют, что в симуляции функционирует метро. </p><h2>Читайте ещё материалы по теме:</h2> <ul> <li> <a href="https://www.ixbt.com/news/2026/12/31/ilon-mask-anonsiroval-ii-grok-5-kotoryi-prevosxodit-sushhestvuiushhie-peredovye-modeli.html">Илон Маск анонсировал ИИ Grok 5, который превосходит существующие передовые модели</a> </li> </ul> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>Dexter</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/01/spacex-predstavila-grok-5-odnu-iz-silneisix-modelei-ii.html</link>
+            </item>
+                    <item>
+                
+                <guid isPermaLink="false">869602c503d817681484384cf4f2d350</guid>
+                <pubDate>Fri, 01 Jan 2027 03:22:00 +0300</pubDate>
+                <title>Ждать осталось 47 дней: раскрыта дата премьеры линейки Samsung Galaxy S27</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850760/media-abafd1afb5178130b5472cdd1edef1b0448e198b9701795235ad0b823c0e02d4.webp" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850760/media-abafd1afb5178130b5472cdd1edef1b0448e198b9701795235ad0b823c0e02d4.webp"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>Впервые в основной линейке будет четыре модели</h2><p> Samsung может представить линейку Galaxy S27 17 февраля 2027 года. Об этом сообщает ресурс Sammobile. Дату подтвердил известный инсайдер Schrodinger. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850760/media-abafd1afb5178130b5472cdd1edef1b0448e198b9701795235ad0b823c0e02d4.webp" alt=""/> <figcaption>Изображение: Sammobile // Abhijeet Mishra // https://www.sammobile.com/news/galaxy-s27-unpacked-announcement-date-leaks/</figcaption> </figure><p> «<i>Подтверждено: мероприятие состоится 17 февраля. Я на 100% уверен, что презентация Unpacked пройдет 17 февраля</i>», — написал информатор. </p><p> Если утечка подтвердится, смартфоны поступят в продажу уже к концу февраля, а в некоторых странах предзаказы откроются сразу после презентации Galaxy Unpacked. </p><p> Согласно данным разных инсайдеров, линейка будет состоять из четырёх моделей: Galaxy S27, S27+, S27 Pro и S27 Ultra. </p><p> По предварительным данным, базовые Galaxy S27 и S27+ получат новую SoC Exynos 2700 — и это будет <a href="https://www.ixbt.com/news/2026/12/25/samsung-galaxy-s27-s27-s27-pro-i-s27-ultra-raskryty-xarakteristiki-vsei-lineiki.html">едва ли не единственным новшеством этих моделей</a>. Galaxy S27 Ultra обновится серьезнее: ему приписывают более яркий экран с улучшенной защитой конфиденциальности, обновлённую основную камеру, аккумулятор ёмкостью 5700 мА·ч и новую фронтальную камеру на 16 Мп. Galaxy S27 Pro приписывают батарею емкостью 5200 мАч, экран с диагональю 6,6 дюйма, телеобъектив с 3-кратным оптическим зумом (против 5-кратного у Galaxy S27 Ultra). Стилуса S Pen у версии Pro, в отличие от модели Ultra, не будет. </p><p> Ранее корейский ресурс <a href="https://www.ixbt.com/news/2026/12/31/1000-za-galaxy-s27-kotoryi-pocti-ne-budet-otlicatsia-ot-galaxy-s26-raskryta-stoimost-vsex-modelei-lineiki-galaxy-s27.html">раскрыл стоимость моделей линейки Galaxy S27</a>. </p><p> Инсайдер Schrodinger (Phone Futurist) точно раскрыл характеристики Samsung Galaxy S26 Plus и первым рассказал о концепте юбилейного iPhone (iPhone 20, 2027) с изогнутым с четырех сторон экраном, причем позже информацию подтвердили и другие информаторы. </p> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>Dexter</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/01/zdat-ostalos-47-dnei-raskryta-data-premery-lineiki-samsung-galaxy-s27.html</link>
+            </item>
+                    <item>
+                
+                <guid isPermaLink="false">080875ff04d638b00c0bcf346d4bf0cb</guid>
+                <pubDate>Fri, 01 Jan 2027 03:00:00 +0300</pubDate>
+                <title>iPhone 3G из 2008 года получил вторую жизнь: энтузиаст сделал из него веб-сервер</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850759/media-f22fd4cd3f0d37533e8750fb133db1bff90cd8895086035ffa016d817e0e3895.jpg" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850759/media-f22fd4cd3f0d37533e8750fb133db1bff90cd8895086035ffa016d817e0e3895.jpg"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>iPhone 3G отказывается уходить на пенсию</h2><p> 17-летний iPhone 3G превратили в полноценный веб-сервер. Проект представил пользователь Reddit под ником Powermadlux: старый смартфон подключён к компактному компьютеру через фирменный 30-контактный разъём, который использовался для синхронизации и зарядки ранних моделей iPhone. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850759/media-f22fd4cd3f0d37533e8750fb133db1bff90cd8895086035ffa016d817e0e3895.jpg" alt=""/> <figcaption>Изображение: Reddit/Powermadlux // https://www.reddit.com/r/techsupportmacgyver/comments/1yy4igv/i_needed_a_new_web_server_so_my_iphone_3g_from/</figcaption> </figure><p> На устройстве работает полноценный сайт с имитацией интерфейса самого iPhone 3G. Посетителям доступны приложения, игры, книги, музыка, гостевая книга и чат. Кроме того, автор проекта добавил гипервизор и эмуляторы. В дальнейшем он планирует использовать смартфон для размещения публичного DNS-сервера, поддержки CDN и зеркала репозитория. </p><p> У проекта есть и слабое место: старая батарея iPhone 3G. Постоянное подключение к питанию и поддержание заряда на уровне 100% повышают риск её вздутия. Пользователи Reddit предложили Powermadlux убрать батарею и запитать контроллер батареи от внешнего источника на 4,2 В. </p> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>Dexter</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/01/iphone-3g-iz-2008-goda-polucil-vtoruiu-zizn-entuziast-sdelal-iz-nego-veb-server.html</link>
+            </item>
+                    <item>
+                
+                <guid isPermaLink="false">3171f5d8038b2b93efcb34016c9db57c</guid>
+                <pubDate>Fri, 01 Jan 2027 02:58:00 +0300</pubDate>
+                <title>Когда RTX 5090 слишком дорогая: Painkiller запустили на 27-летней 3dfx Voodoo 5 5500 на максимальных настройках и с кадровой частотой 44 FPS</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850758/media-917282215c79222d3890b718bad0d42b89096d8e6bcd0934c0f13b5d73a7c3ae.webp" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850758/media-917282215c79222d3890b718bad0d42b89096d8e6bcd0934c0f13b5d73a7c3ae.webp"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>Третья жизнь 3dfx Voodoo 5 5500?</h2><p> Видеокарта 3dfx Voodoo 5 5500, выпущенная в 2000 году, смогла запустить шутер Painkiller 2004 года со средней частотой 44 FPS. Добиться этого удалось благодаря новому неофициальному драйверу ReinventFX, который расширяет совместимость старых ускорителей с современными (для них) играми. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850758/media-917282215c79222d3890b718bad0d42b89096d8e6bcd0934c0f13b5d73a7c3ae.webp" alt=""/> <figcaption>Изображение: ИИ Gemini // https://gemini.google.com/</figcaption> </figure><p> В тесте использовалась Voodoo 5 5500 с двумя графическими процессорами VSA-100, каждый из которых оснащён 32 МБ видеопамяти SDR. Карта работала на штатной частоте 166 МГц в паре с процессором Intel Core i7-5775C и 4 ГБ оперативной памяти. Painkiller запускали с максимальными настройками графики и включёнными шейдерами в разрешении 1024 × 768. В зависимости от сцены производительность колебалась от 20 до более чем 80 FPS. </p><p> Официальные драйверы 3dfx не поддерживают Painkiller, а прежние неофициальные решения обеспечивали лишь ограниченную совместимость и низкую кадровую частоту даже при разрешении 640 × 480. ReinventFX разрабатывают Микеле Педини и Чарли Йоханскис при помощи ИИ-инструментов для написания кода. Драйвер предназначен для видеокарт Voodoo 4 и Voodoo 5 с интерфейсами PCI и AGP. </p><p> ReinventFX поручает процессору выполнять расчёты, которые обычно делает видеокарта при обработке шейдеров. Для ускорения используются специальные SIMD-инструкции, а результаты вычислений затем передаются видеокарте в виде текстур для дальнейшей обработки. Также разработчики оптимизировали отсечение невидимой геометрии, объединение текстур, сжатие FXT1 и управление видеопамятью. Эти методы позволяют старому оборудованию справляться с задачами, для которых изначально не предназначалось. </p><p> Параллельно команда готовит отдельную модификацию Doom 3, адаптированную для видеокарт Voodoo. Разработку ведут на GPU Voodoo 5. Выход модифицированной версии Doom 3 намечен на январь 2027 года, а драйвер ReinventFX пока ещё не добрался до стадии публичного бета-тестирования. </p> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>Dexter</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/01/kogda-rtx-5090-sliskom-dorogaia-painkiller-zapustili-na-27-letnei-3dfx-voodoo-5-5500-na-maksimalnyx-nastroikax-i-s-kadrovoi-castotoi-44-fps.html</link>
+            </item>
+                    <item>
+                
+                <guid isPermaLink="false">5e1f7c0217645afa8e7211107e48b5a6</guid>
+                <pubDate>Fri, 01 Jan 2027 02:54:00 +0300</pubDate>
+                <title>Claude шпионил за пользователями — владельцы платных и бесплатных аккаунтов подали в суд</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850757/media-40bdc350fb558ab19e2d98d3f21da2972299fa50e390410d71e215badf1cf948.webp" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850757/media-40bdc350fb558ab19e2d98d3f21da2972299fa50e390410d71e215badf1cf948.webp"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>Anthropic получила иск из-за функции Umber Finch</h2><p> Пользователи Claude подали коллективный иск против Anthropic из-за скрытого компонента Umber Finch, который собирал данные о компьютерах и действиях пользователей без их согласия. Истцы считают, что программа фактически выполняла функции шпионского ПО. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850757/media-40bdc350fb558ab19e2d98d3f21da2972299fa50e390410d71e215badf1cf948.webp" alt=""/> <figcaption>Изображение: ИИ Gemini // https://gemini.google.com/</figcaption> </figure><p> Иск подали 30 декабря Райан Босвелл из Техаса и Джеймс Дауни из Мичигана. Ответчиками выступает Anthropic. По данным истцов, Umber Finch собирал аппаратные идентификаторы, сведения о сетевых подключениях и активности пользователя — движения мыши и нажатия клавиш. Компонент появился в обновлении Claude Desktop от 15 декабря и запускался удалённо по команде Anthropic. При этом компания не запрашивала у пользователей разрешения на такой сбор данных. </p><p> В Anthropic объяснили, что Umber Finch был экспериментом для выявления ферм аккаунтов и посредников, перепродающих доступ к Claude в обход условий использования. По утверждению компании, проверка затронула менее 10% всех аккаунтов и проводилась с 15 по 27 декабря. Anthropic также признала, что возможности компонента оказались шире, чем требовалось для эксперимента: технически он мог получить доступ к данным, которые компания не собиралась собирать. После огласки Umber Finch отключили, а собранную информацию пообещали удалить с учётом обязательств по её хранению в рамках закона. </p><p> Жалоба объёмом 56 страниц подана в федеральный суд Северного округа Калифорнии. В ней перечислены 11 оснований для претензий, в том числе нарушение неприкосновенности частной жизни, сокрытие информации и нарушение подразумеваемых обязательств добросовестности. Истцы предлагают сформировать две группы пострадавших: пользователей, понёсших финансовые расходы из-за проверки, и тех, чьи системные идентификаторы и настройки приватности — например, использование VPN или прокси — могли попасть к Anthropic. </p><p> Иск касается пользователей настольного приложения Claude на тарифах Free, Pro, Max и Ultra. Владельцы корпоративных аккаунтов Team и Enterprise, а также те, кто пользовался Claude только через браузер, мобильное приложение или API, в него не включены. Судебное разбирательство началось на фоне другого скандала: ранее выяснилось, что Claude Desktop <a href="https://gemini.google.com/">передавал стороннему сервису Sift</a> названия приватных чатов и другие сведения об активности пользователей через скрытый механизм маршрутизации данных. </p><h2>Читайте ещё материалы по теме:</h2> <ul> <li> <a href="https://www.ixbt.com/news/2026/12/29/anthropic-priznala-skrytuiu-proverku-i-v-smartfonax-cerez-claude-i-izvinilas-pered-polzovateliami.html">Anthropic признала скрытую слежку через Claude даже в смартфонах и извинилась перед пользователями</a> </li> </ul> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>Dexter</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/01/claude-spionil-za-polzovateliami-vladelcy-platnyx-i-besplatnyx-akkauntov-podali-v-sud.html</link>
+            </item>
+            </channel>
+</rss>

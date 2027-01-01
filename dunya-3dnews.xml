@@ -1,0 +1,514 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:wfw="http://wellformedweb.org/CommentAPI/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" xmlns:slash="http://purl.org/rss/1.0/modules/slash/" version="2.0">
+	<channel>
+		<title>3DNews: </title>
+		<link>https://3dnews.ru/</link>
+		<description>3DNews: </description>
+		<language>ru</language>
+		<pubDate>Fri, 01 Jan 2027 22:12:00 +0300</pubDate>
+		<lastBuildDate>Fri, 01 Jan 2027 22:12:00 +0300</lastBuildDate>
+		<docs>https://3dnews.ru//rss</docs>
+		<generator>3DNews</generator>
+		<managingEditor>nivnikov@3dnews.ru (Денис Нивников)</managingEditor>
+		<webMaster>admin@3dnews.ru</webMaster>
+		<image>
+		<url>https://3dnews.ru/assets/images/logo.png</url>
+		</image>
+		<atom:link href="https://3dnews.ru//rss" rel="self" type="application/rss+xml" />
+		<item>
+			<title>Вращение Земли становится всё более нестабильным, обнаружили учёные</title>
+			<link>https://3dnews.ru/1153326/vrashchenie-zemli-stanovitsya-vsyo-bolee-nestabilnim-obnarugili-uchyonie</link>
+			<guid>https://3dnews.ru/1153326/vrashchenie-zemli-stanovitsya-vsyo-bolee-nestabilnim-obnarugili-uchyonie</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2027/01/01/1153326/earth.jpg?no-transform" length="502556" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2027/01/01/1153326/earth.jpg?no-transform" border="0" width="120" />Изучившие годичные кольца деревьев за последние 500 лет учёные пришли к выводу, что вращение Земли становится всё более нестабильным, и особенно в нынешнюю эпоху, когда деятельность человека начала влиять на климат.   Источник изображения: NASA / unsplash.com]]></description>
+			<pubDate>Fri, 01 Jan 2027 14:16:00 +0300</pubDate>
+			<category> - на острие науки</category>
+		</item>
+		<item>
+			<title>По плечу и футбол, и диван — Tesla наконец показала роботов Optimus третьего поколения</title>
+			<link>https://3dnews.ru/1153323/po-plechu-i-futbol-i-divan-tesla-nakonets-pokazala-robotov-optimus-tretego-pokoleniya</link>
+			<guid>https://3dnews.ru/1153323/po-plechu-i-futbol-i-divan-tesla-nakonets-pokazala-robotov-optimus-tretego-pokoleniya</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2027/01/01/1153323/Untitled-2.jpg?no-transform" length="359896" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2027/01/01/1153323/Untitled-2.jpg?no-transform" border="0" width="120" />В последний день 2026 года Tesla представила долгожданное третье поколение человекоподобных роботов Optimus. В опубликованном компанией видеоролике роботы играют в футбол, совместно переносят мебель, сортируют продукты и выполняют требующие мелкой моторики операции. Особо Tesla подчеркнула, что все продемонстрированные действия роботы выполняют самостоятельно, без дистанционного управления со стороны человека.   &laquo;Всё, что вы видите, происходит автономно, без телеуправления, исключительно благодаря камерам и бортовой вычислительной системе искусственного интеллекта&raquo;, &mdash; заявила Tesla в описании видеоролика продолжительностью чуть более двух с половиной минут.]]></description>
+			<pubDate>Fri, 01 Jan 2027 03:39:00 +0300</pubDate>
+			<category> - мир роботехники</category>
+		</item>
+		<item>
+			<title>ИИ OpenAI придумал новую математику — учёные признали, что не до конца понимают открытия нейросети</title>
+			<link>https://3dnews.ru/1153322/ii-openai-pridumal-novuyu-matematiku-uchyonie-priznali-chto-ne-do-kontsa-ponimayut-otkritiya-neyroseti</link>
+			<guid>https://3dnews.ru/1153322/ii-openai-pridumal-novuyu-matematiku-uchyonie-priznali-chto-ne-do-kontsa-ponimayut-otkritiya-neyroseti</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/31/1153322/deepmind_ai_math_1440x810.jpg?no-transform" length="516919" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/31/1153322/deepmind_ai_math_1440x810.jpg?no-transform" border="0" width="120" />ИИ-агенты OpenAI разработали математический метод, который удалось применить к нескольким фундаментальным задачам, десятилетиями остававшимся нерешенными. Это заставило академическое сообщество пересмотреть представления о способности искусственного интеллекта генерировать оригинальные научные идеи, а не просто комбинировать существующие знания.   Источник изображения: Google DeepMind]]></description>
+			<pubDate>Thu, 31 Dec 2026 22:22:00 +0300</pubDate>
+			<category> - Искусственный интеллект, машинное обучение, нейросети</category>
+		</item>
+		<item>
+			<title>Бум ИИ вытесняет китайские смартфоны с европейского рынка — а санкции США осложняют работу фабрик</title>
+			<link>https://3dnews.ru/1153319/bum-ii-vitesnyaet-kitayskie-smartfoni-s-evropeyskogo-rinka-a-sanktsii-ssha-oslognyayut-rabotu-fabrik</link>
+			<guid>https://3dnews.ru/1153319/bum-ii-vitesnyaet-kitayskie-smartfoni-s-evropeyskogo-rinka-a-sanktsii-ssha-oslognyayut-rabotu-fabrik</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/31/1153319/oppo_factory_1440x810.jpg?no-transform" length="632697" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/31/1153319/oppo_factory_1440x810.jpg?no-transform" border="0" width="120" />Китайские производители электроники столкнулись сразу с двумя проблемами. Бум искусственного интеллекта привел к подорожанию микросхем памяти и ослабил позиции китайских смартфонов в Европе, а новые американские экспортные ограничения могут осложнить обслуживание оборудования на полупроводниковых фабриках КНР.   Источник изображения: OPPO]]></description>
+			<pubDate>Thu, 31 Dec 2026 20:48:00 +0300</pubDate>
+			<category> - мобильные телефоны, смартфоны, сотовая связь, коммуникаторы, КПК</category>
+		</item>
+		<item>
+			<title>Открытый аналог Nvidia DLSS получил апскейлер и реконструкцию лучей — разработчики обещают ускорение до 30 %</title>
+			<link>https://3dnews.ru/1153316/otkritiy-analog-nvidia-dlss-poluchil-apskeyler-i-rekonstruktsiyu-luchey-razrabotchiki-obeshchayut-uskorenie-do-30-</link>
+			<guid>https://3dnews.ru/1153316/otkritiy-analog-nvidia-dlss-poluchil-apskeyler-i-rekonstruktsiyu-luchey-razrabotchiki-obeshchayut-uskorenie-do-30-</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/31/1153316/ANR-SUPER-RESOLUTION-2026-2.jpg?no-transform" length="729872" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/31/1153316/ANR-SUPER-RESOLUTION-2026-2.jpg?no-transform" border="0" width="120" />Компания Apex Compute выпустила обновление 0.2.0 для своего открытого пакета рендеринга Apex Neural Rendering (ANR). Если в ноябре пользователям была доступна только бета-версия генератора кадров (ANR Frame Generation), а модели для апскейлинга и шумоподавления ещё обучались, то теперь к набору официально добавились технологии масштабирования изображения (Super Resolution) и реконструкции лучей (Ray Reconstruction). Источник изображений: VideoCardz / Apex Compute]]></description>
+			<pubDate>Thu, 31 Dec 2026 19:01:00 +0300</pubDate>
+			<category> - Искусственный интеллект, машинное обучение, нейросети</category>
+		</item>
+		<item>
+			<title>Шпион на шпионе — Anthropic напичкала Claude Desktop сетью инструментов для слежки за пользователями</title>
+			<link>https://3dnews.ru/1153312/shpion-na-shpione-anthropic-napichkala-claude-desktop-setyu-instrumentov-dlya-slegki-za-polzovatelyami</link>
+			<guid>https://3dnews.ru/1153312/shpion-na-shpione-anthropic-napichkala-claude-desktop-setyu-instrumentov-dlya-slegki-za-polzovatelyami</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/31/1153312/spy.jpg?no-transform" length="435275" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/31/1153312/spy.jpg?no-transform" border="0" width="120" />После скандала с экспериментальным модулем Umber Finch в приложении Claude Desktop, который Anthropic использовала якобы для выявления подозрительных аккаунтов, исследователи обнаружили в настольном приложении ещё два механизма слежения за пользователями, о которых компания &laquo;забыла&raquo; предупредить всех, кто пользовался её услугами.   Иллюстрация сгенерирована ИИ Grok]]></description>
+			<pubDate>Thu, 31 Dec 2026 17:15:00 +0300</pubDate>
+			<category> - Новости сети</category>
+		</item>
+		<item>
+			<title>2027-й станет годом ИИ-гаджетов — OpenAI, Apple, M**a и стартапы готовят заменители смартфонов</title>
+			<link>https://3dnews.ru/1153311/2027y-stanet-godom-iigadgetov-openai-apple-meta-i-startapi-gotovyat-zameniteli-smartfonov</link>
+			<guid>https://3dnews.ru/1153311/2027y-stanet-godom-iigadgetov-openai-apple-meta-i-startapi-gotovyat-zameniteli-smartfonov</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/31/1153311/4bc2902bb7893663e19568320cc6774da1c90d67-3840x2160.jpg?no-transform" length="269463" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/31/1153311/4bc2902bb7893663e19568320cc6774da1c90d67-3840x2160.jpg?no-transform" border="0" width="120" />В 2027 году мировой рынок ждёт масштабный приток новых устройств с искусственным интеллектом, призванных вывести виртуальных помощников за пределы смартфонов и сделать частью повседневной жизни, пишет Financial Times. Первые новинки покажут уже на январской выставке CES в Лас-Вегасе, а позже в течение года ожидаются громкие премьеры первых умных очков Apple и дебютного потребительского гаджета от OpenAI. Источник изображения: Nothing]]></description>
+			<pubDate>Thu, 31 Dec 2026 13:14:00 +0300</pubDate>
+			<category> - носимая электроника</category>
+		</item>
+		<item>
+			<title>Интернету пора менять защиту — АНБ США назвало алгоритмы шифрования, которые ИИ научился взламывать</title>
+			<link>https://3dnews.ru/1153306/internetu-pora-menyat-zashchitu-anb-ssha-nazvalo-algoritmi-shifrovaniya-kotorie-ii-nauchilsya-vzlamivat</link>
+			<guid>https://3dnews.ru/1153306/internetu-pora-menyat-zashchitu-anb-ssha-nazvalo-algoritmi-shifrovaniya-kotorie-ii-nauchilsya-vzlamivat</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/31/1153306/lock.jpg?no-transform" length="415670" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/31/1153306/lock.jpg?no-transform" border="0" width="120" />АНБ США обнародовало список алгоритмов шифрования, которые, по его оценке, стали уязвимыми в свете новых открытий, сделанных с помощью ИИ. Ведомство настоятельно рекомендовало организациям как можно скорее отказаться от этих алгоритмов в пользу более современных методов шифрования.   Источник изображения: Sasun Bughdaryan / unsplash.com]]></description>
+			<pubDate>Thu, 31 Dec 2026 12:42:00 +0300</pubDate>
+			<category> - Шифрование и защита данных</category>
+		</item>
+		<item>
+			<title>У GeForce GTX 1650 тоже научились разблокировать ядра CUDA — у всех по-разному, но всегда с ускорением</title>
+			<link>https://3dnews.ru/1153302/u-geforce-gtx-1650-toge-nauchilis-razblokirovat-yadra-cuda-u-vseh-poraznomu-no-vsegda-s-uskoreniem</link>
+			<guid>https://3dnews.ru/1153302/u-geforce-gtx-1650-toge-nauchilis-razblokirovat-yadra-cuda-u-vseh-poraznomu-no-vsegda-s-uskoreniem</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/31/1153302/nvidia_tu117_01.jpg?no-transform" length="793271" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/31/1153302/nvidia_tu117_01.jpg?no-transform" border="0" width="120" />Энтузиастам удалось превратить бюджетную видеокарту GeForce GTX 1650 в ускоритель с 2304 ядрами CUDA &mdash; столько же имеет GeForce RTX 2070. С помощью бесплатной утилиты nv-uefi-unlocker удалось активировать отключённые производителем блоки GPU без перепрошивки BIOS. Впрочем, далеко не у всех видеокарт можно разблокировать так много ядер.   В штатной конфигурации GeForce GTX 1650 предлагает 896 ядер CUDA. Пользователь GitHub под ником ZuzeTt опубликовал отчёт об успешной модификации KFA2 GeForce GTX 1650 EX Plus с графическим процессором TU106. В данном случае Nvidia оставила активными только 14 потоковых мультипроцессоров (SM) из 36 доступных на кристалле. После применения утилиты удалось задействовать все вычислительные блоки, увеличив количество ядер CUDA до 2304 &mdash; в 2,57 раза. Вместе с ними стали доступны и тензорные ядра, предназначенные для ускорения ИИ-вычислений.]]></description>
+			<pubDate>Thu, 31 Dec 2026 08:55:44 +0300</pubDate>
+			<category> - видеокарты</category>
+		</item>
+		<item>
+			<title>GeForce RTX 20 и GTX 16 без ведома Nvidia получили Resizable BAR — прирост FPS до 17 %</title>
+			<link>https://3dnews.ru/1153301/geforce-rtx-20-i-gtx-16-bez-vedoma-nvidia-poluchili-resizable-bar-prirost-fps-do-17-</link>
+			<guid>https://3dnews.ru/1153301/geforce-rtx-20-i-gtx-16-bez-vedoma-nvidia-poluchili-resizable-bar-prirost-fps-do-17-</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/31/1153301/Scorpions-ReBAR.jpg?no-transform" length="638715" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/31/1153301/Scorpions-ReBAR.jpg?no-transform" border="0" width="120" />Владельцы видеокарт Nvidia поколения Turing получили возможность повысить производительность в играх за счёт технологии Resizable BAR, официальную поддержку которой Nvidia реализовала лишь начиная с GeForce RTX 30. Активировать её на GeForce RTX 20 и GTX 16 позволяет бесплатная утилита Scorpion's ReBAR, причём для этого не требуется перепрошивать BIOS ни видеокарты, ни материнской платы.   Технология Resizable BAR (Base Address Register) предусмотрена спецификацией PCI Express и позволяет центральному процессору получить одновременный доступ ко всему объёму видеопамяти. Традиционно для обращения к ней в адресном пространстве процессора отводится окно размером всего 256 Мбайт. Поэтому для доступа к разным областям видеопамяти драйверу приходится постоянно перемещать это окно. Resizable BAR снимает данное ограничение, что в некоторых играх позволяет повысить производительность за счёт более эффективного обмена данными между CPU и GPU.]]></description>
+			<pubDate>Thu, 31 Dec 2026 08:28:10 +0300</pubDate>
+			<category> - видеокарты</category>
+		</item>
+		<item>
+			<title>Вызов доминированию Google — для Windows вышел браузер Ladybird с движком, написанным с нуля</title>
+			<link>https://3dnews.ru/1153299/vizov-monopolii-google-dlya-windows-vishel-brauzer-ladybird-s-napisannim-s-nulya-dvigkom</link>
+			<guid>https://3dnews.ru/1153299/vizov-monopolii-google-dlya-windows-vishel-brauzer-ladybird-s-napisannim-s-nulya-dvigkom</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/31/1153299/Untitled-3.png?no-transform" length="406848" type="image/png" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/31/1153299/Untitled-3.png?no-transform" border="0" width="120" />Пользователи Windows получили возможность опробовать Ladybird &mdash; один из немногих современных браузеров, создатели которого взялись за разработку собственного движка с нуля. Первая общедоступная альфа-версия Ladybird вышла чуть больше месяца назад, но до сих пор опробовать её могли лишь пользователи Linux и macOS.   Как рассказал основатель проекта Андреас Клинг (Andreas Kling), первоначально разработчики собирались заняться выпуском версии для Windows значительно позже. Однако многочисленные просьбы пользователей заставили их пересмотреть приоритеты. В результате уже 30 декабря на официальном сайте проекта стала доступна для загрузки сборка Ladybird 2026.53.0 для Windows. Пока поддерживаются исключительно компьютеры с процессорами архитектуры x86-64.]]></description>
+			<pubDate>Thu, 31 Dec 2026 07:28:31 +0300</pubDate>
+			<category> - Браузеры</category>
+		</item>
+		<item>
+			<title>Google что-то недоговаривает — хакер мог украсть не только код Gemini, но и «мозги» нейросетей</title>
+			<link>https://3dnews.ru/1153298/google-chtoto-nedogovarivaet-haker-mog-ukrast-ne-tolko-kod-gemini-no-i-mozgi-neyrosetey</link>
+			<guid>https://3dnews.ru/1153298/google-chtoto-nedogovarivaet-haker-mog-ukrast-ne-tolko-kod-gemini-no-i-mozgi-neyrosetey</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/31/1153298/fqwqwdddqdq.jpg?no-transform" length="627402" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/31/1153298/fqwqwdddqdq.jpg?no-transform" border="0" width="120" />Масштабы рождественского взлома Google могут оказаться гораздо серьёзнее, чем первоначально предполагалось. Эксперты по информационной безопасности допускают, что вместе с программным кодом флагманских ИИ-моделей Gemini злоумышленник мог похитить и их веса, что потенциально позволило бы ему запустить собственные копии нейросетей. Сама Alphabet признала инцидент существенным для инвесторов, но так и не раскрыла, какие именно данные попали в руки хакера помимо программного кода. Источник изображения: Google]]></description>
+			<pubDate>Thu, 31 Dec 2026 06:06:06 +0300</pubDate>
+			<category> - Искусственный интеллект, машинное обучение, нейросети</category>
+		</item>
+		<item>
+			<title>Призывали притормозить, но продолжали разгоняться — бигтехи выпустили 148 моделей ИИ за год</title>
+			<link>https://3dnews.ru/1153295/prizivali-pritormozit-no-prodolgali-razgonyatsya-bigtehi-vipustili-148-modeley-ii-za-god</link>
+			<guid>https://3dnews.ru/1153295/prizivali-pritormozit-no-prodolgali-razgonyatsya-bigtehi-vipustili-148-modeley-ii-za-god</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153295/ai_apps_phone_1200x800.jpg?no-transform" length="171366" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153295/ai_apps_phone_1200x800.jpg?no-transform" border="0" width="120" />OpenAI, Anthropic и Google представили в 2026 году около 73 новых моделей искусственного интеллекта, а с учетом различных модификаций их число достигло 148. Темпы разработки продолжают расти, несмотря на неоднократные призывы руководителей отрасли замедлить развитие ИИ из соображений безопасности.   Источник изображения: Solen Feyissa / Unsplash]]></description>
+			<pubDate>Wed, 30 Dec 2026 23:22:00 +0300</pubDate>
+			<category> - Искусственный интеллект, машинное обучение, нейросети</category>
+		</item>
+		<item>
+			<title>Все яйца в одной корзине и каждое золотое — ИИ привёл мир на грань финансовой катастрофы</title>
+			<link>https://3dnews.ru/1153293/vse-yaytsa-v-odnoy-korzine-i-kagdoe-zolotoe-ii-privyol-mir-na-gran-finansovoy-katastrofi</link>
+			<guid>https://3dnews.ru/1153293/vse-yaytsa-v-odnoy-korzine-i-kagdoe-zolotoe-ii-privyol-mir-na-gran-finansovoy-katastrofi</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153293/goold.jpg?no-transform" length="1096693" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153293/goold.jpg?no-transform" border="0" width="120" />Традиционно инвестиции вкладывались во множество отраслей экономики, что гарантировало финансовую устойчивость системы даже во время кризисов: одни тонули, другие поднимались. Искусственный интеллект создал условия, при которых совокупные вложения почти всех компаний из высокорейтингового индекса S&amp;P 500 оказались на уровне инвестиций в ИИ всего пяти компаний. Все яйца оказались в одной корзине и все они золотые. В таких условиях рухнуть может всё.   Источник изображения: ИИ-генерация ChatGPT/3DNews]]></description>
+			<pubDate>Wed, 30 Dec 2026 23:05:00 +0300</pubDate>
+			<category> - финансовые новости и аналитика</category>
+		</item>
+		<item>
+			<title>Alibaba выпустила ИИ-генератор изображений Qwen-Image-3.5 — он выдерживает сотни правок подряд</title>
+			<link>https://3dnews.ru/1153292/alibaba-vipustila-iigenerator-izobrageniy-qwenimage35-on-vidergivaet-sotni-pravok-podryad</link>
+			<guid>https://3dnews.ru/1153292/alibaba-vipustila-iigenerator-izobrageniy-qwenimage35-on-vidergivaet-sotni-pravok-podryad</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153292/qwen_rider_1200x675.jpg?no-transform" length="395707" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153292/qwen_rider_1200x675.jpg?no-transform" border="0" width="120" />Компания Alibaba представила модель искусственного интеллекта Qwen-Image-3.5 для генерации и редактирования изображений. Ее главной особенностью стала способность выдерживать сотни последовательных правок, сохраняя детали исходного изображения. Кроме того, модель стала быстрее и точнее выполнять запросы пользователей.   Источник всех изображений: Qwen Team]]></description>
+			<pubDate>Wed, 30 Dec 2026 22:58:00 +0300</pubDate>
+			<category> - Искусственный интеллект, машинное обучение, нейросети</category>
+		</item>
+		<item>
+			<title>Epic Games Store устроил раздачу крабового боевика Another Crab&#039;s Treasure в духе Dark Souls с рейтингом 93 % в Steam</title>
+			<link>https://3dnews.ru/1153286/epic-games-store-ustroil-razdachu-krabovogo-boevika-another-crabs-treasure-v-duhe-dark-souls-s-reytingom-93-v-steam</link>
+			<guid>https://3dnews.ru/1153286/epic-games-store-ustroil-razdachu-krabovogo-boevika-another-crabs-treasure-v-duhe-dark-souls-s-reytingom-93-v-steam</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153286/0.jpg?no-transform" length="729218" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153286/0.jpg?no-transform" border="0" width="120" />В рамках разразившейся на площадке Epic Games Store масштабной праздничной распродажи стартовала раздача уже пятнадцатой по счёту таинственной игры. Новый подарок оказался с крабовым вкусом.   Источник изображений: Aggro Crab]]></description>
+			<pubDate>Wed, 30 Dec 2026 20:31:00 +0300</pubDate>
+			<category> - игры</category>
+		</item>
+		<item>
+			<title>Прощай, шум вентиляторов: Frore представила самый мощный твердотельный кулер AirJet</title>
+			<link>https://3dnews.ru/1153280/proshchay-shum-ventilyatorov-frore-predstavila-samiy-moshchniy-tverdotelniy-kuler-airjet</link>
+			<guid>https://3dnews.ru/1153280/proshchay-shum-ventilyatorov-frore-predstavila-samiy-moshchniy-tverdotelniy-kuler-airjet</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153280/frore-systems-airjet-mini-g3-0.jpg?no-transform" length="255937" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153280/frore-systems-airjet-mini-g3-0.jpg?no-transform" border="0" width="120" />В преддверии выставки CES 2027 компания Frore Systems анонсировала AirJet Mini G3 &mdash; самый мощный в линейке твердотельный кулер для сверхтонких и бесшумных ноутбуков с поддержкой ИИ. По описанию производителя, AirJet Mini G3 обеспечивает отсутствие шума вентиляторов, защиту от скопления пыли и стабильную вычислительную мощность, необходимую для работы функций ИИ, которые становятся всё более востребованными. Источник изображений: froresystems.com]]></description>
+			<pubDate>Wed, 30 Dec 2026 19:16:00 +0300</pubDate>
+			<category> - системы охлаждения</category>
+		</item>
+		<item>
+			<title>Сети 5G заработали более чем в 90 российских городах</title>
+			<link>https://3dnews.ru/1153278/seti-5g-zarabotali-bolee-chem-v-90-rossiyskih-gorodah</link>
+			<guid>https://3dnews.ru/1153278/seti-5g-zarabotali-bolee-chem-v-90-rossiyskih-gorodah</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153278/man-phone.jpg?no-transform" length="264182" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153278/man-phone.jpg?no-transform" border="0" width="120" />Каждый день мобильной связью 5G пользуются более 2,5 млн россиян более чем в 90 городах страны. Об этом пишет &laquo;Коммерсантъ&raquo; со ссылкой на приведённые Минцифры данные по итогам 2026 года.   Источник изображения: Hassan OUAJBIR / unsplash.com]]></description>
+			<pubDate>Wed, 30 Dec 2026 19:14:00 +0300</pubDate>
+			<category> - мобильные телефоны, смартфоны, сотовая связь, коммуникаторы, КПК</category>
+		</item>
+		<item>
+			<title>Samsung представила геймерский 57-дюймовый монитор Odyssey Neo G9 с 360 Гц — а ещё пару 45-дюймовых OLED</title>
+			<link>https://3dnews.ru/1153273/samsung-predstavila-geymerskiy-57dyuymoviy-monitor-odyssey-neo-g9-s-360-gts-a-eshchyo-paru-45dyuymovih-oled</link>
+			<guid>https://3dnews.ru/1153273/samsung-predstavila-geymerskiy-57dyuymoviy-monitor-odyssey-neo-g9-s-360-gts-a-eshchyo-paru-45dyuymovih-oled</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153273/IgOrGwRgZTVzSc7j.jpg?no-transform" length="454172" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153273/IgOrGwRgZTVzSc7j.jpg?no-transform" border="0" width="120" />Компания Samsung анонсировала шесть игровых мониторов серии Odyssey, которые будут представлены на выставке CES 2027. Ранее, в августе на выставке Gamescom, компания уже показала модели OLED G9 (49 дюймов), OLED G8 (32 дюйма) и OLED G7 (42 дюйма). Теперь к ним добавились обновленный 57-дюймовый Neo G9 и два 45-дюймовых OLED-монитора. Источник изображений: Samsung]]></description>
+			<pubDate>Wed, 30 Dec 2026 16:09:00 +0300</pubDate>
+			<category> - мониторы, проекторы, ТВ-тюнеры, телевизоры</category>
+		</item>
+		<item>
+			<title>Даже старые Android-смартфоны получат защиту от квантовых угроз — Google готовит масштабное обновление</title>
+			<link>https://3dnews.ru/1153272/dage-starie-androidsmartfoni-poluchat-zashchitu-ot-kvantovih-ugroz-google-gotovit-masshtabnoe-obnovlenie</link>
+			<guid>https://3dnews.ru/1153272/dage-starie-androidsmartfoni-poluchat-zashchitu-ot-kvantovih-ugroz-google-gotovit-masshtabnoe-obnovlenie</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153272/android.jpg?no-transform" length="156238" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153272/android.jpg?no-transform" border="0" width="120" />В январе 2027 года Google развернёт механизмы постквантового шифрования для сетевых приложений посредством системных обновлений Google Play, сообщили в компании. Нововведение затронет устройства под управлением Android 12 и более поздних версий, обеспечив защиту даже тем смартфонам, которые, возможно, уже перестали получать крупные обновления ОС.   Источник изображения: developer.android.com]]></description>
+			<pubDate>Wed, 30 Dec 2026 14:12:00 +0300</pubDate>
+			<category> - Шифрование и защита данных</category>
+		</item>
+		<item>
+			<title>В России построили два 100-кубитных квантовых компьютера</title>
+			<link>https://3dnews.ru/1153269/v-rossii-postroili-dva-100kubitnih-kvantovih-kompyutera</link>
+			<guid>https://3dnews.ru/1153269/v-rossii-postroili-dva-100kubitnih-kvantovih-kompyutera</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153269/ben-wicks-Ia-qPL-HQdA-unsplash.jpg?no-transform" length="915076" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153269/ben-wicks-Ia-qPL-HQdA-unsplash.jpg?no-transform" border="0" width="120" />В России создали прототипы 100-кубитных квантовых компьютера, один &mdash; на атомной платформе, второй &mdash; на ионной, сообщает ТАСС со ссылкой на пресс-службу компании &laquo;Росатом квантовые технологии&raquo;. Помимо России 100-кубитные квантовые вычислители есть только у семи стран &mdash; США, Китая, Канады, Германии, Финляндии, Франции и Японии.   Источник изображения: Ben Wicks/unsplash.com]]></description>
+			<pubDate>Wed, 30 Dec 2026 12:42:00 +0300</pubDate>
+			<category> - серверы, кластеры, суперкомпьютеры, промышленные и многопроцессорные компьютеры</category>
+		</item>
+		<item>
+			<title>Разработчики хотели найти дыры в защите, но выпустили монстра — Artex превратился в оружие хакеров</title>
+			<link>https://3dnews.ru/1153267/razrabotchiki-hoteli-nayti-diri-v-zashchite-no-vipustili-monstra-artex-prevratilsya-v-orugie-hakerov</link>
+			<guid>https://3dnews.ru/1153267/razrabotchiki-hoteli-nayti-diri-v-zashchite-no-vipustili-monstra-artex-prevratilsya-v-orugie-hakerov</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153267/notebook.jpg?no-transform" length="433244" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153267/notebook.jpg?no-transform" border="0" width="120" />ИИ-инструмент Artex, созданный для проверки защищённости корпоративных сетей, неожиданно превратился в одну из самых серьёзных угроз кибербезопасности. После публикации в открытом доступе этот инструмент породил цунами кибератак, целями которых стали ресурсы банков, технологических компаний и учреждений здравоохранения.   Источник изображения: Andras Vas / unsplash.com]]></description>
+			<pubDate>Wed, 30 Dec 2026 11:34:00 +0300</pubDate>
+			<category> - вирусы, трояны, уязвимости в ПО, вопросы безопасности</category>
+		</item>
+		<item>
+			<title>Бесплатный апгрейд вернулся — владельцы GeForce RTX 40 научились активировать скрытые ядра CUDA</title>
+			<link>https://3dnews.ru/1153258/besplatniy-apgreyd-vernulsya-vladeltsi-geforce-rtx-40-nauchilis-aktivirovat-skritie-yadra-cuda</link>
+			<guid>https://3dnews.ru/1153258/besplatniy-apgreyd-vernulsya-vladeltsi-geforce-rtx-40-nauchilis-aktivirovat-skritie-yadra-cuda</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153258/Untitled-1.jpg?no-transform" length="601626" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153258/Untitled-1.jpg?no-transform" border="0" width="120" />Энтузиасты нашли способ активировать отключённые производителем вычислительные блоки в графических процессорах Nvidia поколения Ada Lovelace. Причём для этого не требуется ни физически модифицировать видеокарту, ни перепрошивать её BIOS. Об успешной разблокировке дополнительных ядер CUDA уже сообщили владельцы нескольких моделей видеокарт &mdash; от GeForce RTX 4060 Ti до RTX 4080.   Производители видеокарт нередко используют один и тот же кристалл GPU для выпуска нескольких моделей с разным уровнем производительности. Часть функциональных блоков при этом отключается. Однако далеко не всегда причиной тому служат производственные дефекты &mdash; под отключение могут попасть и вполне работоспособные блоки, если этого требует позиционирование видеокарты.]]></description>
+			<pubDate>Wed, 30 Dec 2026 07:45:21 +0300</pubDate>
+			<category> - видеокарты</category>
+		</item>
+		<item>
+			<title>ИИ приблизился к доказательству «единой теории математики», над которой учёные бьются уже 60 лет</title>
+			<link>https://3dnews.ru/1153257/ii-priblizilsya-k-dokazatelstvu-edinoy-teorii-matematiki-nad-kotoroy-uchyonie-byutsya-uge-60-let</link>
+			<guid>https://3dnews.ru/1153257/ii-priblizilsya-k-dokazatelstvu-edinoy-teorii-matematiki-nad-kotoroy-uchyonie-byutsya-uge-60-let</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153257/2232.jpg?no-transform" length="1271627" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153257/2232.jpg?no-transform" border="0" width="120" />Анонимный пользователь GitHub опубликовал подготовленное с помощью искусственного интеллекта предполагаемое доказательство значительной части программы Ленглендса &mdash; обширной системы математических гипотез, которую часто называют &laquo;Великой теорией объединения математики&raquo;. Работа занимает более 18 млн строк кода, и в ходе её независимой машинной проверки в Массачусетском технологическом институте (MIT) пока не обнаружили ни одной логической ошибки.   Роберт Ленглендс (Robert Langlands). Источник изображения: IAS]]></description>
+			<pubDate>Wed, 30 Dec 2026 01:50:00 +0300</pubDate>
+			<category> - рынок IT</category>
+		</item>
+		<item>
+			<title>Ubisoft пригласила фанатов на новое тестирование ремейка «Героев Меча и Магии III» и раскрыла системные требования для игры с апскейлерами</title>
+			<link>https://3dnews.ru/1153247/ubisoft-priglasila-fanatov-na-novoe-testirovanie-remeyka-geroev-mecha-i-magii-iii-i-raskrila-sistemnie-trebovaniya-dlya-igri-s-apskeylerami</link>
+			<guid>https://3dnews.ru/1153247/ubisoft-priglasila-fanatov-na-novoe-testirovanie-remeyka-geroev-mecha-i-magii-iii-i-raskrila-sistemnie-trebovaniya-dlya-igri-s-apskeylerami</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/29/1153247/0.jpg?no-transform" length="1320184" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/29/1153247/0.jpg?no-transform" border="0" width="120" />Издатель Ubisoft с разработчиками из Ubisoft Chengdu и Shanghai пригласил игроков вновь опробовать Heroes of Might &amp; Magic III Remake &mdash; ремейк легендарной пошаговой стратегии &laquo;Герои Меча и Магии III&raquo; образца 1999 года.   Источник изображений: Ubisoft]]></description>
+			<pubDate>Tue, 29 Dec 2026 22:00:00 +0300</pubDate>
+			<category> - игры</category>
+		</item>
+		<item>
+			<title>Apple сняла с поддержки все 15-дюймовые MacBook Pro с панелью Touch Bar</title>
+			<link>https://3dnews.ru/1153331/apple-snyala-s-poddergki-vse-15dyuymovie-macbook-pro-s-panelyu-touch-bar</link>
+			<guid>https://3dnews.ru/1153331/apple-snyala-s-poddergki-vse-15dyuymovie-macbook-pro-s-panelyu-touch-bar</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2027/01/01/1153331/macbook.jpg?no-transform" length="531523" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2027/01/01/1153331/macbook.jpg?no-transform" border="0" width="120" />Apple обновила список устаревших и снятых с поддержки продуктов, переведя 15-дюймовый MacBook Pro 2019 года во вторую категорию. Таким образом, с поддержки теперь сняты все 15-дюймовые MacBook Pro с панелью Touch Bar.   Источник изображения: apple.com]]></description>
+			<pubDate>Fri, 01 Jan 2027 21:34:55 +0300</pubDate>
+			<category> - ноутбуки и нетбуки</category>
+		</item>
+		<item>
+			<title>США готовят новый удар по китайским полупроводникам — без западных запчастей и инженеров не обойтись</title>
+			<link>https://3dnews.ru/1153324/ssha-gotovyat-noviy-udar-po-kitayskim-poluprovodnikam-bez-zapadnih-zapchastey-i-ingenerov-ne-oboytis</link>
+			<guid>https://3dnews.ru/1153324/ssha-gotovyat-noviy-udar-po-kitayskim-poluprovodnikam-bez-zapadnih-zapchastey-i-ingenerov-ne-oboytis</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2027/01/01/1153324/asml.jpg?no-transform" length="602131" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2027/01/01/1153324/asml.jpg?no-transform" border="0" width="120" />Китайская полупроводниковая промышленность оказалась в ловушке: Пекин стремится наладить полностью собственное производство чипов, но заводы по-прежнему зависят от западного оборудования и специалистов, которые его обслуживают. Теперь США намерены перекрыть ещё один канал поддержки &mdash; новый закон предусматривает ограничения на техническое обслуживание уже поставленных в Китай машин.   Источник изображения: asml.com]]></description>
+			<pubDate>Fri, 01 Jan 2027 12:12:00 +0300</pubDate>
+			<category> - финансовые новости и аналитика</category>
+		</item>
+		<item>
+			<title>Новая статья: Итоги 2026 года в новостях 3DNews — топ-10 самых громких и ярких сюжетов</title>
+			<link>https://3dnews.ru/1153022/itogi-2026-goda</link>
+			<guid>https://3dnews.ru/1153022/itogi-2026-goda</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/23/1153022/itogi_26_001.jpg?no-transform" length="1702231" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/23/1153022/itogi_26_001.jpg?no-transform" border="0" width="120" />ИИ-агенты, угроза взлома шифрования, триллионные инвестиции, дефицит комплектующих, возвращение людей к Луне и скандал вокруг главы Nvidia. Вспоминаем десять главных событий и тенденций, определивших технологический 2026 год]]></description>
+			<pubDate>Fri, 01 Jan 2027 00:00:00 +0300</pubDate>
+			<category> - Итоги</category>
+		</item>
+		<item>
+			<title>В США на 15 лет запретили автомобили с китайским и российским бортовым ПО и ИИ-системами</title>
+			<link>https://3dnews.ru/1153317/v-ssha-na-15-let-zapretili-avtomobili-s-kitayskim-i-rossiyskim-bortovim-po-i-iisistemami-pod-ugrozoy-dage-evropeyskie-mashini</link>
+			<guid>https://3dnews.ru/1153317/v-ssha-na-15-let-zapretili-avtomobili-s-kitayskim-i-rossiyskim-bortovim-po-i-iisistemami-pod-ugrozoy-dage-evropeyskie-mashini</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/31/1153317/xpeng_g9_1440x810.jpg?no-transform" length="443558" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/31/1153317/xpeng_g9_1440x810.jpg?no-transform" border="0" width="120" />В США приняли закон, запрещающий поставки и продажу автомобилей с определенными программными и аппаратными компонентами китайского и российского происхождения. Ограничения затронут бортовые операционные системы, телематику, системы автономного вождения, модули искусственного интеллекта и средства беспроводной связи.   Источник изображения: XPENG]]></description>
+			<pubDate>Thu, 31 Dec 2026 20:38:00 +0300</pubDate>
+			<category> - автомобили, мотоциклы, транспортные средства</category>
+		</item>
+		<item>
+			<title>«Beeline Казахстан» подключил к спутниковому интернету Starlink Mobile смартфоны iPhone</title>
+			<link>https://3dnews.ru/1153314/beeline-kazahstan-podklyuchil-k-sputnikovoy-mobilnoy-svyazi-starlink-mobile-smartfoni-iphone</link>
+			<guid>https://3dnews.ru/1153314/beeline-kazahstan-podklyuchil-k-sputnikovoy-mobilnoy-svyazi-starlink-mobile-smartfoni-iphone</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/31/1153314/Beeline_29_iOS_5_3.jpg?no-transform" length="984373" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/31/1153314/Beeline_29_iOS_5_3.jpg?no-transform" border="0" width="120" />&laquo;Beeline Казахстан&raquo; объявил о расширении возможностей сервиса спутниковой мобильной связи, который был запущен совместно со Starlink Mobile в сентябре 2026 года. Теперь подключиться к спутнику Starlink по технологии Direct to Cell и оставаться на связи за пределами покрытия наземных базовых станций смогут не только владельцы Android-смартфонов, но и пользователи iPhone.   Источник изображения: &laquo;Beeline Казахстан&raquo;]]></description>
+			<pubDate>Thu, 31 Dec 2026 19:00:00 +0300</pubDate>
+			<category> - мобильные телефоны, смартфоны, сотовая связь, коммуникаторы, КПК</category>
+		</item>
+		<item>
+			<title>Hisense выпустила первый в мире игровой монитор на RGB Mini LED — UX 32 оценили в $1500</title>
+			<link>https://3dnews.ru/1153313/hisense-vipustila-perviy-v-mire-igrovoy-monitor-na-rgb-mini-led-ux-32-otsenili-v-1500</link>
+			<guid>https://3dnews.ru/1153313/hisense-vipustila-perviy-v-mire-igrovoy-monitor-na-rgb-mini-led-ux-32-otsenili-v-1500</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/31/1153313/Hisense-UX-32-GAMING-MONITOR-RGB-MINI-LED.jpg?no-transform" length="467589" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/31/1153313/Hisense-UX-32-GAMING-MONITOR-RGB-MINI-LED.jpg?no-transform" border="0" width="120" />Компания Hisense представила в Китае игровой монитор UX 32. В этом 32-дюймовом дисплее используется технология подсветки RGB Mini LED, ранее применявшаяся во флагманских телевизорах бренда. Устройство поддерживает два режима работы: 4K при 160 Гц или Full HD при 320 Гц. Источник изображения: Hisense]]></description>
+			<pubDate>Thu, 31 Dec 2026 17:16:00 +0300</pubDate>
+			<category> - мониторы, проекторы, ТВ-тюнеры, телевизоры</category>
+		</item>
+		<item>
+			<title>Как книги на полке — японский метод компоновки памяти HBM обманул физиков и удивил экономистов</title>
+			<link>https://3dnews.ru/1153310/kak-knigi-na-polke-yaponskiy-metod-komponovki-pamyati-hbm-obmanul-fizikov-i-udivil-ekonomistov</link>
+			<guid>https://3dnews.ru/1153310/kak-knigi-na-polke-yaponskiy-metod-komponovki-pamyati-hbm-obmanul-fizikov-i-udivil-ekonomistov</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/31/1153310/book.jpg?no-transform" length="548305" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/31/1153310/book.jpg?no-transform" border="0" width="120" />Сегодня скорость работы ИИ упирается в объём и пропускную способность памяти HBM, которая сама сидит, чуть ли не на голове у процессора. Такие скученность и компоновка усложняют охлаждение и производство, с чем решили поспорить учёные из Университета Токио (University of Tokyo). Они предложили и испытали метод вертикальной компоновки кристаллов HBM, но с одним существенным дополнением.   Источник изображения: ИИ-генерация ChatGPT/3DNews]]></description>
+			<pubDate>Thu, 31 Dec 2026 13:13:00 +0300</pubDate>
+			<category> - разработка и производство электроники</category>
+		</item>
+		<item>
+			<title>Память для смартфонов пошла вразнос: оперативная подорожает на 21 %, а флеш-память подешевеет</title>
+			<link>https://3dnews.ru/1153297/pamyat-dlya-smartfonov-poshla-vraznos-operativnaya-podorogaet-na-21-a-fleshpamyat-podesheveet</link>
+			<guid>https://3dnews.ru/1153297/pamyat-dlya-smartfonov-poshla-vraznos-operativnaya-podorogaet-na-21-a-fleshpamyat-podesheveet</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153297/Screenshot_143.jpg?no-transform" length="440264" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153297/Screenshot_143.jpg?no-transform" border="0" width="120" />В первом квартале 2027 года цены на разные типы микросхем памяти для смартфонов будут двигаться в противоположных направлениях. По прогнозу аналитической компании SigmaIntell, контрактные цены на мобильную оперативную память (DRAM) вырастут до 21 % по сравнению с предыдущим кварталом, тогда как флеш-память стандарта UFS подешевеет на 8 %. Источник изображения: Apple]]></description>
+			<pubDate>Thu, 31 Dec 2026 10:10:00 +0300</pubDate>
+			<category> - разработка и производство электроники</category>
+		</item>
+		<item>
+			<title>Новая статья: Обзор игрового QD-OLED 4К-монитора Acer Predator X32 X5bmiiphuzx: оригинальный подход</title>
+			<link>https://3dnews.ru/1153242/obzor-acer-predator-x32-x5bmiiphuzx</link>
+			<guid>https://3dnews.ru/1153242/obzor-acer-predator-x32-x5bmiiphuzx</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/29/1153242/photo07s.jpg?no-transform" length="832207" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/29/1153242/photo07s.jpg?no-transform" border="0" width="120" />Как обновить 32-дюймовый игровой 4К OLED-монитор, если спустя два с лишним года производители матриц по-прежнему предлагают всё те же 240 Гц в нативном режиме? В Acer решили, что для начала неплохо бы сменить самого поставщика матриц. Посмотрим, что из этого вышло]]></description>
+			<pubDate>Thu, 31 Dec 2026 00:00:01 +0300</pubDate>
+			<category> - OLED-мониторы</category>
+		</item>
+		<item>
+			<title>Новая статья: Калейдоскоп вайб-кодинга — 2026</title>
+			<link>https://3dnews.ru/1152957/kaleydoskop-vaybkodinga-2026</link>
+			<guid>https://3dnews.ru/1152957/kaleydoskop-vaybkodinga-2026</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/22/1152957/vibes-01.jpg?no-transform" length="938105" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/22/1152957/vibes-01.jpg?no-transform" border="0" width="120" />Что курьёзного, нетривиального и действительно полезного успели навайбкодить мокрые при поддержке ИИ за год, а на что пока замахиваться всё же рановато?]]></description>
+			<pubDate>Thu, 31 Dec 2026 00:00:00 +0300</pubDate>
+			<category></category>
+		</item>
+		<item>
+			<title>Что будет, если чёрная дыра влетит в звезду и останется там — физики нашли адекватный ответ</title>
+			<link>https://3dnews.ru/1153287/chto-budet-esli-chyornaya-dira-vletit-v-zvezdu-i-ostanetsya-tam-fiziki-nashli-adekvatniy-otvet</link>
+			<guid>https://3dnews.ru/1153287/chto-budet-esli-chyornaya-dira-vletit-v-zvezdu-i-ostanetsya-tam-fiziki-nashli-adekvatniy-otvet</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153287/bhs.jpg?no-transform" length="734105" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153287/bhs.jpg?no-transform" border="0" width="120" />Ранее в этом году астрономы представили первого кандидата в новый класс объектов &mdash; &laquo;чёрные звездодыры&raquo;. Это чёрная дыра внутри сверхплотного облака газа и пыли, одновременно демонстрирующая спектральное поведение звезды и чёрной дыры. Группа астрофизиков пошла дальше и создала первую модель, которая показывает диапазоны масс и скоростей, в которых чёрная дыра могла бы влететь в звезду и создать с ней настоящую &laquo;чёрную звездодыру&raquo;.   Источник изображения: ИИ-генерация ChatGPT/3DNews]]></description>
+			<pubDate>Wed, 30 Dec 2026 22:23:00 +0300</pubDate>
+			<category> - на острие науки</category>
+		</item>
+		<item>
+			<title>Обещанный больше года назад домашний робот 1X Neo добрался до первых покупателей — пока только своих</title>
+			<link>https://3dnews.ru/1153274/obeshchanniy-bolshe-goda-nazad-domashniy-robot-1x-neo-dobralsya-do-pervih-pokupateley-poka-tolko-svoih</link>
+			<guid>https://3dnews.ru/1153274/obeshchanniy-bolshe-goda-nazad-domashniy-robot-1x-neo-dobralsya-do-pervih-pokupateley-poka-tolko-svoih</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153274/neo.jpg?no-transform" length="551111" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153274/neo.jpg?no-transform" border="0" width="120" />Производитель роботов 1X официально начал поставлять своих домашних помощников, но на данном этапе они предназначаются только для друзей и членов семьи сотрудников. Чтобы исключить вопросы относительно конфиденциальности, компания отказалась от схемы дистанционного управления при участии сторонних операторов.   Источник изображения: 1x.tech]]></description>
+			<pubDate>Wed, 30 Dec 2026 16:14:00 +0300</pubDate>
+			<category> - мир роботехники</category>
+		</item>
+		<item>
+			<title>Huawei тоже превратилась в серверную компанию — продажи взлетели до рекордного 1 трлн юаней</title>
+			<link>https://3dnews.ru/1153266/huawei-toge-prevratilas-v-servernuyu-kompaniyu-prodagi-vzleteli-do-rekordnogo-1-trln-yuaney</link>
+			<guid>https://3dnews.ru/1153266/huawei-toge-prevratilas-v-servernuyu-kompaniyu-prodagi-vzleteli-do-rekordnogo-1-trln-yuaney</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153266/huawei_pura_02.jpg?no-transform" length="227384" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153266/huawei_pura_02.jpg?no-transform" border="0" width="120" />Компания Huawei Technologies достигла нового рекордного рубежа по выручке, составившей по итогам 2026 года 1 трлн юаней (около $150 млрд). В этом ей помогли ИИ-ускорители, и как рассказал сменяемый председатель правления Huawei Эрик Сюй (Eric Xu) в новогоднем обращении к сотрудникам и клиентам, компания планирует и дальше активно развивать это направление. Эрик Сюй отметил, что в связи с геополитической неопределенностью доступ к передовым технологическим процессам производства полупроводников, профильному оборудованию и материалам останется ограниченным в обозримом будущем. Он добавил, что что компания готовит все свои подразделения к переменам, связанным с развитием искусственного интеллекта, и уже &laquo;успешно начала этот путь&raquo;.]]></description>
+			<pubDate>Wed, 30 Dec 2026 11:23:00 +0300</pubDate>
+			<category> - рынок IT</category>
+		</item>
+		<item>
+			<title>Астронавты завершили ремонт отказавшего контура охлаждения МКС — теперь там снова комфортно и безопасно</title>
+			<link>https://3dnews.ru/1153253/astronavti-zavershili-remont-otkazavshego-kontura-ohlagdeniya-mks-teper-tam-snova-komfortno-i-bezopasno</link>
+			<guid>https://3dnews.ru/1153253/astronavti-zavershili-remont-otkazavshego-kontura-ohlagdeniya-mks-teper-tam-snova-komfortno-i-bezopasno</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153253/iss075e0330129large.jpg?no-transform" length="496845" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153253/iss075e0330129large.jpg?no-transform" border="0" width="120" />NASA сообщило об благополучном завершении выхода американских астронавтов в открытый космос, в ходе которого удалось восстановить работоспособность системы охлаждения Международной космической станции. Работы проводились для устранения неисправности одного из двух внешних контуров терморегулирования, обеспечивающего отвод избыточного тепла от оборудования станции и жилых отсеков.   Источник изображения: NASA]]></description>
+			<pubDate>Wed, 30 Dec 2026 09:17:00 +0300</pubDate>
+			<category> - космос</category>
+		</item>
+		<item>
+			<title>Китай тоже задумался о рисках и регулировании ИИ</title>
+			<link>https://3dnews.ru/1153328/kitay-toge-zadumalsya-o-riskah-i-regulirovanii-ii</link>
+			<guid>https://3dnews.ru/1153328/kitay-toge-zadumalsya-o-riskah-i-regulirovanii-ii</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2027/01/01/1153328/ai-letters.jpg?no-transform" length="497294" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2027/01/01/1153328/ai-letters.jpg?no-transform" border="0" width="120" />Китайские власти опубликовали проект первого комплексного закона, регулирующего развитие технологий ИИ, стремительный прогресс которых вызывает опасения по поводу безопасности во всём мире. Разработчиков систем призывают «принять строгие меры по предотвращению и контролю экстремальных рисков».   Источник изображения: Numan Ali / unsplash.com]]></description>
+			<pubDate>Fri, 01 Jan 2027 21:01:30 +0300</pubDate>
+			<category> - Искусственный интеллект, машинное обучение, нейросети</category>
+		</item>
+		<item>
+			<title>Маск сдержал обещание наполовину — Grok 5 вышел, но не для всех</title>
+			<link>https://3dnews.ru/1153321/mask-sdergal-obeshchanie-napolovinu-grok-5-vishel-no-ne-dlya-vseh</link>
+			<guid>https://3dnews.ru/1153321/mask-sdergal-obeshchanie-napolovinu-grok-5-vishel-no-ne-dlya-vseh</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/31/1153321/mariia-berezovsky-9rDIpHOE9IY-unsplash.jpg?no-transform" length="301279" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/31/1153321/mariia-berezovsky-9rDIpHOE9IY-unsplash.jpg?no-transform" border="0" width="120" />30 декабря компания SpaceX открыла доступ к бета-версии своей новейшей модели Grok 5 для ограниченного круга пользователей, выполнив обещание гендиректора Илона Маска (Elon Musk) выпустить её вскоре после Рождества. Компания уложилась в сроки, но доступ к бета-версии ограничен узким кругом лиц, а дата полноценного публичного релиза пока неизвестна. Поэтому обещание нельзя считать выполненным в полной мере.   Источник изображения: Mariia Berezovsky/unsplash.com]]></description>
+			<pubDate>Thu, 31 Dec 2026 22:19:00 +0300</pubDate>
+			<category> - Искусственный интеллект, машинное обучение, нейросети</category>
+		</item>
+		<item>
+			<title>«Это худший год в истории раздач»: последний подарок от Epic Games Store в 2026 году удручил игроков</title>
+			<link>https://3dnews.ru/1153318/eto-hudshiy-god-v-istorii-razdach-posledniy-podarok-ot-epic-games-store-v-2026-godu-udruchil-igrokov</link>
+			<guid>https://3dnews.ru/1153318/eto-hudshiy-god-v-istorii-razdach-posledniy-podarok-ot-epic-games-store-v-2026-godu-udruchil-igrokov</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/31/1153318/0.jpg?no-transform" length="1051458" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/31/1153318/0.jpg?no-transform" border="0" width="120" />В цифровом магазине Epic Games Store стартовала раздача уже шестнадцатой по счёту таинственной игры. Это последний подарок образца 2026 года и развернувшейся на площадке масштабной праздничной распродажи.   Источник изображений: Starbreeze Entertainment]]></description>
+			<pubDate>Thu, 31 Dec 2026 20:21:00 +0300</pubDate>
+			<category> - игры</category>
+		</item>
+		<item>
+			<title>Queen’s Domain 2 ждать не стоит — разработчик одного из главных инди-хитов 2026 года рассказал, какой будет следующая игра студии</title>
+			<link>https://3dnews.ru/1153315/queens-domain-2-gdat-ne-stoit-razrabotchik-odnogo-iz-glavnih-indihitov-2026-goda-rasskazal-kakoy-budet-sleduyushchaya-igra-studii</link>
+			<guid>https://3dnews.ru/1153315/queens-domain-2-gdat-ne-stoit-razrabotchik-odnogo-iz-glavnih-indihitov-2026-goda-rasskazal-kakoy-budet-sleduyushchaya-igra-studii</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/31/1153315/0.jpg?no-transform" length="810597" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/31/1153315/0.jpg?no-transform" border="0" width="120" />Фанаты разработанного ирландской студией Freshly Baked Games ретрофэнтезийного ролевого боевика от первого лица Queen&rsquo;s Domain в духе King's Field уже надеются на продолжение, однако прямого сиквела, похоже, ждать не стоит.   Источник изображений: Future Friends Games]]></description>
+			<pubDate>Thu, 31 Dec 2026 18:15:00 +0300</pubDate>
+			<category> - игры</category>
+		</item>
+		<item>
+			<title>Моддер показала, как классическая GTA выглядела бы в 3D — с машинами из GTA III, системой повреждений и физикой груди</title>
+			<link>https://3dnews.ru/1153307/modder-pokazala-kak-klassicheskaya-gta-viglyadela-bi-v-3d-s-mashinami-iz-gta-iii-sistemoy-povregdeniy-i-fizikoy-grudi</link>
+			<guid>https://3dnews.ru/1153307/modder-pokazala-kak-klassicheskaya-gta-viglyadela-bi-v-3d-s-mashinami-iz-gta-iii-sistemoy-povregdeniy-i-fizikoy-grudi</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/31/1153307/0.jpg?no-transform" length="2559582" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/31/1153307/0.jpg?no-transform" border="0" width="120" />Пока весь мир говорит о GTA VI, моддер Инда Солаграсия Ари Тиранда (Indah Solagracia Arie Tiranda) показала, как классический криминальный боевик Grand Theft Auto от DMA Design (будущая Rockstar Games) выглядел бы в 3D.   Источник изображения: Rockstar Games]]></description>
+			<pubDate>Thu, 31 Dec 2026 13:05:00 +0300</pubDate>
+			<category> - игры</category>
+		</item>
+		<item>
+			<title>M**a выделила $1 млрд на скупку бумажных книг для обучения ИИ — после книги уничтожались</title>
+			<link>https://3dnews.ru/1153305/meta-videlila-1-mlrd-na-skupku-bumagnih-knig-dlya-obucheniya-ii-posle-knigi-unichtogalis</link>
+			<guid>https://3dnews.ru/1153305/meta-videlila-1-mlrd-na-skupku-bumagnih-knig-dlya-obucheniya-ii-posle-knigi-unichtogalis</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/31/1153305/books.jpg?no-transform" length="1299682" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/31/1153305/books.jpg?no-transform" border="0" width="120" />M**a поставила перед собой цель сделать свои ИИ-модели умнее и догнать конкурентов в лице OpenAI, Anthropic и Google. Первоначально она собирала обучающие данные, скачивая копии книг с пиратских ресурсов, но затем решила скупать бумажные, сканировать их и впоследствии уничтожать.   Источник изображения: Jon Tyson / unsplash.com]]></description>
+			<pubDate>Thu, 31 Dec 2026 11:23:00 +0300</pubDate>
+			<category> - Искусственный интеллект, машинное обучение, нейросети</category>
+		</item>
+		<item>
+			<title>Миллиарды убийств и миллионы поглаженных котиков: Ubisoft раскрыла статистику игроков Assassin’s Creed Black Flag Resynced за 2026 год</title>
+			<link>https://3dnews.ru/1153304/milliardi-ubiystv-i-millioni-poglagennih-kotikov-ubisoft-raskrila-statistiku-igrokov-assassins-creed-black-flag-resynced-za-2026-god</link>
+			<guid>https://3dnews.ru/1153304/milliardi-ubiystv-i-millioni-poglagennih-kotikov-ubisoft-raskrila-statistiku-igrokov-assassins-creed-black-flag-resynced-za-2026-god</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/31/1153304/0.jpg?no-transform" length="4946437" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/31/1153304/0.jpg?no-transform" border="0" width="120" />Французский издатель и разработчик Ubisoft решил напомнить, чем уходящий год запомнился для сообщества нашумевшего пиратского боевика с открытым миром Assassin&rsquo;s Creed Black Flag Resynced.   Источник изображения: Steam (bjlst11)]]></description>
+			<pubDate>Thu, 31 Dec 2026 10:28:00 +0300</pubDate>
+			<category> - игры</category>
+		</item>
+		<item>
+			<title>Сезон охоты на ИИ открыт — Anthropic пришлось отбиваться от хакерской атаки, похожей на взлом Google Gemini</title>
+			<link>https://3dnews.ru/1153296/sezon-ohoti-na-ii-otkrit-anthropic-prishlos-otbivatsya-ot-hakerskoy-ataki-pohogey-na-vzlom-google-gemini</link>
+			<guid>https://3dnews.ru/1153296/sezon-ohoti-na-ii-otkrit-anthropic-prishlos-otbivatsya-ot-hakerskoy-ataki-pohogey-na-vzlom-google-gemini</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153296/anthropic_1200x800.jpg?no-transform" length="43359" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153296/anthropic_1200x800.jpg?no-transform" border="0" width="120" />Компания Anthropic столкнулась с попытками взлома своих систем примерно в то же время, когда злоумышленник похитил программный код двух моделей искусственного интеллекта Google. Однако разработчику Claude удалось отразить атаки, а признаков утечки конфиденциальных данных обнаружено не было.   Источник изображения: Anthropic]]></description>
+			<pubDate>Thu, 31 Dec 2026 01:27:00 +0300</pubDate>
+			<category> - вирусы, трояны, уязвимости в ПО, вопросы безопасности</category>
+		</item>
+		<item>
+			<title>Игровую индустрию накроет новой волной увольнений — в 2027 году без работы могут остаться 20 тысяч человек</title>
+			<link>https://3dnews.ru/1153294/igrovuyu-industriyu-nakroet-novoy-volnoy-uvolneniy-v-2027-godu-bez-raboti-mogut-ostatsya-20-tisyach-chelovek</link>
+			<guid>https://3dnews.ru/1153294/igrovuyu-industriyu-nakroet-novoy-volnoy-uvolneniy-v-2027-godu-bez-raboti-mogut-ostatsya-20-tisyach-chelovek</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153294/Untitled-6.jpg?no-transform" length="502140" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153294/Untitled-6.jpg?no-transform" border="0" width="120" />Венчурный инвестор и аналитик игровой индустрии Амир Сатват (Amir Satvat) опубликовал итоговую статистику увольнений за 2026 год и поделился прогнозом на 2027 год. По его оценкам, в наступающем году сокращения в игровой индустрии могут достичь 20 тысяч человек на фоне продолжающейся нестабильности в студиях и влияния искусственного интеллекта.   Согласно подсчётам Сатвата, за 2026 год игровая индустрия потеряла 13 924 рабочих места в рамках 232 волн сокращений, а 67 компаний полностью закрылись. Итоговые цифры оказались хуже ранних ожиданий: год назад аналитик прогнозировал около 9,5 тысячи увольнений, а его более поздняя оценка составляла 13 709 человек. Ситуацию усугубили крупные сокращения в течение года, включая увольнение до 3,2 тысячи сотрудников в одной только Microsoft. С учётом показателей 2026 года общее число потерянных рабочих мест в индустрии с 2022 года достигло 57 752, а количество закрытых студий выросло до 218.]]></description>
+			<pubDate>Wed, 30 Dec 2026 23:08:00 +0300</pubDate>
+			<category> - Искусственный интеллект, машинное обучение, нейросети</category>
+		</item>
+		<item>
+			<title>ИИ обнаружил 26-летнюю уязвимость Linux — она дает права администратора без пароля</title>
+			<link>https://3dnews.ru/1153290/ii-obnarugil-26letnyuyu-uyazvimost-linux-ona-daet-prava-administratora-bez-parolya</link>
+			<guid>https://3dnews.ru/1153290/ii-obnarugil-26letnyuyu-uyazvimost-linux-ona-daet-prava-administratora-bez-parolya</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153290/linux_tux_keyboard_1200x675.jpg?no-transform" length="300504" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153290/linux_tux_keyboard_1200x675.jpg?no-transform" border="0" width="120" />Специалисты по кибербезопасности с помощью искусственного интеллекта обнаружили уязвимость, которая существовала в стандартной библиотеке GNU C (glibc) на протяжении 26 лет. Она позволяет локальным пользователям получить права администратора (root) в большинстве популярных дистрибутивов Linux без ввода пароля.   Источник изображения: Chemnitzer Linux-Tage]]></description>
+			<pubDate>Wed, 30 Dec 2026 22:28:00 +0300</pubDate>
+			<category> - вирусы, трояны, уязвимости в ПО, вопросы безопасности</category>
+		</item>
+		<item>
+			<title>Anthropic поймала компанию Маска на тайном обучении Grok с помощью дистилляции Claude</title>
+			<link>https://3dnews.ru/1153288/anthropic-poymala-kompaniyu-maska-na-taynom-obuchenii-grok-s-pomoshchyu-distillyatsii-claude</link>
+			<guid>https://3dnews.ru/1153288/anthropic-poymala-kompaniyu-maska-na-taynom-obuchenii-grok-s-pomoshchyu-distillyatsii-claude</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153288/Grok_1200x800.jpg?no-transform" length="150649" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153288/Grok_1200x800.jpg?no-transform" border="0" width="120" />Инженеры SpaceX Илона Маска (Elon Musk) более года тайно собирали ответы моделей искусственного интеллекта Anthropic для совершенствования чат-бота Grok. После того как разработчик Claude обнаружил масштабы этой деятельности, SpaceX закрыла ряд проектов по обучению ИИ, в которых участвовали сотни сотрудников.   Источник изображения: Salvador Rios / Unsplash]]></description>
+			<pubDate>Wed, 30 Dec 2026 22:27:00 +0300</pubDate>
+			<category> - Искусственный интеллект, машинное обучение, нейросети</category>
+		</item>
+		<item>
+			<title>«Чуть инфаркт не хватил»: первая подборка PS Plus в 2027 году не впечатлила подписчиков</title>
+			<link>https://3dnews.ru/1153291/chut-infarkt-ne-hvatil-pervaya-podborka-ps-plus-v-2027-godu-ne-vpechatlila-podpischikov</link>
+			<guid>https://3dnews.ru/1153291/chut-infarkt-ne-hvatil-pervaya-podborka-ps-plus-v-2027-godu-ne-vpechatlila-podpischikov</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153291/0.jpg?no-transform" length="444860" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153291/0.jpg?no-transform" border="0" width="120" />В 2026 году ежемесячные подборки игр для базового тарифа сервиса PlayStation Plus по большей части разочаровывали подписчиков. Первый шанс на искупление сервис Sony Interactive Entertainment получит уже в следующем месяце.   Источник изображения: PlayStation]]></description>
+			<pubDate>Wed, 30 Dec 2026 22:24:00 +0300</pubDate>
+			<category> - игры</category>
+		</item>
+		<item>
+			<title>«Корсары», «Трудно быть богом» и опять Postal 3: в Steam без предупреждения сняли с продажи все игры «Акеллы»</title>
+			<link>https://3dnews.ru/1153283/korsari-trudno-bit-bogom-i-opyat-postal-3-v-steam-bez-predupregdeniya-snyali-s-prodagi-vse-igri-akelli</link>
+			<guid>https://3dnews.ru/1153283/korsari-trudno-bit-bogom-i-opyat-postal-3-v-steam-bez-predupregdeniya-snyali-s-prodagi-vse-igri-akelli</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153283/0.jpg?no-transform" length="748492" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153283/0.jpg?no-transform" border="0" width="120" />Хотя российское издательство &laquo;Акелла&raquo; закрылось ещё в 2012 году, выпущенные им игры продолжали продаваться в сервисе цифровой дистрибуции Steam даже 14 лет спустя. По крайней мере, до недавнего времени.   Источник изображения: &laquo;Акелла&raquo;]]></description>
+			<pubDate>Wed, 30 Dec 2026 19:15:00 +0300</pubDate>
+			<category> - игры</category>
+		</item>
+		<item>
+			<title>Asus посоветовала выбросить 239 старых моделей ноутбуков — они под угрозой взлома, а патча не будет</title>
+			<link>https://3dnews.ru/1153281/asus-posovetovala-vibrosit-239-starih-modeley-noutbukov-oni-pod-ugrozoy-vzloma-a-patcha-ne-budet</link>
+			<guid>https://3dnews.ru/1153281/asus-posovetovala-vibrosit-239-starih-modeley-noutbukov-oni-pod-ugrozoy-vzloma-a-patcha-ne-budet</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153281/asus.jpg?no-transform" length="326130" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153281/asus.jpg?no-transform" border="0" width="120" />Asus опубликовала бюллетень безопасности, касающийся 239 устаревших моделей ноутбуков, в которых обнаружена уязвимость драйвера тачпада Asus Smart Gesture. 28 декабря на странице поддержки производитель порекомендовал прекратить пользоваться этими компьютерами.   Источник изображения: asus.com]]></description>
+			<pubDate>Wed, 30 Dec 2026 19:10:00 +0300</pubDate>
+			<category> - вирусы, трояны, уязвимости в ПО, вопросы безопасности</category>
+		</item>
+		<item>
+			<title>Killzone 3 спустя 15 лет после релиза вышла на ПК в улучшенном виде, но Sony тут ни при чём</title>
+			<link>https://3dnews.ru/1153279/killzone-3-spustya-15-let-posle-reliza-vishla-na-pk-v-uluchshennom-vide-no-sony-tut-ni-pri-chyom</link>
+			<guid>https://3dnews.ru/1153279/killzone-3-spustya-15-let-posle-reliza-vishla-na-pk-v-uluchshennom-vide-no-sony-tut-ni-pri-chyom</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153279/0.jpg?no-transform" length="962169" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153279/0.jpg?no-transform" border="0" width="120" />Sony перестала выпускать на ПК игровые блокбастеры собственного производства, однако благодаря усилиям энтузиастов компьютерные пользователи дождались одного из главных эксклюзивов времён PS3.   Источник изображения: PlayStation]]></description>
+			<pubDate>Wed, 30 Dec 2026 17:40:00 +0300</pubDate>
+			<category> - игры</category>
+		</item>
+		<item>
+			<title>CoreWeave защитит ИИ ЦОД от атак по беспроводным протоколам</title>
+			<link>https://servernews.ru/1153327</link>
+			<guid>https://servernews.ru/1153327</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2027/01/01/1153327/data-center.jpg?no-transform" length="724867" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2027/01/01/1153327/data-center.jpg?no-transform" border="0" width="120" />Руководитель направления безопасности ЦОД неооблака CoreWeave рассказал в интервью ресурсу Data Center Knowledge и росте угрозы со стороны беспроводного оборудования, объяснил и раскрыл планы компании по расширению мониторинга на своих объектах. Для защиты ИИ ЦОД от атак по беспроводным протоколам CoreWeave пользуется решениями компании Bastille, которые позволяют обнаруживать широкий спектр устройств, работающих через сети мобильной связи, Wi-Fi, Bluetooth и в других диапазонах. Система сопоставляет обнаруженные сигналы беспроводных устройств с данными об известном или одобренном оборудовании, которое находится в машинном зале или числится в парке.]]></description>
+			<pubDate>Fri, 01 Jan 2027 19:09:00 +0300</pubDate>
+			<category></category>
+		</item>
+	</channel>
+</rss>
