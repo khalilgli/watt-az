@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="az"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Foto redaktor | WATT.AZ</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f7f9f7;padding:14px}
+h1{font-size:22px;margin-bottom:12px}
+#cv{width:100%;aspect-ratio:16/9;background:#ddd;border-radius:12px;display:block;touch-action:none}
+.box{background:#fff;border-radius:14px;padding:14px;margin-top:12px}
+label{display:block;font-weight:700;margin:12px 0 6px}
+input[type=range]{width:100%;height:34px}
+input[type=text],select{width:100%;padding:12px;border:1.5px solid #ddd;border-radius:10px;font-size:16px}
+button{width:100%;padding:15px;border:0;border-radius:12px;font-size:17px;font-weight:800;cursor:pointer;margin-top:12px}
+#pick{background:#111;color:#fff}
+#save{background:linear-gradient(90deg,#2fe66a,#00a86b);color:#fff}
+.row{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px}
+.row input{width:26px;height:26px}
+</style></head><body>
+<h1>🖼️ Foto redaktor</h1>
+<canvas id="cv" width="1280" height="720"></canvas>
+<input id="file" type="file" accept="image/*" hidden>
+<button id="pick">📷 Foto seç</button>
+<div class="box">
+<label>Böyütmək</label><input id="zoom" type="range" min="50" max="300" value="100">
+<label>Sağa-sola</label><input id="ox" type="range" min="-640" max="640" value="0">
+<label>Yuxarı-aşağı</label><input id="oy" type="range" min="-360" max="360" value="0">
+<label>Parlaqlıq</label><input id="br" type="range" min="50" max="150" value="100">
+</div>
+<div class="box">
+<div class="row"><input id="logoOn" type="checkbox"> WATT.AZ loqosu qoy</div>
+<label>Loqonun yeri</label>
+<select id="logoPos">
+<option value="br">Aşağı sağ</option>
+<option value="bl">Aşağı sol</option>
+<option value="tr">Yuxarı sağ</option>
+<option value="tl">Yuxarı sol</option>
+</select>
+<label>Loqonun böyüklüyü</label><input id="logoSize" type="range" min="80" max="420" value="200">
+<label>Loqonun şəffaflığı</label><input id="logoOp" type="range" min="20" max="100" value="90">
+<label>Fotonun üstünə yazı (istəsən)</label>
+<input id="txt" type="text" placeholder="Məsələn: WATT.AZ">
+</div>
+<button id="save">✅ Hazırdır, fotonu götür</button>
+<script>
+let cv=document.getElementById('cv'),x=cv.getContext('2d');
+let img=new Image(),logo=new Image(),has=false;
+logo.src='Logo.jpg';logo.onload=draw;
+pick.onclick=()=>file.click();
+file.onchange=e=>{
+let f=e.target.files[0];if(!f)return;
+img=new Image();
+img.onload=()=>{has=true;zoom.value=100;ox.value=0;oy.value=0;draw()};
+img.src=URL.createObjectURL(f);
+};
+function draw(){
+x.filter='none';x.fillStyle='#ddd';x.fillRect(0,0,1280,720);
+if(has){
+let s=Math.max(1280/img.width,720/img.height)*(zoom.value/100);
+let w=img.width*s,h=img.height*s;
+x.filter='brightness('+br.value+'%)';
+x.drawImage(img,(1280-w)/2+ +ox.value,(720-h)/2+ +oy.value,w,h);
+x.filter='none';
+}else{
+x.fillStyle='#888';x.font='bold 44px Arial';x.textAlign='center';
+x.fillText('Foto seç',640,370);
+}
+if(logoOn.checked&&logo.complete&&logo.naturalWidth){
+let w=+logoSize.value,h=w*logo.naturalHeight/logo.naturalWidth;
+let px=logoPos.value.includes('r')?1280-w-24:24;
+let py=logoPos.value[0]=='b'?720-h-24:24;
+x.globalAlpha=logoOp.value/100;
+x.drawImage(logo,px,py,w,h);
+x.globalAlpha=1;
+}
+if(txt.value.trim()){
+x.font='900 54px Arial';x.textAlign='left';
+x.shadowColor='rgba(0,0,0,.8)';x.shadowBlur=12;
+x.fillStyle='#fff';x.fillText(txt.value.trim(),36,672);
+x.shadowBlur=0;
+}
+}
+  ['zoom','ox','oy','br','logoOn','logoPos','logoSize','logoOp','txt'].forEach(id=>{
+document.getElementById(id).addEventListener('input',draw);
+document.getElementById(id).addEventListener('change',draw);
+});
+let drag=null;
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,ox:+ox.value,oy:+oy.value}});
+cv.addEventListener('pointermove',e=>{
+if(!drag)return;
+let k=1280/cv.clientWidth;
+ox.value=drag.ox+(e.clientX-drag.x)*k;
+oy.value=drag.oy+(e.clientY-drag.y)*k;
+draw();
+});
+addEventListener('pointerup',()=>drag=null);
+save.onclick=()=>{
+if(!has){alert('Əvvəl foto seç');return}
+let a=document.createElement('a');
+a.download='watt-foto.jpg';
+a.href=cv.toDataURL('image/jpeg',0.92);
+a.click();
+};
+draw();
+</script>
+</body></html>
