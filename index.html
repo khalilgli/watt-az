@@ -187,7 +187,22 @@ function getWeather(){fetch('https://api.open-meteo.com/v1/forecast?latitude=40.
 let v=+localStorage.getItem('views')||0;v++;localStorage.setItem('views',v);
 views.textContent=v;newsCount.textContent=T[lang].news.length;
 </script>
-<script src="xeber.js?v=14"></script>
+<script>
+let _f=window.fetch;
+window.fetch=async(...args)=>{
+  let r=await _f(...args);
+  if(String(args[0]).includes('xeberler.json')){
+    let j=await r.clone().json();
+    (j.xeberler||[]).forEach(a=>{
+      if(!a.titleAz&&a.title)a.titleAz=a.title;
+      if(!a.bodyAz&&a.body)a.bodyAz=a.body;
+    });
+    return new Response(JSON.stringify(j),{headers:{'Content-Type':'application/json'}});
+  }
+  return r;
+};
+</script>
+<script src="xeber.js?v=15"></script>
 <script>
 setInterval(()=>{
 let src=document.getElementById('watt-r-source');
