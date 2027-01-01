@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WATT.AZ Admin v30</title>
+<title>WATT.AZ Admin v31</title>
 <style>
 * { box-sizing: border-box; }
 body {
@@ -188,7 +188,7 @@ details summary { font-weight: 800; cursor: pointer; padding: 6px 0; }
 
 <header>
   <h1>⚡ WATT.AZ Admin</h1>
-  <p>v30 · Xəbər idarəetmə paneli</p>
+  <p>v31 · Xəbər idarəetmə paneli</p>
 </header>
 
 <main>
@@ -440,7 +440,7 @@ let ruTitle = '';
 let ruBody = '';
 let inbox = [];
 let fotoData = '';
-
+  
 function toggleFoto() {
   let frame = document.getElementById('fotoBox');
   if (frame.style.display === 'block') {
@@ -704,7 +704,8 @@ function fmt(before, after) {
   renderPreview();
   setStatus('Format qoyuldu ✅');
 }
- function fixAz(text) {
+  
+function fixAz(text) {
   if (!text) return text;
   let s = text;
 
@@ -988,7 +989,8 @@ function getImgs(html, base) {
 
   return [...new Set(urls)].slice(0, 6);
 }
- async function pick(index, button) {
+  
+async function pick(index, button) {
   let item = inbox[index];
 
   parkForm();
@@ -1201,7 +1203,8 @@ function choosePhoto(url) {
   setStatus('Foto seçildi ✅ İstəsən Foto redaktor bas, sonra Yayımla');
   preview.scrollIntoView({ behavior: 'smooth' });
 }
- function saveToken() {
+
+function saveToken() {
   localStorage.setItem('watt_token', token.value.trim());
   localStorage.setItem('watt_tg_token', tgToken.value.trim());
   localStorage.setItem('watt_tg_channel', tgChannel.value.trim());
@@ -1417,7 +1420,8 @@ async function load() {
     setStatus('Xəbərlər yüklənmədi ❌');
   }
 }
- function render() {
+  
+function render() {
   parkForm();
 
   let query = (adminSearch.value || '').toLowerCase();
@@ -1547,14 +1551,15 @@ function shareWa(index) {
 async function fetchFeed(url) {
   let proxies = [
     'https://api.allorigins.win/raw?url=' + encodeURIComponent(url),
-    'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(url)
+    'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(url),
+    'https://corsproxy.io/?url=' + encodeURIComponent(url)
   ];
 
   for (let proxy of proxies) {
     try {
       let response = await fetchT(proxy, null, 12000);
       let text = await response.text();
-      if (text && text.includes('<')) return text;
+      if (text && (text.includes('<item') || text.includes('<entry'))) return text;
     } catch (e) {}
   }
 
