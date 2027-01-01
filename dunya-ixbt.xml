@@ -8,7 +8,7 @@
     xmlns:ixbt="http://www.ixbt.com/export/"
 >
         <channel>
-        <lastBuildDate>Sat, 02 Jan 2027 01:14:00 +0300</lastBuildDate>
+        <lastBuildDate>Sat, 02 Jan 2027 01:55:00 +0300</lastBuildDate>
                     <title>iXBT.com</title>
                             <description>Все о технике и технологиях</description>
                 <link>https://www.ixbt.com</link>
@@ -17,6 +17,66 @@
         <ixbt:brand-color>#552EC7</ixbt:brand-color>
                     <ixbt:logo-url>https://cdn.ixbt.com/objects/images/ixbt/logo.png</ixbt:logo-url>
         
+                    <item>
+                
+                <guid isPermaLink="false">a241507c0509da24340b709b15b5526f</guid>
+                <pubDate>Sat, 02 Jan 2027 01:55:00 +0300</pubDate>
+                <title>В 2026 году на орбиту отправили 4182 спутника: 92 — российские, 2352 — Starlink</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1851004/media-e0e4efafa789dd686a629a5dbcecf03011136cf26d31a44afa565b2a16aad385.jpg" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1851004/media-e0e4efafa789dd686a629a5dbcecf03011136cf26d31a44afa565b2a16aad385.jpg"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>Китай запустил на орбиту в 2026 году более 500 спутников</h2><p> В 2026 году на орбиту и межпланетные траектории отправились 4182 космических аппарата. Больше половины из них — спутники Starlink: 2352 аппарата, или 56,24% от общего числа. Общая статистика запусков оказалась скромнее прошлогодней: за год вывели на 317 спутников меньше. Уменьшение количество запущенных спутников произошло <a href="https://www.ixbt.com/news/2027/01/01/v-2026-godu-v-mire-zapustili-307-orbitalnyx-raket-rossiia-oboslas-bez-avarii-ssa-poteriali-20-zapuskov-kitai-ustanovil-rekord.html">на фоне снижения количества запусков орбитальных ракет</a>. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1851004/media-e0e4efafa789dd686a629a5dbcecf03011136cf26d31a44afa565b2a16aad385.jpg" alt=""/> <figcaption>Изображение: ИИ Grok // https://grok.com/</figcaption> </figure><p> По состоянию на конец 2026 года группировка Starlink насчитывала 11 185 спутников, из которых около 9800 находились в эксплуатации. Остальные проходили ввод в систему или выводились из неё. </p><p> Среди остальных запущенных аппаратов преобладали американские спутники, включая изготовленные в США для иностранных заказчиков. Китай в 2026 году пополнил орбитальную группировку на 513 аппаратов — на 144 больше, чем годом ранее. Россия в 2026 году запустила 92 спутника — на один больше, чем в 2025 году. Ещё 70 спутников были потеряны в результате аварийных запусков. </p><p> За последние 12 месяцев с орбиты свели (или они сошли самостоятельно) почти 1000 спутников — в среднем около 2,5 аппарата в сутки. Несмотря на это, общее количество спутников на орбите (включая действующие и уже выработавшие ресурс) превысило 19 тысяч. </p> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>Dexter</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/02/v-2026-godu-na-orbitu-otpravili-4182-sputnika-92-rossiiskie-2352-starlink.html</link>
+            </item>
+                    <item>
+                
+                <guid isPermaLink="false">6cc8794b4a7bbbf26cc3f6170367ed8c</guid>
+                <pubDate>Sat, 02 Jan 2027 01:43:00 +0300</pubDate>
+                <title>NASA проверит часы и перенастроит антенну «Вояджера-1», улетевшего на 25,9 млрд км от Земли</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1851001/media-c713bf238eecff0c56f8b4742eec5867010531cb3d43a0ef80789bf76853c5c7.webp" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1851001/media-c713bf238eecff0c56f8b4742eec5867010531cb3d43a0ef80789bf76853c5c7.webp"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>«Вояджеру-1» предстоит сложная перенастройка, на неё могут уйти месяцы</h2><p> Инженерам NASA предстоит проверить бортовые часы межзвёздного зонда «Вояджер-1» и скорректировать расписание команд, управляющих его ориентацией. Из-за последнего сбоя часы одного из компьютеров аппарата могли рассинхронизироваться с подсистемой полётных данных FDS. Проверку и необходимые настройки планируют провести в первые недели 2027 года. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1851001/media-c713bf238eecff0c56f8b4742eec5867010531cb3d43a0ef80789bf76853c5c7.webp" alt=""/> <figcaption>Изображение: NASA / JPL-Caltech // https://www.jpl.nasa.gov/news/nasas-voyager-1-returns-science-data-to-earth-again/</figcaption> </figure><p> Бортовой компьютер, отвечающий за управление аппаратом, может показывать время, не совпадающее с часами FDS. Специальный тест, уже отправленный на зонд, должен определить, потребуется ли сброс часов. Одновременно специалисты собираются исправить временные настройки сохранённой последовательности команд, которая задаёт направление движения аппарата и положение его антенны. Обе операции запланированы на первые недели нового года. </p><p> Пока антенна «Вояджера-1» направлена на Землю достаточно точно, чтобы поддерживать связь. Однако для более точной настройки её положения инженерам придётся отправлять команды сериями. Подготовка каждой такой серии занимает несколько недель, поэтому полная корректировка ориентации может растянуться на несколько месяцев. </p><p> «Вояджер-1» покинул гелиосферу — область, заполненную частицами и магнитными полями солнечного происхождения, — в 2012 году. Его близнец «Вояджер-2» пересёк эту границу в 2018-м. Это единственные аппараты, которые исследуют межзвёздную среду за пределами гелиосферы, поэтому сохранение их работоспособности позволяет получать уникальные данные о пространстве за пределами влияния Солнца. </p><p> На данный момент «Вояджер-1» находится в одних световых сутках от Земли — это <a href="https://www.ixbt.com/news/2026/11/18/samyi-dalekii-poslannik-celovecestva-zond-nasa-voyager-1-udalilsia-ot-zemli-na-odni-svetovye-sutki-259-mlrd-kilometrov.html">самый удаленный рукотворный аппарат</a> в истории человечества. </p> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>Dexter</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/02/nasa-proverit-casy-i-perenastroit-antennu-voiadzera-1-uletevsego-na-259-mlrd-km-ot-zemli.html</link>
+            </item>
+                    <item>
+                
+                <guid isPermaLink="false">f816b8f5a044808a0c0972e6d06a041e</guid>
+                <pubDate>Sat, 02 Jan 2027 01:30:00 +0300</pubDate>
+                <title>Вот это настоящий старлинкопад: за сутки в атмосфере сгорели 19 спутников Starlink</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850998/media-6b94c2ebb46b3a7e511aa6c944c8b91961fd0a220a4ff28e711dd86aa2c98ebe.webp" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850998/media-6b94c2ebb46b3a7e511aa6c944c8b91961fd0a220a4ff28e711dd86aa2c98ebe.webp"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>Что стало тому причиной — пока непонятно</h2><p> В течение суток с 19:00 30 декабря до 19:00 31 декабря 2026 года по московскому времени в атмосферу Земли вошли рекордные 19 спутников Starlink. Для сравнения, в последние несколько месяцев средний показатель составлял 1-2 спутника в день. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850998/media-6b94c2ebb46b3a7e511aa6c944c8b91961fd0a220a4ff28e711dd86aa2c98ebe.webp" alt=""/> <figcaption>Изображение: ИИ Gemini</figcaption> </figure><p> Об этом сообщил американский астрофизик и специалист по космической отрасли Джонатан Макдауэлл. Он более 35 лет работал в Гарвард-Смитсоновском центре астрофизики, участвовал в научной программе рентгеновской обсерватории Chandra и известен как автор Jonathan’s Space Report — одного из наиболее подробных каталогов запусков ракет, спутников и других космических аппаратов. </p><p> Необычный всплеск схода спутников с орбиты астрофизик сопроводил ироничным замечанием: «<i>Похоже, кто-то в SpaceX решил выполнить годовую норму до конца декабря</i>». Но каковы реальные причины разового сведения с орбиты полумесячной нормы — пока неизвестно. </p> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>Dexter</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/02/vot-eto-nastoiashhii-starlinkopad-za-sutki-v-atmosfere-sgoreli-19-sputnikov-starlink.html</link>
+            </item>
                     <item>
                 
                 <guid isPermaLink="false">c6240cdac3398d0dc41999dab1f1c66f</guid>
@@ -956,66 +1016,6 @@
                         
                                     
                 <link>https://www.ixbt.com/news/2027/01/01/srocnyi-apdeit-priamo-1-ianvaria-samsung-neozidanno-obnovila-smartfony-galaxy-s26-v-evrope.html</link>
-            </item>
-                    <item>
-                
-                <guid isPermaLink="false">694f636f4acebbf5d85362d392129f72</guid>
-                <pubDate>Fri, 01 Jan 2027 04:40:00 +0300</pubDate>
-                <title>Маск сдержал обещание: Grok 5 создал гонку по всему Сан-Франциско, и ее доведут до релиза</title>
-                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850772/media-e1d4245f49197cdd7b713bf3ae560b85282cc1708f3b3da3f312fbd9d5cac0a0.png" width="1600" height="1200" />
-                                                    <enclosure
-                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850772/media-e1d4245f49197cdd7b713bf3ae560b85282cc1708f3b3da3f312fbd9d5cac0a0.png"
-                        length="0"
-                        type="image/jpeg"
-                    />
-                                <content:encoded>
-                                            <![CDATA[<h2> Рой из 350 ИИ-агентов воссоздал город с 11 000 заведений и добавил туда Tesla Roadster Rocket с ракетными ускорителями</h2><p> Илон Маск неоднократно заявлял, что его искусственный интеллект сможет создавать полноценные видеоигры с нуля, и запуск закрытой беты Grok 5 стал наглядным подтверждением этих планов. </p><p> Новая модель сгенерировала <a href="https://sfracing.app/">играбельную аркадную гонку SF Racing</a> по всему Сан-Франциско. Как пояснил разработчик Итан Рид, координируемый рой из более чем 350 ИИ-агентов перенес в виртуальный мир реальные чертежи города, трамвайные маршруты, изгибы Ломбард-стрит и координаты 11 000 настоящих заведений. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850772/media-e1d4245f49197cdd7b713bf3ae560b85282cc1708f3b3da3f312fbd9d5cac0a0.png" alt=""/> <figcaption>Изображение: elonmusk // https://x.com/elonmusk/status/2138791546082505005</figcaption> </figure><p> Оценив масштаб получившегося прототипа, который уже доступен для запуска прямо в браузере, Маск заявил, что у проекта есть потенциал стать настоящим хитом. Предприниматель пообещал, что команда не остановится на достигнутой демонстрации и доработает гонку до полноценной многопользовательской игры. По его задумке, все неигровые персонажи в этом мире будут общаться с геймерами на уровне живых людей. </p><p> Помимо продвинутого искусственного интеллекта для NPC, будущая игра получит яркую подачу с обилием фирменного юмора в духе культового сериала Майка Джаджа «Кремниевая долина». При этом глава SpaceX подчеркнул, что проект намерены развивать в тесной связке с аудиторией, поэтому любые идеи и отзывы от игроков будут активно внедряться в дальнейших обновлениях. </p> ]]>
-                                    </content:encoded>
-                                                            
-                        <dc:creator>Jin</dc:creator>
-                        
-                                    
-                <link>https://www.ixbt.com/news/2027/01/01/mask-sderzal-obeshhanie-grok-5-sozdal-gonku-po-vsemu-san-francisko-i-ee-dovedut-do-reliza.html</link>
-            </item>
-                    <item>
-                
-                <guid isPermaLink="false">9fb99243cf7624f5c8ce397e92afe398</guid>
-                <pubDate>Fri, 01 Jan 2027 04:08:00 +0300</pubDate>
-                <title>Суперкомпьютер Илона Маска оказался настолько громким, что SpaceX строит вокруг него стену высотой с 6-этажный дом</title>
-                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850770/media-a4045e2e4b88f5a6cdfba85a7f8d02b0c85258bd2618027a46077a7585aea791.png" width="1600" height="1200" />
-                                                    <enclosure
-                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850770/media-a4045e2e4b88f5a6cdfba85a7f8d02b0c85258bd2618027a46077a7585aea791.png"
-                        length="0"
-                        type="image/jpeg"
-                    />
-                                <content:encoded>
-                                            <![CDATA[<h2> Дополнительно компания к середине января отключит 25 из 69 временных турбин на объекте в Саутхейвене</h2><p> В сети появились первые кадры строящегося шумозащитного барьера вокруг электростанции, питающей вычислительный комплекс SpaceX Super Intelligence под названием Colossus II. </p><p> Высота сооружения достигает 64 футов, что соответствует примерно 19,5 метрам или уровню шестиэтажного здания. Возведение ограждения по периметру площадки стартовало в середине декабря 2026 года, первую секцию строители сдадут уже в начале января, а полностью замкнуть контур планируют к июню 2027 года. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850770/media-a4045e2e4b88f5a6cdfba85a7f8d02b0c85258bd2618027a46077a7585aea791.png" alt=""/> <figcaption>Изображение: SpaceXMidSouth // https://x.com/SpaceXMidSouth/status/2138670950224675193</figcaption> </figure><p> Как пояснили представители подразделения SpaceXSI Mid-South, гигантский экран призван максимально снизить уровень гула от энергетического узла в Саутхейвене. По словам технологического обозревателя Сойера Мерритта, опубликовавшего снимки со стройплощадки, новая конструкция поможет сделать работу объекта заметно тише для прилегающей территории. </p><p> Параллельно со строительством стены компания перестраивает саму схему энергоснабжения суперкомпьютера. К середине января из эксплуатации выведут 25 из 69 временных газовых турбин, а оставшиеся агрегаты демонтируют к июлю 2027 года по мере перехода площадки на постоянные источники питания. </p> ]]>
-                                    </content:encoded>
-                                                            
-                        <dc:creator>Jin</dc:creator>
-                        
-                                    
-                <link>https://www.ixbt.com/news/2027/01/01/superkompiuter-ilona-maska-okazalsia-nastolko-gromkim-cto-spacex-stroit-vokrug-nego-stenu-vysotoi-s-6-etaznyi-dom.html</link>
-            </item>
-                    <item>
-                
-                <guid isPermaLink="false">3bf064ba3437f25ba8c3257a08e355e4</guid>
-                <pubDate>Fri, 01 Jan 2027 04:01:00 +0300</pubDate>
-                <title>37 запусков одной и той же ступени и 136 полетов Falcon 9: SpaceX подвела итоги 2026 года</title>
-                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850769/media-964751c799fba380506133c092312292642dbcb187b5c74ba7b3699323215e0f.jpg" width="1600" height="1200" />
-                                                    <enclosure
-                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850769/media-964751c799fba380506133c092312292642dbcb187b5c74ba7b3699323215e0f.jpg"
-                        length="0"
-                        type="image/jpeg"
-                    />
-                                <content:encoded>
-                                            <![CDATA[<h2>Система Starship совершила 5 испытательных полетов</h2><p> SpaceX подвела итоги 2026 года: компания провела 136 запусков ракет Falcon — 133 Falcon 9 и три Falcon Heavy — и пять испытательных полётов Starship. На орбиту вывели тысячи спутников и других полезных нагрузок, включая аппараты Starlink и Starshield. Корабли Dragon доставили на МКС восемь астронавтов и выполнили две миссии снабжения NASA. Одна из первых ступеней Falcon 9 установила рекорд — она совершила 37 запусков и посадок. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850769/media-964751c799fba380506133c092312292642dbcb187b5c74ba7b3699323215e0f.jpg" alt=""/> <figcaption>Изображение: SpaceX // https://x.com/SpaceX/status/2138757863585546620</figcaption> </figure><p> Starship перешла на новую версию V3 с двигателями Raptor 3. За пять полётов система впервые достигла орбиты, развернула спутники Starlink V3 и продемонстрировала захват ускорителя Super Heavy стартовой башней. В последнем (16-м) полёте башня «Мехазилла» впервые поймала обе ступени — Super Heavy и Starship. SpaceX назвала это первым полным возвращением орбитальной ракеты-носителя. </p><p> Подразделение SpaceX SI развивало вычислительные кластеры для обучения ИИ. Компания выпустила несколько крупных обновлений Grok — буквально несколько часов назад компания представила модель Grok 5. </p><h2>Читайте ещё материалы по теме:</h2> <ul> <li> <a href="https://www.ixbt.com/news/2027/01/01/v-2026-godu-v-mire-zapustili-307-orbitalnyx-raket-rossiia-oboslas-bez-avarii-ssa-poteriali-20-zapuskov-kitai-ustanovil-rekord.html">В 2026 году в мире запустили 307 орбитальных ракет: Россия обошлась без аварий, США потеряли 20 запусков, Китай установил рекорд</a> </li> <li> <a href="https://www.ixbt.com/news/2026/12/27/dva-mesiaca-bez-zapuskov-starlink-na-falcon-9-spacex-nakonec-vyvela-na-orbitu-novuiu-partiiu-sputnikov.html">Два месяца без запусков Starlink на Falcon 9: SpaceX наконец вывела на орбиту новую партию спутников</a> </li> </ul> ]]>
-                                    </content:encoded>
-                                                            
-                        <dc:creator>Dexter</dc:creator>
-                        
-                                    
-                <link>https://www.ixbt.com/news/2027/01/01/37-zapuskov-odnoi-i-toi-ze-stupeni-i-136-poletov-falcon-9-spacex-podvela-itogi-2026-goda.html</link>
             </item>
             </channel>
 </rss>

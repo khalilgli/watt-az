@@ -5,8 +5,8 @@
 		<link>https://3dnews.ru/</link>
 		<description>3DNews: </description>
 		<language>ru</language>
-		<pubDate>Sat, 02 Jan 2027 01:24:49 +0300</pubDate>
-		<lastBuildDate>Sat, 02 Jan 2027 01:24:49 +0300</lastBuildDate>
+		<pubDate>Sat, 02 Jan 2027 02:00:11 +0300</pubDate>
+		<lastBuildDate>Sat, 02 Jan 2027 02:00:11 +0300</lastBuildDate>
 		<docs>https://3dnews.ru//rss</docs>
 		<generator>3DNews</generator>
 		<managingEditor>nivnikov@3dnews.ru (Денис Нивников)</managingEditor>
@@ -23,6 +23,15 @@
 			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2027/01/01/1153333/google_pixel_11_pro_1600x1067.jpg?no-transform" border="0" width="120" />Google повысила цены на смартфоны семейства Pixel 11 менее чем через пять месяцев после их выхода на рынок. Наибольший рост стоимости пришелся на модификации с максимальным объемом встроенной памяти, за которые покупателям теперь придется доплатить до $350.   Источник изображения: Google]]></description>
 			<pubDate>Fri, 01 Jan 2027 22:47:00 +0300</pubDate>
 			<category> - мобильные телефоны, смартфоны, сотовая связь, коммуникаторы, КПК</category>
+		</item>
+		<item>
+			<title>Claude делился секретами пользователей с посторонними — Anthropic призналась, что передавала данные подрядчику</title>
+			<link>https://3dnews.ru/1153329/claude-delilsya-sekretami-polzovateley-s-postoronnimi-anthropic-peredavala-dannie-podryadchiku</link>
+			<guid>https://3dnews.ru/1153329/claude-delilsya-sekretami-polzovateley-s-postoronnimi-anthropic-peredavala-dannie-podryadchiku</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2027/01/01/1153329/markus-spiske-iar-afB0QQw-unsplash.jpg?no-transform" length="1217552" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2027/01/01/1153329/markus-spiske-iar-afB0QQw-unsplash.jpg?no-transform" border="0" width="120" />Anthropic случайно раскрывала стороннему поставщику данные пользователей Claude, включая названия чатов и в некоторых случаях местоположение. После обнаружения проблемы компания пообещала пересмотреть правила сбора информации, проверить всех внешних подрядчиков и отказаться от накопления лишних пользовательских данных. Об этом сообщает Reuters.   Источник изображения: Markus Spiske/unsplash.com]]></description>
+			<pubDate>Fri, 01 Jan 2027 22:46:00 +0300</pubDate>
+			<category> - вирусы, трояны, уязвимости в ПО, вопросы безопасности</category>
 		</item>
 		<item>
 			<title>Apple сняла с поддержки все 15-дюймовые MacBook Pro с панелью Touch Bar</title>
@@ -232,15 +241,6 @@
 			<category> - вирусы, трояны, уязвимости в ПО, вопросы безопасности</category>
 		</item>
 		<item>
-			<title>Бесплатный апгрейд вернулся — владельцы GeForce RTX 40 научились активировать скрытые ядра CUDA</title>
-			<link>https://3dnews.ru/1153258/besplatniy-apgreyd-vernulsya-vladeltsi-geforce-rtx-40-nauchilis-aktivirovat-skritie-yadra-cuda</link>
-			<guid>https://3dnews.ru/1153258/besplatniy-apgreyd-vernulsya-vladeltsi-geforce-rtx-40-nauchilis-aktivirovat-skritie-yadra-cuda</guid>
-		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153258/Untitled-1.jpg?no-transform" length="601626" type="image/jpeg" />
-			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153258/Untitled-1.jpg?no-transform" border="0" width="120" />Энтузиасты нашли способ активировать отключённые производителем вычислительные блоки в графических процессорах Nvidia поколения Ada Lovelace. Причём для этого не требуется ни физически модифицировать видеокарту, ни перепрошивать её BIOS. Об успешной разблокировке дополнительных ядер CUDA уже сообщили владельцы нескольких моделей видеокарт &mdash; от GeForce RTX 4060 Ti до RTX 4080.   Производители видеокарт нередко используют один и тот же кристалл GPU для выпуска нескольких моделей с разным уровнем производительности. Часть функциональных блоков при этом отключается. Однако далеко не всегда причиной тому служат производственные дефекты &mdash; под отключение могут попасть и вполне работоспособные блоки, если этого требует позиционирование видеокарты.]]></description>
-			<pubDate>Wed, 30 Dec 2026 07:45:21 +0300</pubDate>
-			<category> - видеокарты</category>
-		</item>
-		<item>
 			<title>США готовят новый удар по китайским полупроводникам — без западных запчастей и инженеров не обойтись</title>
 			<link>https://3dnews.ru/1153324/ssha-gotovyat-noviy-udar-po-kitayskim-poluprovodnikam-bez-zapadnih-zapchastey-i-ingenerov-ne-oboytis</link>
 			<guid>https://3dnews.ru/1153324/ssha-gotovyat-noviy-udar-po-kitayskim-poluprovodnikam-bez-zapadnih-zapchastey-i-ingenerov-ne-oboytis</guid>
@@ -364,15 +364,6 @@
 		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2027/01/01/1153334/asus_vivobook_15_x540_1600x900.jpg?no-transform" length="174630" type="image/jpeg" />
 			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2027/01/01/1153334/asus_vivobook_15_x540_1600x900.jpg?no-transform" border="0" width="120" />Asus пересмотрела рекомендации владельцам 239 моделей устаревших ноутбуков, в драйвере тачпада которых обнаружили уязвимость. Компания больше не призывает пользователей прекращать эксплуатацию этих устройств, хотя возобновлять поддержку проблемного программного обеспечения она не собирается.   Источник изображения: Asus]]></description>
 			<pubDate>Fri, 01 Jan 2027 23:11:59 +0300</pubDate>
-			<category> - вирусы, трояны, уязвимости в ПО, вопросы безопасности</category>
-		</item>
-		<item>
-			<title>Claude делился секретами пользователей с посторонними — Anthropic призналась, что передавала данные подрядчику</title>
-			<link>https://3dnews.ru/1153329/claude-delilsya-sekretami-polzovateley-s-postoronnimi-anthropic-peredavala-dannie-podryadchiku</link>
-			<guid>https://3dnews.ru/1153329/claude-delilsya-sekretami-polzovateley-s-postoronnimi-anthropic-peredavala-dannie-podryadchiku</guid>
-		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2027/01/01/1153329/markus-spiske-iar-afB0QQw-unsplash.jpg?no-transform" length="1217552" type="image/jpeg" />
-			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2027/01/01/1153329/markus-spiske-iar-afB0QQw-unsplash.jpg?no-transform" border="0" width="120" />Anthropic случайно раскрывала стороннему поставщику данные пользователей Claude, включая названия чатов и в некоторых случаях местоположение. После обнаружения проблемы компания пообещала пересмотреть правила сбора информации, проверить всех внешних подрядчиков и отказаться от накопления лишних пользовательских данных. Об этом сообщает Reuters.   Источник изображения: Markus Spiske/unsplash.com]]></description>
-			<pubDate>Fri, 01 Jan 2027 22:46:00 +0300</pubDate>
 			<category> - вирусы, трояны, уязвимости в ПО, вопросы безопасности</category>
 		</item>
 		<item>
