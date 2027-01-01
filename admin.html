@@ -3,37 +3,41 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WATT.AZ Admin v32</title>
+<title>WATT.AZ Admin v33</title>
 <style>
 * { box-sizing: border-box; }
 body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; margin: 0; background: #f2f4f7; color: #111827; }
 header { position: sticky; top: 0; z-index: 100; background: #0b1220; color: #ffffff; padding: 14px 16px; box-shadow: 0 4px 18px rgba(0,0,0,.18); }
-header h1 { margin: 0; font-size: 21px; letter-spacing: .3px; }
+header h1 { margin: 0; font-size: 21px; }
 header p { margin: 4px 0 0; font-size: 13px; color: #cbd5e1; }
 main { max-width: 760px; margin: 0 auto; padding: 14px 12px 40px; }
 h2 { font-size: 19px; margin: 26px 2px 10px; }
 input, textarea, select { width: 100%; padding: 12px; margin: 6px 0 12px; font-size: 16px; border: 1px solid #cbd5e1; border-radius: 12px; background: #ffffff; color: #111827; }
 textarea { min-height: 240px; line-height: 1.55; }
 button { padding: 11px 16px; margin: 5px 5px 5px 0; font-size: 15px; font-weight: 700; border: 0; border-radius: 12px; background: #111827; color: #ffffff; cursor: pointer; }
-button:active { transform: scale(.98); }
 .edit { background: #059669; }
 .tg { background: #229ed9; }
 .wa { background: #22c55e; }
 .danger { background: #dc2626; }
 .warnBtn { background: #f59e0b; color: #111827; }
 .bigBtn { width: 100%; font-size: 17px; padding: 14px; }
-.panel { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 16px; padding: 14px; margin: 12px 0; box-shadow: 0 2px 10px rgba(15,23,42,.05); }
-.card { background: #ffffff; padding: 14px; margin: 12px 0; border: 1px solid #e5e7eb; border-radius: 16px; line-height: 1.45; box-shadow: 0 2px 10px rgba(15,23,42,.05); }
+.panel { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 16px; padding: 14px; margin: 12px 0; }
+.card { background: #ffffff; padding: 14px; margin: 12px 0; border: 1px solid #e5e7eb; border-radius: 16px; line-height: 1.45; }
 .card img { width: 100%; border-radius: 12px; margin-bottom: 10px; display: block; }
 .card small { color: #64748b; }
+.inboxCard { display: flex; gap: 10px; background: #ffffff; padding: 10px; margin: 8px 0; border: 1px solid #e5e7eb; border-radius: 14px; }
+.inboxCard img { width: 84px; height: 64px; object-fit: cover; border-radius: 10px; flex: none; }
+.inboxCard b { font-size: 15px; line-height: 1.3; display: block; }
+.inboxCard small { color: #64748b; font-size: 12px; }
+.inboxCard button { padding: 7px 10px; font-size: 13px; margin: 6px 4px 0 0; }
 #statusBox { background: #ffffff; border: 1px solid #e5e7eb; border-left: 5px solid #059669; padding: 12px 14px; border-radius: 12px; font-weight: 700; margin: 0 0 12px; }
-#toast { position: fixed; left: 12px; right: 12px; bottom: 18px; z-index: 9999; padding: 14px 16px; border-radius: 14px; background: #111827; color: #ffffff; font-size: 16px; font-weight: 700; text-align: center; box-shadow: 0 10px 28px rgba(0,0,0,.28); opacity: 0; transform: translateY(20px); pointer-events: none; transition: .25s; }
+#toast { position: fixed; left: 12px; right: 12px; bottom: 18px; z-index: 9999; padding: 14px 16px; border-radius: 14px; background: #111827; color: #ffffff; font-size: 16px; font-weight: 700; text-align: center; opacity: 0; transform: translateY(20px); pointer-events: none; transition: .25s; }
 #toast.show { opacity: 1; transform: translateY(0); }
 #toast.ok { background: #059669; }
 #toast.err { background: #dc2626; }
 #toast.warn { background: #f59e0b; color: #111827; }
 #preview { width: 100%; border-radius: 12px; display: none; margin: 6px 0 12px; }
-#extraImgs img, #photoResults img { width: 48%; margin: 1%; border-radius: 12px; vertical-align: top; cursor: pointer; }
+#photoResults img { width: 48%; margin: 1%; border-radius: 12px; vertical-align: top; cursor: pointer; }
 .fmt { padding: 9px 12px; font-size: 14px; }
 #livePreview { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 16px; margin: 8px 0 14px; line-height: 1.65; font-size: 17px; }
 #livePreview img { width: 100%; border-radius: 12px; }
@@ -48,7 +52,7 @@ details summary { font-weight: 800; cursor: pointer; padding: 6px 0; }
 <body>
 <header>
   <h1>⚡ WATT.AZ Admin</h1>
-  <p>v32 · Xəbər idarəetmə paneli</p>
+  <p>v33 · Xəbər idarəetmə paneli</p>
 </header>
 <main>
 <p id="statusBox">Yüklənir...</p>
@@ -79,7 +83,6 @@ details summary { font-weight: 800; cursor: pointer; padding: 6px 0; }
     <button class="fmt" onclick="fmt('[C:#f59e0b]','[/C]')" style="color:#fbbf24">Narıncı</button>
   </div>
   <textarea id="body" placeholder="Xəbərin mətni" oninput="renderPreview()"></textarea>
-  <div id="extraImgs"></div>
   <label>👁 Saytda belə görünəcək</label>
   <div id="livePreview"></div>
   <label>Foto linki</label>
@@ -178,14 +181,14 @@ async function fetchViews() {
 const API = 'https://api.github.com/repos/khalilgli/watt-az/contents/xeberler.json';
 const CATS = ['Xəbərlər','Süni intellekt','Telefonlar','Kompüter və noutbuklar','İnternet və rabitə','Proqram və tətbiqlər','Qadcetlər','Avtomobil texnologiyaları','Kiber təhlükəsizlik','Tikinti texnologiyaları'];
 const FEEDS = [
-  ["TechCrunch", "https://watt.az/dunya-techcrunch.xml?t=" + Date.now(), "en"],
-  ["The Verge", "https://watt.az/dunya-verge.xml?t=" + Date.now(), "en"],
-  ["Engadget", "https://watt.az/dunya-engadget.xml?t=" + Date.now(), "en"],
-  ["3DNews", "https://watt.az/dunya-3dnews.xml?t=" + Date.now(), "ru"],
-  ["iXBT", "https://watt.az/dunya-ixbt.xml?t=" + Date.now(), "ru"]
+  ["TechCrunch", "https://watt.az/dunya-techcrunch.xml", "en"],
+  ["The Verge", "https://watt.az/dunya-verge.xml", "en"],
+  ["Engadget", "https://watt.az/dunya-engadget.xml", "en"],
+  ["3DNews", "https://watt.az/dunya-3dnews.xml", "ru"],
+  ["iXBT", "https://watt.az/dunya-ixbt.xml", "ru"]
 ];
 const BAD = /росси|роскомнадзор|госдум|путин|москв|рунет|минцифр|рф\b|russia|russian government/i;
-const JUNK = /конференц|блоги|игры|маркет|другие проекты|продукты ixbt|все темы|предыдущая публикация|следующая публикация|комментарии|не пропустите|добавьте сайт|источники:|подпис|реклам|рассылк|cookie|subscribe|advertis|sign up|newsletter|related articles|read next|you may also like|more from|stories by|from this author|email digest|homepage feed|this author|author page|writer and editor|consumer tech|follow the author|bloqlar|oyunlar|əvvəlki yazı|növbəti yazı|şərhlər|mənbələr:|bu mövzudan|müəllifin yazıları|©/i;
+const JUNK = /конференц|блоги|игры|маркет|другие проекты|продукты ixbt|все темы|предыдущая публикация|следующая публикация|комментарии|не пропустите|добавьте сайт|источники:|подпис|реклам|рассылк|cookie|subscribe|advertis|sign up|newsletter|related articles|read next|you may also like|more from|stories by|from this author|email digest|bloqlar|oyunlar|əvvəlki yazı|növbəti yazı|şərhlər|mənbələr:|©/i;
 const NAMES = {'aleksandr vanq':'Alexandr Wang','ilon mask':'Elon Musk','sem altman':'Sam Altman','mark zukerberq':'Mark Zuckerberg','tim kuk':'Tim Cook','sundar piçai':'Sundar Pichai','censen huanq':'Jensen Huang','ceff bezos':'Jeff Bezos','bill qeyts':'Bill Gates','donald tramp':'Donald Trump'};
 const THEMES = [
   [/usb/, 'usb port close up'],[/rtx|geforce|videokart/, 'graphics card gpu'],[/çip|prosessor|yarımkeçirici|chip/, 'computer chip circuit board'],[/süni intellekt|neyron|chatgpt/, 'artificial intelligence technology'],[/iphone/, 'iphone smartphone'],[/samsung|galaxy/, 'samsung smartphone'],[/telefon|smartfon|android/, 'smartphone'],[/noutbuk|laptop|macbook/, 'laptop computer'],[/elektromobil|tesla/, 'electric car'],[/avtomobil|maşın/, 'modern car'],[/oyun|konsol|playstation|xbox/, 'video game controller'],[/kosmos|raket|peyk|mars/, 'rocket launch space'],[/günəş panel/, 'solar panels'],[/külək turbin/, 'wind turbine'],[/batareya|akkumulyator/, 'battery technology'],[/kamera|fotoaparat/, 'camera photography'],[/qulaqlıq|airpods/, 'headphones'],[/ağıllı saat|smartwatch/, 'smartwatch'],[/haker|kiber|parol/, 'cyber security'],[/robot/, 'robot technology'],[/dron/, 'drone flying'],[/televizor/, 'television living room'],[/printer/, '3d printer'],[/internet|wi-fi|5g|6g/, 'internet network technology'],[/tikinti|bina|körpü/, 'construction site crane'],[/təyyarə/, 'airplane airport'],[/qatar/, 'modern train'],[/gəmi/, 'cargo ship sea'],[/ekran|displey|monitor/, 'computer screen display'],[/klaviatura/, 'computer keyboard'],[/kompüter/, 'computer technology'],[/proqram|tətbiq/, 'software code screen']
@@ -201,9 +204,14 @@ let ruTitle = '';
 let ruBody = '';
 let inbox = [];
 let fotoData = '';
-function toggleFoto() {
+  function toggleFoto() {
   let frame = document.getElementById('fotoBox');
-  if (frame.style.display === 'block') { frame.style.display = 'none'; return; }
+  if (frame.style.display === 'block') {
+    frame.style.display = 'none';
+    if (image.value.trim() || fotoData) preview.style.display = 'block';
+    return;
+  }
+  preview.style.display = 'none';
   frame.style.display = 'block';
   frame.src = 'foto.html?t=' + Date.now() + (image.value.trim() ? '&img=' + encodeURIComponent(image.value.trim()) : '');
 }
@@ -338,52 +346,40 @@ function fmt(before, after) {
   body.setRangeText(before + body.value.slice(start, end) + after, start, end, 'end');
   body.focus(); renderPreview(); setStatus('Format qoyuldu ✅');
 }
-  function fixAz(text) {
+function fixAz(text) {
   if (!text) return text;
   let s = text;
   let R = [
     [/Ən əsası,\s*/gi,'Əsas odur ki, '],[/əslində,\s*/gi,''],[/beləliklə,\s*/gi,''],[/xüsusilə,\s*/gi,''],
     [/qeyd etmək lazımdır ki,\s*/gi,''],[/maraqlıdır ki,\s*/gi,''],[/nəhayət,\s*/gi,''],[/bununla belə,\s*/gi,'Amma '],
     [/digər tərəfdən,?\s*/gi,''],[/ümumiyyətlə,\s*/gi,''],[/təəssüf ki,\s*/gi,''],[/təbii ki,\s*/gi,''],
-    [/həmçinin\s+/gi,''],[/həm də\s+/gi,''],[/\bHəm\s+/g,''],[/edilməlidir/g,'edilməlidi'],[/olmalıdır/g,'olmalıdı'],
-    [/gələcəkdir/g,'gələcək'],[/olacaqdır/g,'olacaq'],[/edəcəkdir/g,'edəcək'],[/verəcəkdir/g,'verəcək'],[/göstərəcəkdir/g,'göstərəcək'],
-    [/və bu,/g,'bu da'],[/daha da /g,''],[/öz növbəsində,?\s*/gi,''],[/bu baxımdan,?\s*/gi,''],[/bunun nəticəsində,?\s*/gi,''],
-    [/nəticədə,\s*/gi,''],[/bir sözlə,\s*/gi,''],[/qısaca,\s*/gi,''],[/sözün əsl mənasında\s*/gi,''],[/göründüyü kimi,\s*/gi,''],
-    [/hər halda,\s*/gi,''],[/başqa sözlə,\s*/gi,''],[/demək olar ki,\s*/gi,''],[/yəqin ki,\s*/gi,''],[/güman ki,\s*/gi,''],
-    [/sözsüz ki,\s*/gi,''],[/əlbəttə ki,\s*/gi,''],[/əsasən\s+/gi,''],[/adətən\s+/gi,''],[/tez-tez\s+/gi,''],[/vaxtaşırı\s+/gi,''],
-    [/indi isə\s+/gi,''],[/artıq\s+/gi,''],[/hələ də\s+/gi,''],[/eyni zamanda,\s*/gi,''],[/bir tərəfdən,\s*/gi,''],
-    [/məsələn,\s*/gi,''],[/yəni,\s*/gi,''],[/belə ki,\s*/gi,''],[/ona görə də\s+/gi,''],[/buna görə də\s+/gi,''],
-    [/bununla yanaşı,\s*/gi,''],[/əlavə olaraq,\s*/gi,''],[/üstəlik,\s*/gi,''],[/hətta\s+/gi,''],[/sadəcə\s+/gi,''],
-    [/yalnız\s+/gi,''],[/məhz\s+/gi,''],[/dəqiq\s+/gi,''],[/çox\s+/gi,''],[/olduqca\s+/gi,''],[/kifayət qədər\s+/gi,''],
-    [/bir qədər\s+/gi,''],[/bir az\s+/gi,''],[/təxminən\s+/gi,''],[/demək olar\s+/gi,''],
+    [/həmçinin\s+/gi,''],[/həm də\s+/gi,''],[/edilməlidir/g,'edilməlidi'],[/olmalıdır/g,'olmalıdı'],
+    [/gələcəkdir/g,'gələcək'],[/olacaqdır/g,'olacaq'],[/edəcəkdir/g,'edəcək'],[/verəcəkdir/g,'verəcək'],
+    [/öz növbəsində,?\s*/gi,''],[/bu baxımdan,?\s*/gi,''],[/bunun nəticəsində,?\s*/gi,''],[/nəticədə,\s*/gi,''],
+    [/bir sözlə,\s*/gi,''],[/qısaca,\s*/gi,''],[/göründüyü kimi,\s*/gi,''],[/hər halda,\s*/gi,''],
+    [/başqa sözlə,\s*/gi,''],[/demək olar ki,\s*/gi,''],[/yəqin ki,\s*/gi,''],[/əlbəttə ki,\s*/gi,''],
+    [/əsasən\s+/gi,''],[/adətən\s+/gi,''],[/indi isə\s+/gi,''],[/artıq\s+/gi,''],[/hələ də\s+/gi,''],
+    [/eyni zamanda,\s*/gi,''],[/məsələn,\s*/gi,''],[/yəni,\s*/gi,''],[/belə ki,\s*/gi,''],
+    [/ona görə də\s+/gi,''],[/buna görə də\s+/gi,''],[/bununla yanaşı,\s*/gi,''],[/əlavə olaraq,\s*/gi,''],
+    [/üstəlik,\s*/gi,''],[/hətta\s+/gi,''],[/sadəcə\s+/gi,''],[/yalnız\s+/gi,''],[/məhz\s+/gi,''],
+    [/çox\s+/gi,''],[/olduqca\s+/gi,''],[/kifayət qədər\s+/gi,''],[/bir qədər\s+/gi,''],[/təxminən\s+/gi,''],
     [/hesab edilir ki,\s*/gi,''],[/bildirilir ki,\s*/gi,''],[/qeyd olunur ki,\s*/gi,''],[/vurğulanır ki,\s*/gi,''],
-    [/göstərilir ki,\s*/gi,''],[/yazılır ki,\s*/gi,''],[/deyilir ki,\s*/gi,''],[/məlumdur ki,\s*/gi,''],[/aydındır ki,\s*/gi,''],
-    [/görünür ki,\s*/gi,''],[/bəllidir ki,\s*/gi,''],[/ehtimal olunur ki,\s*/gi,''],[/gözlənilir ki,\s*/gi,''],
-    [/planlaşdırılır ki,\s*/gi,''],[/nəzərdə tutulur ki,\s*/gi,''],[/istifadəçilər üçün/g,'istifadəçilərə'],
+    [/göstərilir ki,\s*/gi,''],[/yazılır ki,\s*/gi,''],[/deyilir ki,\s*/gi,''],[/məlumdur ki,\s*/gi,''],
+    [/aydındır ki,\s*/gi,''],[/görünür ki,\s*/gi,''],[/ehtimal olunur ki,\s*/gi,''],[/gözlənilir ki,\s*/gi,''],
     [/inkişaf etdiricilər/g,'developerlər'],[/İnkişaf etdiricilər/g,'Developerlər'],
-    [/şirkəti tərəfindən/g,'şirkəti'],[/şirkət tərəfindən/g,'şirkət'],[/tərəfindən təqdim/g,'təqdim'],
-    [/təqdim edilmişdir/g,'təqdim edib'],[/təqdim olunmuşdur/g,'təqdim olunub'],[/elan edilmişdir/g,'elan edib'],
-    [/elan olunmuşdur/g,'elan olunub'],[/başladılmışdır/g,'başlayıb'],[/başlanmışdır/g,'başlayıb'],
+    [/şirkəti tərəfindən/g,'şirkəti'],[/şirkət tərəfindən/g,'şirkət'],
+    [/təqdim edilmişdir/g,'təqdim edib'],[/elan edilmişdir/g,'elan edib'],[/başladılmışdır/g,'başlayıb'],
     [/tamamlanmışdır/g,'tamamlanıb'],[/hazırlanmışdır/g,'hazırlanıb'],[/yaradılmışdır/g,'yaradılıb'],
-    [/açılmışdır/g,'açılıb'],[/bağlanmışdır/g,'bağlanıb'],[/dayandırılmışdır/g,'dayandırılıb'],
-    [/yenilənmişdir/g,'yenilənib'],[/dəyişdirilmişdir/g,'dəyişdirilib'],[/əlavə edilmişdir/g,'əlavə edilib'],
-    [/silinmişdir/g,'silinib'],[/göstərilmişdir/g,'göstərilib'],[/bildirilmişdir/g,'bildirilib'],
-    [/qeyd edilmişdir/g,'qeyd edilib'],[/vurğulanmışdır/g,'vurğulanıb'],[/hesab edilmişdir/g,'hesab edilib'],
-    [/qəbul edilmişdir/g,'qəbul edilib'],[/təsdiq edilmişdir/g,'təsdiq edilib'],[/imzalanmışdır/g,'imzalanıb'],
-    [/razılaşdırılmışdır/g,'razılaşdırılıb'],[/satın alınmışdır/g,'alınıb'],[/satılmışdır/g,'satılıb'],
-    [/göndərilmişdir/g,'göndərilib'],[/alınmışdır/g,'alınıb'],[/verilmişdir/g,'verilib'],[/gətirilmişdir/g,'gətirilib'],
-    [/aparılmışdır/g,'aparılıb'],[/keçirilmişdir/g,'keçirilib'],[/təşkil edilmişdir/g,'təşkil edilib'],
-    [/həyata keçirilmişdir/g,'həyata keçirilib'],[/yerinə yetirilmişdir/g,'yerinə yetirilib'],
-    [/icra edilmişdir/g,'icra edilib'],[/tətbiq edilmişdir/g,'tətbiq edilib'],[/istifadə edilmişdir/g,'istifadə edilib'],
-    [/seçilmişdir/g,'seçilib'],[/təyin edilmişdir/g,'təyin edilib'],[/təsdiqlənmişdir/g,'təsdiqlənib'],
-    [/rəsmiləşdirilmişdir/g,'rəsmiləşdirilib'],[/qanuniləşdirilmişdir/g,'qanuniləşdirilib'],
+    [/açılmışdır/g,'açılıb'],[/bağlanmışdır/g,'bağlanıb'],[/yenilənmişdir/g,'yenilənib'],
+    [/əlavə edilmişdir/g,'əlavə edilib'],[/silinmişdir/g,'silinib'],[/bildirilmişdir/g,'bildirilib'],
+    [/qeyd edilmişdir/g,'qeyd edilib'],[/qəbul edilmişdir/g,'qəbul edilib'],[/satın alınmışdır/g,'alınıb'],
+    [/göndərilmişdir/g,'göndərilib'],[/alınmışdır/g,'alınıb'],[/verilmişdir/g,'verilib'],
+    [/keçirilmişdir/g,'keçirilib'],[/həyata keçirilmişdir/g,'həyata keçirilib'],
+    [/tətbiq edilmişdir/g,'tətbiq edilib'],[/seçilmişdir/g,'seçilib'],[/təyin edilmişdir/g,'təyin edilib'],
     [/Məlumata görə,\s*/gi,''],[/Məlumata əsasən,\s*/gi,''],[/Xəbərə görə,\s*/gi,''],
-    [/Mənbənin məlumatına görə,\s*/gi,''],[/Mənbə bildirir ki,\s*/gi,''],[/Nəşr yazır ki,\s*/gi,''],
-    [/Portal yazır ki,\s*/gi,''],[/Sayt yazır ki,\s*/gi,''],[/Agentlik xəbər verir ki,\s*/gi,''],
-    [/Şirkət bildirir ki,\s*/gi,''],[/Şirkətin məlumatına görə,\s*/gi,''],[/Rəsmi məlumata görə,\s*/gi,''],
-    [/İlkin məlumata görə,\s*/gi,''],[/Son məlumata görə,\s*/gi,''],[/Əldə olunan məlumata görə,\s*/gi,''],
-    [/Yayılan məlumata görə,\s*/gi,''],[/Dərc olunan məlumata görə,\s*/gi,''],[/Verilən məlumata görə,\s*/gi,''],
-    [/Açıqlanan məlumata görə,\s*/gi,'']
+    [/Mənbə bildirir ki,\s*/gi,''],[/Nəşr yazır ki,\s*/gi,''],[/Portal yazır ki,\s*/gi,''],
+    [/Şirkət bildirir ki,\s*/gi,''],[/Rəsmi məlumata görə,\s*/gi,''],[/İlkin məlumata görə,\s*/gi,''],
+    [/Son məlumata görə,\s*/gi,'']
   ];
   R.forEach(r => { s = s.replace(r[0], r[1]); });
   s = s.replace(/  +/g, ' ').replace(/^[,.\s]+/gm, '').replace(/\s+([,.!?;:])/g, '$1');
@@ -437,9 +433,12 @@ function cleanText(html) {
   let box = document.createElement('div');
   box.innerHTML = html;
   box.querySelectorAll('script, style, iframe, form, nav, footer, header, aside, figure, figcaption').forEach(e => e.remove());
-  let paragraphs = [...box.querySelectorAll('p')]
-    .map(p => p.textContent.replace(/\s+/g, ' ').trim())
-    .filter(p => p.length > 40 && !JUNK.test(p));
+  let paragraphs = [...box.querySelectorAll('p, h2, h3, h4')]
+    .map(p => {
+      let t = p.textContent.replace(/\s+/g, ' ').trim();
+      return /^H[234]$/.test(p.tagName) && t.length > 2 && t.length < 120 ? '**' + t + '**' : t;
+    })
+    .filter(p => (p.length > 40 || p.startsWith('**')) && !JUNK.test(p));
   if (paragraphs.length) return paragraphs.join('\n\n');
   return box.textContent.replace(/\s+/g, ' ').trim();
 }
@@ -459,7 +458,7 @@ function getImgs(html, base) {
   });
   return [...new Set(urls)].slice(0, 6);
 }
-  function headers() {
+function headers() {
   return { Authorization: 'Bearer ' + token.value.trim(), Accept: 'application/vnd.github+json' };
 }
 function saveToken() {
@@ -475,7 +474,7 @@ function clearForm() {
   color.value = '#111111'; talign.value = 'left'; pin.value = '0';
   preview.style.display = 'none';
   extra = []; extraVideos = []; fotoData = '';
-  extraImgs.innerHTML = ''; photoResults.innerHTML = '';
+  photoResults.innerHTML = '';
   pickedLink = ''; pickedSource = 'WATT.AZ'; ruTitle = ''; ruBody = '';
   sourceInfo.textContent = 'Öz xəbərin · Mənbə: WATT.AZ';
   origLink.style.display = 'none';
@@ -492,6 +491,7 @@ async function load() {
     if (!Array.isArray(data.gizledilen)) data.gizledilen = [];
     mineBtn.textContent = '📰 Mənim xəbərlərim (' + data.xeberler.length + ')';
     if (mineOpen) render();
+    renderInbox();
     setStatus('Hazırdır ✅ ' + data.xeberler.length + ' xəbər var');
   } catch (e) { setStatus('Xəbərlər yüklənmədi ❌ İnterneti yoxla'); }
 }
@@ -627,7 +627,7 @@ async function publish() {
 function articleUrl(article) {
   let slug = (article.title || 'xeber').toLowerCase()
     .replace(/ə/g,'e').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ö/g,'o')
-    .replace(/ç/g,'c').replace(/ş/g,'s').replace(/ı/g,'i').replace(/i̇/g,'i')
+    .replace(/ç/g,'c').replace(/ş/g,'s').replace(/ı/g,'i')
     .replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
   return 'https://watt.az/xeber/' + slug + '.html';
 }
@@ -665,7 +665,7 @@ async function sendTelegram(index) {
     setStatus(json.ok ? 'Telegrama getdi ✈️✅' : 'Telegram xətası ❌ ' + (json.description || ''));
   } catch (e) { setStatus('Telegrama çatmadı ❌ İnterneti yoxla'); }
 }
-  async function findPhotos() {
+async function findPhotos() {
   let query = title.value.trim();
   if (!query) { setStatus('Əvvəl başlıq yaz ❌'); return; }
   genBtn.disabled = true;
@@ -710,14 +710,15 @@ async function loadRss() {
   let items = [];
   for (let feed of FEEDS) {
     try {
-      let response = await fetchT(feed[1], null, 15000);
+      let response = await fetchT(feed[1] + '?t=' + Date.now(), null, 15000);
       if (!response.ok) continue;
       let xml = new DOMParser().parseFromString(await response.text(), 'text/xml');
       xml.querySelectorAll('item').forEach(item => {
         let get = tag => item.querySelector(tag)?.textContent?.trim() || '';
         let titleText = get('title');
         let link = get('link');
-        let description = get('description') || get('encoded') || '';
+        let description = get('description') || '';
+        let encoded = item.getElementsByTagName('content:encoded')[0]?.textContent || '';
         let pubDate = get('pubDate');
         let imageUrl = '';
         let media = item.getElementsByTagName('media:content')[0] || item.getElementsByTagName('media:thumbnail')[0];
@@ -726,11 +727,11 @@ async function loadRss() {
           let enclosure = item.querySelector('enclosure');
           if (enclosure && /image/i.test(enclosure.getAttribute('type') || '')) imageUrl = enclosure.getAttribute('url') || '';
         }
-        if (!imageUrl) imageUrl = getImgs(description, link)[0] || '';
+        if (!imageUrl) imageUrl = getImgs(encoded || description, link)[0] || '';
         if (titleText && link && !BAD.test(titleText)) {
           items.push({
-            source: feed[0], lang: feed[2], title: titleText, link: link,
-            desc: cleanText(description), image: imageUrl,
+            source: feed[0], lang: feed[2], title: titleText, titleAz: '',
+            link: link, desc: cleanText(encoded || description), image: imageUrl,
             date: pubDate ? new Date(pubDate) : new Date()
           });
         }
@@ -745,6 +746,24 @@ async function loadRss() {
   }).sort((a, b) => b.date - a.date);
   renderInbox();
   setStatus(inbox.length ? 'Dünya xəbərləri hazırdır 🌍✅ ' + inbox.length + ' xəbər' : 'Dünya xəbəri gəlmədi ❌ Yenilə bas');
+  translateTitles();
+}
+async function translateTitles() {
+  for (let lang of ['ru', 'en']) {
+    let list = inbox.filter(item => item.lang === lang && !item.titleAz).slice(0, 60);
+    for (let i = 0; i < list.length; i += 12) {
+      let group = list.slice(i, i + 12);
+      try {
+        let joined = group.map(item => item.title.replace(/\n/g, ' ')).join('\n@@@\n');
+        let translated = await translate(joined, lang);
+        let parts = translated.split(/@@@/);
+        group.forEach((item, index) => {
+          if (parts[index]) item.titleAz = fixNames(fixAz(parts[index].trim()));
+        });
+        renderInbox();
+      } catch (e) {}
+    }
+  }
 }
 function renderInbox() {
   parkForm();
@@ -756,13 +775,12 @@ function renderInbox() {
   ).slice(0, 60);
   rss.innerHTML = list.map(item => {
     let index = inbox.indexOf(item);
-    return '<div class="card">' +
+    return '<div class="inboxCard">' +
       (item.image ? '<img src="' + item.image + '" loading="lazy">' : '') +
-      '<b>' + escHtml(item.title) + '</b><br>' +
-      '<small>' + escHtml(item.source) + ' · ' + item.date.toLocaleString('az-AZ') + '</small>' +
-      (item.desc ? '<p>' + escHtml(item.desc.slice(0, 220)) + '...</p>' : '') +
-      '<button class="edit" onclick="pickNews(' + index + ', this)">✍️ Bunu yaz</button>' +
-      '<button class="danger" onclick="hideNews(' + index + ')">🗑 Gizlət</button></div>';
+      '<div><b>' + escHtml(item.titleAz || item.title) + '</b>' +
+      '<small>' + escHtml(item.source) + ' · ' + item.date.toLocaleString('az-AZ', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) + '</small><br>' +
+      '<button class="edit" onclick="pickNews(' + index + ', this)">✍️ Götür</button>' +
+      '<button class="danger" onclick="hideNews(' + index + ')">🗑 Gizlət</button></div></div>';
   }).join('') || '<p>Xəbər yoxdur, 🔄 Yenilə bas</p>';
 }
 async function hideNews(index) {
@@ -780,10 +798,10 @@ function deleteOld() {
   setStatus('Köhnələr silindi 🧹✅ ' + (before - inbox.length) + ' xəbər');
 }
 async function fullText(item) {
+  if (item.desc && item.desc.length > 800) return { text: item.desc, html: '' };
   let urls = [
-    item.link,
     'https://cc.bingj.com/cache.cgi?d=example',
-    'https://cc.bingj.com/cache.cgi?d=example'
+    item.link
   ];
   for (let url of urls) {
     try {
@@ -810,14 +828,14 @@ async function pickNews(index, button) {
   pickedSource = item.source;
   sourceInfo.textContent = 'Mənbə: ' + item.source;
   showOrig();
-  title.value = '⏳ Tərcümə olunur...';
+  title.value = item.titleAz || '⏳ Tərcümə olunur...';
   body.value = '⏳ Mətn gətirilir, bir az gözlə...';
   if (item.image) {
     image.value = item.image;
     preview.src = item.image;
     preview.style.display = 'block';
   }
-  button.closest('.card').after(formBox);
+  button.closest('.inboxCard').after(formBox);
   showForm(); renderPreview();
   formBox.scrollIntoView({ behavior: 'smooth' });
   setStatus('⏳ Tərcümə olunur...');
@@ -826,21 +844,19 @@ async function pickNews(index, button) {
     let sourceText = full.text || item.desc || item.title;
     extraVideos = findVideos(full.html);
     extra = getImgs(full.html, item.link).filter(url => url !== item.image);
-    let translatedTitle = await translate(item.title, item.lang);
-    let translatedBody = await translate(sourceText.slice(0, 6000), item.lang);
-    title.value = fixNames(fixAz(translatedTitle));
-    body.value = fixNames(fixAz(formatBody(translatedBody, 'az')));
+    if (!item.titleAz) title.value = fixNames(fixAz(await translate(item.title, item.lang)));
+    body.value = fixNames(fixAz(formatBody(await translate(sourceText.slice(0, 6000), item.lang), 'az')));
     if (item.lang === 'ru') { ruTitle = item.title; ruBody = formatBody(sourceText, 'ru'); }
     else {
       try {
-        ruTitle = fixNames(await translate(item.title, 'en'));
+        ruTitle = await translate(item.title, 'en');
         ruBody = formatBody(await translate(sourceText.slice(0, 4000), 'en'), 'ru');
       } catch (e) {}
     }
     renderPreview();
     setStatus('Hazırdır ✍️✅ Oxu, düzəlt, Yayımla bas');
   } catch (e) {
-    title.value = item.title;
+    title.value = item.titleAz || item.title;
     body.value = item.desc || '';
     renderPreview();
     setStatus('Tərcümə alınmadı ❌ Yenə bas');
