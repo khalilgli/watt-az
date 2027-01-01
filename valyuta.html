@@ -57,7 +57,7 @@ let curAz={AZN:'₼ Azərbaycan manatı',USD:'$ ABŞ dolları',EUR:'€ Avro',RU
 let curRu={AZN:'₼ Азербайджанский манат',USD:'$ Доллар США',EUR:'€ Евро',RUB:'₽ Российский рубль',TRY:'₺ Турецкая лира',KZT:'₸ Казахстанский тенге',UZS:'Узбекский сум',KGS:'Кыргызский сом',TJS:'Таджикский сомони',TMT:'Туркменский манат',GEL:'₾ Грузинский лари',AMD:'Армянский драм',UAH:'₴ Украинская гривна',BYN:'Белорусский рубль',MDL:'Молдавский лей',GBP:'£ Британский фунт',CHF:'Швейцарский франк',PLN:'Польский злотый',AED:'Дирхам ОАЭ',SAR:'Саудовский риял',CNY:'¥ Китайский юань',JPY:'¥ Японская иена',INR:'₹ Индийская рупия',PKR:'Пакистанская рупия',IRR:'Иранский риал',CAD:'Канадский доллар',AUD:'Австралийский доллар',KRW:'₩ Южнокорейская вона',THB:'฿ Тайский бат'};
 let cur=()=>lang=='az'?curAz:curRu;
 function opts(sel){let c=cur();return Object.keys(c).map(k=>`<option value="${k}" ${k==sel?'selected':''}>${c[k]} (${k})</option>`).join('')}
-function render(){
+ function render(){
 back.textContent=x('← Ana səhifə','← Главная');back.href='/?lang='+lang;
 document.title=x('Valyuta çevirici - WATT.AZ','Конвертер валют - WATT.AZ');
 title.textContent=x('💱 Valyuta çevirici','💱 Конвертер валют');
@@ -99,19 +99,24 @@ function setLang(l){lang=l;localStorage.setItem('lang',l);render();navLang()}
 fetch('https://open.er-api.com/v6/latest/AZN').then(r=>r.json()).then(d=>{R=d.rates;calc();showRates()}).catch(()=>{res.textContent=x('Kurs alınmadı','Курс не получен')});
 render();
 </script>
-<nav style="position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e5e5e5;box-shadow:0 -4px 16px rgba(0,0,0,.10);display:flex;align-items:flex-end;z-index:9999;padding:8px 4px 10px;font-family:Arial">
-<a id="nHome" href="/" style="flex:1;text-align:center;color:#555;text-decoration:none;font-size:12px;font-weight:800;line-height:1.3"></a>
-<a id="nAi" href="/ai.html" style="flex:1;text-align:center;color:#555;text-decoration:none;font-size:12px;font-weight:800;line-height:1.3"></a>
+ <nav style="position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e5e5e5;box-shadow:0 -4px 16px rgba(0,0,0,.10);display:flex;align-items:flex-end;z-index:9999;padding:8px 4px 10px;font-family:Arial">
+<a id="nHome" href="/" style="flex:1;text-align:center;color:#333;text-decoration:none;font-size:12px;font-weight:800;line-height:1.3;white-space:nowrap"></a>
+<a id="nMenu" href="/?menu=1" style="flex:1;text-align:center;color:#333;text-decoration:none;font-size:12px;font-weight:800;line-height:1.3;white-space:nowrap"></a>
 <button onclick="window.scrollTo({top:0,behavior:'smooth'})" style="flex:0 0 58px;width:58px;height:58px;margin-top:-26px;border:4px solid #fff;border-radius:50%;background:linear-gradient(180deg,#2fe66a,#00a86b);cursor:pointer;box-shadow:0 5px 16px rgba(0,168,107,.45)"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:auto"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
-<a id="nSend" href="https://wa.me/994709022404?text=Salam%20WATT.AZ!%20X%C9%99b%C9%99r%20g%C3%B6nd%C9%99rm%C9%99k%20ist%C9%99yir%C9%99m%3A%0A%0ABa%C5%9Fl%C4%B1q%3A%20%0AM%C9%99tn%3A%20" style="flex:1;text-align:center;color:#555;text-decoration:none;font-size:12px;font-weight:800;line-height:1.3"></a>
-<a id="nMenu" href="/" style="flex:1;text-align:center;color:#555;text-decoration:none;font-size:12px;font-weight:800;line-height:1.3"></a>
+<a id="nSend" href="/?send=1" style="flex:1;text-align:center;color:#333;text-decoration:none;font-size:12px;font-weight:800;line-height:1.3;white-space:nowrap"></a>
+<a id="nAi" href="/ai.html" style="flex:1;text-align:center;color:#333;text-decoration:none;font-size:12px;font-weight:800;line-height:1.3;white-space:nowrap"></a>
 </nav>
 <script>
+let IC={
+home:'<svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:0 auto 2px"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>',
+grid:'<svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" style="display:block;margin:0 auto 2px"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>',
+pen:'<svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:0 auto 2px"><path d="M17 3l4 4L8 20l-5 1 1-5L17 3z"/><path d="M14.5 5.5l4 4"/></svg>',
+bot:'<svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round" style="display:block;margin:0 auto 2px"><path d="M12 3v3"/><circle cx="12" cy="3" r="1" fill="#333"/><rect x="4" y="7" width="16" height="12" rx="3"/><circle cx="9" cy="13" r="1" fill="#333"/><circle cx="15" cy="13" r="1" fill="#333"/><path d="M9.5 16.5h5"/></svg>'};
 function navLang(){
-nHome.innerHTML='🏠<br>'+x('Ana səhifə','Главная');nHome.href='/?lang='+lang;
-nAi.innerHTML='🤖<br>'+x('AI məsləhətçi','AI советник');nAi.href='/ai.html?lang='+lang;
-nSend.innerHTML='✍️<br>'+x('Xəbər göndər','Отправить новость');
-nMenu.innerHTML='☰<br>'+x('Bölmələr','Разделы');nMenu.href='/?lang='+lang;
+nHome.innerHTML=IC.home+x('Ana səhifə','Главная');nHome.href='/?lang='+lang;
+nMenu.innerHTML=IC.grid+x('Bölmələr','Разделы');nMenu.href='/?menu=1&lang='+lang;
+nSend.innerHTML=IC.pen+x('Xəbər göndər','Новость+');nSend.href='/?send=1&lang='+lang;
+nAi.innerHTML=IC.bot+x('AI məsləhətçi','AI советник');nAi.href='/ai.html?lang='+lang;
 }
 navLang();
 </script>
