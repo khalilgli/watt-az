@@ -1,0 +1,42 @@
+name: Dunya xeberleri
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/30 * * * *"
+permissions:
+  contents: write
+jobs:
+  dunya:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Xeberleri cek
+        run: |
+          python3 - << 'PY'
+          import urllib.request
+          feeds={
+           "dunya-techcrunch.xml":"https://techcrunch.com/feed/",
+           "dunya-verge.xml":"https://www.theverge.com/rss/index.xml",
+           "dunya-engadget.xml":"https://www.engadget.com/rss.xml",
+           "dunya-3dnews.xml":"https://3dnews.ru/news/rss/",
+           "dunya-ixbt.xml":"https://www.ixbt.com/export/news.rss",
+          }
+          for file,url in feeds.items():
+              try:
+                  req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0"})
+                  data=urllib.request.urlopen(req,timeout=30).read()
+                  if b"<item" in data or b"<entry" in data:
+                      open(file,"wb").write(data)
+                      print(file,"ok",len(data))
+                  else:
+                      print(file,"bos")
+              except Exception as e:
+                  print(file,"xeta",e)
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add dunya-*.xml
+          git diff --cached --quiet || git commit -m "Dunya xeberleri yenilendi"
+          git push
