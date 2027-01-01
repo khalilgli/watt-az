@@ -5,8 +5,8 @@
 		<link>https://3dnews.ru/</link>
 		<description>3DNews: </description>
 		<language>ru</language>
-		<pubDate>Fri, 01 Jan 2027 23:02:40 +0300</pubDate>
-		<lastBuildDate>Fri, 01 Jan 2027 23:02:40 +0300</lastBuildDate>
+		<pubDate>Fri, 01 Jan 2027 23:58:25 +0300</pubDate>
+		<lastBuildDate>Fri, 01 Jan 2027 23:58:25 +0300</lastBuildDate>
 		<docs>https://3dnews.ru//rss</docs>
 		<generator>3DNews</generator>
 		<managingEditor>nivnikov@3dnews.ru (Денис Нивников)</managingEditor>
@@ -15,6 +15,15 @@
 		<url>https://3dnews.ru/assets/images/logo.png</url>
 		</image>
 		<atom:link href="https://3dnews.ru//rss" rel="self" type="application/rss+xml" />
+		<item>
+			<title>Google встретила Новый год резким повышением цен на смартфоны Pixel 11</title>
+			<link>https://3dnews.ru/1153333/google-vstretila-noviy-god-rezkim-povisheniem-tsen-na-smartfoni-pixel-11</link>
+			<guid>https://3dnews.ru/1153333/google-vstretila-noviy-god-rezkim-povisheniem-tsen-na-smartfoni-pixel-11</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2027/01/01/1153333/google_pixel_11_pro_1600x1067.jpg?no-transform" length="310762" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2027/01/01/1153333/google_pixel_11_pro_1600x1067.jpg?no-transform" border="0" width="120" />Google повысила цены на смартфоны семейства Pixel 11 менее чем через пять месяцев после их выхода на рынок. Наибольший рост стоимости пришелся на модификации с максимальным объемом встроенной памяти, за которые покупателям теперь придется доплатить до $350.   Источник изображения: Google]]></description>
+			<pubDate>Fri, 01 Jan 2027 22:47:00 +0300</pubDate>
+			<category> - мобильные телефоны, смартфоны, сотовая связь, коммуникаторы, КПК</category>
+		</item>
 		<item>
 			<title>Apple сняла с поддержки все 15-дюймовые MacBook Pro с панелью Touch Bar</title>
 			<link>https://3dnews.ru/1153331/apple-snyala-s-poddergki-vse-15dyuymovie-macbook-pro-s-panelyu-touch-bar</link>
@@ -230,24 +239,6 @@
 			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153258/Untitled-1.jpg?no-transform" border="0" width="120" />Энтузиасты нашли способ активировать отключённые производителем вычислительные блоки в графических процессорах Nvidia поколения Ada Lovelace. Причём для этого не требуется ни физически модифицировать видеокарту, ни перепрошивать её BIOS. Об успешной разблокировке дополнительных ядер CUDA уже сообщили владельцы нескольких моделей видеокарт &mdash; от GeForce RTX 4060 Ti до RTX 4080.   Производители видеокарт нередко используют один и тот же кристалл GPU для выпуска нескольких моделей с разным уровнем производительности. Часть функциональных блоков при этом отключается. Однако далеко не всегда причиной тому служат производственные дефекты &mdash; под отключение могут попасть и вполне работоспособные блоки, если этого требует позиционирование видеокарты.]]></description>
 			<pubDate>Wed, 30 Dec 2026 07:45:21 +0300</pubDate>
 			<category> - видеокарты</category>
-		</item>
-		<item>
-			<title>ИИ приблизился к доказательству «единой теории математики», над которой учёные бьются уже 60 лет</title>
-			<link>https://3dnews.ru/1153257/ii-priblizilsya-k-dokazatelstvu-edinoy-teorii-matematiki-nad-kotoroy-uchyonie-byutsya-uge-60-let</link>
-			<guid>https://3dnews.ru/1153257/ii-priblizilsya-k-dokazatelstvu-edinoy-teorii-matematiki-nad-kotoroy-uchyonie-byutsya-uge-60-let</guid>
-		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153257/2232.jpg?no-transform" length="1271627" type="image/jpeg" />
-			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153257/2232.jpg?no-transform" border="0" width="120" />Анонимный пользователь GitHub опубликовал подготовленное с помощью искусственного интеллекта предполагаемое доказательство значительной части программы Ленглендса &mdash; обширной системы математических гипотез, которую часто называют &laquo;Великой теорией объединения математики&raquo;. Работа занимает более 18 млн строк кода, и в ходе её независимой машинной проверки в Массачусетском технологическом институте (MIT) пока не обнаружили ни одной логической ошибки.   Роберт Ленглендс (Robert Langlands). Источник изображения: IAS]]></description>
-			<pubDate>Wed, 30 Dec 2026 01:50:00 +0300</pubDate>
-			<category> - рынок IT</category>
-		</item>
-		<item>
-			<title>Google встретила Новый год резким повышением цен на смартфоны Pixel 11</title>
-			<link>https://3dnews.ru/1153333/google-vstretila-noviy-god-rezkim-povisheniem-tsen-na-smartfoni-pixel-11</link>
-			<guid>https://3dnews.ru/1153333/google-vstretila-noviy-god-rezkim-povisheniem-tsen-na-smartfoni-pixel-11</guid>
-		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2027/01/01/1153333/google_pixel_11_pro_1600x1067.jpg?no-transform" length="310762" type="image/jpeg" />
-			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2027/01/01/1153333/google_pixel_11_pro_1600x1067.jpg?no-transform" border="0" width="120" />Google повысила цены на смартфоны семейства Pixel 11 менее чем через пять месяцев после их выхода на рынок. Наибольший рост стоимости пришелся на модификации с максимальным объемом встроенной памяти, за которые покупателям теперь придется доплатить до $350.   Источник изображения: Google]]></description>
-			<pubDate>Fri, 01 Jan 2027 22:47:00 +0300</pubDate>
-			<category> - мобильные телефоны, смартфоны, сотовая связь, коммуникаторы, КПК</category>
 		</item>
 		<item>
 			<title>США готовят новый удар по китайским полупроводникам — без западных запчастей и инженеров не обойтись</title>
