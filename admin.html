@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WATT.AZ Admin v35</title>
+<title>WATT.AZ Admin v36</title>
 <style>
 *{box-sizing:border-box}
 body{font-family:-apple-system,Arial,sans-serif;margin:0;background:#f2f4f7;color:#111827}
@@ -39,7 +39,7 @@ details summary{font-weight:800;cursor:pointer;padding:6px 0}
 </style>
 </head>
 <body>
-<header><h1>⚡ WATT.AZ Admin</h1><p>v35 · Xəbər idarəetmə paneli</p></header>
+<header><h1>⚡ WATT.AZ Admin</h1><p>v36 · Xəbər idarəetmə paneli</p></header>
 <main>
 <p id="statusBox">Yüklənir...</p><div id="toast"></div>
 <details class="panel"><summary>🔑 Tokenlər</summary>
@@ -174,8 +174,9 @@ function deleteOld(){let cutoff=Date.now()-7*24*3600*1000,before=inbox.length;in
 async function fullText(item){if(item.desc&&item.desc.length>800)return{text:item.desc,html:''};for(let url of['https://cc.bingj.com/cache.cgi?d=example',item.link]){try{let r=await fetchT(url,null,15000);if(!r.ok)continue;let box=document.createElement('div');box.innerHTML=await r.text();let article=box.querySelector('article')||box.querySelector('main')||box;let text=cleanText(article.innerHTML);if(text.length>500)return{text:text,html:article.innerHTML}}catch(e){}}return{text:item.desc||'',html:''}}
 async function pickNews(i,btn){let item=inbox[i];if(!item)return;if(formBox.style.display==='block'&&pickedLink===item.link){hideForm();parkForm();setStatus('Bağlandı ✅');return}clearForm();pickedLink=item.link;pickedSource=item.source;sourceInfo.textContent='Mənbə: '+item.source;showOrig();title.value=item.titleAz||'⏳ Tərcümə olunur...';body.value='⏳ Mətn gətirilir, bir az gözlə...';if(item.image){image.value=item.image;preview.src=item.image;preview.style.display='block'}btn.closest('.inboxCard').after(formBox);showForm();renderPreview();formBox.scrollIntoView({behavior:'smooth'});setStatus('⏳ Tərcümə olunur...');try{let full=await fullText(item);let sourceText=full.text||item.desc||item.title;extraVideos=findVideos(full.html);extra=getImgs(full.html,item.link).filter(u=>u!==item.image);if(!item.titleAz)title.value=fixNames(fixAz(await translate(item.title,item.lang)));body.value=fixNames(fixAz(formatBody(await translate(sourceText.slice(0,6000),item.lang))));if(item.lang==='ru'){ruTitle=item.title;ruBody=formatBody(sourceText)}else{try{ruTitle=await translate(item.title,'en');ruBody=formatBody(await translate(sourceText.slice(0,4000),'en'))}catch(e){}}renderPreview();setStatus('Hazırdır ✍️✅ Oxu, düzəlt, Yayımla bas')}catch(e){title.value=item.titleAz||item.title;body.value=item.desc||'';renderPreview();setStatus('Tərcümə alınmadı ❌ Yenə bas')}}
 image.addEventListener('input',()=>{fotoData='';if(image.value.trim()){preview.src=image.value.trim();preview.style.display='block'}else preview.style.display='none'});
-function htmlToText(node){let out='';node.childNodes.forEach(child=>{if(child.nodeType===3){out+=child.textContent;return}if(child.nodeType!==1)return;let tag=child.tagName;if(tag==='BR'){out+='\n';return}let inner=htmlToText(child);if(tag==='STRONG'||tag==='B'){out+='**'+inner.trim()+'**';return}if(/^H[1-6]$/.test(tag)){out+='\n\n**'+inner.trim()+'**\n\n';return}if(tag==='LI'){out+='\n• '+inner.trim();return}if(tag==='P'||tag==='DIV'){out+='\n\n'+inner.trim()+'\n\n';return}out+=inner});return out}
-body.addEventListener('paste',e=>{let html=e.clipboardData.getData('text/html');if(html){e.preventDefault();let box=document.createElement('div');box.innerHTML=html;let text=htmlToText(box).replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim();body.setRangeText(text,body.selectionStart,body.selectionEnd,'end');renderPreview();setStatus('Formatla yapışdı ✅');return}setTimeout(()=>{let lines=body.value.split(/\n+/).map(x=>x.trim()).filter(Boolean);body.value=lines.map((line,i)=>{let next=lines[i+1]||'';let isHead=line.length>2&&line.length<95&&!/[.!?;:]$/.test(line)&&!line.startsWith('**')&&next.length>line.length+20;return isHead?'**'+line+'**':line}).join('\n\n');renderPreview()},80)});
+function htmlToText(node){let out='';node.childNodes.forEach(child=>{if(child.nodeType===3){out+=child.textContent;return}if(child.nodeType!==1)return;let tag=child.tagName;if(tag==='BR'){out+='\n';return}let inner=htmlToText(child);let style=(child.getAttribute('style')||'');let bold=tag==='STRONG'||tag==='B'||/font-weight:\s*(bold|[6-9]00)/i.test(style);if(bold&&inner.trim()){out+='**'+inner.trim()+'**';return}if(/^H[1-6]$/.test(tag)){out+='\n\n**'+inner.trim()+'**\n\n';return}if(tag==='LI'){out+='\n• '+inner.trim();return}if(tag==='P'||tag==='DIV'){out+='\n\n'+inner.trim()+'\n\n';return}out+=inner});return out}
+function autoHead(text){let lines=text.split(/\n+/).map(x=>x.trim()).filter(Boolean);return lines.map((line,i)=>{let next=lines[i+1]||'';let clean=line.replace(/\*\*/g,'');let isHead=clean.length>2&&clean.length<95&&!/[.!?;:]$/.test(clean)&&next.length>clean.length+20;return isHead?'**'+clean+'**':line}).join('\n\n')}
+body.addEventListener('paste',e=>{let html=e.clipboardData.getData('text/html');if(html){e.preventDefault();let box=document.createElement('div');box.innerHTML=html;let text=autoHead(htmlToText(box).replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim());body.setRangeText(text,body.selectionStart,body.selectionEnd,'end');renderPreview();setStatus('Formatla yapışdı ✅');return}setTimeout(()=>{body.value=autoHead(body.value);renderPreview()},80)});
 updateDraftBtn();load();loadRss();fetchViews();
 </script>
 </body>
