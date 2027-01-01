@@ -6,7 +6,7 @@
 	<title type="text">The Verge</title>
 	<subtitle type="text">The Verge is about technology and how it makes us feel. Founded in 2011, we offer our audience everything from breaking news to reviews to award-winning features and investigations, on our site, in video, and in podcasts.</subtitle>
 
-	<updated>2027-01-01T18:03:32+00:00</updated>
+	<updated>2027-01-01T21:55:18+00:00</updated>
 
 	<link rel="alternate" type="text/html" href="https://www.theverge.com" />
 	<id>https://www.theverge.com/rss/index.xml</id>
@@ -14,6 +14,38 @@
 
 	<icon>https://platform.theverge.com/wp-content/uploads/sites/2/2025/01/verge-rss-large_80b47e.png?w=150&amp;h=150&amp;crop=1</icon>
 		<entry>
+			
+			<author>
+				<name>Sean Hollister</name>
+			</author>
+			
+			<title type="html"><![CDATA[Plaud says a hacker may have accessed your private recordings and conversations]]></title>
+			<link rel="alternate" type="text/html" href="https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder" />
+			<id>https://www.theverge.com/?p=1064085</id>
+			<updated>2027-01-01T16:55:18-05:00</updated>
+			<published>2027-01-01T16:08:31-05:00</published>
+			<category scheme="https://www.theverge.com" term="AI" /><category scheme="https://www.theverge.com" term="Gadgets" /><category scheme="https://www.theverge.com" term="News" /><category scheme="https://www.theverge.com" term="Privacy" /><category scheme="https://www.theverge.com" term="Security" /><category scheme="https://www.theverge.com" term="Tech" /><category scheme="https://www.theverge.com" term="Wearable" />
+							<summary type="html"><![CDATA[Has someone ever recorded you with a Plaud AI voice recorder? It's possible that a hacker now has a complete recording, transcription, and / or AI summary of things you said. Plaud just announced a data breach, one where a hacker actually accessed the data. Plaud is one of the most popular brands of standalone [&#8230;]]]></summary>
+			
+							<content type="html">
+											<![CDATA[
+
+						
+<figure>
+
+<img alt="An image of the Plaud Note Pro" data-caption="" data-portal-copyright="Image: Plaud" data-has-syndication-rights="1" src="https://platform.theverge.com/wp-content/uploads/sites/2/2025/08/plaud-note-pro.png?quality=90&#038;strip=all&#038;crop=0,0,100,100" />
+	<figcaption>
+		</figcaption>
+</figure>
+<p class="wp-block-paragraph">Has someone ever recorded you with a Plaud AI voice recorder? It's possible that a hacker now has a complete recording, transcription, and / or AI summary of things you said. Plaud <a href="https://web.plaud.ai/support-chat">just announced a data breach</a>, one where a hacker actually accessed the data. </p>
+<p class="wp-block-paragraph">Plaud is one of the most popular brands of standalone AI voice recorders and notetakers, one that may have recently crossed <a href="https://www.inc.com/aaron-mok/this-note-taking-startup-is-eyeing-560-million-in-sales-its-biggest-hurdle-is-a-social-taboo/91435180">half a billion dollars in total sales</a>. It sells <a href="https://www.theverge.com/tech/851393/plaud-notepin-s-desktop-app-ces">AI pins</a> and <a href="https://www.theverge.com/news/766335/plaud-ai-note-pro-launch-pricing-availability">credit-card-shaped recording devices</a>, as well as a <a href="https://www.theverge.com/ai-artificial-intelligence/985500/plaud-one-earbuds-ai-recorder-price-availability">new set of AI recording earbuds</a>, and says it has over 3 million users worldwide.</p>
+<p class="wp-block-paragraph">On December 15th, the company says it detected a "cybersecurity incident …</p>
+<p><a href="https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder">Read the full story at The Verge.</a></p>
+						]]>
+									</content>
+			
+					</entry>
+			<entry>
 			
 			<author>
 				<name>Emma Roth</name>
@@ -311,37 +343,6 @@
 <p class="wp-block-paragraph">Dialed into its rear-wheel-drive Drift Mode, the Mercedes launches from a start line, laying down stripes of spent rubber like it's auditioning for a role in <em>Grand Theft Auto VI</em>. Tossed rudely into a corner, a throttle squeeze sends the Benz into a sideways slide, smoke pouring from its rear tires, the animal howl of a V8 resounding across the track.</p>
 <p class="wp-block-paragraph">Moving from a handling course to the sprawling F1 circuit, I paddle through gearshifts, watching a digital tachometer ascend …</p>
 <p><a href="https://www.theverge.com/transportation/1062000/mercedes-amg-gt-55-sounds-like-a-v8-shifts-like-a-supercar-and-burns-zero-gas">Read the full story at The Verge.</a></p>
-						]]>
-									</content>
-			
-					</entry>
-			<entry>
-			
-			<author>
-				<name>Justine Calma</name>
-			</author>
-			
-			<title type="html"><![CDATA[The EPA won’t pull the plug on its online archive just yet]]></title>
-			<link rel="alternate" type="text/html" href="https://www.theverge.com/policy/1063798/epa-web-archive-delay" />
-			<id>https://www.theverge.com/?p=1063798</id>
-			<updated>2026-12-30T23:54:14-05:00</updated>
-			<published>2026-12-30T17:59:07-05:00</published>
-			<category scheme="https://www.theverge.com" term="Environment" /><category scheme="https://www.theverge.com" term="News" /><category scheme="https://www.theverge.com" term="Policy" /><category scheme="https://www.theverge.com" term="Science" />
-							<summary type="html"><![CDATA[After initially setting a December 31st deadline to shutter its searchable web archive , the Environmental Protection Agency (EPA) now says it's going to keep the repository of tens of thousands of historical records alive for now. Dozens of health and environmental groups opposed plans to retire the archive, which scientists and advocates rely on [&#8230;]]]></summary>
-			
-							<content type="html">
-											<![CDATA[
-
-						
-<figure>
-
-<img alt="The EPA logo is seen on glass." data-caption="The seal of the Environmental Protection Agency (EPA) outside the agencys headquarters in Washington, DC, US, on Tuesday, Feb. 18, 2025. | &lt;em&gt;Photo: Getty Images&lt;/em&gt;" data-portal-copyright="&lt;em&gt;Photo: Getty Images&lt;/em&gt;" data-has-syndication-rights="1" src="https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2199767715.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100" />
-	<figcaption>
-	The seal of the Environmental Protection Agency (EPA) outside the agencys headquarters in Washington, DC, US, on Tuesday, Feb. 18, 2025. | <em>Photo: Getty Images</em>	</figcaption>
-</figure>
-<p class="wp-block-paragraph">After initially setting a December 31st deadline to shutter its searchable web <a href="https://archive.epa.gov/">archive</a> , the Environmental Protection Agency (EPA) now says it's going to keep the repository of tens of thousands of historical records alive for now.</p>
-<p class="wp-block-paragraph"><a href="https://www.theverge.com/policy/1055987/epa-archive-deadline-protest-letters">Dozens of health and environmental groups opposed plans to retire the archive</a>, which scientists and advocates rely on to track down the EPA's history of research and policies going back to the 1990s. As the Trump administration has worked to <a href="https://policyintegrity.org/tracking-regulatory-rollbacks">roll back environmental protections</a>, it has also attempted to <a href="https://www.theverge.com/science/757084/data-purge-climate-change-environmental-justice-trump">take down information from federal websites about climate change and public health disparities stemming from ind …</a></p>
-<p><a href="https://www.theverge.com/policy/1063798/epa-web-archive-delay">Read the full story at The Verge.</a></p>
 						]]>
 									</content>
 			

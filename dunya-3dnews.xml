@@ -5,8 +5,8 @@
 		<link>https://3dnews.ru/</link>
 		<description>3DNews: </description>
 		<language>ru</language>
-		<pubDate>Fri, 01 Jan 2027 23:58:25 +0300</pubDate>
-		<lastBuildDate>Fri, 01 Jan 2027 23:58:25 +0300</lastBuildDate>
+		<pubDate>Sat, 02 Jan 2027 00:54:13 +0300</pubDate>
+		<lastBuildDate>Sat, 02 Jan 2027 00:54:13 +0300</lastBuildDate>
 		<docs>https://3dnews.ru//rss</docs>
 		<generator>3DNews</generator>
 		<managingEditor>nivnikov@3dnews.ru (Денис Нивников)</managingEditor>
@@ -349,6 +349,24 @@
 			<category> - рынок IT</category>
 		</item>
 		<item>
+			<title>Новая статья: Лучшие игры 2026 года: выбор читателей и редакции</title>
+			<link>https://3dnews.ru/1153033/luchshie-igri-2026</link>
+			<guid>https://3dnews.ru/1153033/luchshie-igri-2026</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/23/1153033/mural2026.jpg?no-transform" length="358183" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/23/1153033/mural2026.jpg?no-transform" border="0" width="120" />Пусть никто не говорит, что в 2026-ом вышло мало достойных игр! Вообще-то их оказалось столько, что мнения о том, какую назвать лучшей, в нашей редакции разделились, как никогда прежде. Плюс еще GTA VI своей сумасшедшей гравитацией искажала все попытки выделить каждому классному релизу столько времени, сколько он заслуживает. Но мы постарались, и результаты оказались неожиданными…]]></description>
+			<pubDate>Sat, 02 Jan 2027 00:00:00 +0300</pubDate>
+			<category> - Итоги</category>
+		</item>
+		<item>
+			<title>Asus отменила рекомендацию выбросить 239 моделей ноутбуков — тачпад удалось спасти</title>
+			<link>https://3dnews.ru/1153334/asus-otmenila-rekomendatsiyu-vibrosit-239-modeley-noutbukov-tachpad-udalos-spasti</link>
+			<guid>https://3dnews.ru/1153334/asus-otmenila-rekomendatsiyu-vibrosit-239-modeley-noutbukov-tachpad-udalos-spasti</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2027/01/01/1153334/asus_vivobook_15_x540_1600x900.jpg?no-transform" length="174630" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2027/01/01/1153334/asus_vivobook_15_x540_1600x900.jpg?no-transform" border="0" width="120" />Asus пересмотрела рекомендации владельцам 239 моделей устаревших ноутбуков, в драйвере тачпада которых обнаружили уязвимость. Компания больше не призывает пользователей прекращать эксплуатацию этих устройств, хотя возобновлять поддержку проблемного программного обеспечения она не собирается.   Источник изображения: Asus]]></description>
+			<pubDate>Fri, 01 Jan 2027 23:11:59 +0300</pubDate>
+			<category> - вирусы, трояны, уязвимости в ПО, вопросы безопасности</category>
+		</item>
+		<item>
 			<title>Claude делился секретами пользователей с посторонними — Anthropic призналась, что передавала данные подрядчику</title>
 			<link>https://3dnews.ru/1153329/claude-delilsya-sekretami-polzovateley-s-postoronnimi-anthropic-peredavala-dannie-podryadchiku</link>
 			<guid>https://3dnews.ru/1153329/claude-delilsya-sekretami-polzovateley-s-postoronnimi-anthropic-peredavala-dannie-podryadchiku</guid>
@@ -472,24 +490,6 @@
 		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153283/0.jpg?no-transform" length="748492" type="image/jpeg" />
 			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153283/0.jpg?no-transform" border="0" width="120" />Хотя российское издательство &laquo;Акелла&raquo; закрылось ещё в 2012 году, выпущенные им игры продолжали продаваться в сервисе цифровой дистрибуции Steam даже 14 лет спустя. По крайней мере, до недавнего времени.   Источник изображения: &laquo;Акелла&raquo;]]></description>
 			<pubDate>Wed, 30 Dec 2026 19:15:00 +0300</pubDate>
-			<category> - игры</category>
-		</item>
-		<item>
-			<title>Asus посоветовала выбросить 239 старых моделей ноутбуков — они под угрозой взлома, а патча не будет</title>
-			<link>https://3dnews.ru/1153281/asus-posovetovala-vibrosit-239-starih-modeley-noutbukov-oni-pod-ugrozoy-vzloma-a-patcha-ne-budet</link>
-			<guid>https://3dnews.ru/1153281/asus-posovetovala-vibrosit-239-starih-modeley-noutbukov-oni-pod-ugrozoy-vzloma-a-patcha-ne-budet</guid>
-		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153281/asus.jpg?no-transform" length="326130" type="image/jpeg" />
-			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153281/asus.jpg?no-transform" border="0" width="120" />Asus опубликовала бюллетень безопасности, касающийся 239 устаревших моделей ноутбуков, в которых обнаружена уязвимость драйвера тачпада Asus Smart Gesture. 28 декабря на странице поддержки производитель порекомендовал прекратить пользоваться этими компьютерами.   Источник изображения: asus.com]]></description>
-			<pubDate>Wed, 30 Dec 2026 19:10:00 +0300</pubDate>
-			<category> - вирусы, трояны, уязвимости в ПО, вопросы безопасности</category>
-		</item>
-		<item>
-			<title>Killzone 3 спустя 15 лет после релиза вышла на ПК в улучшенном виде, но Sony тут ни при чём</title>
-			<link>https://3dnews.ru/1153279/killzone-3-spustya-15-let-posle-reliza-vishla-na-pk-v-uluchshennom-vide-no-sony-tut-ni-pri-chyom</link>
-			<guid>https://3dnews.ru/1153279/killzone-3-spustya-15-let-posle-reliza-vishla-na-pk-v-uluchshennom-vide-no-sony-tut-ni-pri-chyom</guid>
-		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153279/0.jpg?no-transform" length="962169" type="image/jpeg" />
-			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153279/0.jpg?no-transform" border="0" width="120" />Sony перестала выпускать на ПК игровые блокбастеры собственного производства, однако благодаря усилиям энтузиастов компьютерные пользователи дождались одного из главных эксклюзивов времён PS3.   Источник изображения: PlayStation]]></description>
-			<pubDate>Wed, 30 Dec 2026 17:40:00 +0300</pubDate>
 			<category> - игры</category>
 		</item>
 		<item>
