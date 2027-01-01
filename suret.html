@@ -71,7 +71,7 @@ app.innerHTML=`
 </div>
 <div class="note">${x('Test təxminən 10-20 MB internet işlədə bilər. Wi-Fi-a yaxın dayan, nəticə daha dəqiq olar.','Тест может потратить 10-20 MB. Встаньте ближе к Wi-Fi.')}</div>`;
 }
-function setLang(l){if(busy)return;lang=l;localStorage.setItem('lang',l);render();navLang()}
+function setLang(l){if(busy)return;lang=l;localStorage.setItem('lang',l);history.replaceState(null,'','?lang='+l);render();navLang()}
  async function measureDown(){
  let total=0,start=performance.now(),sizes=[100000,500000,1000000,5000000,10000000];
  for(let s of sizes){
