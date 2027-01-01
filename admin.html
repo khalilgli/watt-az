@@ -3,139 +3,100 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WATT.AZ Admin v33</title>
+<title>WATT.AZ Admin v34</title>
 <style>
-* { box-sizing: border-box; }
-body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; margin: 0; background: #f2f4f7; color: #111827; }
-header { position: sticky; top: 0; z-index: 100; background: #0b1220; color: #ffffff; padding: 14px 16px; box-shadow: 0 4px 18px rgba(0,0,0,.18); }
-header h1 { margin: 0; font-size: 21px; }
-header p { margin: 4px 0 0; font-size: 13px; color: #cbd5e1; }
-main { max-width: 760px; margin: 0 auto; padding: 14px 12px 40px; }
-h2 { font-size: 19px; margin: 26px 2px 10px; }
-input, textarea, select { width: 100%; padding: 12px; margin: 6px 0 12px; font-size: 16px; border: 1px solid #cbd5e1; border-radius: 12px; background: #ffffff; color: #111827; }
-textarea { min-height: 240px; line-height: 1.55; }
-button { padding: 11px 16px; margin: 5px 5px 5px 0; font-size: 15px; font-weight: 700; border: 0; border-radius: 12px; background: #111827; color: #ffffff; cursor: pointer; }
-.edit { background: #059669; }
-.tg { background: #229ed9; }
-.wa { background: #22c55e; }
-.danger { background: #dc2626; }
-.warnBtn { background: #f59e0b; color: #111827; }
-.bigBtn { width: 100%; font-size: 17px; padding: 14px; }
-.panel { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 16px; padding: 14px; margin: 12px 0; }
-.card { background: #ffffff; padding: 14px; margin: 12px 0; border: 1px solid #e5e7eb; border-radius: 16px; line-height: 1.45; }
-.card img { width: 100%; border-radius: 12px; margin-bottom: 10px; display: block; }
-.card small { color: #64748b; }
-.inboxCard { display: flex; gap: 10px; background: #ffffff; padding: 10px; margin: 8px 0; border: 1px solid #e5e7eb; border-radius: 14px; }
-.inboxCard img { width: 84px; height: 64px; object-fit: cover; border-radius: 10px; flex: none; }
-.inboxCard b { font-size: 15px; line-height: 1.3; display: block; }
-.inboxCard small { color: #64748b; font-size: 12px; }
-.inboxCard button { padding: 7px 10px; font-size: 13px; margin: 6px 4px 0 0; }
-#statusBox { background: #ffffff; border: 1px solid #e5e7eb; border-left: 5px solid #059669; padding: 12px 14px; border-radius: 12px; font-weight: 700; margin: 0 0 12px; }
-#toast { position: fixed; left: 12px; right: 12px; bottom: 18px; z-index: 9999; padding: 14px 16px; border-radius: 14px; background: #111827; color: #ffffff; font-size: 16px; font-weight: 700; text-align: center; opacity: 0; transform: translateY(20px); pointer-events: none; transition: .25s; }
-#toast.show { opacity: 1; transform: translateY(0); }
-#toast.ok { background: #059669; }
-#toast.err { background: #dc2626; }
-#toast.warn { background: #f59e0b; color: #111827; }
-#preview { width: 100%; border-radius: 12px; display: none; margin: 6px 0 12px; }
-#photoResults img { width: 48%; margin: 1%; border-radius: 12px; vertical-align: top; cursor: pointer; }
-.fmt { padding: 9px 12px; font-size: 14px; }
-#livePreview { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 16px; margin: 8px 0 14px; line-height: 1.65; font-size: 17px; }
-#livePreview img { width: 100%; border-radius: 12px; }
-.lp-title { font-size: 24px; font-weight: 900; line-height: 1.25; margin-bottom: 12px; }
-.lp-head { font-size: 20px; font-weight: 900; margin: 18px 0 8px; }
-#origLink { display: none; background: #ffffff; border: 2px solid #111827; color: #111827; padding: 10px 14px; border-radius: 12px; text-decoration: none; font-weight: 700; margin: 6px 0 12px; }
-label { font-weight: 700; font-size: 14px; color: #334155; }
-details summary { font-weight: 800; cursor: pointer; padding: 6px 0; }
-#fotoBox { display: none; width: 100%; height: 82vh; border: 0; border-radius: 14px; margin: 6px 0 12px; background: #f7f9f7; }
+*{box-sizing:border-box}
+body{font-family:-apple-system,Arial,sans-serif;margin:0;background:#f2f4f7;color:#111827}
+header{position:sticky;top:0;z-index:100;background:#0b1220;color:#fff;padding:14px 16px}
+header h1{margin:0;font-size:21px}header p{margin:4px 0 0;font-size:13px;color:#cbd5e1}
+main{max-width:760px;margin:0 auto;padding:14px 12px 40px}
+h2{font-size:19px;margin:26px 2px 10px}
+input,textarea,select{width:100%;padding:12px;margin:6px 0 12px;font-size:16px;border:1px solid #cbd5e1;border-radius:12px;background:#fff}
+textarea{min-height:240px;line-height:1.55}
+button{padding:11px 16px;margin:5px 5px 5px 0;font-size:15px;font-weight:700;border:0;border-radius:12px;background:#111827;color:#fff}
+.edit{background:#059669}.tg{background:#229ed9}.wa{background:#22c55e}.danger{background:#dc2626}
+.warnBtn{background:#f59e0b;color:#111827}.bigBtn{width:100%;font-size:17px;padding:14px}
+.panel,.card{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:14px;margin:12px 0}
+.card img{width:100%;border-radius:12px;margin-bottom:10px;display:block}.card small{color:#64748b}
+.inboxCard{display:flex;gap:10px;background:#fff;padding:10px;margin:8px 0;border:1px solid #e5e7eb;border-radius:14px}
+.inboxCard img{width:84px;height:64px;object-fit:cover;border-radius:10px;flex:none}
+.inboxCard b{font-size:15px;line-height:1.3;display:block}.inboxCard small{color:#64748b;font-size:12px}
+.inboxCard button{padding:7px 10px;font-size:13px;margin:6px 4px 0 0}
+#statusBox{background:#fff;border:1px solid #e5e7eb;border-left:5px solid #059669;padding:12px 14px;border-radius:12px;font-weight:700;margin:0 0 12px}
+#toast{position:fixed;left:12px;right:12px;bottom:18px;z-index:9999;padding:14px;border-radius:14px;background:#111827;color:#fff;font-weight:700;text-align:center;opacity:0;pointer-events:none;transition:.25s}
+#toast.show{opacity:1}#toast.ok{background:#059669}#toast.err{background:#dc2626}#toast.warn{background:#f59e0b;color:#111}
+#preview{width:100%;border-radius:12px;display:none;margin:6px 0 12px}
+#photoResults img{width:48%;margin:1%;border-radius:12px;cursor:pointer}
+.fmt{padding:9px 12px;font-size:14px}
+#livePreview{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px;margin:8px 0 14px;line-height:1.65;font-size:17px}
+#livePreview img{width:100%;border-radius:12px}
+.lp-title{font-size:24px;font-weight:900;line-height:1.25;margin-bottom:12px}
+.lp-head{font-size:20px;font-weight:900;margin:18px 0 8px}
+#origLink{display:none;background:#fff;border:2px solid #111827;color:#111827;padding:10px 14px;border-radius:12px;text-decoration:none;font-weight:700;margin:6px 0 12px}
+label{font-weight:700;font-size:14px;color:#334155}
+details summary{font-weight:800;cursor:pointer;padding:6px 0}
+#fotoBox{display:none;width:100%;height:82vh;border:0;border-radius:14px;margin:6px 0 12px}
 </style>
 </head>
 <body>
-<header>
-  <h1>⚡ WATT.AZ Admin</h1>
-  <p>v33 · Xəbər idarəetmə paneli</p>
-</header>
+<header><h1>⚡ WATT.AZ Admin</h1><p>v34 · Xəbər idarəetmə paneli</p></header>
 <main>
-<p id="statusBox">Yüklənir...</p>
-<div id="toast"></div>
-<details class="panel">
-  <summary>🔑 Tokenlər</summary>
-  <input id="token" type="password" placeholder="GitHub tokeni">
-  <input id="tgToken" type="password" placeholder="Telegram bot tokeni">
-  <input id="tgChannel" placeholder="Telegram kanalı, məsələn @wattazxeber">
-  <button onclick="saveToken()">Tokenləri yadda saxla</button>
-</details>
+<p id="statusBox">Yüklənir...</p><div id="toast"></div>
+<details class="panel"><summary>🔑 Tokenlər</summary>
+<input id="token" type="password" placeholder="GitHub tokeni">
+<input id="tgToken" type="password" placeholder="Telegram bot tokeni">
+<input id="tgChannel" placeholder="Telegram kanalı, məsələn @wattazxeber">
+<button onclick="saveToken()">Tokenləri yadda saxla</button></details>
 <button id="newBtn" class="edit bigBtn" onclick="newNews()">➕ Yeni xəbər yaz</button>
 <button id="draftBtn" class="warnBtn bigBtn" onclick="openDraft()" style="display:none">📝 Qaralamanı aç</button>
 <button id="mineBtn" class="bigBtn" onclick="toggleMine()" style="background:#334155">📰 Mənim xəbərlərim</button>
 <span id="formHome"></span>
 <div id="formBox" class="panel" style="display:none">
-  <h2 id="formTitle" style="margin-top:0">Yeni xəbər</h2>
-  <p id="sourceInfo"></p>
-  <a id="origLink" target="_blank" rel="noopener">🔗 Orijinal xəbəri aç</a>
-  <label>Başlıq</label>
-  <input id="title" placeholder="Başlıq" oninput="renderPreview()">
-  <label>Mətn</label>
-  <div>
-    <button class="fmt" onclick="fmt('**','**')"><b>Qalın</b></button>
-    <button class="fmt" onclick="fmt('[C:#d32f2f]','[/C]')" style="color:#ff6b6b">Qırmızı</button>
-    <button class="fmt" onclick="fmt('[C:#0a8a3a]','[/C]')" style="color:#2fe66a">Yaşıl</button>
-    <button class="fmt" onclick="fmt('[C:#1565c0]','[/C]')" style="color:#64b5f6">Göy</button>
-    <button class="fmt" onclick="fmt('[C:#f59e0b]','[/C]')" style="color:#fbbf24">Narıncı</button>
-  </div>
-  <textarea id="body" placeholder="Xəbərin mətni" oninput="renderPreview()"></textarea>
-  <label>👁 Saytda belə görünəcək</label>
-  <div id="livePreview"></div>
-  <label>Foto linki</label>
-  <input id="image" placeholder="Foto linki">
-  <img id="preview">
-  <button id="genBtn" class="edit bigBtn" onclick="findPhotos()">📷 Logosuz foto tap</button>
-  <div id="photoResults"></div>
-  <button type="button" class="bigBtn" onclick="toggleFoto()">📷 Foto redaktor</button>
-  <iframe id="fotoBox"></iframe>
-  <label>Bölmə</label>
-  <select id="cat">
-    <option value="0">Xəbərlər</option>
-    <option value="1">Süni intellekt</option>
-    <option value="2">Telefonlar</option>
-    <option value="3">Kompüter və noutbuklar</option>
-    <option value="4">İnternet və rabitə</option>
-    <option value="5">Proqram və tətbiqlər</option>
-    <option value="6">Qadcetlər</option>
-    <option value="7">Avtomobil texnologiyaları</option>
-    <option value="8">Kiber təhlükəsizlik</option>
-    <option value="9">Tikinti texnologiyaları</option>
-  </select>
-  <label>Başlıq rəngi</label>
-  <input id="color" type="color" value="#111111" oninput="renderPreview()">
-  <label>Başlıq yeri</label>
-  <select id="talign" onchange="renderPreview()">
-    <option value="left">Sol</option>
-    <option value="center">Orta</option>
-    <option value="right">Sağ</option>
-  </select>
-  <label>Sabitlə</label>
-  <select id="pin">
-    <option value="0">Yox</option>
-    <option value="1">📌 Ən üstdə saxla</option>
-  </select>
-  <button id="pubBtn" class="edit bigBtn" onclick="publish()">Yayımla</button>
-  <button class="warnBtn bigBtn" onclick="saveDraft()">📝 Qaralama saxla</button>
-  <button class="bigBtn" onclick="cancelEdit()">Bağla</button>
+<h2 id="formTitle" style="margin-top:0">Yeni xəbər</h2><p id="sourceInfo"></p>
+<a id="origLink" target="_blank" rel="noopener">🔗 Orijinal xəbəri aç</a>
+<label>Başlıq</label><input id="title" placeholder="Başlıq" oninput="renderPreview()">
+<label>Mətn</label>
+<div>
+<button class="fmt" onclick="fmt('**','**')"><b>Qalın</b></button>
+<button class="fmt" onclick="fmt('[C:#d32f2f]','[/C]')" style="color:#ff6b6b">Qırmızı</button>
+<button class="fmt" onclick="fmt('[C:#0a8a3a]','[/C]')" style="color:#2fe66a">Yaşıl</button>
+<button class="fmt" onclick="fmt('[C:#1565c0]','[/C]')" style="color:#64b5f6">Göy</button>
+<button class="fmt" onclick="fmt('[C:#f59e0b]','[/C]')" style="color:#fbbf24">Narıncı</button>
+</div>
+<textarea id="body" placeholder="Xəbərin mətni" oninput="renderPreview()"></textarea>
+<label>👁 Saytda belə görünəcək</label><div id="livePreview"></div>
+<label>Foto linki</label><input id="image" placeholder="Foto linki"><img id="preview">
+<button id="genBtn" class="edit bigBtn" onclick="findPhotos()">📷 Logosuz foto tap</button>
+<div id="photoResults"></div>
+<button type="button" class="bigBtn" onclick="toggleFoto()">📷 Foto redaktor</button>
+<iframe id="fotoBox"></iframe>
+<label>Bölmə</label>
+<select id="cat">
+<option value="0">Xəbərlər</option><option value="1">Süni intellekt</option><option value="2">Telefonlar</option>
+<option value="3">Kompüter və noutbuklar</option><option value="4">İnternet və rabitə</option>
+<option value="5">Proqram və tətbiqlər</option><option value="6">Qadcetlər</option>
+<option value="7">Avtomobil texnologiyaları</option><option value="8">Kiber təhlükəsizlik</option>
+<option value="9">Tikinti texnologiyaları</option>
+</select>
+<label>Başlıq rəngi</label><input id="color" type="color" value="#111111" oninput="renderPreview()">
+<label>Başlıq yeri</label>
+<select id="talign" onchange="renderPreview()"><option value="left">Sol</option><option value="center">Orta</option><option value="right">Sağ</option></select>
+<label>Sabitlə</label>
+<select id="pin"><option value="0">Yox</option><option value="1">📌 Ən üstdə saxla</option></select>
+<button id="pubBtn" class="edit bigBtn" onclick="publish()">Yayımla</button>
+<button class="warnBtn bigBtn" onclick="saveDraft()">📝 Qaralama saxla</button>
+<button class="bigBtn" onclick="cancelEdit()">Bağla</button>
 </div>
 <div id="mineBox" style="display:none">
-  <h2>Mənim xəbərlərim</h2>
-  <input id="adminSearch" placeholder="🔍 Xəbərlərimdə axtar" oninput="mineLimit=20;render()">
-  <div id="mine"></div>
-  <button id="moreMineBtn" class="bigBtn" onclick="mineLimit+=20;render()" style="display:none">⬇️ Daha 20 göstər</button>
+<h2>Mənim xəbərlərim</h2>
+<input id="adminSearch" placeholder="🔍 Xəbərlərimdə axtar" oninput="mineLimit=20;render()">
+<div id="mine"></div>
+<button id="moreMineBtn" class="bigBtn" onclick="mineLimit+=20;render()" style="display:none">⬇️ Daha 20 göstər</button>
 </div>
 <h2>🌍 Dünya xəbərləri</h2>
 <select id="srcFilter" onchange="renderInbox()">
-  <option value="">Bütün mənbələr</option>
-  <option>TechCrunch</option>
-  <option>The Verge</option>
-  <option>Engadget</option>
-  <option>3DNews</option>
-  <option>iXBT</option>
+<option value="">Bütün mənbələr</option><option>TechCrunch</option><option>The Verge</option>
+<option>Engadget</option><option>3DNews</option><option>iXBT</option>
 </select>
 <button onclick="loadRss()">🔄 Yenilə</button>
 <button onclick="deleteOld()">🧹 Köhnələri sil</button>
@@ -144,733 +105,76 @@ details summary { font-weight: 800; cursor: pointer; padding: 6px 0; }
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-const statusBox = document.getElementById('statusBox');
-function setStatus(message) { statusBox.textContent = message; notify(message); }
-try {
-  firebase.initializeApp({
-    apiKey: "AIzaSyDN5Vr-j2HDJpYW2e1nLKjhiSGNMSqlsak",
-    authDomain: "watt-az.firebaseapp.com",
-    projectId: "watt-az",
-    storageBucket: "watt-az.firebasestorage.app",
-    messagingSenderId: "757929926522",
-    appId: "1:757929926522:web:f9dbe120470ef6312780c3"
-  });
-} catch (e) {}
-let views = {};
-let mineLimit = 20;
-let mineOpen = false;
-function toggleMine() {
-  mineOpen = !mineOpen;
-  mineBox.style.display = mineOpen ? 'block' : 'none';
-  mineBtn.textContent = mineOpen ? '✖ Mənim xəbərlərimi bağla' : '📰 Mənim xəbərlərim (' + data.xeberler.length + ')';
-  if (mineOpen) { mineLimit = 20; render(); mineBox.scrollIntoView({ behavior: 'smooth' }); }
-}
-function keyOf(article) {
-  let text = article.link || article.titleRu || 'x';
-  let hash = 0;
-  for (let i = 0; i < text.length; i++) hash = (hash * 31 + text.charCodeAt(i)) >>> 0;
-  return 'w' + hash.toString(36);
-}
-async function fetchViews() {
-  try {
-    let snapshot = await firebase.firestore().collection('views').get();
-    snapshot.forEach(doc => { views[doc.id] = doc.data().count || 0; });
-    if (mineOpen) render();
-  } catch (e) {}
-}
-const API = 'https://api.github.com/repos/khalilgli/watt-az/contents/xeberler.json';
-const CATS = ['Xəbərlər','Süni intellekt','Telefonlar','Kompüter və noutbuklar','İnternet və rabitə','Proqram və tətbiqlər','Qadcetlər','Avtomobil texnologiyaları','Kiber təhlükəsizlik','Tikinti texnologiyaları'];
-const FEEDS = [
-  ["TechCrunch", "https://watt.az/dunya-techcrunch.xml", "en"],
-  ["The Verge", "https://watt.az/dunya-verge.xml", "en"],
-  ["Engadget", "https://watt.az/dunya-engadget.xml", "en"],
-  ["3DNews", "https://watt.az/dunya-3dnews.xml", "ru"],
-  ["iXBT", "https://watt.az/dunya-ixbt.xml", "ru"]
-];
-const BAD = /росси|роскомнадзор|госдум|путин|москв|рунет|минцифр|рф\b|russia|russian government/i;
-const JUNK = /конференц|блоги|игры|маркет|другие проекты|продукты ixbt|все темы|предыдущая публикация|следующая публикация|комментарии|не пропустите|добавьте сайт|источники:|подпис|реклам|рассылк|cookie|subscribe|advertis|sign up|newsletter|related articles|read next|you may also like|more from|stories by|from this author|email digest|bloqlar|oyunlar|əvvəlki yazı|növbəti yazı|şərhlər|mənbələr:|©/i;
-const NAMES = {'aleksandr vanq':'Alexandr Wang','ilon mask':'Elon Musk','sem altman':'Sam Altman','mark zukerberq':'Mark Zuckerberg','tim kuk':'Tim Cook','sundar piçai':'Sundar Pichai','censen huanq':'Jensen Huang','ceff bezos':'Jeff Bezos','bill qeyts':'Bill Gates','donald tramp':'Donald Trump'};
-const THEMES = [
-  [/usb/, 'usb port close up'],[/rtx|geforce|videokart/, 'graphics card gpu'],[/çip|prosessor|yarımkeçirici|chip/, 'computer chip circuit board'],[/süni intellekt|neyron|chatgpt/, 'artificial intelligence technology'],[/iphone/, 'iphone smartphone'],[/samsung|galaxy/, 'samsung smartphone'],[/telefon|smartfon|android/, 'smartphone'],[/noutbuk|laptop|macbook/, 'laptop computer'],[/elektromobil|tesla/, 'electric car'],[/avtomobil|maşın/, 'modern car'],[/oyun|konsol|playstation|xbox/, 'video game controller'],[/kosmos|raket|peyk|mars/, 'rocket launch space'],[/günəş panel/, 'solar panels'],[/külək turbin/, 'wind turbine'],[/batareya|akkumulyator/, 'battery technology'],[/kamera|fotoaparat/, 'camera photography'],[/qulaqlıq|airpods/, 'headphones'],[/ağıllı saat|smartwatch/, 'smartwatch'],[/haker|kiber|parol/, 'cyber security'],[/robot/, 'robot technology'],[/dron/, 'drone flying'],[/televizor/, 'television living room'],[/printer/, '3d printer'],[/internet|wi-fi|5g|6g/, 'internet network technology'],[/tikinti|bina|körpü/, 'construction site crane'],[/təyyarə/, 'airplane airport'],[/qatar/, 'modern train'],[/gəmi/, 'cargo ship sea'],[/ekran|displey|monitor/, 'computer screen display'],[/klaviatura/, 'computer keyboard'],[/kompüter/, 'computer technology'],[/proqram|tətbiq/, 'software code screen']
-];
-let data = { xeberler: [], gizledilen: [] };
-let sha = '';
-let editIdx = -1;
-let extra = [];
-let extraVideos = [];
-let pickedLink = '';
-let pickedSource = 'WATT.AZ';
-let ruTitle = '';
-let ruBody = '';
-let inbox = [];
-let fotoData = '';
-  function toggleFoto() {
-  let frame = document.getElementById('fotoBox');
-  if (frame.style.display === 'block') {
-    frame.style.display = 'none';
-    if (image.value.trim() || fotoData) preview.style.display = 'block';
-    return;
-  }
-  preview.style.display = 'none';
-  frame.style.display = 'block';
-  frame.src = 'foto.html?t=' + Date.now() + (image.value.trim() ? '&img=' + encodeURIComponent(image.value.trim()) : '');
-}
-addEventListener('message', event => {
-  if (event.data && event.data.type === 'watt-foto' && event.data.data) {
-    fotoData = event.data.data;
-    preview.src = fotoData;
-    preview.style.display = 'block';
-    document.getElementById('fotoBox').style.display = 'none';
-    setStatus('Foto redaktordan düşdü 📷✅ İndi Yayımla bas');
-    preview.scrollIntoView({ behavior: 'smooth' });
-  }
-});
-async function uploadData(dataUrl) {
-  let path = 'images/img-' + Date.now() + '.jpg';
-  let response = await fetch('https://api.github.com/repos/khalilgli/watt-az/contents/' + path, {
-    method: 'PUT', headers: headers(),
-    body: JSON.stringify({ message: 'Sekil yuklendi', branch: 'main', content: dataUrl.split(',')[1] })
-  });
-  return response.ok ? path : '';
-}
-token.value = localStorage.getItem('watt_token') || '';
-tgToken.value = localStorage.getItem('watt_tg_token') || '';
-tgChannel.value = localStorage.getItem('watt_tg_channel') || '@wattazxeber';
-if (tgChannel.value === '@watt_az') tgChannel.value = '@wattazxeber';
-let toastTimer = null;
-function notify(message) {
-  let toast = document.getElementById('toast');
-  if (!toast || !message) return;
-  toast.textContent = message;
-  toast.className = 'show ' + (message.includes('❌') ? 'err' : (message.includes('⚠️') || message.includes('⏳') ? 'warn' : 'ok'));
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove('show'), 3500);
-  if (navigator.vibrate) navigator.vibrate(message.includes('❌') ? [80, 50, 80] : 40);
-}
-function parkForm() {
-  let form = document.getElementById('formBox');
-  if (form && (form.parentElement === mine || form.parentElement === rss)) formHome.after(form);
-}
-function showForm() { formBox.style.display = 'block'; newBtn.textContent = '✖ Yeni xəbəri bağla'; }
-function hideForm() { formBox.style.display = 'none'; newBtn.textContent = '➕ Yeni xəbər yaz'; }
-function newNews() {
-  if (formBox.style.display === 'block' && formBox.previousElementSibling === newBtn) {
-    hideForm(); setStatus('Yeni xəbər bağlandı ✅'); return;
-  }
-  clearForm(); newBtn.after(formBox); showForm();
-  formBox.scrollIntoView({ behavior: 'smooth' });
-  setStatus('Yeni xəbər yeri açıldı ✅ Başlığı yaz');
-}
-function updateDraftBtn() { draftBtn.style.display = localStorage.getItem('watt_draft') ? 'block' : 'none'; }
-function saveDraft() {
-  if (!title.value.trim() && !body.value.trim()) { setStatus('Qaralama boşdur ❌ Əvvəl nəsə yaz'); return; }
-  localStorage.setItem('watt_draft', JSON.stringify({
-    title: title.value, body: body.value, image: image.value, cat: cat.value,
-    color: color.value, talign: talign.value, pin: pin.value,
-    pickedLink: pickedLink, pickedSource: pickedSource, ruTitle: ruTitle, ruBody: ruBody
-  }));
-  updateDraftBtn(); setStatus('Qaralama saxlanıldı 📝✅');
-}
-function openDraft() {
-  let draft;
-  try { draft = JSON.parse(localStorage.getItem('watt_draft')); } catch (e) {}
-  if (!draft) { setStatus('Qaralama yoxdur ❌'); return; }
-  clearForm(); newBtn.after(formBox); showForm();
-  title.value = draft.title || ''; body.value = draft.body || ''; image.value = draft.image || '';
-  cat.value = draft.cat || '0'; color.value = draft.color || '#111111';
-  talign.value = draft.talign || 'left'; pin.value = draft.pin || '0';
-  pickedLink = draft.pickedLink || ''; pickedSource = draft.pickedSource || 'WATT.AZ';
-  ruTitle = draft.ruTitle || ''; ruBody = draft.ruBody || '';
-  sourceInfo.textContent = '📝 Qaralama · Mənbə: ' + pickedSource;
-  showOrig();
-  if (image.value) { preview.src = image.value; preview.style.display = 'block'; }
-  formBox.scrollIntoView({ behavior: 'smooth' });
-  renderPreview(); setStatus('Qaralama açıldı 📝✅');
-}
-function showOrig() {
-  if (pickedLink && pickedLink.startsWith('http')) {
-    origLink.href = pickedLink; origLink.style.display = 'inline-block';
-  } else origLink.style.display = 'none';
-}
-async function fetchT(url, options, timeout) {
-  let controller = new AbortController();
-  let timer = setTimeout(() => controller.abort(), timeout || 10000);
-  try { return await fetch(url, { ...(options || {}), signal: controller.signal }); }
-  finally { clearTimeout(timer); }
-}
-function findVideos(text) {
-  let ids = [...(text || '').matchAll(/(?:youtube\.com\/(?:watch\?[^"'\s]*v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/g)].map(m => m[1]);
-  return [...new Set(ids)].slice(0, 3);
-}
-function escHtml(text) {
-  return (text || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-}
-function inlineHtml(text) {
-  return escHtml(text)
-    .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
-    .replace(/\[C:(#[0-9a-fA-F]{6})\]([\s\S]*?)\[\/C\]/g, '<span style="color:$1;font-weight:700">$2</span>');
-}
-function boldPaths(paragraph) {
-  if (paragraph.includes('**')) return paragraph;
-  return paragraph.replace(/([A-ZƏÖÜÇŞĞİ][\wƏəÖöÜüÇçŞşĞğİı\s\[\]]{0,40}(?:\s*>\s*[^\s.,;:!?]+(?:\s+[A-ZƏÖÜÇŞĞİ][\wƏəÖöÜüÇçŞşĞğİı]*)?){1,5})/g, match => {
-    let text = match.trim();
-    return text.includes('>') ? '**' + text + '**' : match;
-  });
-}
-function renderPreview() {
-  let titleText = title.value.trim();
-  let bodyText = body.value.trim();
-  if (!titleText && !bodyText) {
-    livePreview.innerHTML = '<span style="color:#999">Başlıq və mətn yazanda burada görünəcək</span>';
-    return;
-  }
-  let html = '';
-  if (titleText) html += '<div class="lp-title" style="color:' + color.value + ';text-align:' + talign.value + '">' + escHtml(titleText) + '</div>';
-  if (bodyText && !bodyText.startsWith('⏳')) {
-    let paragraphs = formatBody(bodyText, 'az').split(/\n+/).map(t => t.trim()).filter(Boolean);
-    html += paragraphs.map(paragraph => {
-      let imageMatch = paragraph.match(/^\[IMG:(.+)\]$/);
-      if (imageMatch) return '<img src="' + imageMatch[1] + '">';
-      if (/^\[VIDEO:/.test(paragraph)) return '<p>▶️ Video</p>';
-      if (paragraph.startsWith('**') && paragraph.endsWith('**') && paragraph.length < 140)
-        return '<div class="lp-head">' + inlineHtml(paragraph.slice(2, -2)) + '</div>';
-      return '<p>' + inlineHtml(paragraph) + '</p>';
-    }).join('');
-  } else if (bodyText) html += '<p>' + escHtml(bodyText) + '</p>';
-  livePreview.innerHTML = html;
-}
-function fmt(before, after) {
-  let start = body.selectionStart;
-  let end = body.selectionEnd;
-  if (start === end) { setStatus('Əvvəl mətndə sözü seç ⚠️'); return; }
-  body.setRangeText(before + body.value.slice(start, end) + after, start, end, 'end');
-  body.focus(); renderPreview(); setStatus('Format qoyuldu ✅');
-}
-function fixAz(text) {
-  if (!text) return text;
-  let s = text;
-  let R = [
-    [/Ən əsası,\s*/gi,'Əsas odur ki, '],[/əslində,\s*/gi,''],[/beləliklə,\s*/gi,''],[/xüsusilə,\s*/gi,''],
-    [/qeyd etmək lazımdır ki,\s*/gi,''],[/maraqlıdır ki,\s*/gi,''],[/nəhayət,\s*/gi,''],[/bununla belə,\s*/gi,'Amma '],
-    [/digər tərəfdən,?\s*/gi,''],[/ümumiyyətlə,\s*/gi,''],[/təəssüf ki,\s*/gi,''],[/təbii ki,\s*/gi,''],
-    [/həmçinin\s+/gi,''],[/həm də\s+/gi,''],[/edilməlidir/g,'edilməlidi'],[/olmalıdır/g,'olmalıdı'],
-    [/gələcəkdir/g,'gələcək'],[/olacaqdır/g,'olacaq'],[/edəcəkdir/g,'edəcək'],[/verəcəkdir/g,'verəcək'],
-    [/öz növbəsində,?\s*/gi,''],[/bu baxımdan,?\s*/gi,''],[/bunun nəticəsində,?\s*/gi,''],[/nəticədə,\s*/gi,''],
-    [/bir sözlə,\s*/gi,''],[/qısaca,\s*/gi,''],[/göründüyü kimi,\s*/gi,''],[/hər halda,\s*/gi,''],
-    [/başqa sözlə,\s*/gi,''],[/demək olar ki,\s*/gi,''],[/yəqin ki,\s*/gi,''],[/əlbəttə ki,\s*/gi,''],
-    [/əsasən\s+/gi,''],[/adətən\s+/gi,''],[/indi isə\s+/gi,''],[/artıq\s+/gi,''],[/hələ də\s+/gi,''],
-    [/eyni zamanda,\s*/gi,''],[/məsələn,\s*/gi,''],[/yəni,\s*/gi,''],[/belə ki,\s*/gi,''],
-    [/ona görə də\s+/gi,''],[/buna görə də\s+/gi,''],[/bununla yanaşı,\s*/gi,''],[/əlavə olaraq,\s*/gi,''],
-    [/üstəlik,\s*/gi,''],[/hətta\s+/gi,''],[/sadəcə\s+/gi,''],[/yalnız\s+/gi,''],[/məhz\s+/gi,''],
-    [/çox\s+/gi,''],[/olduqca\s+/gi,''],[/kifayət qədər\s+/gi,''],[/bir qədər\s+/gi,''],[/təxminən\s+/gi,''],
-    [/hesab edilir ki,\s*/gi,''],[/bildirilir ki,\s*/gi,''],[/qeyd olunur ki,\s*/gi,''],[/vurğulanır ki,\s*/gi,''],
-    [/göstərilir ki,\s*/gi,''],[/yazılır ki,\s*/gi,''],[/deyilir ki,\s*/gi,''],[/məlumdur ki,\s*/gi,''],
-    [/aydındır ki,\s*/gi,''],[/görünür ki,\s*/gi,''],[/ehtimal olunur ki,\s*/gi,''],[/gözlənilir ki,\s*/gi,''],
-    [/inkişaf etdiricilər/g,'developerlər'],[/İnkişaf etdiricilər/g,'Developerlər'],
-    [/şirkəti tərəfindən/g,'şirkəti'],[/şirkət tərəfindən/g,'şirkət'],
-    [/təqdim edilmişdir/g,'təqdim edib'],[/elan edilmişdir/g,'elan edib'],[/başladılmışdır/g,'başlayıb'],
-    [/tamamlanmışdır/g,'tamamlanıb'],[/hazırlanmışdır/g,'hazırlanıb'],[/yaradılmışdır/g,'yaradılıb'],
-    [/açılmışdır/g,'açılıb'],[/bağlanmışdır/g,'bağlanıb'],[/yenilənmişdir/g,'yenilənib'],
-    [/əlavə edilmişdir/g,'əlavə edilib'],[/silinmişdir/g,'silinib'],[/bildirilmişdir/g,'bildirilib'],
-    [/qeyd edilmişdir/g,'qeyd edilib'],[/qəbul edilmişdir/g,'qəbul edilib'],[/satın alınmışdır/g,'alınıb'],
-    [/göndərilmişdir/g,'göndərilib'],[/alınmışdır/g,'alınıb'],[/verilmişdir/g,'verilib'],
-    [/keçirilmişdir/g,'keçirilib'],[/həyata keçirilmişdir/g,'həyata keçirilib'],
-    [/tətbiq edilmişdir/g,'tətbiq edilib'],[/seçilmişdir/g,'seçilib'],[/təyin edilmişdir/g,'təyin edilib'],
-    [/Məlumata görə,\s*/gi,''],[/Məlumata əsasən,\s*/gi,''],[/Xəbərə görə,\s*/gi,''],
-    [/Mənbə bildirir ki,\s*/gi,''],[/Nəşr yazır ki,\s*/gi,''],[/Portal yazır ki,\s*/gi,''],
-    [/Şirkət bildirir ki,\s*/gi,''],[/Rəsmi məlumata görə,\s*/gi,''],[/İlkin məlumata görə,\s*/gi,''],
-    [/Son məlumata görə,\s*/gi,'']
-  ];
-  R.forEach(r => { s = s.replace(r[0], r[1]); });
-  s = s.replace(/  +/g, ' ').replace(/^[,.\s]+/gm, '').replace(/\s+([,.!?;:])/g, '$1');
-  s = s.split('\n').map(p => {
-    let t = p.trim();
-    return (t && /^[a-zəöüçşğ]/.test(t)) ? t[0].toUpperCase() + t.slice(1) : p;
-  }).join('\n');
-  return s.trim();
-}
-function fixNames(text) {
-  if (!text) return text;
-  let result = text;
-  Object.keys(NAMES).forEach(name => { result = result.replace(new RegExp(name, 'gi'), NAMES[name]); });
-  return result;
-}
-function formatBody(text, lang) {
-  if (!text) return text;
-  let paragraphs = text.split(/\n+/).map(p => p.trim()).filter(Boolean);
-  if (paragraphs.length < 3) {
-    let sentences = text.replace(/\s+/g, ' ').match(/[^.!?]+[.!?]+/g) || [text];
-    paragraphs = [];
-    let current = '';
-    sentences.forEach(sentence => {
-      if ((current + sentence).length > 260 && current) { paragraphs.push(current.trim()); current = sentence; }
-      else current += sentence;
-    });
-    if (current.trim()) paragraphs.push(current.trim());
-  }
-  return paragraphs.map(p => boldPaths(p.replace(/\s+/g, ' ').trim())).join('\n\n');
-}
-async function translate(text, from) {
-  let chunks = [];
-  let rest = text;
-  while (rest.length > 1200) {
-    let cut = rest.lastIndexOf('. ', 1200);
-    if (cut < 400) cut = 1200;
-    chunks.push(rest.slice(0, cut + 1));
-    rest = rest.slice(cut + 1);
-  }
-  if (rest) chunks.push(rest);
-  let translated = [];
-  for (let chunk of chunks) {
-    let response = await fetchT('https://translate.googleapis.com/translate_a/single?client=gtx&sl=' + from + '&tl=az&dt=t&q=' + encodeURIComponent(chunk), null, 12000);
-    let json = await response.json();
-    translated.push((json[0] || []).map(part => part[0]).join(''));
-  }
-  return translated.join(' ');
-}
-function cleanText(html) {
-  if (!html) return '';
-  let box = document.createElement('div');
-  box.innerHTML = html;
-  box.querySelectorAll('script, style, iframe, form, nav, footer, header, aside, figure, figcaption').forEach(e => e.remove());
-  let paragraphs = [...box.querySelectorAll('p, h2, h3, h4')]
-    .map(p => {
-      let t = p.textContent.replace(/\s+/g, ' ').trim();
-      return /^H[234]$/.test(p.tagName) && t.length > 2 && t.length < 120 ? '**' + t + '**' : t;
-    })
-    .filter(p => (p.length > 40 || p.startsWith('**')) && !JUNK.test(p));
-  if (paragraphs.length) return paragraphs.join('\n\n');
-  return box.textContent.replace(/\s+/g, ' ').trim();
-}
-function getImgs(html, base) {
-  let box = document.createElement('div');
-  box.innerHTML = html;
-  let urls = [];
-  box.querySelectorAll('img').forEach(image => {
-    let src = image.getAttribute('data-src') || image.getAttribute('data-original') || image.getAttribute('src') || '';
-    if (!src) {
-      let srcset = image.getAttribute('srcset') || '';
-      src = srcset.split(',').pop()?.trim().split(' ')[0] || '';
-    }
-    if (src && !/logo|icon|avatar|sprite|pixel|banner|advert/i.test(src)) {
-      try { urls.push(new URL(src, base).href); } catch (e) {}
-    }
-  });
-  return [...new Set(urls)].slice(0, 6);
-}
-function headers() {
-  return { Authorization: 'Bearer ' + token.value.trim(), Accept: 'application/vnd.github+json' };
-}
-function saveToken() {
-  localStorage.setItem('watt_token', token.value.trim());
-  localStorage.setItem('watt_tg_token', tgToken.value.trim());
-  localStorage.setItem('watt_tg_channel', tgChannel.value.trim() || '@wattazxeber');
-  setStatus('Tokenlər saxlanıldı ✅');
-  load();
-}
-function clearForm() {
-  editIdx = -1;
-  title.value = ''; body.value = ''; image.value = ''; cat.value = '0';
-  color.value = '#111111'; talign.value = 'left'; pin.value = '0';
-  preview.style.display = 'none';
-  extra = []; extraVideos = []; fotoData = '';
-  photoResults.innerHTML = '';
-  pickedLink = ''; pickedSource = 'WATT.AZ'; ruTitle = ''; ruBody = '';
-  sourceInfo.textContent = 'Öz xəbərin · Mənbə: WATT.AZ';
-  origLink.style.display = 'none';
-  formTitle.textContent = 'Yeni xəbər';
-  pubBtn.textContent = 'Yayımla';
-  renderPreview();
-}
-async function load() {
-  setStatus('⏳ Xəbərlər yüklənir...');
-  try {
-    let response = await fetchT('https://watt.az/xeberler.json?t=' + Date.now(), null, 12000);
-    data = await response.json();
-    if (!Array.isArray(data.xeberler)) data.xeberler = [];
-    if (!Array.isArray(data.gizledilen)) data.gizledilen = [];
-    mineBtn.textContent = '📰 Mənim xəbərlərim (' + data.xeberler.length + ')';
-    if (mineOpen) render();
-    renderInbox();
-    setStatus('Hazırdır ✅ ' + data.xeberler.length + ' xəbər var');
-  } catch (e) { setStatus('Xəbərlər yüklənmədi ❌ İnterneti yoxla'); }
-}
-function render() {
-  if (!mineOpen) return;
-  parkForm();
-  let query = (adminSearch.value || '').toLowerCase().trim();
-  let list = data.xeberler.map((article, index) => ({ article, index }));
-  if (query) list = list.filter(item => (item.article.title || '').toLowerCase().includes(query));
-  let total = list.length;
-  list = list.slice(0, mineLimit);
-  mine.innerHTML = list.map(({ article, index }) => {
-    let count = views[keyOf(article)];
-    return '<div class="card">' +
-      (article.image ? '<img src="' + article.image + '">' : '') +
-      '<b>' + escHtml(article.title) + '</b><br>' +
-      '<small>' + escHtml(article.date || '') + ' · ' + escHtml(CATS[article.cat] || 'Xəbərlər') +
-      (count !== undefined ? ' · 👁 ' + count : '') + (article.pin ? ' · 📌 Sabit' : '') + '</small><br>' +
-      '<button class="edit" onclick="editNews(' + index + ', this)">✏️ Düzəlt</button>' +
-      '<button class="tg" onclick="sendTelegram(' + index + ')">✈️ Telegram</button>' +
-      '<button class="wa" onclick="sendWhatsApp(' + index + ')">💬 WhatsApp</button>' +
-      '<button class="danger" onclick="deleteNews(' + index + ')">🗑 Sil</button></div>';
-  }).join('') || '<p>Xəbər tapılmadı</p>';
-  moreMineBtn.style.display = total > mineLimit ? 'block' : 'none';
-  mineBtn.textContent = '✖ Mənim xəbərlərimi bağla (' + data.xeberler.length + ')';
-}
-async function saveData(message) {
-  if (!token.value.trim()) { setStatus('GitHub tokeni yoxdur ❌ Tokenləri aç'); return false; }
-  setStatus('⏳ GitHub-a yazılır...');
-  try {
-    let current = await fetchT(API + '?ref=main', { headers: headers() }, 15000);
-    if (!current.ok) { setStatus('GitHub xətası ❌ ' + current.status); return false; }
-    let currentJson = await current.json();
-    sha = currentJson.sha;
-    let bytes = new TextEncoder().encode(JSON.stringify(data, null, 2));
-    let binary = '';
-    for (let i = 0; i < bytes.length; i += 32768) binary += String.fromCharCode(...bytes.subarray(i, i + 32768));
-    let response = await fetchT(API, {
-      method: 'PUT', headers: headers(),
-      body: JSON.stringify({ message: message || 'Xeber yenilendi', branch: 'main', sha: sha, content: btoa(binary) })
-    }, 20000);
-    if (!response.ok) { setStatus('Yazılmadı ❌ ' + response.status); return false; }
-    setStatus('Yazıldı ✅ Sayt 1 dəqiqəyə yenilənir');
-    return true;
-  } catch (e) { setStatus('GitHub-a çatmadı ❌ İnterneti yoxla'); return false; }
-}
-async function deleteNews(index) {
-  if (!confirm('Bu xəbər silinsin?')) return;
-  let removed = data.xeberler.splice(index, 1)[0];
-  if (await saveData('Xeber silindi')) {
-    mineBtn.textContent = '📰 Mənim xəbərlərim (' + data.xeberler.length + ')';
-    render(); setStatus('Silindi 🗑✅');
-  } else if (removed) data.xeberler.splice(index, 0, removed);
-}
-function editNews(index, button) {
-  let article = data.xeberler[index];
-  if (!article) return;
-  if (formBox.style.display === 'block' && editIdx === index) {
-    hideForm(); parkForm(); setStatus('Düzəliş bağlandı ✅'); return;
-  }
-  clearForm();
-  editIdx = index;
-  title.value = article.title || '';
-  body.value = article.body || '';
-  image.value = article.image || '';
-  cat.value = String(article.cat || 0);
-  color.value = article.color || '#111111';
-  talign.value = article.talign || 'left';
-  pin.value = article.pin ? '1' : '0';
-  pickedLink = article.link || '';
-  pickedSource = article.source || 'WATT.AZ';
-  ruTitle = article.titleRu || '';
-  ruBody = article.bodyRu || '';
-  extra = article.images || [];
-  extraVideos = article.videos || [];
-  sourceInfo.textContent = 'Mənbə: ' + pickedSource;
-  showOrig();
-  if (image.value) { preview.src = image.value; preview.style.display = 'block'; }
-  formTitle.textContent = '✏️ Xəbəri düzəlt';
-  pubBtn.textContent = 'Dəyişikliyi saxla';
-  button.closest('.card').after(formBox);
-  showForm(); renderPreview();
-  formBox.scrollIntoView({ behavior: 'smooth' });
-  setStatus('Düzəliş açıldı ✏️✅');
-}
-function cancelEdit() { clearForm(); hideForm(); parkForm(); setStatus('Bağlandı ✅'); }
-async function publish() {
-  let articleTitle = title.value.trim();
-  let articleBody = body.value.trim();
-  if (!articleTitle) { setStatus('Başlıq yaz ❌'); title.focus(); return; }
-  if (!articleBody || articleBody.startsWith('⏳')) { setStatus('Mətn hazır deyil ❌ Bir az gözlə'); return; }
-  if (!token.value.trim()) { setStatus('GitHub tokeni yoxdur ❌ Tokenləri aç'); return; }
-  pubBtn.disabled = true;
-  let finalImage = image.value.trim();
-  if (fotoData) {
-    setStatus('⏳ Foto yüklənir...');
-    let uploaded = await uploadData(fotoData);
-    if (uploaded) finalImage = uploaded;
-    else { setStatus('Foto yüklənmədi ❌ Tokeni yoxla'); pubBtn.disabled = false; return; }
-  }
-  let now = new Date();
-  let date = now.toLocaleDateString('az-AZ') + ' ' + now.toLocaleTimeString('az-AZ', { hour: '2-digit', minute: '2-digit' });
-  let oldArticle = editIdx >= 0 ? data.xeberler[editIdx] : null;
-  let article = {
-    title: articleTitle, body: articleBody, image: finalImage,
-    images: extra.filter(url => url !== finalImage).slice(0, 6),
-    videos: extraVideos.slice(0, 3),
-    cat: Number(cat.value), color: color.value, talign: talign.value,
-    pin: pin.value === '1' ? 1 : 0,
-    date: oldArticle ? oldArticle.date : date,
-    source: pickedSource || 'WATT.AZ',
-    link: pickedLink || ('https://watt.az/#' + Date.now()),
-    titleRu: ruTitle, bodyRu: ruBody
-  };
-  let oldData = JSON.parse(JSON.stringify(data));
-  if (editIdx >= 0) data.xeberler[editIdx] = article;
-  else {
-    data.xeberler.unshift(article);
-    if (pickedLink && !data.gizledilen.includes(pickedLink)) data.gizledilen.push(pickedLink);
-  }
-  let ok = await saveData(editIdx >= 0 ? 'Xeber duzeldildi' : 'Yeni xeber');
-  pubBtn.disabled = false;
-  if (!ok) { data = oldData; return; }
-  let wasEdit = editIdx >= 0;
-  localStorage.removeItem('watt_draft'); updateDraftBtn();
-  clearForm(); hideForm(); parkForm();
-  mineBtn.textContent = '📰 Mənim xəbərlərim (' + data.xeberler.length + ')';
-  if (mineOpen) render();
-  renderInbox();
-  setStatus(wasEdit ? 'Dəyişiklik saxlanıldı ✅' : 'Yayımlandı 🎉✅');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-function articleUrl(article) {
-  let slug = (article.title || 'xeber').toLowerCase()
-    .replace(/ə/g,'e').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ö/g,'o')
-    .replace(/ç/g,'c').replace(/ş/g,'s').replace(/ı/g,'i')
-    .replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-  return 'https://watt.az/xeber/' + slug + '.html';
-}
-function cleanForShare(text) {
-  return (text || '').replace(/\[IMG:[^\]]+\]/g,'').replace(/\[VIDEO:[^\]]+\]/g,'')
-    .replace(/\[C:#[0-9a-fA-F]{6}\]/g,'').replace(/\[\/C\]/g,'').replace(/\*\*/g,'')
-    .replace(/\n{3,}/g,'\n\n').trim();
-}
-function sendWhatsApp(index) {
-  let article = data.xeberler[index];
-  let text = '⚡ *' + article.title + '*\n\n' + cleanForShare(article.body).slice(0, 600) +
-    '\n\n👉 Ətraflı: ' + articleUrl(article);
-  window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
-}
-async function sendTelegram(index) {
-  let article = data.xeberler[index];
-  if (!tgToken.value.trim()) { setStatus('Telegram tokeni yoxdur ❌ Tokenləri aç'); return; }
-  let channel = tgChannel.value.trim() || '@wattazxeber';
-  let caption = ('⚡ ' + article.title + '\n\n' + cleanForShare(article.body).slice(0, 700) +
-    '\n\n👉 Ətraflı: ' + articleUrl(article)).slice(0, 1020);
-  setStatus('⏳ Telegrama göndərilir...');
-  try {
-    let url, payload;
-    if (article.image) {
-      url = 'https://api.telegram.org/bot' + tgToken.value.trim() + '/sendPhoto';
-      payload = { chat_id: channel, photo: article.image.startsWith('http') ? article.image : 'https://watt.az/' + article.image, caption: caption };
-    } else {
-      url = 'https://api.telegram.org/bot' + tgToken.value.trim() + '/sendMessage';
-      payload = { chat_id: channel, text: caption };
-    }
-    let response = await fetchT(url, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
-    }, 15000);
-    let json = await response.json();
-    setStatus(json.ok ? 'Telegrama getdi ✈️✅' : 'Telegram xətası ❌ ' + (json.description || ''));
-  } catch (e) { setStatus('Telegrama çatmadı ❌ İnterneti yoxla'); }
-}
-async function findPhotos() {
-  let query = title.value.trim();
-  if (!query) { setStatus('Əvvəl başlıq yaz ❌'); return; }
-  genBtn.disabled = true;
-  setStatus('⏳ Foto axtarılır...');
-  let theme = 'technology';
-  let lower = query.toLowerCase();
-  for (let pair of THEMES) { if (pair[0].test(lower)) { theme = pair[1]; break; } }
-  let words = query.replace(/[^\p{L}\p{N}\s]/gu, ' ').split(/\s+/)
-    .filter(w => w.length > 2 && !/^(üçün|ilə|və|bir|bu|da|də|ki|ən|yeni|oldu|edir|etdi)$/i.test(w))
-    .slice(0, 4).join(' ');
-  let queries = [...new Set([theme, words + ' technology', 'technology news'])];
-  let found = [];
-  for (let q of queries) {
-    try {
-      let response = await fetchT('https://api.openverse.org/v1/images/?q=' + encodeURIComponent(q) + '&page_size=12&license_type=all&filter_dead=false', null, 12000);
-      if (!response.ok) continue;
-      let json = await response.json();
-      (json.results || []).forEach(item => {
-        let url = item.url || item.thumbnail;
-        if (url && !/logo|icon|avatar/i.test(url)) found.push(url);
-      });
-    } catch (e) {}
-    if (found.length >= 12) break;
-  }
-  found = [...new Set(found)].slice(0, 12);
-  genBtn.disabled = false;
-  if (!found.length) { setStatus('Foto tapılmadı ❌ Yenə bas'); return; }
-  photoResults.innerHTML = found.map(url =>
-    '<img src="' + url + '" loading="lazy" onclick="usePhoto(this.src)">'
-  ).join('');
-  setStatus('Foto tapıldı 📷✅ Birinə bas');
-}
-function usePhoto(url) {
-  image.value = url;
-  fotoData = '';
-  preview.src = url;
-  preview.style.display = 'block';
-  setStatus('Foto seçildi 📷✅');
-}
-async function loadRss() {
-  setStatus('⏳ Dünya xəbərləri yüklənir...');
-  let items = [];
-  for (let feed of FEEDS) {
-    try {
-      let response = await fetchT(feed[1] + '?t=' + Date.now(), null, 15000);
-      if (!response.ok) continue;
-      let xml = new DOMParser().parseFromString(await response.text(), 'text/xml');
-      xml.querySelectorAll('item').forEach(item => {
-        let get = tag => item.querySelector(tag)?.textContent?.trim() || '';
-        let titleText = get('title');
-        let link = get('link');
-        let description = get('description') || '';
-        let encoded = item.getElementsByTagName('content:encoded')[0]?.textContent || '';
-        let pubDate = get('pubDate');
-        let imageUrl = '';
-        let media = item.getElementsByTagName('media:content')[0] || item.getElementsByTagName('media:thumbnail')[0];
-        if (media) imageUrl = media.getAttribute('url') || '';
-        if (!imageUrl) {
-          let enclosure = item.querySelector('enclosure');
-          if (enclosure && /image/i.test(enclosure.getAttribute('type') || '')) imageUrl = enclosure.getAttribute('url') || '';
-        }
-        if (!imageUrl) imageUrl = getImgs(encoded || description, link)[0] || '';
-        if (titleText && link && !BAD.test(titleText)) {
-          items.push({
-            source: feed[0], lang: feed[2], title: titleText, titleAz: '',
-            link: link, desc: cleanText(encoded || description), image: imageUrl,
-            date: pubDate ? new Date(pubDate) : new Date()
-          });
-        }
-      });
-    } catch (e) {}
-  }
-  let seen = new Set();
-  inbox = items.filter(item => {
-    if (seen.has(item.link)) return false;
-    seen.add(item.link);
-    return true;
-  }).sort((a, b) => b.date - a.date);
-  renderInbox();
-  setStatus(inbox.length ? 'Dünya xəbərləri hazırdır 🌍✅ ' + inbox.length + ' xəbər' : 'Dünya xəbəri gəlmədi ❌ Yenilə bas');
-  translateTitles();
-}
-async function translateTitles() {
-  for (let lang of ['ru', 'en']) {
-    let list = inbox.filter(item => item.lang === lang && !item.titleAz).slice(0, 60);
-    for (let i = 0; i < list.length; i += 12) {
-      let group = list.slice(i, i + 12);
-      try {
-        let joined = group.map(item => item.title.replace(/\n/g, ' ')).join('\n@@@\n');
-        let translated = await translate(joined, lang);
-        let parts = translated.split(/@@@/);
-        group.forEach((item, index) => {
-          if (parts[index]) item.titleAz = fixNames(fixAz(parts[index].trim()));
-        });
-        renderInbox();
-      } catch (e) {}
-    }
-  }
-}
-function renderInbox() {
-  parkForm();
-  let source = srcFilter.value;
-  let list = inbox.filter(item =>
-    (!source || item.source === source) &&
-    !data.gizledilen.includes(item.link) &&
-    !data.xeberler.some(article => article.link === item.link)
-  ).slice(0, 60);
-  rss.innerHTML = list.map(item => {
-    let index = inbox.indexOf(item);
-    return '<div class="inboxCard">' +
-      (item.image ? '<img src="' + item.image + '" loading="lazy">' : '') +
-      '<div><b>' + escHtml(item.titleAz || item.title) + '</b>' +
-      '<small>' + escHtml(item.source) + ' · ' + item.date.toLocaleString('az-AZ', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) + '</small><br>' +
-      '<button class="edit" onclick="pickNews(' + index + ', this)">✍️ Götür</button>' +
-      '<button class="danger" onclick="hideNews(' + index + ')">🗑 Gizlət</button></div></div>';
-  }).join('') || '<p>Xəbər yoxdur, 🔄 Yenilə bas</p>';
-}
-async function hideNews(index) {
-  let item = inbox[index];
-  if (!item) return;
-  if (!data.gizledilen.includes(item.link)) data.gizledilen.push(item.link);
-  renderInbox();
-  if (await saveData('Xeber gizledildi')) setStatus('Gizlədildi 🗑✅');
-}
-function deleteOld() {
-  let cutoff = Date.now() - 7 * 24 * 3600 * 1000;
-  let before = inbox.length;
-  inbox = inbox.filter(item => item.date.getTime() > cutoff);
-  renderInbox();
-  setStatus('Köhnələr silindi 🧹✅ ' + (before - inbox.length) + ' xəbər');
-}
-async function fullText(item) {
-  if (item.desc && item.desc.length > 800) return { text: item.desc, html: '' };
-  let urls = [
-    'https://cc.bingj.com/cache.cgi?d=example',
-    item.link
-  ];
-  for (let url of urls) {
-    try {
-      let response = await fetchT(url, null, 15000);
-      if (!response.ok) continue;
-      let html = await response.text();
-      let box = document.createElement('div');
-      box.innerHTML = html;
-      let article = box.querySelector('article') || box.querySelector('main') || box;
-      let text = cleanText(article.innerHTML);
-      if (text.length > 500) return { text: text, html: article.innerHTML };
-    } catch (e) {}
-  }
-  return { text: item.desc || '', html: '' };
-}
-async function pickNews(index, button) {
-  let item = inbox[index];
-  if (!item) return;
-  if (formBox.style.display === 'block' && pickedLink === item.link) {
-    hideForm(); parkForm(); setStatus('Bağlandı ✅'); return;
-  }
-  clearForm();
-  pickedLink = item.link;
-  pickedSource = item.source;
-  sourceInfo.textContent = 'Mənbə: ' + item.source;
-  showOrig();
-  title.value = item.titleAz || '⏳ Tərcümə olunur...';
-  body.value = '⏳ Mətn gətirilir, bir az gözlə...';
-  if (item.image) {
-    image.value = item.image;
-    preview.src = item.image;
-    preview.style.display = 'block';
-  }
-  button.closest('.inboxCard').after(formBox);
-  showForm(); renderPreview();
-  formBox.scrollIntoView({ behavior: 'smooth' });
-  setStatus('⏳ Tərcümə olunur...');
-  try {
-    let full = await fullText(item);
-    let sourceText = full.text || item.desc || item.title;
-    extraVideos = findVideos(full.html);
-    extra = getImgs(full.html, item.link).filter(url => url !== item.image);
-    if (!item.titleAz) title.value = fixNames(fixAz(await translate(item.title, item.lang)));
-    body.value = fixNames(fixAz(formatBody(await translate(sourceText.slice(0, 6000), item.lang), 'az')));
-    if (item.lang === 'ru') { ruTitle = item.title; ruBody = formatBody(sourceText, 'ru'); }
-    else {
-      try {
-        ruTitle = await translate(item.title, 'en');
-        ruBody = formatBody(await translate(sourceText.slice(0, 4000), 'en'), 'ru');
-      } catch (e) {}
-    }
-    renderPreview();
-    setStatus('Hazırdır ✍️✅ Oxu, düzəlt, Yayımla bas');
-  } catch (e) {
-    title.value = item.titleAz || item.title;
-    body.value = item.desc || '';
-    renderPreview();
-    setStatus('Tərcümə alınmadı ❌ Yenə bas');
-  }
-}
-image.addEventListener('input', () => {
-  fotoData = '';
-  if (image.value.trim()) { preview.src = image.value.trim(); preview.style.display = 'block'; }
-  else preview.style.display = 'none';
-});
-updateDraftBtn();
-load();
-loadRss();
-fetchViews();
+const statusBox=document.getElementById('statusBox');
+function setStatus(m){statusBox.textContent=m;notify(m)}
+try{firebase.initializeApp({apiKey:"AIzaSyDN5Vr-j2HDJpYW2e1nLKjhiSGNMSqlsak",authDomain:"watt-az.firebaseapp.com",projectId:"watt-az",storageBucket:"watt-az.firebasestorage.app",messagingSenderId:"757929926522",appId:"1:757929926522:web:f9dbe120470ef6312780c3"})}catch(e){}
+let views={},mineLimit=20,mineOpen=false;
+function toggleMine(){mineOpen=!mineOpen;mineBox.style.display=mineOpen?'block':'none';mineBtn.textContent=mineOpen?'✖ Mənim xəbərlərimi bağla':'📰 Mənim xəbərlərim ('+data.xeberler.length+')';if(mineOpen){mineLimit=20;render();mineBox.scrollIntoView({behavior:'smooth'})}}
+function keyOf(a){let t=a.link||a.titleRu||'x',h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))>>>0;return'w'+h.toString(36)}
+async function fetchViews(){try{let s=await firebase.firestore().collection('views').get();s.forEach(d=>views[d.id]=d.data().count||0);if(mineOpen)render()}catch(e){}}
+const API='https://api.github.com/repos/khalilgli/watt-az/contents/xeberler.json';
+const CATS=['Xəbərlər','Süni intellekt','Telefonlar','Kompüter və noutbuklar','İnternet və rabitə','Proqram və tətbiqlər','Qadcetlər','Avtomobil texnologiyaları','Kiber təhlükəsizlik','Tikinti texnologiyaları'];
+const FEEDS=[["TechCrunch","https://watt.az/dunya-techcrunch.xml","en"],["The Verge","https://watt.az/dunya-verge.xml","en"],["Engadget","https://watt.az/dunya-engadget.xml","en"],["3DNews","https://watt.az/dunya-3dnews.xml","ru"],["iXBT","https://watt.az/dunya-ixbt.xml","ru"]];
+const BAD=/росси|роскомнадзор|госдум|путин|москв|рунет|минцифр|рф\b|russia|russian government/i;
+const JUNK=/конференц|блоги|игры|маркет|другие проекты|продукты ixbt|все темы|предыдущая публикация|следующая публикация|комментарии|не пропустите|добавьте сайт|источники:|подпис|реклам|рассылк|cookie|subscribe|advertis|sign up|newsletter|related articles|read next|you may also like|more from|stories by|from this author|email digest|bloqlar|oyunlar|əvvəlki yazı|növbəti yazı|şərhlər|mənbələr:|©/i;
+const NAMES={'aleksandr vanq':'Alexandr Wang','ilon mask':'Elon Musk','sem altman':'Sam Altman','mark zukerberq':'Mark Zuckerberg','tim kuk':'Tim Cook','sundar piçai':'Sundar Pichai','censen huanq':'Jensen Huang','ceff bezos':'Jeff Bezos','bill qeyts':'Bill Gates','donald tramp':'Donald Trump'};
+const THEMES=[[/usb/,'usb port close up'],[/rtx|geforce|videokart/,'graphics card gpu'],[/çip|prosessor|chip/,'computer chip circuit board'],[/süni intellekt|neyron|chatgpt/,'artificial intelligence technology'],[/iphone/,'iphone smartphone'],[/samsung|galaxy/,'samsung smartphone'],[/telefon|smartfon|android/,'smartphone'],[/noutbuk|laptop|macbook/,'laptop computer'],[/elektromobil|tesla/,'electric car'],[/avtomobil|maşın/,'modern car'],[/oyun|konsol|playstation|xbox/,'video game controller'],[/kosmos|raket|peyk|mars/,'rocket launch space'],[/günəş panel/,'solar panels'],[/külək turbin/,'wind turbine'],[/batareya|akkumulyator/,'battery technology'],[/kamera/,'camera photography'],[/qulaqlıq|airpods/,'headphones'],[/ağıllı saat|smartwatch/,'smartwatch'],[/haker|kiber|parol/,'cyber security'],[/robot/,'robot technology'],[/dron/,'drone flying'],[/televizor/,'television living room'],[/printer/,'3d printer'],[/internet|wi-fi|5g|6g/,'internet network technology'],[/tikinti|bina|körpü/,'construction site crane'],[/təyyarə/,'airplane airport'],[/qatar/,'modern train'],[/gəmi/,'cargo ship sea'],[/ekran|displey|monitor/,'computer screen display'],[/klaviatura/,'computer keyboard'],[/kompüter/,'computer technology'],[/proqram|tətbiq/,'software code screen']];
+let data={xeberler:[],gizledilen:[]},sha='',editIdx=-1,extra=[],extraVideos=[],pickedLink='',pickedSource='WATT.AZ',ruTitle='',ruBody='',inbox=[],fotoData='';
+function toggleFoto(){let f=document.getElementById('fotoBox');if(f.style.display==='block'){f.style.display='none';if(image.value.trim()||fotoData)preview.style.display='block';return}preview.style.display='none';f.style.display='block';f.src='foto.html?t='+Date.now()+(image.value.trim()?'&img='+encodeURIComponent(image.value.trim()):'')}
+addEventListener('message',e=>{if(e.data&&e.data.type==='watt-foto'&&e.data.data){fotoData=e.data.data;preview.src=fotoData;preview.style.display='block';document.getElementById('fotoBox').style.display='none';setStatus('Foto redaktordan düşdü 📷✅ İndi Yayımla bas');preview.scrollIntoView({behavior:'smooth'})}});
+async function uploadData(d){let p='images/img-'+Date.now()+'.jpg';let r=await fetch('https://api.github.com/repos/khalilgli/watt-az/contents/'+p,{method:'PUT',headers:headers(),body:JSON.stringify({message:'Sekil yuklendi',branch:'main',content:d.split(',')[1]})});return r.ok?p:''}
+token.value=localStorage.getItem('watt_token')||'';
+tgToken.value=localStorage.getItem('watt_tg_token')||'';
+tgChannel.value=localStorage.getItem('watt_tg_channel')||'@wattazxeber';
+if(tgChannel.value==='@watt_az')tgChannel.value='@wattazxeber';
+let toastTimer=null;
+function notify(m){let t=document.getElementById('toast');if(!t||!m)return;t.textContent=m;t.className='show '+(m.includes('❌')?'err':(m.includes('⚠️')||m.includes('⏳')?'warn':'ok'));clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),3500);if(navigator.vibrate)navigator.vibrate(m.includes('❌')?[80,50,80]:40)}
+function parkForm(){if(formBox.parentElement===mine||formBox.parentElement===rss)formHome.after(formBox)}
+function showForm(){formBox.style.display='block';newBtn.textContent='✖ Yeni xəbəri bağla'}
+function hideForm(){formBox.style.display='none';newBtn.textContent='➕ Yeni xəbər yaz'}
+function newNews(){if(formBox.style.display==='block'&&formBox.previousElementSibling===newBtn){hideForm();setStatus('Yeni xəbər bağlandı ✅');return}clearForm();newBtn.after(formBox);showForm();formBox.scrollIntoView({behavior:'smooth'});setStatus('Yeni xəbər yeri açıldı ✅ Başlığı yaz')}
+function updateDraftBtn(){draftBtn.style.display=localStorage.getItem('watt_draft')?'block':'none'}
+function saveDraft(){if(!title.value.trim()&&!body.value.trim()){setStatus('Qaralama boşdur ❌');return}localStorage.setItem('watt_draft',JSON.stringify({title:title.value,body:body.value,image:image.value,cat:cat.value,color:color.value,talign:talign.value,pin:pin.value,pickedLink:pickedLink,pickedSource:pickedSource,ruTitle:ruTitle,ruBody:ruBody}));updateDraftBtn();setStatus('Qaralama saxlanıldı 📝✅')}
+function openDraft(){let d;try{d=JSON.parse(localStorage.getItem('watt_draft'))}catch(e){}if(!d){setStatus('Qaralama yoxdur ❌');return}clearForm();newBtn.after(formBox);showForm();title.value=d.title||'';body.value=d.body||'';image.value=d.image||'';cat.value=d.cat||'0';color.value=d.color||'#111111';talign.value=d.talign||'left';pin.value=d.pin||'0';pickedLink=d.pickedLink||'';pickedSource=d.pickedSource||'WATT.AZ';ruTitle=d.ruTitle||'';ruBody=d.ruBody||'';sourceInfo.textContent='📝 Qaralama · Mənbə: '+pickedSource;showOrig();if(image.value){preview.src=image.value;preview.style.display='block'}formBox.scrollIntoView({behavior:'smooth'});renderPreview();setStatus('Qaralama açıldı 📝✅')}
+function showOrig(){if(pickedLink&&pickedLink.startsWith('http')){origLink.href=pickedLink;origLink.style.display='inline-block'}else origLink.style.display='none'}
+async function fetchT(url,opt,timeout){let c=new AbortController();let t=setTimeout(()=>c.abort(),timeout||10000);try{return await fetch(url,{...(opt||{}),signal:c.signal})}finally{clearTimeout(t)}}
+function findVideos(t){return[...new Set([...(t||'').matchAll(/(?:youtube\.com\/(?:watch\?[^"'\s]*v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/g)].map(m=>m[1]))].slice(0,3)}
+function escHtml(t){return(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function inlineHtml(t){return escHtml(t).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\[C:(#[0-9a-fA-F]{6})\]([\s\S]*?)\[\/C\]/g,'<span style="color:$1;font-weight:700">$2</span>')}
+function boldPaths(p){if(p.includes('**'))return p;return p.replace(/([A-ZƏÖÜÇŞĞİ][\wƏəÖöÜüÇçŞşĞğİı\s\[\]]{0,40}(?:\s*>\s*[^\s.,;:!?]+(?:\s+[A-ZƏÖÜÇŞĞİ][\wƏəÖöÜüÇçŞşĞğİı]*)?){1,5})/g,m=>m.trim().includes('>')?'**'+m.trim()+'**':m)}
+function renderPreview(){let tt=title.value.trim(),bt=body.value.trim();if(!tt&&!bt){livePreview.innerHTML='<span style="color:#999">Başlıq və mətn yazanda burada görünəcək</span>';return}let h='';if(tt)h+='<div class="lp-title" style="color:'+color.value+';text-align:'+talign.value+'">'+escHtml(tt)+'</div>';if(bt&&!bt.startsWith('⏳')){h+=formatBody(bt,'az').split(/\n+/).map(x=>x.trim()).filter(Boolean).map(p=>{let im=p.match(/^\[IMG:(.+)\]$/);if(im)return'<img src="'+im[1]+'">';if(/^\[VIDEO:/.test(p))return'<p>▶️ Video</p>';if(p.startsWith('**')&&p.endsWith('**')&&p.length<140)return'<div class="lp-head">'+inlineHtml(p.slice(2,-2))+'</div>';return'<p>'+inlineHtml(p)+'</p>'}).join('')}else if(bt)h+='<p>'+escHtml(bt)+'</p>';livePreview.innerHTML=h}
+function fmt(b,a){let s=body.selectionStart,e=body.selectionEnd;if(s===e){setStatus('Əvvəl mətndə sözü seç ⚠️');return}body.setRangeText(b+body.value.slice(s,e)+a,s,e,'end');body.focus();renderPreview();setStatus('Format qoyuldu ✅')}
+function fixAz(text){if(!text)return text;let s=text;let R=[[/Ən əsası,\s*/gi,'Əsas odur ki, '],[/əslində,\s*/gi,''],[/beləliklə,\s*/gi,''],[/xüsusilə,\s*/gi,''],[/qeyd etmək lazımdır ki,\s*/gi,''],[/maraqlıdır ki,\s*/gi,''],[/nəhayət,\s*/gi,''],[/bununla belə,\s*/gi,'Amma '],[/digər tərəfdən,?\s*/gi,''],[/ümumiyyətlə,\s*/gi,''],[/təəssüf ki,\s*/gi,''],[/təbii ki,\s*/gi,''],[/həmçinin\s+/gi,''],[/həm də\s+/gi,''],[/edilməlidir/g,'edilməlidi'],[/olmalıdır/g,'olmalıdı'],[/gələcəkdir/g,'gələcək'],[/olacaqdır/g,'olacaq'],[/edəcəkdir/g,'edəcək'],[/verəcəkdir/g,'verəcək'],[/öz növbəsində,?\s*/gi,''],[/bu baxımdan,?\s*/gi,''],[/nəticədə,\s*/gi,''],[/bir sözlə,\s*/gi,''],[/qısaca,\s*/gi,''],[/göründüyü kimi,\s*/gi,''],[/hər halda,\s*/gi,''],[/başqa sözlə,\s*/gi,''],[/demək olar ki,\s*/gi,''],[/yəqin ki,\s*/gi,''],[/əlbəttə ki,\s*/gi,''],[/əsasən\s+/gi,''],[/adətən\s+/gi,''],[/indi isə\s+/gi,''],[/artıq\s+/gi,''],[/hələ də\s+/gi,''],[/eyni zamanda,\s*/gi,''],[/məsələn,\s*/gi,''],[/yəni,\s*/gi,''],[/belə ki,\s*/gi,''],[/ona görə də\s+/gi,''],[/buna görə də\s+/gi,''],[/bununla yanaşı,\s*/gi,''],[/əlavə olaraq,\s*/gi,''],[/üstəlik,\s*/gi,''],[/hətta\s+/gi,''],[/sadəcə\s+/gi,''],[/yalnız\s+/gi,''],[/məhz\s+/gi,''],[/çox\s+/gi,''],[/olduqca\s+/gi,''],[/kifayət qədər\s+/gi,''],[/bir qədər\s+/gi,''],[/təxminən\s+/gi,''],[/hesab edilir ki,\s*/gi,''],[/bildirilir ki,\s*/gi,''],[/qeyd olunur ki,\s*/gi,''],[/vurğulanır ki,\s*/gi,''],[/göstərilir ki,\s*/gi,''],[/yazılır ki,\s*/gi,''],[/deyilir ki,\s*/gi,''],[/məlumdur ki,\s*/gi,''],[/aydındır ki,\s*/gi,''],[/görünür ki,\s*/gi,''],[/ehtimal olunur ki,\s*/gi,''],[/gözlənilir ki,\s*/gi,''],[/inkişaf etdiricilər/g,'developerlər'],[/İnkişaf etdiricilər/g,'Developerlər'],[/şirkəti tərəfindən/g,'şirkəti'],[/şirkət tərəfindən/g,'şirkət'],[/təqdim edilmişdir/g,'təqdim edib'],[/elan edilmişdir/g,'elan edib'],[/başladılmışdır/g,'başlayıb'],[/tamamlanmışdır/g,'tamamlanıb'],[/hazırlanmışdır/g,'hazırlanıb'],[/yaradılmışdır/g,'yaradılıb'],[/açılmışdır/g,'açılıb'],[/bağlanmışdır/g,'bağlanıb'],[/yenilənmişdir/g,'yenilənib'],[/əlavə edilmişdir/g,'əlavə edilib'],[/silinmişdir/g,'silinib'],[/bildirilmişdir/g,'bildirilib'],[/qeyd edilmişdir/g,'qeyd edilib'],[/qəbul edilmişdir/g,'qəbul edilib'],[/satın alınmışdır/g,'alınıb'],[/göndərilmişdir/g,'göndərilib'],[/alınmışdır/g,'alınıb'],[/verilmişdir/g,'verilib'],[/keçirilmişdir/g,'keçirilib'],[/həyata keçirilmişdir/g,'həyata keçirilib'],[/tətbiq edilmişdir/g,'tətbiq edilib'],[/seçilmişdir/g,'seçilib'],[/təyin edilmişdir/g,'təyin edilib'],[/Məlumata görə,\s*/gi,''],[/Məlumata əsasən,\s*/gi,''],[/Xəbərə görə,\s*/gi,''],[/Mənbə bildirir ki,\s*/gi,''],[/Nəşr yazır ki,\s*/gi,''],[/Portal yazır ki,\s*/gi,''],[/Şirkət bildirir ki,\s*/gi,''],[/Rəsmi məlumata görə,\s*/gi,''],[/İlkin məlumata görə,\s*/gi,''],[/Son məlumata görə,\s*/gi,'']];R.forEach(r=>s=s.replace(r[0],r[1]));s=s.replace(/  +/g,' ').replace(/^[,.\s]+/gm,'').replace(/\s+([,.!?;:])/g,'$1');s=s.split('\n').map(p=>{let t=p.trim();return t&&/^[a-zəöüçşğ]/.test(t)?t[0].toUpperCase()+t.slice(1):p}).join('\n');return s.trim()}
+function fixNames(t){if(!t)return t;Object.keys(NAMES).forEach(n=>t=t.replace(new RegExp(n,'gi'),NAMES[n]));return t}
+function formatBody(text){if(!text)return text;let ps=text.split(/\n+/).map(p=>p.trim()).filter(Boolean);if(ps.length<3){let ss=text.replace(/\s+/g,' ').match(/[^.!?]+[.!?]+/g)||[text];ps=[];let cur='';ss.forEach(x=>{if((cur+x).length>260&&cur){ps.push(cur.trim());cur=x}else cur+=x});if(cur.trim())ps.push(cur.trim())}return ps.map(p=>boldPaths(p.replace(/\s+/g,' ').trim())).join('\n\n')}
+async function translate(text,from){let chunks=[],rest=text;while(rest.length>900){let cut=rest.lastIndexOf('. ',900);if(cut<300)cut=rest.lastIndexOf('\n',900);if(cut<300)cut=900;chunks.push(rest.slice(0,cut+1));rest=rest.slice(cut+1)}if(rest)chunks.push(rest);let out=[];for(let chunk of chunks){let form=new URLSearchParams();form.append('client','gtx');form.append('sl',from);form.append('tl','az');form.append('dt','t');form.append('q',chunk);let r=await fetchT('https://translate.googleapis.com/translate_a/single',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:form.toString()},15000);if(!r.ok)throw new Error('translate '+r.status);let j=await r.json();out.push((j[0]||[]).map(p=>p[0]).join(''))}return out.join(' ')}
+function cleanText(html){if(!html)return'';let box=document.createElement('div');box.innerHTML=html;box.querySelectorAll('script,style,iframe,form,nav,footer,header,aside,figure,figcaption').forEach(e=>e.remove());let ps=[...box.querySelectorAll('p,h2,h3,h4')].map(p=>{let t=p.textContent.replace(/\s+/g,' ').trim();return/^H[234]$/.test(p.tagName)&&t.length>2&&t.length<120?'**'+t+'**':t}).filter(p=>(p.length>40||p.startsWith('**'))&&!JUNK.test(p));return ps.length?ps.join('\n\n'):box.textContent.replace(/\s+/g,' ').trim()}
+function getImgs(html,base){let box=document.createElement('div');box.innerHTML=html;let urls=[];box.querySelectorAll('img').forEach(im=>{let src=im.getAttribute('data-src')||im.getAttribute('data-original')||im.getAttribute('src')||'';if(!src)src=(im.getAttribute('srcset')||'').split(',').pop()?.trim().split(' ')[0]||'';if(src&&!/logo|icon|avatar|sprite|pixel|banner|advert/i.test(src)){try{urls.push(new URL(src,base).href)}catch(e){}}});return[...new Set(urls)].slice(0,6)}
+function headers(){return{Authorization:'Bearer '+token.value.trim(),Accept:'application/vnd.github+json'}}
+function saveToken(){localStorage.setItem('watt_token',token.value.trim());localStorage.setItem('watt_tg_token',tgToken.value.trim());localStorage.setItem('watt_tg_channel',tgChannel.value.trim()||'@wattazxeber');setStatus('Tokenlər saxlanıldı ✅');load()}
+function clearForm(){editIdx=-1;title.value='';body.value='';image.value='';cat.value='0';color.value='#111111';talign.value='left';pin.value='0';preview.style.display='none';extra=[];extraVideos=[];fotoData='';photoResults.innerHTML='';pickedLink='';pickedSource='WATT.AZ';ruTitle='';ruBody='';sourceInfo.textContent='Öz xəbərin · Mənbə: WATT.AZ';origLink.style.display='none';formTitle.textContent='Yeni xəbər';pubBtn.textContent='Yayımla';renderPreview()}
+async function load(){setStatus('⏳ Xəbərlər yüklənir...');try{let r=await fetchT('https://watt.az/xeberler.json?t='+Date.now(),null,12000);data=await r.json();if(!Array.isArray(data.xeberler))data.xeberler=[];if(!Array.isArray(data.gizledilen))data.gizledilen=[];mineBtn.textContent='📰 Mənim xəbərlərim ('+data.xeberler.length+')';if(mineOpen)render();renderInbox();setStatus('Hazırdır ✅ '+data.xeberler.length+' xəbər var')}catch(e){setStatus('Xəbərlər yüklənmədi ❌ İnterneti yoxla')}}
+function render(){if(!mineOpen)return;parkForm();let q=(adminSearch.value||'').toLowerCase().trim();let list=data.xeberler.map((a,i)=>({a,i}));if(q)list=list.filter(x=>(x.a.title||'').toLowerCase().includes(q));let total=list.length;list=list.slice(0,mineLimit);mine.innerHTML=list.map(({a,i})=>{let c=views[keyOf(a)];return'<div class="card">'+(a.image?'<img src="'+a.image+'">':'')+'<b>'+escHtml(a.title)+'</b><br><small>'+escHtml(a.date||'')+' · '+escHtml(CATS[a.cat]||'Xəbərlər')+(c!==undefined?' · 👁 '+c:'')+(a.pin?' · 📌 Sabit':'')+'</small><br><button class="edit" onclick="editNews('+i+',this)">✏️ Düzəlt</button><button class="tg" onclick="sendTelegram('+i+')">✈️ Telegram</button><button class="wa" onclick="sendWhatsApp('+i+')">💬 WhatsApp</button><button class="danger" onclick="deleteNews('+i+')">🗑 Sil</button></div>'}).join('')||'<p>Xəbər tapılmadı</p>';moreMineBtn.style.display=total>mineLimit?'block':'none';mineBtn.textContent='✖ Mənim xəbərlərimi bağla ('+data.xeberler.length+')'}
+async function saveData(msg){if(!token.value.trim()){setStatus('GitHub tokeni yoxdur ❌ Tokenləri aç');return false}setStatus('⏳ GitHub-a yazılır...');try{let cur=await fetchT(API+'?ref=main',{headers:headers()},15000);if(!cur.ok){setStatus('GitHub xətası ❌ '+cur.status);return false}sha=(await cur.json()).sha;let bytes=new TextEncoder().encode(JSON.stringify(data,null,2));let bin='';for(let i=0;i<bytes.length;i+=32768)bin+=String.fromCharCode(...bytes.subarray(i,i+32768));let r=await fetchT(API,{method:'PUT',headers:headers(),body:JSON.stringify({message:msg||'Xeber yenilendi',branch:'main',sha:sha,content:btoa(bin)})},20000);if(!r.ok){setStatus('Yazılmadı ❌ '+r.status);return false}setStatus('Yazıldı ✅ Sayt 1 dəqiqəyə yenilənir');return true}catch(e){setStatus('GitHub-a çatmadı ❌ İnterneti yoxla');return false}}
+async function deleteNews(i){if(!confirm('Bu xəbər silinsin?'))return;let removed=data.xeberler.splice(i,1)[0];if(await saveData('Xeber silindi')){mineBtn.textContent='📰 Mənim xəbərlərim ('+data.xeberler.length+')';render();setStatus('Silindi 🗑✅')}else if(removed)data.xeberler.splice(i,0,removed)}
+function editNews(i,btn){let a=data.xeberler[i];if(!a)return;if(formBox.style.display==='block'&&editIdx===i){hideForm();parkForm();setStatus('Düzəliş bağlandı ✅');return}clearForm();editIdx=i;title.value=a.title||'';body.value=a.body||'';image.value=a.image||'';cat.value=String(a.cat||0);color.value=a.color||'#111111';talign.value=a.talign||'left';pin.value=a.pin?'1':'0';pickedLink=a.link||'';pickedSource=a.source||'WATT.AZ';ruTitle=a.titleRu||'';ruBody=a.bodyRu||'';extra=a.images||[];extraVideos=a.videos||[];sourceInfo.textContent='Mənbə: '+pickedSource;showOrig();if(image.value){preview.src=image.value;preview.style.display='block'}formTitle.textContent='✏️ Xəbəri düzəlt';pubBtn.textContent='Dəyişikliyi saxla';btn.closest('.card').after(formBox);showForm();renderPreview();formBox.scrollIntoView({behavior:'smooth'});setStatus('Düzəliş açıldı ✏️✅')}
+function cancelEdit(){clearForm();hideForm();parkForm();setStatus('Bağlandı ✅')}
+async function publish(){let tt=title.value.trim(),bt=body.value.trim();if(!tt){setStatus('Başlıq yaz ❌');title.focus();return}if(!bt||bt.startsWith('⏳')){setStatus('Mətn hazır deyil ❌ Bir az gözlə');return}if(!token.value.trim()){setStatus('GitHub tokeni yoxdur ❌ Tokenləri aç');return}pubBtn.disabled=true;let finalImage=image.value.trim();if(fotoData){setStatus('⏳ Foto yüklənir...');let up=await uploadData(fotoData);if(up)finalImage=up;else{setStatus('Foto yüklənmədi ❌ Tokeni yoxla');pubBtn.disabled=false;return}}let now=new Date();let date=now.toLocaleDateString('az-AZ')+' '+now.toLocaleTimeString('az-AZ',{hour:'2-digit',minute:'2-digit'});let old=editIdx>=0?data.xeberler[editIdx]:null;let article={title:tt,body:bt,image:finalImage,images:extra.filter(u=>u!==finalImage).slice(0,6),videos:extraVideos.slice(0,3),cat:Number(cat.value),color:color.value,talign:talign.value,pin:pin.value==='1'?1:0,date:old?old.date:date,source:pickedSource||'WATT.AZ',link:pickedLink||('https://watt.az/#'+Date.now()),titleRu:ruTitle,bodyRu:ruBody};let oldData=JSON.parse(JSON.stringify(data));if(editIdx>=0)data.xeberler[editIdx]=article;else{data.xeberler.unshift(article);if(pickedLink&&!data.gizledilen.includes(pickedLink))data.gizledilen.push(pickedLink)}let ok=await saveData(editIdx>=0?'Xeber duzeldildi':'Yeni xeber');pubBtn.disabled=false;if(!ok){data=oldData;return}let wasEdit=editIdx>=0;localStorage.removeItem('watt_draft');updateDraftBtn();clearForm();hideForm();parkForm();mineBtn.textContent='📰 Mənim xəbərlərim ('+data.xeberler.length+')';if(mineOpen)render();renderInbox();setStatus(wasEdit?'Dəyişiklik saxlanıldı ✅':'Yayımlandı 🎉✅');window.scrollTo({top:0,behavior:'smooth'})}
+function articleUrl(a){let slug=(a.title||'xeber').toLowerCase().replace(/ə/g,'e').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ö/g,'o').replace(/ç/g,'c').replace(/ş/g,'s').replace(/ı/g,'i').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');return'https://watt.az/xeber/'+slug+'.html'}
+function cleanForShare(t){return(t||'').replace(/\[IMG:[^\]]+\]/g,'').replace(/\[VIDEO:[^\]]+\]/g,'').replace(/\[C:#[0-9a-fA-F]{6}\]/g,'').replace(/\[\/C\]/g,'').replace(/\*\*/g,'').replace(/\n{3,}/g,'\n\n').trim()}
+function sendWhatsApp(i){let a=data.xeberler[i];let text='⚡ *'+a.title+'*\n\n'+cleanForShare(a.body).slice(0,600)+'\n\n👉 Ətraflı: '+articleUrl(a);window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank')}
+async function sendTelegram(i){let a=data.xeberler[i];if(!tgToken.value.trim()){setStatus('Telegram tokeni yoxdur ❌ Tokenləri aç');return}let channel=tgChannel.value.trim()||'@wattazxeber';let caption=('⚡ '+a.title+'\n\n'+cleanForShare(a.body).slice(0,700)+'\n\n👉 Ətraflı: '+articleUrl(a)).slice(0,1020);setStatus('⏳ Telegrama göndərilir...');try{let url,payload;if(a.image){url='https://api.telegram.org/bot'+tgToken.value.trim()+'/sendPhoto';payload={chat_id:channel,photo:a.image.startsWith('http')?a.image:'https://watt.az/'+a.image,caption:caption}}else{url='https://api.telegram.org/bot'+tgToken.value.trim()+'/sendMessage';payload={chat_id:channel,text:caption}}let r=await fetchT(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)},15000);let j=await r.json();setStatus(j.ok?'Telegrama getdi ✈️✅':'Telegram xətası ❌ '+(j.description||''))}catch(e){setStatus('Telegrama çatmadı ❌ İnterneti yoxla')}}
+async function findPhotos(){let q=title.value.trim();if(!q){setStatus('Əvvəl başlıq yaz ❌');return}genBtn.disabled=true;setStatus('⏳ Foto axtarılır...');let theme='technology',lower=q.toLowerCase();for(let pair of THEMES){if(pair[0].test(lower)){theme=pair[1];break}}let words=q.replace(/[^\p{L}\p{N}\s]/gu,' ').split(/\s+/).filter(w=>w.length>2&&!/^(üçün|ilə|və|bir|bu|da|də|ki|ən|yeni|oldu|edir|etdi)$/i.test(w)).slice(0,4).join(' ');let found=[];for(let query of[...new Set([theme,words+' technology','technology news'])]){try{let r=await fetchT('https://api.openverse.org/v1/images/?q='+encodeURIComponent(query)+'&page_size=12&license_type=all&filter_dead=false',null,12000);if(!r.ok)continue;let j=await r.json();(j.results||[]).forEach(item=>{let u=item.url||item.thumbnail;if(u&&!/logo|icon|avatar/i.test(u))found.push(u)})}catch(e){}if(found.length>=12)break}found=[...new Set(found)].slice(0,12);genBtn.disabled=false;if(!found.length){setStatus('Foto tapılmadı ❌ Yenə bas');return}photoResults.innerHTML=found.map(u=>'<img src="'+u+'" loading="lazy" onclick="usePhoto(this.src)">').join('');setStatus('Foto tapıldı 📷✅ Birinə bas')}
+function usePhoto(u){image.value=u;fotoData='';preview.src=u;preview.style.display='block';setStatus('Foto seçildi 📷✅')}
+async function loadRss(){setStatus('⏳ Dünya xəbərləri yüklənir...');let items=[];for(let feed of FEEDS){try{let r=await fetchT(feed[1]+'?t='+Date.now(),null,15000);if(!r.ok)continue;let xml=new DOMParser().parseFromString(await r.text(),'text/xml');xml.querySelectorAll('item').forEach(item=>{let get=tag=>item.querySelector(tag)?.textContent?.trim()||'';let titleText=get('title'),link=get('link'),description=get('description')||'';let encoded=item.getElementsByTagName('content:encoded')[0]?.textContent||'';let pubDate=get('pubDate'),imageUrl='';let media=item.getElementsByTagName('media:content')[0]||item.getElementsByTagName('media:thumbnail')[0];if(media)imageUrl=media.getAttribute('url')||'';if(!imageUrl){let enc=item.querySelector('enclosure');if(enc&&/image/i.test(enc.getAttribute('type')||''))imageUrl=enc.getAttribute('url')||''}if(!imageUrl)imageUrl=getImgs(encoded||description,link)[0]||'';if(titleText&&link&&!BAD.test(titleText))items.push({source:feed[0],lang:feed[2],title:titleText,titleAz:'',link:link,desc:cleanText(encoded||description),image:imageUrl,date:pubDate?new Date(pubDate):new Date()})})}catch(e){}}let seen=new Set();inbox=items.filter(item=>{if(seen.has(item.link))return false;seen.add(item.link);return true}).sort((a,b)=>b.date-a.date);renderInbox();setStatus(inbox.length?'Dünya xəbərləri hazırdır 🌍✅ '+inbox.length+' xəbər':'Dünya xəbəri gəlmədi ❌ Yenilə bas');translateTitles()}
+async function translateTitles(){for(let lang of['ru','en']){let list=inbox.filter(item=>item.lang===lang&&!item.titleAz).slice(0,60);for(let i=0;i<list.length;i+=12){let group=list.slice(i,i+12);try{let joined=group.map(item=>item.title.replace(/\n/g,' ')).join('\n@@@\n');let parts=(await translate(joined,lang)).split(/@@@/);group.forEach((item,index)=>{if(parts[index])item.titleAz=fixNames(fixAz(parts[index].trim()))});renderInbox()}catch(e){}}}}
+function renderInbox(){parkForm();let source=srcFilter.value;let list=inbox.filter(item=>(!source||item.source===source)&&!data.gizledilen.includes(item.link)&&!data.xeberler.some(a=>a.link===item.link)).slice(0,60);rss.innerHTML=list.map(item=>{let i=inbox.indexOf(item);return'<div class="inboxCard">'+(item.image?'<img src="'+item.image+'" loading="lazy">':'')+'<div><b>'+escHtml(item.titleAz||item.title)+'</b><small>'+escHtml(item.source)+' · '+item.date.toLocaleString('az-AZ',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+'</small><br><button class="edit" onclick="pickNews('+i+',this)">✍️ Götür</button><button class="danger" onclick="hideNews('+i+')">🗑 Gizlət</button></div></div>'}).join('')||'<p>Xəbər yoxdur, 🔄 Yenilə bas</p>'}
+async function hideNews(i){let item=inbox[i];if(!item)return;if(!data.gizledilen.includes(item.link))data.gizledilen.push(item.link);renderInbox();if(await saveData('Xeber gizledildi'))setStatus('Gizlədildi 🗑✅')}
+function deleteOld(){let cutoff=Date.now()-7*24*3600*1000,before=inbox.length;inbox=inbox.filter(item=>item.date.getTime()>cutoff);renderInbox();setStatus('Köhnələr silindi 🧹✅ '+(before-inbox.length)+' xəbər')}
+async function fullText(item){if(item.desc&&item.desc.length>800)return{text:item.desc,html:''};for(let url of['https://cc.bingj.com/cache.cgi?d=example',item.link]){try{let r=await fetchT(url,null,15000);if(!r.ok)continue;let box=document.createElement('div');box.innerHTML=await r.text();let article=box.querySelector('article')||box.querySelector('main')||box;let text=cleanText(article.innerHTML);if(text.length>500)return{text:text,html:article.innerHTML}}catch(e){}}return{text:item.desc||'',html:''}}
+async function pickNews(i,btn){let item=inbox[i];if(!item)return;if(formBox.style.display==='block'&&pickedLink===item.link){hideForm();parkForm();setStatus('Bağlandı ✅');return}clearForm();pickedLink=item.link;pickedSource=item.source;sourceInfo.textContent='Mənbə: '+item.source;showOrig();title.value=item.titleAz||'⏳ Tərcümə olunur...';body.value='⏳ Mətn gətirilir, bir az gözlə...';if(item.image){image.value=item.image;preview.src=item.image;preview.style.display='block'}btn.closest('.inboxCard').after(formBox);showForm();renderPreview();formBox.scrollIntoView({behavior:'smooth'});setStatus('⏳ Tərcümə olunur...');try{let full=await fullText(item);let sourceText=full.text||item.desc||item.title;extraVideos=findVideos(full.html);extra=getImgs(full.html,item.link).filter(u=>u!==item.image);if(!item.titleAz)title.value=fixNames(fixAz(await translate(item.title,item.lang)));body.value=fixNames(fixAz(formatBody(await translate(sourceText.slice(0,6000),item.lang))));if(item.lang==='ru'){ruTitle=item.title;ruBody=formatBody(sourceText)}else{try{ruTitle=await translate(item.title,'en');ruBody=formatBody(await translate(sourceText.slice(0,4000),'en'))}catch(e){}}renderPreview();setStatus('Hazırdır ✍️✅ Oxu, düzəlt, Yayımla bas')}catch(e){title.value=item.titleAz||item.title;body.value=item.desc||'';renderPreview();setStatus('Tərcümə alınmadı ❌ Yenə bas')}}
+image.addEventListener('input',()=>{fotoData='';if(image.value.trim()){preview.src=image.value.trim();preview.style.display='block'}else preview.style.display='none'});
+updateDraftBtn();load();loadRss();fetchViews();
 </script>
 </body>
 </html>
