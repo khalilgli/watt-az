@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="az"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WATT.AZ Admin v24</title>
+<!DOCTYPE html><html lang="az"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WATT.AZ Admin v25</title>
 <style>
 body{font-family:Arial;margin:12px;background:#f4f4f4;color:#111}
 h1{font-size:22px}h2{font-size:18px;margin-top:26px}
@@ -23,7 +23,7 @@ button{padding:11px 16px;margin:5px 5px 5px 0;font-size:16px;border:0;border-rad
 #origLink{display:none;background:#fff;border:2px solid #111;color:#111;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:bold;margin:6px 0}
 label{font-weight:bold}
 </style></head><body>
-<h1>⚡ WATT.AZ Admin v24</h1>
+<h1>⚡ WATT.AZ Admin v25</h1>
 <p id="status">Yüklənir...</p>
 <div id="toast"></div>
 <details><summary><b>Tokenlər</b></summary>
@@ -58,6 +58,8 @@ label{font-weight:bold}
 <img id="preview">
 <button id="genBtn" class="edit" onclick="findPhotos()" style="width:100%">📷 Logosuz foto tap</button>
 <div id="photoResults"></div>
+<button type="button" onclick="toggleFoto()" style="width:100%;background:#111">📷 Foto redaktor</button>
+<iframe id="fotoBox" style="display:none;width:100%;height:82vh;border:0;border-radius:12px;margin:6px 0;background:#f7f9f7"></iframe>
 <label>Öz şəklini yüklə</label>
 <input id="photo" type="file" accept="image/*">
 <div id="editor" style="display:none">
@@ -150,7 +152,26 @@ const THEMES=[
 ];
 let data={xeberler:[],gizledilen:[]},sha='',editIdx=-1,editorImg=null,offX=0,extra=[],extraVideos=[];
 let pickedLink='',pickedSource='WATT.AZ',ruTitle='',ruBody='',inbox=[];
-let preparedTitleAz='',preparedBodyAz='';
+let preparedTitleAz='',preparedBodyAz='',fotoData='';
+function toggleFoto(){
+ let f=document.getElementById('fotoBox');
+ f.style.display=f.style.display=='block'?'none':'block';
+ if(f.style.display=='block'&&!f.src)f.src='foto.html'+(image.value.trim()?'?img='+encodeURIComponent(image.value.trim()):'');
+}
+addEventListener('message',e=>{
+ if(e.data&&e.data.type==='watt-foto'&&e.data.data){
+  fotoData=e.data.data;editorImg=null;editor.style.display='none';photo.value='';
+  preview.src=fotoData;preview.style.display='block';
+  document.getElementById('fotoBox').style.display='none';
+  status.textContent='Foto redaktordan düşdü 📷✅ İndi Yayımla bas';
+  preview.scrollIntoView({behavior:'smooth'});
+ }
+});
+async function uploadData(d){
+ let path='images/img-'+Date.now()+'.jpg';
+ let r=await fetch('https://api.github.com/repos/khalilgli/watt-az/contents/'+path,{method:'PUT',headers:headers(),body:JSON.stringify({message:'Sekil yuklendi',branch:'main',content:d.split(',')[1]})});
+ return r.ok?path:'';
+}
 token.value=localStorage.getItem('watt_token')||'';
 tgToken.value=localStorage.getItem('watt_tg_token')||'';
 tgChannel.value=localStorage.getItem('watt_tg_channel')||'@wattazxeber';
@@ -237,7 +258,7 @@ function renderPreview(){
  }else if(b)html+='<p>'+escHtml(b)+'</p>';
  livePreview.innerHTML=html;
 }
-body.addEventListener('paste',e=>{
+ body.addEventListener('paste',e=>{
  let html=e.clipboardData.getData('text/html');
  if(!html)return;
  e.preventDefault();
@@ -275,7 +296,7 @@ body.addEventListener('paste',e=>{
 });
 function choosePhoto(enc){
  let url=decodeURIComponent(enc);
- editorImg=null;editor.style.display='none';photo.value='';
+ editorImg=null;fotoData='';editor.style.display='none';photo.value='';
  image.value=url;preview.src=url;preview.style.display='block';
  photoResults.innerHTML='';status.textContent='Foto seçildi 📷✅';
  preview.scrollIntoView({behavior:'smooth'});
@@ -358,7 +379,7 @@ photo.addEventListener('change',()=>{
  rd.onload=()=>{
   let im=new Image();
   im.onload=()=>{
-   editorImg=im;preview.style.display='none';editor.style.display='block';
+   editorImg=im;fotoData='';preview.style.display='none';editor.style.display='block';
    resetEditor();status.textContent='Şəkil yükləndi ✅';
    editor.scrollIntoView({behavior:'smooth'});
   };
@@ -481,7 +502,7 @@ function formatBody(text,lang){
  if(hasHead)return ps.join('\n\n');
  return [ps[0],head,...ps.slice(1)].join('\n\n');
 }
-async function fetchFull(link,fallback,origTitle){
+ async function fetchFull(link,fallback,origTitle){
  extra=[];extraVideos=findVideos(fallback);let best=cleanBlock(fallback)||fallback;
  try{
   let r=await fetchT('https://r.jina.ai/'+link,null,10000);
@@ -580,8 +601,13 @@ async function uploadPhoto(){
  let r=await fetch('https://api.github.com/repos/khalilgli/watt-az/contents/'+path,{method:'PUT',headers:headers(),body:JSON.stringify({message:'Sekil yuklendi',branch:'main',content:base64})});
  return r.ok?path:'';
 }
+function resetFoto(){
+ fotoData='';
+ let f=document.getElementById('fotoBox');
+ f.style.display='none';f.removeAttribute('src');
+}
 function clearForm(){
- title.value=body.value=image.value='';photo.value='';editorImg=null;
+ title.value=body.value=image.value='';photo.value='';editorImg=null;resetFoto();
  pickedLink='';pickedSource='WATT.AZ';ruTitle='';ruBody='';preparedTitleAz='';preparedBodyAz='';sourceInfo.textContent='';extraImgs.innerHTML='';photoResults.innerHTML='';extra=[];extraVideos=[];showOrig();
  preview.style.display='none';editor.style.display='none';
  cat.value='0';color.value='#111111';talign.value='left';pin.value='0';
@@ -589,7 +615,7 @@ function clearForm(){
  formHome.after(formBox);hideForm();renderPreview();updateDraftBtn();
 }
 function edit(i){
- let a=data.xeberler[i];editIdx=i;
+ let a=data.xeberler[i];editIdx=i;resetFoto();
  document.getElementById('mine-'+i).after(formBox);showForm();
  title.value=a.titleAz||'';body.value=a.bodyAz||'';image.value=a.image||'';photo.value='';editorImg=null;editor.style.display='none';extraImgs.innerHTML='';photoResults.innerHTML='';extra=[];extraVideos=[];
  ruTitle=a.titleRu||'';ruBody=a.bodyRu||'';preparedTitleAz=a.titleAz||'';preparedBodyAz=a.bodyAz||'';pickedLink=a.link||'';pickedSource=a.source||'WATT.AZ';
@@ -603,7 +629,7 @@ function cancelEdit(){clearForm();status.textContent='Bağlandı ✅'}
 async function pick(i){
  let a=inbox[i];
  if(data.xeberler.some(x=>x.link===a.link)){status.textContent='⚠️ Bu xəbər artıq paylaşılıb, təkrar getməz';return}
- editIdx=-1;formTitle.textContent='Yeni xəbər';pubBtn.textContent='Yayımla';
+ editIdx=-1;formTitle.textContent='Yeni xəbər';pubBtn.textContent='Yayımla';resetFoto();
  document.getElementById('card-'+i).after(formBox);showForm();
  formBox.scrollIntoView({behavior:'smooth'});
  pickedLink=a.link;pickedSource=a.source;ruTitle='';ruBody='';preparedTitleAz='';preparedBodyAz='';extraImgs.innerHTML='';photoResults.innerHTML='';extra=[];extraVideos=[];
@@ -674,16 +700,19 @@ async function waSend(i){
   status.textContent='Kopyalama pəncərəsi açıldı 📋';
  }
 }
-async function publish(){
+ async function publish(){
  if(!title.value.trim()||title.value.includes('⏳')){status.textContent='Başlıq yoxdur ❌ Əvvəl başlıq yaz';title.focus();title.scrollIntoView({behavior:'smooth'});return}
  if(title.value.trim().length<10){status.textContent='Başlıq çox qısadır ❌ Bir az uzun yaz';title.focus();return}
  if(editIdx<0&&data.xeberler.some(x=>(pickedLink&&x.link===pickedLink)||(x.titleAz||'').trim().toLowerCase()===title.value.trim().toLowerCase())){status.textContent='⚠️ Bu xəbər artıq var, təkrar getməz';return}
  if(!body.value.trim()||body.value.includes('⏳')){status.textContent='Mətn yoxdur ❌ Əvvəl mətn yaz';body.focus();body.scrollIntoView({behavior:'smooth'});return}
  if(body.value.trim().length<100){status.textContent='Mətn çox qısadır ❌ Ən azı bir neçə cümlə yaz';body.focus();return}
- if(!editorImg&&!image.value.trim()){status.textContent='Foto yoxdur ❌ Əvvəl foto seç, sonra Yayımla';genBtn.scrollIntoView({behavior:'smooth'});return}
+ if(!editorImg&&!fotoData&&!image.value.trim()){status.textContent='Foto yoxdur ❌ Əvvəl foto seç, sonra Yayımla';genBtn.scrollIntoView({behavior:'smooth'});return}
  let wasEdit=editIdx>=0;pubBtn.disabled=true;
  let img=image.value.trim();
- if(editorImg){
+ if(fotoData){
+  pubBtn.textContent='Şəkil yüklənir...';status.textContent='⏳ Şəkil yüklənir...';img=await uploadData(fotoData);
+  if(!img){status.textContent='Şəkil yüklənmədi ❌ Yenə cəhd et';pubBtn.disabled=false;pubBtn.textContent=wasEdit?'Yadda saxla':'Yayımla';return}
+ }else if(editorImg){
   pubBtn.textContent='Şəkil yüklənir...';status.textContent='⏳ Şəkil yüklənir...';img=await uploadPhoto();
   if(!img){status.textContent='Şəkil yüklənmədi ❌ Yenə cəhd et';pubBtn.disabled=false;pubBtn.textContent=wasEdit?'Yadda saxla':'Yayımla';return}
  }
