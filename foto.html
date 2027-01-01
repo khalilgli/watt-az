@@ -91,7 +91,20 @@ img=new Image();
 img.onload=()=>{has=true;zoom.value=100;ox.value=0;oy.value=0;draw()};
 img.src=URL.createObjectURL(f);
 };
-function draw(){
+let startImg=new URLSearchParams(location.search).get('img');
+if(startImg){
+img=new Image();
+img.crossOrigin='anonymous';
+img.onload=()=>{has=true;draw()};
+img.onerror=()=>{
+img=new Image();
+img.onload=()=>{has=true;draw()};
+img.onerror=()=>alert('Xəbərin fotosu açılmadı, Foto seç ilə özün seç');
+img.src='https://images.weserv.nl/?url='+encodeURIComponent(startImg.replace(/^https?:\/\//,''));
+};
+img.src=startImg.startsWith('http')?startImg:'/'+startImg;
+}
+  function draw(){
 x.filter='none';x.fillStyle='#ddd';x.fillRect(0,0,1280,720);
 if(has){
 let s=Math.max(1280/img.width,720/img.height)*(zoom.value/100);
@@ -157,10 +170,17 @@ draw();
 addEventListener('pointerup',()=>drag=null);
 save.onclick=()=>{
 if(!has){alert('Əvvəl foto seç');return}
+let d;
+try{d=cv.toDataURL('image/jpeg',0.92)}
+catch(e){alert('Bu foto qorunur, Foto seç ilə özün yüklə');return}
+if(parent!==window){
+parent.postMessage({type:'watt-foto',data:d},'*');
+}else{
 let a=document.createElement('a');
 a.download='watt-foto.jpg';
-a.href=cv.toDataURL('image/jpeg',0.92);
+a.href=d;
 a.click();
+}
 };
 draw();
 </script>
