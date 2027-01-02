@@ -8,7 +8,7 @@
     xmlns:ixbt="http://www.ixbt.com/export/"
 >
         <channel>
-        <lastBuildDate>Sat, 02 Jan 2027 12:36:00 +0300</lastBuildDate>
+        <lastBuildDate>Sat, 02 Jan 2027 14:15:00 +0300</lastBuildDate>
                     <title>iXBT.com</title>
                             <description>Все о технике и технологиях</description>
                 <link>https://www.ixbt.com</link>
@@ -17,6 +17,46 @@
         <ixbt:brand-color>#552EC7</ixbt:brand-color>
                     <ixbt:logo-url>https://cdn.ixbt.com/objects/images/ixbt/logo.png</ixbt:logo-url>
         
+                    <item>
+                
+                <guid isPermaLink="false">dc91a882a499bbf4a2fc49e6d64bc1e1</guid>
+                <pubDate>Sat, 02 Jan 2027 14:15:00 +0300</pubDate>
+                <title>Nvidia и Google держат почти весь рынок ИИ-чипов, согласно свежей статистике </title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1851158/media-c9689293ed9bba7989eab2b1257dba8dd7cba04456988746e13dd649c0faf6fd.png" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1851158/media-c9689293ed9bba7989eab2b1257dba8dd7cba04456988746e13dd649c0faf6fd.png"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>Google наращивает долю</h2><p> Аналитики Epoch AI оценили рынок ИИ-чипов, правда, только по итогам второго квартала прошедшего года. Видимо, по каким-то причинам более свежей информации у авторов ещё нет. </p><p> Доминирует, конечно, Nvidia, но её доля постепенно снижается. По итогам второго квартала она составляла 62,6%. Годом ранее, к примеру, это было 64,8%, а ещё годом ранее доля составляла 66,6%. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1851158/media-c9689293ed9bba7989eab2b1257dba8dd7cba04456988746e13dd649c0faf6fd.png" alt=""/> <figcaption>Изображение: Создано Grok // https://grok.com/</figcaption> </figure><p> Второе место уверенно удерживает Google с долей 25%, причём её показатель как раз растёт. Год назад он составлял 21,5%, а за год до этого вообще лишь 13,6%. Третью строчку занимает Amazon с 4,6%, далее идёт AMD с долей 4,1%, причём год назад она составляла лишь 3,6%, а вот два года назад AMD занимала 11,4%. В список лидеров также входит Huawei с долей 3,2%. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1851157/media-e0104e0f6d9acf7d042741779c9ae34b4b1df1277241036e5f83f94cbb06067b.jpg" alt=""/> <figcaption>Изображение: Epoch AI // https://epoch.ai/graphs/ai-chip-market-share-by-designer</figcaption> </figure><p> Таким образом, фактически рынок делят Nvidia и Google, а остальные компании вместе взятые занимают лишь чуть более 10%. </p> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>MPAK</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/02/nvidia-i-google-derzat-pocti-ves-rynok-ii-cipov-soglasno-svezei-statistike.html</link>
+            </item>
+                    <item>
+                
+                <guid isPermaLink="false">187fea29ebe4a0dc6a1b5e570c3e852a</guid>
+                <pubDate>Sat, 02 Jan 2027 14:04:00 +0300</pubDate>
+                <title>Китайский Верховный суд постановил, что искусственный интеллект не может быть изобретателем патента</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1851154/media-f16a8a6adca40c2394e485e8e9d2b44810aeb921d235fc61176d8cbdedb89372.png" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1851154/media-f16a8a6adca40c2394e485e8e9d2b44810aeb921d235fc61176d8cbdedb89372.png"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>При этом, использование ИИ при создании изобретения само по себе не лишает его права на патентную защиту</h2><p> Верховный народный суд Китая отклонил апелляцию американского изобретателя Стивена Талера, который добивался признания своей системы искусственного интеллекта DABUS изобретателем в патентной заявке. Суд постановил, что по действующему китайскому законодательству изобретателем может быть только физическое лицо: ИИ не обладает статусом субъекта гражданского права и не может самостоятельно приобретать права, получать вознаграждение или претендовать на авторство в патентных документах. Решение стало окончательным по этому делу. </p><p> Талер подал заявку в Китае в 2020 году, указав DABUS единственным изобретателем. Сам он называл себя создателем и владельцем системы, но утверждал, что не внёс творческого вклада в техническое решение: его самостоятельно сформировал искусственный интеллект. Китайское патентное ведомство отказало в регистрации, после чего Талер оспорил решение в суде. Первая инстанция также встала на сторону ведомства, а теперь Верховный народный суд подтвердил этот вывод. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1851154/media-f16a8a6adca40c2394e485e8e9d2b44810aeb921d235fc61176d8cbdedb89372.png" alt=""/> <figcaption>Создано ИИ для IXBT.com</figcaption> </figure><p> Суд объяснил позицию тем, что китайское патентное законодательство связывает статус изобретателя с конкретными гражданскими правами. Человек, указанный изобретателем, получает право на имя в патентных документах, а в зависимости от обстоятельств — право подать заявку, получить вознаграждение или выплату за изобретение. Китайское гражданское законодательство признаёт субъектами права физических лиц, юридические лица и организации без статуса юридического лица. Система DABUS не относится ни к одной из этих категорий, а действующие нормы не предоставляют ИИ самостоятельной правоспособности. </p><p> При этом суд отдельно разграничил признание изобретателя и возможность патентования результата. Отказ указывать ИИ в качестве изобретателя не означает, что техническое решение, созданное с его помощью, нельзя запатентовать. Если человек использовал искусственный интеллект, но сам внёс творческий вклад в существенные признаки изобретения, он может быть признан изобретателем. Заявитель также может раскрыть в патентной документации, какие части решения были получены с применением ИИ. </p><p> Дело DABUS стало одним из наиболее известных международных споров о юридическом статусе искусственного интеллекта. Стивен Талер подавал аналогичные заявки в 18 юрисдикциях, добиваясь признания ИИ-системы изобретателем. В большинстве рассмотренных стран суды и патентные ведомства отказали ему по сходным основаниям. Китайское решение закрепляет ту же позицию в отношении действующего законодательства страны, но не закрывает возможность патентования разработок, созданных с участием ИИ. </p> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>Darth Sahara</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/02/kitaiskii-verxovnyi-sud-postanovil-cto-iskusstvennyi-intellekt-ne-mozet-byt-izobretatelem-patenta.html</link>
+            </item>
                     <item>
                 
                 <guid isPermaLink="false">081190e40fc25b288b57563eeb0828f4</guid>
@@ -976,46 +1016,6 @@
                         
                                     
                 <link>https://www.ixbt.com/news/2027/01/01/v-kitae-pridumali-novuiu-litografiiu-kotoraia-pozvoliaet-vypuskat-4-nanometrovye-cipy-so-skorostiu-532-plastiny-v-cas.html</link>
-            </item>
-                    <item>
-                
-                <guid isPermaLink="false">6cf704bba97d8e07ba45c898dd7eca4e</guid>
-                <pubDate>Fri, 01 Jan 2027 15:17:00 +0300</pubDate>
-                <title>Этот игровой ноутбук Asus получит CPU Intel нового поколения. В Сеть попали характеристики нового TUF Gaming F14</title>
-                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850911/media-913542494f7adc9ea3a6157c24a5da72fb64a727734417d1b08d8768692ca086.png" width="1600" height="1200" />
-                                                    <enclosure
-                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850911/media-913542494f7adc9ea3a6157c24a5da72fb64a727734417d1b08d8768692ca086.png"
-                        length="0"
-                        type="image/jpeg"
-                    />
-                                <content:encoded>
-                                            <![CDATA[<h2>Названия процессора нет</h2><p> Описание ноутбука Asus на неанонсированных процессорах Intel Nova Lake попало в Сеть. Модель TUF Gaming F14 нового поколения представят на CES 2027, но подробности есть уже сейчас. </p><p> Это будет игровой ноутбук начального уровня с GeForce RTX 5060 Laptop с лимитом мощности 115 Вт. Сердцем послужит CPU Intel Core Ultra нового поколения, но на слайде нет названия. Для сравнения, у TUF Gaming F14 текущего поколения в основе лежит Ryzen AI 9 465, а вот видеокарта та же самая. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850911/media-913542494f7adc9ea3a6157c24a5da72fb64a727734417d1b08d8768692ca086.png" alt=""/> <figcaption>Изображение: Videocardz // https://videocardz.com/newz/asus-tuf-gaming-f14-leaks-with-intel-nova-lake-3k-oled-and-geforce-rtx-5060</figcaption> </figure><p> Зато у новинки экран будет совсем иным. Вместо 165-герцевой панели IPS 2.5K будет установлена 120-герцевая панель OLED 3K. Также новинку оснастят 32 ГБ памяти LPDDR5X-8533, SSD объёмом 1 ТБ, а из остального можно выделить Thunderbolt неизвестного поколения, батарею ёмкостью 73 Втч и массу 1,48 кг. </p> ]]>
-                                    </content:encoded>
-                                                            
-                        <dc:creator>MPAK</dc:creator>
-                        
-                                    
-                <link>https://www.ixbt.com/news/2027/01/01/etot-igrovoi-noutbuk-asus-polucit-cpu-intel-novogo-pokoleniia-v-set-popali-xarakteristiki-novogo-tuf-gaming-f14.html</link>
-            </item>
-                    <item>
-                
-                <guid isPermaLink="false">563c8a587b6a4b4cef08a7e83484d2ee</guid>
-                <pubDate>Fri, 01 Jan 2027 15:09:00 +0300</pubDate>
-                <title>Теперь к Mac на Silicon можно подключить дискретные видеокарты AMD и Nvidia многих поколений. Вышел драйвер Windfall с открытым исходным кодом</title>
-                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850908/media-473134d97231efd51a0010b099c28b0f25efb22f0e005f3da9470170846d7c90.png" width="1600" height="1200" />
-                                                    <enclosure
-                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850908/media-473134d97231efd51a0010b099c28b0f25efb22f0e005f3da9470170846d7c90.png"
-                        length="0"
-                        type="image/jpeg"
-                    />
-                                <content:encoded>
-                                            <![CDATA[<h2>Порой производительность вырастает в разы</h2><p> Разработчик Джефф Гирлинг создал драйвер Metal с открытым исходным кодом под названием Windfall, который позволяет использовать внешние дискретные видеокарты на Mac с Apple Silicon. Официальной такой поддержки, напомним, нет. </p><p> Windfall поддерживает множество архитектур GPU. В случае AMD речь о поддержке от Polaris до RDNA 4, а у Nvidia это модели от RTX 30. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850908/media-473134d97231efd51a0010b099c28b0f25efb22f0e005f3da9470170846d7c90.png" alt=""/> <figcaption>Изображение: Обложка видео // https://www.youtube.com/watch?v=nMIchSqBtmM</figcaption> </figure><p> Для работы драйвера требуется macOS 26 или более поздняя версия, но в настоящее время для использования общедоступного пакета драйверов необходимо отключить защиту целостности системы (SIP). </p><figure> </figure><p> Само собой, подключение дискретной видеокарты позволяет существенно повысить производительность в играх и других задачах. К примеру, в Blender разница между M4 и RTX PRO 6000 была почти на порядок, правда, RTX PRO 6000 стоит невероятно много, так что для большинства именно такое сравнение смысла не имеет. </p> ]]>
-                                    </content:encoded>
-                                                            
-                        <dc:creator>MPAK</dc:creator>
-                        
-                                    
-                <link>https://www.ixbt.com/news/2027/01/01/teper-k-mac-na-silicon-mozno-podkliucit-diskretnye-videokarty-amd-i-nvidia-mnogix-pokolenii-vysel-draiver-windfall-s-otkrytym-isxodnym-kodom.html</link>
             </item>
             </channel>
 </rss>
