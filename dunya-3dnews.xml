@@ -5,8 +5,8 @@
 		<link>https://3dnews.ru/</link>
 		<description>3DNews: </description>
 		<language>ru</language>
-		<pubDate>Sat, 02 Jan 2027 14:52:16 +0300</pubDate>
-		<lastBuildDate>Sat, 02 Jan 2027 14:52:16 +0300</lastBuildDate>
+		<pubDate>Sat, 02 Jan 2027 15:22:33 +0300</pubDate>
+		<lastBuildDate>Sat, 02 Jan 2027 15:22:33 +0300</lastBuildDate>
 		<docs>https://3dnews.ru//rss</docs>
 		<generator>3DNews</generator>
 		<managingEditor>nivnikov@3dnews.ru (Денис Нивников)</managingEditor>
@@ -241,6 +241,15 @@
 			<category> - мониторы, проекторы, ТВ-тюнеры, телевизоры</category>
 		</item>
 		<item>
+			<title>Роботы-гуманоиды стоят на пороге своего «ChatGPT-момента» — Китай ждёт прорыва уже в 2027 году</title>
+			<link>https://3dnews.ru/1153340/robotigumanoidi-stoyat-na-poroge-svoego-chatgptmomenta-kitay-gdyot-proriva-uge-v-2027-godu</link>
+			<guid>https://3dnews.ru/1153340/robotigumanoidi-stoyat-na-poroge-svoego-chatgptmomenta-kitay-gdyot-proriva-uge-v-2027-godu</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2027/01/02/1153340/unitree.jpg?no-transform" length="795177" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2027/01/02/1153340/unitree.jpg?no-transform" border="0" width="120" />В последние годы представители китайской отрасли робототехники задавались вопросом, когда здесь наступит качественный прорыв, каким было появление ChatGPT в сегменте ИИ. Речь идёт об этапе, когда базовая технология достигает уровня зрелости, способствующего её повсеместному внедрению и созданию экономической ценности.   Источник изображения: unitree.com]]></description>
+			<pubDate>Sat, 02 Jan 2027 15:19:00 +0300</pubDate>
+			<category> - мир роботехники</category>
+		</item>
+		<item>
 			<title>США ещё больше усложнили Китаю доступ к передовым ИИ-чипам — закон вступил в силу без подписи Трампа</title>
 			<link>https://3dnews.ru/1153339/vashington-perekril-kitayu-eshchyo-odin-put-k-peredovim-chipam-zakon-vstupil-v-silu-bez-podpisi-trampa</link>
 			<guid>https://3dnews.ru/1153339/vashington-perekril-kitayu-eshchyo-odin-put-k-peredovim-chipam-zakon-vstupil-v-silu-bez-podpisi-trampa</guid>
@@ -347,15 +356,6 @@
 			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153287/bhs.jpg?no-transform" border="0" width="120" />Ранее в этом году астрономы представили первого кандидата в новый класс объектов &mdash; &laquo;чёрные звездодыры&raquo;. Это чёрная дыра внутри сверхплотного облака газа и пыли, одновременно демонстрирующая спектральное поведение звезды и чёрной дыры. Группа астрофизиков пошла дальше и создала первую модель, которая показывает диапазоны масс и скоростей, в которых чёрная дыра могла бы влететь в звезду и создать с ней настоящую &laquo;чёрную звездодыру&raquo;.   Источник изображения: ИИ-генерация ChatGPT/3DNews]]></description>
 			<pubDate>Wed, 30 Dec 2026 22:23:00 +0300</pubDate>
 			<category> - на острие науки</category>
-		</item>
-		<item>
-			<title>Обещанный больше года назад домашний робот 1X Neo добрался до первых покупателей — пока только своих</title>
-			<link>https://3dnews.ru/1153274/obeshchanniy-bolshe-goda-nazad-domashniy-robot-1x-neo-dobralsya-do-pervih-pokupateley-poka-tolko-svoih</link>
-			<guid>https://3dnews.ru/1153274/obeshchanniy-bolshe-goda-nazad-domashniy-robot-1x-neo-dobralsya-do-pervih-pokupateley-poka-tolko-svoih</guid>
-		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153274/neo.jpg?no-transform" length="551111" type="image/jpeg" />
-			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153274/neo.jpg?no-transform" border="0" width="120" />Производитель роботов 1X официально начал поставлять своих домашних помощников, но на данном этапе они предназначаются только для друзей и членов семьи сотрудников. Чтобы исключить вопросы относительно конфиденциальности, компания отказалась от схемы дистанционного управления при участии сторонних операторов.   Источник изображения: 1x.tech]]></description>
-			<pubDate>Wed, 30 Dec 2026 16:14:00 +0300</pubDate>
-			<category> - мир роботехники</category>
 		</item>
 		<item>
 			<title>Новая статья: Лучшие игры 2026 года: выбор читателей и редакции</title>

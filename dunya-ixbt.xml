@@ -8,7 +8,7 @@
     xmlns:ixbt="http://www.ixbt.com/export/"
 >
         <channel>
-        <lastBuildDate>Sat, 02 Jan 2027 14:47:00 +0300</lastBuildDate>
+        <lastBuildDate>Sat, 02 Jan 2027 15:26:00 +0300</lastBuildDate>
                     <title>iXBT.com</title>
                             <description>Все о технике и технологиях</description>
                 <link>https://www.ixbt.com</link>
@@ -17,6 +17,26 @@
         <ixbt:brand-color>#552EC7</ixbt:brand-color>
                     <ixbt:logo-url>https://cdn.ixbt.com/objects/images/ixbt/logo.png</ixbt:logo-url>
         
+                    <item>
+                
+                <guid isPermaLink="false">cf19073235f9653a0d85a673b7abae52</guid>
+                <pubDate>Sat, 02 Jan 2027 15:26:00 +0300</pubDate>
+                <title>Против Anthropic подали второй коллективный иск за нарушение конфиденциальности пользователей Claude</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1851170/media-03fb1debe392a4f0b0ad7fe73f8307c2775f19d50b5157ab2e0ccc2d8caa0254.jpg" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1851170/media-03fb1debe392a4f0b0ad7fe73f8307c2775f19d50b5157ab2e0ccc2d8caa0254.jpg"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>На этот раз претензии связаны с передачей данных компании Sift, которая 2,5 года получала заголовки диалогов и геолокацию</h2><p> 1 января 2027 года против Anthropic подали второй коллективный иск, связанный с конфиденциальностью пользователей Claude. Два истца, Дэвид Рамирес и Даниэль Студвелл, утверждают, что компания без их согласия передавала стороннему сервису Sift заголовки диалогов и данные о местоположении пользователей мобильного приложения. Иск направлен в федеральный суд Северного округа Калифорнии. Истцы обвиняют Anthropic в нарушении законодательства о перехвате электронных коммуникаций, компьютерном доступе и неприкосновенности частной жизни. </p><p> Претензии касаются практики, которую сама Anthropic признала ошибочной: с июня 2024-го по декабрь 2026 года Sift получала заголовки чатов, проектов и артефактов Claude. Заголовки обычно автоматически формируются как краткое описание беседы, иногда дословно воспроизводят запросы пользователей. В отдельных случаях сервису также передавались адреса страниц с предварительно заполненными промптами и геолокация пользователей, разрешивших мобильному приложению доступ к местоположению. Полные переписки и запросы к API, согласно заявлению Anthropic, не передавались. Компания сообщила, что Sift не требовались все эти сведения, и сообщила об удалении данных. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1851170/media-03fb1debe392a4f0b0ad7fe73f8307c2775f19d50b5157ab2e0ccc2d8caa0254.jpg" alt=""/> <figcaption>Создано ИИ для IXBT.com</figcaption> </figure><p> В иске Рамиреса и Студвелл утверждается, что переданные сведения могли использоваться не только для проверки мошеннических операций. Истцы указывают, что Sift собирает технические характеристики устройств и сопоставляет действия пользователей на сайтах и в приложениях своих клиентов, формируя цифровые профили. Они также обращают внимание на условия сервиса, допускающие использование данных клиентов для совершенствования собственных продуктов Sift. Anthropic сообщила, что Sift заверила её в том, что не использовала переданные заголовки для обучения своих моделей. </p><p> Первый коллективный иск против Anthropic был подан 30 декабря 2026 года. Райан Босуэлл и Джеймс Дауни обвиняют компанию в скрытой установке и запуске модуля Umber Finch в Claude Desktop. По версии истцов, программа собирала сведения об аппаратных идентификаторах компьютеров, шифровании дисков, антивирусах, VPN и других настройках устройств. Anthropic объясняла проверку борьбой с мошенничеством и признала, что объём собираемых сведений оказался шире необходимого для теста. Оба дела пока содержат утверждения истцов, а не установленные судом нарушения, ни один из коллективных исков ещё не получил статус сертифицированного. </p> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>Darth Sahara</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/02/protiv-anthropic-podali-vtoroi-kollektivnyi-isk-za-narusenie-konfidencialnosti-polzovatelei-claude.html</link>
+            </item>
                     <item>
                 
                 <guid isPermaLink="false">097bbff168303832552cf5ffacc478b4</guid>
@@ -996,26 +1016,6 @@
                         
                                     
                 <link>https://www.ixbt.com/news/2027/01/01/entuziast-uvelicil-pamiat-geforce-rtx-2080-ti-do-22-gb-i-razblokiroval-vse-4608-iader-cuda-na-vse-uslo-vsego-310.html</link>
-            </item>
-                    <item>
-                
-                <guid isPermaLink="false">c0dff85f8e56e55fe1f0c97614f01c55</guid>
-                <pubDate>Fri, 01 Jan 2027 16:34:00 +0300</pubDate>
-                <title>В новых процессорах Intel Nova Lake, вероятно, будет возможность разгонять NPU</title>
-                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850939/media-fdf0d152ad5051ba95e54479e6789ce0492e4f2406e5e94b4df8773fac05452a.png" width="1600" height="1200" />
-                                                    <enclosure
-                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850939/media-fdf0d152ad5051ba95e54479e6789ce0492e4f2406e5e94b4df8773fac05452a.png"
-                        length="0"
-                        type="image/jpeg"
-                    />
-                                <content:encoded>
-                                            <![CDATA[<h2>Но нужно ли это кому-то?</h2><p> Грядущие процессоры Intel Nova Lake могут стать первыми на рынке, где пользователям будет доступна возможность разгона блока NPU. </p><p> Согласно данным инсайдера Jaykihn, новая линейка процессоров Intel позволит повышать частоту блока NPU 6 с шагом в 50 МГц. Сам нейронный процессор состоит из четырёх блоков и работает на частоте 2,35 ГГц, обеспечивая производительность около 77 TOPS. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850939/media-fdf0d152ad5051ba95e54479e6789ce0492e4f2406e5e94b4df8773fac05452a.png" alt=""/> <figcaption>Изображение: WCCF Tech // https://wccftech.com/intel-nova-lake-npu-overclocking-50-mhz-clock-adjustments-delivering-up-to-77-int8-tops/</figcaption> </figure><p> Насколько сильно можно будет разгонять NPU, пока можно лишь гадать. На практике это вряд ли нужно среднестатистическому пользователю, но для энтузиастов это новое поле для экспериментов. </p><p> Инсайдер Jaykihn в своё время первым поделился тестами Core Ultra 9 285K и описал всю линейку Core Ultra 200S. </p> ]]>
-                                    </content:encoded>
-                                                            
-                        <dc:creator>MPAK</dc:creator>
-                        
-                                    
-                <link>https://www.ixbt.com/news/2027/01/01/v-novyx-processorax-intel-nova-lake-veroiatno-budet-vozmoznost-razgoniat-npu.html</link>
             </item>
             </channel>
 </rss>
