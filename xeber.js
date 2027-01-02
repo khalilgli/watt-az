@@ -5,7 +5,7 @@
   const keyOf = a => { let s=a.link||a.titleRu||'x',h=0; for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0; return 'w'+h.toString(36); };
   const viewCount = a => views[keyOf(a)]||0;
   const isRu = () => typeof lang !== "undefined" && lang === "ru";
-  const hasLang = a => isRu() ? !!(a.titleRu||"").trim() : !!(a.titleAz||"").trim();
+  const hasLang = a => isRu() ? !!(a.titleRu||"").trim() : (!!(a.titleAz||"").trim() && !/[а-яА-ЯёЁ]/.test(a.titleAz));
   const withLang = u => u + (u.includes('?')?'&':'?') + 'lang=' + (isRu()?'ru':'az');
   const esc = (s="") => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const fmtDate = (s="") => s.length>=16 ? `${s.slice(8,10)}.${s.slice(5,7)} ${s.slice(11,16)}` : s;
@@ -110,7 +110,7 @@
     let xid=params.get("xeber");
     if(xid){let xa=articles.find(x=>(x.link||x.titleRu)===xid);if(xa)openArticle(xa);}
   }
-    document.addEventListener("click",e=>{
+  document.addEventListener("click",e=>{
     const tool=e.target.closest('a[href$=".html"],a[href*=".html?"]');
     if(tool&&!tool.href.includes('/xeber/')&&tool.hostname===location.hostname&&!tool.href.includes('lang=')){tool.href=withLang(tool.getAttribute('href'));}
     const a=e.target.closest("#menu a");if(!a)return;e.preventDefault();currentCat=[...document.querySelectorAll("#menu a")].indexOf(a);shownCount=20;document.getElementById("menu").style.display="none";renderList();window.scrollTo(0,0);
