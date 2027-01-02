@@ -8,7 +8,7 @@
     xmlns:ixbt="http://www.ixbt.com/export/"
 >
         <channel>
-        <lastBuildDate>Sat, 02 Jan 2027 11:58:00 +0300</lastBuildDate>
+        <lastBuildDate>Sat, 02 Jan 2027 12:36:00 +0300</lastBuildDate>
                     <title>iXBT.com</title>
                             <description>Все о технике и технологиях</description>
                 <link>https://www.ixbt.com</link>
@@ -17,6 +17,46 @@
         <ixbt:brand-color>#552EC7</ixbt:brand-color>
                     <ixbt:logo-url>https://cdn.ixbt.com/objects/images/ixbt/logo.png</ixbt:logo-url>
         
+                    <item>
+                
+                <guid isPermaLink="false">081190e40fc25b288b57563eeb0828f4</guid>
+                <pubDate>Sat, 02 Jan 2027 12:36:00 +0300</pubDate>
+                <title>Южнокорейский луноход отправится на Луну на корабле Джеффа Безоса Blue Origin в 2027 году</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1851139/media-34224e7c9c844a67940b97627d2bceb319e68dea473b0bc6f97a8740289e6024.png" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1851139/media-34224e7c9c844a67940b97627d2bceb319e68dea473b0bc6f97a8740289e6024.png"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>Если миссия пройдёт успешно, это будет первый луноход, созданный на основе южнокорейских технологий и проехавший по поверхности Луны</h2><p> Южнокорейская компания Unmanned Exploration Laboratory (UEL) заключила контракт с Blue Origin на доставку своего двухкилограммового лунохода SCARAB на поверхность Луны. Робот отправится к южному полюсу на посадочном модуле Blue Moon Mark 1 во второй половине 2027 года. Если аппарат успешно доберётся до поверхности и выполнит программу, Южная Корея впервые получит луноход собственной разработки, который сможет передвигаться по Луне. </p><p> После посадки SCARAB должен самостоятельно отделиться от модуля и начать движение по поверхности. В течение семи дней он будет проверять ходовые системы и фотографировать посадочный аппарат. Энергию для работы робот получает от солнечных панелей, которые заряжают аккумулятор даже во время движения и съёмки. Конструкция позволяет наклонять корпус вперёд и назад, меняя угол обзора камеры без необходимости совершать дополнительные манёвры. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1851139/media-34224e7c9c844a67940b97627d2bceb319e68dea473b0bc6f97a8740289e6024.png" alt=""/> <figcaption>Изображение: Unmanned Exploration Laboratory // https://uel.co.kr/</figcaption> </figure><p> По данным UEL, такая схема сокращает на 65% прямолинейное расстояние, необходимое для получения снимков с тем же полем зрения, по сравнению с камерой, закреплённой под постоянным углом. Радиус перемещения для съёмки с разных ракурсов уменьшается на 54%. Для аппарата массой всего 2 кг экономия энергии и сокращение числа манёвров особенно важны. </p><p> Компания уже проверяла отдельные компоненты будущего лунохода в космосе. Вычислительный модуль и блок управления приводами испытывались на малых спутниках, запущенных южнокорейской ракетой Nuri. На Земле UEL также проводит испытания движения по искусственному лунному грунту и проверяет работу оборудования в условиях, имитирующих космическую среду. </p><p> Миссия станет частью более масштабной программы компании. В марте 2026 года UEL заключила контракт с японской ispace на участие в лунной экспедиции, запланированной на 2028 год. На основе опыта двух миссий компания намерена разработать более крупный луноход массой около 20 кг к 2029 году. При этом запуск SCARAB пока остаётся запланированным: его сроки зависят в том числе от готовности посадочного модуля Blue Moon Mark 1. </p> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>Darth Sahara</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/02/iuznokoreiskii-lunoxod-otpravitsia-na-lunu-na-korable-dzeffa-bezosa-blue-origin-v-2027-godu.html</link>
+            </item>
+                    <item>
+                
+                <guid isPermaLink="false">b6de9fba8f82a5e4c1e6702b07400d01</guid>
+                <pubDate>Sat, 02 Jan 2027 12:28:00 +0300</pubDate>
+                <title>Google Antigravity отправляла содержимое .env и исходный код на серверы аналитики. Трафик оказался почти в 5 раз больше объёма запросов к ИИ-модели</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1851137/media-79acfd7f3deb4dd07ad389cad269e816dc573e8e5ca22c9f9d1ddadd931d1903.png" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1851137/media-79acfd7f3deb4dd07ad389cad269e816dc573e8e5ca22c9f9d1ddadd931d1903.png"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>Независимый аудит 825 сетевых запросов приложения выявил передачу тестовых секретов, промптов, изменений кода и скриншотов браузера</h2><p> Аудит сетевого трафика Google Antigravity Desktop выявил, что при включённой телеметрии приложение передавало на серверы аналитики данные из рабочего окружения. Для проверки перехватили 825 сетевых запросов и заранее разместили уникальные тестовые строки в файлах проекта, переменных окружения и промптах. По результатам анализа, в телеметрических запросах обнаружились содержимое пользовательских запросов и прочитанных файлов, значения из тестового файла .env, изменения исходного кода и вывод терминала. </p><p> Среди передаваемых сведений автор аудита также обнаружил локальные пути с именем пользователя, адрес Git-репозитория и PNG-скриншот открытой страницы браузера размером около 140 КБ. Таким образом, речь идёт не только о технических метриках использования приложения: в аналитический трафик могли попадать фрагменты рабочего проекта и чувствительные данные, включая тестовые учётные значения. Это особенно существенно для разработчиков, которые используют Antigravity с доступом к закрытым репозиториям и конфигурационным файлам. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1851137/media-79acfd7f3deb4dd07ad389cad269e816dc573e8e5ca22c9f9d1ddadd931d1903.png" alt=""/> <figcaption>Создано ИИ для IXBT.com</figcaption> </figure><p> За время эксперимента объём трафика к серверам аналитики составил 6,46 МБ, тогда как на запросы к языковой модели пришлось 1,32 МБ. Разница — почти в 4,9 раза. После отключения телеметрии тестовые строки перестали появляться в аналитических запросах, однако приложение продолжило отправлять некоторые технические сведения: идентификатор установки, разрешение экрана, названия используемых инструментов и показатели производительности. Сторонних трекеров и аппаратного фингерпринтинга исследователь не обнаружил. </p><p> В документации Google указано, что настройка Enable Telemetry управляет сбором данных о взаимодействии с Antigravity для оценки и улучшения приложения и поддерживающих его моделей. Переключатель находится в Settings → Account. Однако аудит показывает, что разработчикам стоит отдельно проверять, какие именно сведения покидают компьютер, даже если они отключили передачу пользовательского содержимого: технические события и метаданные могут продолжать отправляться. Google пока не опубликовала комментарий по конкретным результатам этого исследования. </p> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>Darth Sahara</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/02/google-antigravity-otpravliala-soderzimoe-env-i-isxodnyi-kod-na-servery-analitiki-trafik-okazalsia-pocti-v-5-raz-bolse-obieema-zaprosov-k-ii-modeli.html</link>
+            </item>
                     <item>
                 
                 <guid isPermaLink="false">a62a99a0260a583c46853533576a586a</guid>
@@ -976,46 +1016,6 @@
                         
                                     
                 <link>https://www.ixbt.com/news/2027/01/01/teper-k-mac-na-silicon-mozno-podkliucit-diskretnye-videokarty-amd-i-nvidia-mnogix-pokolenii-vysel-draiver-windfall-s-otkrytym-isxodnym-kodom.html</link>
-            </item>
-                    <item>
-                
-                <guid isPermaLink="false">2b85c8f25d01d71a1f4bdf2d66c1665e</guid>
-                <pubDate>Fri, 01 Jan 2027 15:02:00 +0300</pubDate>
-                <title>Вот бы со всеми GeForce и Radeon так. Производительность Arc B580 всего за год выросла на 55%, если тестировать в Linux</title>
-                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850905/media-33d6ee01b02069e89daa9c1e65a1dbce9dc6fbf8cbd5e9f96fe7203fbba5daff.png" width="1600" height="1200" />
-                                                    <enclosure
-                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850905/media-33d6ee01b02069e89daa9c1e65a1dbce9dc6fbf8cbd5e9f96fe7203fbba5daff.png"
-                        length="0"
-                        type="image/jpeg"
-                    />
-                                <content:encoded>
-                                            <![CDATA[<h2>Не только в играх</h2><p> Компания Intel с момента выпуска первого поколения видеокарт Arc активно работает над драйверами, чтобы постепенно улучшать производительность таких карт. Свежие тесты показывают, что как минимум в случае с Linux производительность Arc B580 всего за год выросла более чем в полтора раза. </p><p> Авторы Phoronix провели тесты этой карты сначала в Ubuntu 25.10, где впервые появилась полноценная поддержка этой карты, и затем Ubuntu 26.04, Ubuntu 26.10 и Mesa 26.3 в паре с последним ядром Linux 7.5 Git. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850905/media-33d6ee01b02069e89daa9c1e65a1dbce9dc6fbf8cbd5e9f96fe7203fbba5daff.png" alt=""/> <figcaption>Изображение: Videocardz // https://videocardz.com/newz/intel-arc-b580-gains-55-performance-on-linux-in-one-year</figcaption> </figure><p> Сами тесты были не очень объёмными, но зато включали не только игры. По итогу в среднем результат таков: производительность за год выросла на 55%. К сожалению, обошлось без сравнения с другими видеокартами, но в целом ситуация довольно любопытная. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850906/media-6995af4919ff7c6850cce38da253dd7afbe0757b6bda05f2510f719168392a10.jpg" alt=""/> <figcaption>Изображение: Phoronix // https://www.phoronix.com/review/intel-arc-battlemage-linux-2026</figcaption> </figure><p> К сожалению, как мы писали на днях, вероятно, Intel не выпустит никаких новых игровых видеокарт в ближайшие годы⁠. </p><figure> <a href="https://www.ixbt.com/news/2026/12/29/intel-veroiatno-ne-vypustit-nikakix-novyx-igrovyx-videokart-v-blizaisie-gody.html#google_vignette"><img src="https://media.ixbt.com/1600x900/smart/jpeg/ixbt-images/1849995/media-0ff3d5a39060da1de694b3cb7e2dc2740ddb25bec5a8c55ce21c6e5e6fe96ee2.png" alt="Intel, вероятно, не выпустит никаких новых игровых видеокарт в ближайшие годы" loading="lazy" />Intel, вероятно, не выпустит никаких новых игровых видеокарт в ближайшие годыiXBT.com</a> </figure> ]]>
-                                    </content:encoded>
-                                                            
-                        <dc:creator>MPAK</dc:creator>
-                        
-                                    
-                <link>https://www.ixbt.com/news/2027/01/01/vot-by-so-vsemi-geforce-i-radeon-tak-proizvoditelnost-arc-b580-vsego-za-god-vyrosla-na-55-esli-testirovat-v-linux.html</link>
-            </item>
-                    <item>
-                
-                <guid isPermaLink="false">8262859072040c6f08a3be3bbb0221bd</guid>
-                <pubDate>Fri, 01 Jan 2027 14:52:00 +0300</pubDate>
-                <title>Настоящий конкурент для GeForce RTX 6090? Данные драйвера AMD указывают на возможность выхода карты со 192 блоками CU</title>
-                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850900/media-66af578dfc8e5db10d5928da53116b93aacb8333fafee745d167731e1cb13957.png" width="1600" height="1200" />
-                                                    <enclosure
-                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850900/media-66af578dfc8e5db10d5928da53116b93aacb8333fafee745d167731e1cb13957.png"
-                        length="0"
-                        type="image/jpeg"
-                    />
-                                <content:encoded>
-                                            <![CDATA[<h2>Это втрое больше, чем у RX 9070 XT</h2><p> Похоже, компания AMD всё же может выпустить настоящую топовую видеокарту в рамках нового поколения. Как минимум на это намекают данные, полученные из графического драйвера Linux. </p><p> Согласно этим данным, максимальное количество шейдерных движков в GPU на архитектуре RDNA 5 составит 12 штук. Если при этом предположить, что AMD сохранит конфигурацию с двумя массивами шейдеров на каждый шейдерный движок и восемью вычислительными блоками на массив, это позволит создать графический процессор со 192 вычислительными блоками CU. Для сравнения, Radeon RX 9070 XT имеет четыре шейдерных движка и 64 блока CU. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850900/media-66af578dfc8e5db10d5928da53116b93aacb8333fafee745d167731e1cb13957.png" alt=""/> <figcaption>Изображение: Videocardz // https://videocardz.com/newz/amd-rdna-5-driver-reportedly-supports-up-to-192-compute-units-medusa-igpu-specs-surface</figcaption> </figure><p> Сами по себе эти данные ещё ничего не гарантируют, однако дают надежду. Кроме того, слухи о GPU AT0 уже <a href="https://www.ixbt.com/news/2026/02/27/amd-geforce-rtx-6090-gpu-at0.html">были ранее</a>. Тогда говорилось, что такая видеокарта будет доступна в ограниченном количестве и получит 12 288 потоковых процессоров. Это как раз ровно 192 блока CU, если в новой архитектуре каждый блок сохранит те же 64 потоковых процессора, что и в текущей. </p> ]]>
-                                    </content:encoded>
-                                                            
-                        <dc:creator>MPAK</dc:creator>
-                        
-                                    
-                <link>https://www.ixbt.com/news/2027/01/01/nastoiashhii-konkurent-dlia-geforce-rtx-6090-dannye-draivera-amd-ukazyvaiut-na-vozmoznost-vyxoda-karty-so-192-blokami-cu.html</link>
             </item>
             </channel>
 </rss>
