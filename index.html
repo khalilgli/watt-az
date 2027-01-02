@@ -1,297 +1,153 @@
-<!DOCTYPE html>
-<html lang="az"><head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:image/svg+xml,[STRIPPED]">
-<title>WATT.AZ — Texnologiya dünyasından xəbərdar olun!</title>
-<meta name="description" content="WATT.AZ — Texnologiya dünyasından xəbərdar olun! Telefonlar, süni intellekt, kompüterlər və ən son texnologiya xəbərləri.">
-<meta property="og:title" content="WATT.AZ — Texnologiya dünyasından xəbərdar olun!">
-<meta property="og:description" content="Telefonlar, süni intellekt, kompüterlər və ən son texnologiya xəbərləri.">
-<meta property="og:image" content="https://watt.az/Logo.jpg">
-<meta property="og:url" content="https://watt.az/">
-<meta property="og:type" content="website">
-<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
-<link rel="canonical" href="https://watt.az/">
-<link rel="alternate" type="application/rss+xml" title="WATT.AZ" href="https://watt.az/rss.xml">
-<meta name="author" content="WATT.AZ">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="WATT.AZ — Texnologiya dünyasından xəbərdar olun!">
-<meta name="twitter:description" content="Telefonlar, süni intellekt, kompüterlər və ən son texnologiya xəbərləri.">
-<meta name="twitter:image" content="https://watt.az/Logo.jpg">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"NewsMediaOrganization","name":"WATT.AZ","url":"https://watt.az/","logo":"https://watt.az/Logo.jpg","sameAs":["https://t.me/wattazxeber"]}
-</script>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f7f9f7;color:#111;padding-bottom:76px}
-.logo{text-align:center;padding:10px;background:#fff}
-.logo img{width:260px;max-width:75%}
-.top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;border-top:1px solid #eee;background:#fff}
-.left{display:flex;align-items:center;gap:8px}
-.bolme{font-weight:700;font-size:18px;cursor:pointer}
-.burger{background:#f4f4f4;border:1px solid #ddd;border-radius:9px;padding:5px 12px;font-size:25px;font-weight:900;line-height:1.1;cursor:pointer}
-.right{display:flex;align-items:center;gap:10px}
-.lang{font-weight:700;cursor:pointer;color:#888;font-size:15px;white-space:nowrap}
-.lang b{color:#00b761}
-#authBtn{background:linear-gradient(90deg,#2fe66a,#00a86b);color:#fff;border:0;border-radius:20px;padding:8px 14px;font-weight:800;font-size:14px;cursor:pointer;white-space:nowrap}
-.search{margin:6px 14px}
-.search input{width:100%;padding:12px 14px;border:1px solid #ddd;background:#fff;border-radius:10px;font-size:16px}
-.bar{display:flex;justify-content:space-between;padding:8px 14px;font-size:17px}
-.menu{display:none;padding:6px 12px 12px}
-.menu h2{font-size:19px;margin:4px 0 10px}
-.menu a{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid #e3e8e3;color:#111;font-weight:800;font-size:16px;padding:13px 14px;margin-bottom:9px;border-radius:14px;text-decoration:none}
-.menu a:first-of-type{border-color:#2fe66a;background:#f2fff6}
-.menu .ic{width:40px;height:40px;flex:0 0 40px;border-radius:11px;background:#eafff2;display:flex;align-items:center;justify-content:center;font-size:21px}
-.menu small{display:block;color:#777;font-weight:600;font-size:13px;margin-top:2px}
-.menu .arr{margin-left:auto;color:#aaa;font-size:20px}
-.news{margin:0 10px 18px;border-radius:10px;overflow:hidden;background:#fff}
-.photo{position:relative}
-.photo img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
-.time{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.55);color:#fff;padding:3px 7px;border-radius:4px}
-.head{background:#f1f1f1;padding:10px 12px;font-size:22px;font-weight:800;line-height:1.25}
-#watt-r-share{margin-bottom:18px}
-#watt-r-source{display:inline-block;margin:4px 0 10px;color:#0066ff;font-weight:700}
-.tools{margin:4px 0 12px}
-.tools h2{font-size:17px;margin:0 12px 7px}
-.calcs{display:flex;gap:8px;overflow-x:auto;padding:2px 12px 8px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
-.calcs::-webkit-scrollbar{display:none}
-.calcs a{flex:0 0 35%;scroll-snap-align:start;background:#fff;border:1.5px solid #e3e8e3;color:#111;padding:11px 10px 10px;border-radius:14px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.05)}
-.calcs .ic{display:block;font-size:31px;line-height:1.15}
-.calcs b{display:block;font-size:14px;margin-top:5px;line-height:1.2;min-height:51px}
-.calcs .pill{display:inline-block;margin-top:6px;background:linear-gradient(90deg,#2fe66a,#00a86b);color:#fff;font-weight:800;font-size:11px;padding:5px 11px;border-radius:20px}
-.dots{text-align:center;color:#bbb;font-size:11px;letter-spacing:5px;margin-top:-3px}
-.dots b{color:#888}
-#authModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10001;align-items:center;justify-content:center;padding:18px}
-#authModal.open{display:flex}
-.authCard{background:#fff;width:100%;max-width:380px;border-radius:20px;padding:24px 20px;position:relative}
-.authCard h2{text-align:center;font-size:24px;margin-bottom:6px}
-.authCard p{text-align:center;color:#777;margin-bottom:18px}
-#authClose{position:absolute;top:12px;right:14px;border:0;background:#f1f1f1;width:34px;height:34px;border-radius:50%;font-size:17px;cursor:pointer}
-#googleBtn{width:100%;padding:14px;border:1.5px solid #ddd;background:#fff;border-radius:12px;font-size:16px;font-weight:800;cursor:pointer}
-.or{text-align:center;color:#999;margin:16px 0;font-size:14px}
-.authCard input{width:100%;padding:14px;border:1.5px solid #ddd;border-radius:12px;font-size:16px;margin-bottom:10px}
-#loginBtn{width:100%;padding:14px;border:0;background:linear-gradient(90deg,#2fe66a,#00a86b);color:#fff;border-radius:12px;font-size:16px;font-weight:800;cursor:pointer}
-#registerBtn{width:100%;padding:13px;border:0;background:#fff;color:#00a86b;border-radius:12px;font-size:15px;font-weight:800;cursor:pointer;margin-top:6px}
-#authError{color:#e6003c;text-align:center;font-size:14px;min-height:18px;margin-top:10px}
-.navic{display:block;margin:0 auto 2px}
-@keyframes wsk{0%{opacity:1}50%{opacity:.45}100%{opacity:1}}
-.wsk{margin:0 10px 18px;background:#fff;border-radius:10px;overflow:hidden;animation:wsk 1.2s ease-in-out infinite}
-.wsk div{background:#e6e6e6}
-.wsk .p{aspect-ratio:16/9}
-.wsk .t{height:22px;margin:14px 12px 8px;border-radius:6px}
-.wsk .t2{height:22px;width:60%;margin:0 12px 16px;border-radius:6px}
-footer,footer a{color:#fff!important}
-</style>
-</head><body>
-  <div class="logo"><img src="Logo.jpg" alt="WATT.AZ" fetchpriority="high"></div>
-<div class="top">
-<div class="left"><div class="burger" onclick="menu()">☰</div>
-<div class="bolme" id="bolme" onclick="menu()">Bölmələr</div></div>
-<div class="right">
-<div class="lang"><span id="laz" onclick="setLang('az')">AZ</span> | <span id="lru" onclick="setLang('ru')">RU</span></div>
-<button id="authBtn">👤 Giriş</button>
-</div>
-</div>
-<div class="search"><input id="search" type="search" name="watt-search" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="🔍 Axtar"></div>
-<div class="bar"><span id="weather">🌤️ Bakı --°</span><span id="date"></span></div>
-<nav class="menu" id="menu"></nav>
-<div class="tools">
-<h2 id="toolsTitle">🧰 Alətlər</h2>
-<div class="calcs" id="calcs"></div>
-<div class="dots"><b>●</b>●●●●●●</div>
-</div>
-<main id="list"></main>
-<script>
-let lang=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lang')||'az';
-if(lang!='ru')lang='az';
-localStorage.setItem('lang',lang);
-let icons=['📰','🤖','📱','💻','🌐','⚙️','🎧','🚗','🛡️','🏗️'];
-let T={
-az:{bolme:'Bölmələr',search:'🔍 Axtar',city:'Bakı',tools:'🧰 Alətlər',login:'👤 Giriş',home:'Ana səhifə',ai:'AI məsləhətçi',send:'Xəbər göndər',needLogin:'Xəbər göndərmək üçün əvvəl giriş et',
-cards:[['🧠','Günün texnologiya testi','Başla','/test.html'],['🏗️','Tikinti kalkulyatoru','Hesabla','/kalkulyator.html'],['📱','Telefon müqayisəsi','Müqayisə et','/telefon.html'],['⚡','İşıq pulu','Hesabla','/isiq.html'],['🔥','Qaz pulu','Hesabla','/qaz.html'],['🚀','Sürət testi','Yoxla','/suret.html'],['💱','Valyuta','Çevir','/valyuta.html']],
-menu:[['Xəbərlər','Son texnologiya xəbərləri'],['Süni intellekt','AI, neyron şəbəkələr'],['Telefonlar','Smartfonlar, rəylər'],['Kompüter və noutbuklar','PC, noutbuk, hissələr'],['İnternet və rabitə','Şəbəkə və mobil rabitə'],['Proqram və tətbiqlər','Proqram təminatı'],['Qadcetlər','Ağıllı cihazlar, aksesuarlar'],['Avtomobil texnologiyaları','Elektromobillər, avtotex'],['Kiber təhlükəsizlik','Təhlükəsizlik, məxfilik'],['Tikinti texnologiyaları','Tikinti yenilikləri']],
-news:[]},
-ru:{bolme:'Разделы',search:'🔍 Поиск',city:'Баку',tools:'🧰 Инструменты',login:'👤 Вход',home:'Главная',ai:'AI советник',send:'Новость+',needLogin:'Чтобы отправить новость, сначала войдите',
-cards:[['🧠','Тест дня по технологиям','Начать','/test.html'],['🏗️','Строительный калькулятор','Рассчитать','/kalkulyator.html'],['📱','Сравнение телефонов','Сравнить','/telefon.html'],['⚡','Калькулятор света','Рассчитать','/isiq.html'],['🔥','Калькулятор газа','Рассчитать','/qaz.html'],['🚀','Тест скорости','Проверь','/suret.html'],['💱','Валюта','Конвертировать','/valyuta.html']],
-menu:[['Новости','Последние новости технологий'],['Искусственный интеллект','AI, нейросети'],['Телефоны','Смартфоны, обзоры'],['Компьютеры и ноутбуки','PC, ноутбуки, детали'],['Интернет и связь','Сеть и мобильная связь'],['Программы и приложения','Программное обеспечение'],['Гаджеты','Умные устройства, аксессуары'],['Автотехнологии','Электромобили, автотех'],['Кибербезопасность','Безопасность, приватность'],['Строительные технологии','Новинки строительства']],
-news:[]}};
-function menu(){let m=document.getElementById('menu');m.style.display=m.style.display=='block'?'none':'block'}
-function updateAuth(){let u=window._user;authBtn.textContent=u?'👤 '+(u.displayName||u.email).charAt(0).toUpperCase():T[lang].login}
-function sendNews(){
-if(!window._user){
-document.getElementById('authSub').textContent=T[lang].needLogin;
-document.getElementById('authModal').classList.add('open');
-return false;
-}
-location.href='https://wa.me/994709022404?text='+encodeURIComponent('Salam WATT.AZ! Xəbər göndərmək istəyirəm:\n\nBaşlıq: \nMətn: ');
-return false;
-}
-let IC={
-home:'<svg class="navic" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>',
-grid:'<svg class="navic" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>',
-pen:'<svg class="navic" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4L8 20l-5 1 1-5L17 3z"/><path d="M14.5 5.5l4 4"/></svg>',
-bot:'<svg class="navic" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round"><path d="M12 3v3"/><circle cx="12" cy="3" r="1" fill="#333"/><rect x="4" y="7" width="16" height="12" rx="3"/><circle cx="9" cy="13" r="1" fill="#333"/><circle cx="15" cy="13" r="1" fill="#333"/><path d="M9.5 16.5h5"/></svg>'};
-function render(){
-bolme.textContent=T[lang].bolme;
-search.placeholder=T[lang].search;
-toolsTitle.textContent=T[lang].tools;
-laz.innerHTML=lang=='az'?'<b>AZ</b>':'AZ';
-lru.innerHTML=lang=='ru'?'<b>RU</b>':'RU';
-navHome.innerHTML=IC.home+T[lang].home;
-navAi.innerHTML=IC.bot+T[lang].ai;
-navSend.innerHTML=IC.pen+T[lang].send;
-navMenu.innerHTML=IC.grid+T[lang].bolme;
-updateAuth();
-calcs.innerHTML=T[lang].cards.map(c=>`<a href="${c[3]}?lang=${lang}"><span class="ic">${c[0]}</span><b>${c[1]}</b><span class="pill">${c[2]}</span></a>`).join('');
-document.getElementById('menu').innerHTML='<h2>'+T[lang].bolme+'</h2>'+T[lang].menu.map((x,i)=>`<a href="#"><span class="ic">${icons[i]}</span><span>${x[0]}<small>${x[1]}</small></span><span class="arr">›</span></a>`).join('');
-list.innerHTML='<div class="wsk"><div class="p"></div><div class="t"></div><div class="t2"></div></div>'.repeat(3);
-date.textContent='📅 '+new Date().toLocaleDateString(lang=='az'?'az-AZ':'ru-RU',{day:'numeric',month:'long'});
-}
-function setLang(l){lang=l;localStorage.setItem('lang',l);render();getWeather()}
-function getWeather(){fetch('https://api.open-meteo.com/v1/forecast?latitude=40.41&longitude=49.87&current=temperature_2m').then(r=>r.json()).then(d=>weather.innerHTML='🌤️ '+T[lang].city+' <b>'+Math.round(d.current.temperature_2m)+'°</b>').catch(()=>{})}
-</script>
-<footer style="background:linear-gradient(90deg,#2fe66a,#00a86b);color:#fff;text-align:center;padding:40px 20px 90px;line-height:2.2;margin-top:30px"><div><a href="haqqimizda.html" style="color:#fff">Haqqımızda</a> &nbsp;|&nbsp; <a href="elaqe.html" style="color:#fff">Əlaqə</a> &nbsp;|&nbsp; <a href="mexfilik.html" style="color:#fff">Məxfilik siyasəti</a></div><div>© 2026 WATT.AZ. Bütün hüquqlar qorunur.</div>
-<h3>📊 Statistika</h3>
-<p>👁 Baxış: <b id="views"></b> &nbsp;|&nbsp; 📰 Xəbər: <b id="newsCount">0</b></p>
-</footer>
-<nav style="position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e5e5e5;box-shadow:0 -4px 16px rgba(0,0,0,.10);display:flex;align-items:flex-end;z-index:9999;padding:8px 4px 10px;font-family:Arial">
-<a id="navHome" href="/" style="flex:1;text-align:center;color:#333;text-decoration:none;font-size:12px;font-weight:800;line-height:1.3;white-space:nowrap">Ana səhifə</a>
-<a id="navMenu" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});setTimeout(menu,400);return false" style="flex:1;text-align:center;color:#333;text-decoration:none;font-size:12px;font-weight:800;line-height:1.3;white-space:nowrap">Bölmələr</a>
-<button onclick="window.scrollTo({top:0,behavior:'smooth'})" style="flex:0 0 58px;width:58px;height:58px;margin-top:-26px;border:4px solid #fff;border-radius:50%;background:linear-gradient(180deg,#2fe66a,#00a86b);cursor:pointer;box-shadow:0 5px 16px rgba(0,168,107,.45)"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:auto"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
-<a id="navSend" href="#" onclick="return sendNews()" style="flex:1;text-align:center;color:#333;text-decoration:none;font-size:12px;font-weight:800;line-height:1.3;white-space:nowrap">Xəbər göndər</a>
-<a id="navAi" href="/ai.html" style="flex:1;text-align:center;color:#333;text-decoration:none;font-size:12px;font-weight:800;line-height:1.3;white-space:nowrap">AI məsləhətçi</a>
-</nav>
-<div id="authModal">
-<div class="authCard">
-<button id="authClose">✕</button>
-<h2>WATT.AZ-a giriş</h2>
-<p id="authSub">Hesabınla daxil ol</p>
-<button id="googleBtn">G &nbsp; Google ilə giriş</button>
-<div class="or">və ya email ilə</div>
-<input id="authEmail" type="email" placeholder="Email">
-<input id="authPass" type="password" placeholder="Şifrə">
-<button id="loginBtn">Giriş et</button>
-<button id="registerBtn">Hesabım yoxdur, qeydiyyatdan keç</button>
-<div id="authError"></div>
-</div>
-</div>
-<script>
-let v=+localStorage.getItem('views')||0;v++;localStorage.setItem('views',v);
-views.textContent=v;
-render();getWeather();
-let p=new URLSearchParams(location.search);
-if(p.get('menu'))setTimeout(()=>{menu();scrollTo(0,0)},600);
-if(p.get('send'))setTimeout(sendNews,1500);
-</script>
-<script src="xeber.js?v=17" defer></script>
-<script>
-let wattMap=null,wattMapLoading=false;
-function wattSlug2(s){return s.toLowerCase().replace(/ə/g,'e').replace(/ı/g,'i').replace(/ö/g,'o').replace(/ü/g,'u').replace(/ğ/g,'g').replace(/ş/g,'s').replace(/ç/g,'c').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
-function wattVideo(){
-let box=document.getElementById('watt-reader-modal');
-if(!box||!box.classList.contains('open')||!box.textContent.includes('[VIDEO:'))return;
-let walker=document.createTreeWalker(box,NodeFilter.SHOW_TEXT),nodes=[];
-while(walker.nextNode()){if(walker.currentNode.nodeValue.includes('[VIDEO:'))nodes.push(walker.currentNode)}
-nodes.forEach(node=>{
-let parts=node.nodeValue.split(/\[VIDEO:([A-Za-z0-9_-]{6,})\]/g);
-if(parts.length<2)return;
-let frag=document.createDocumentFragment();
-parts.forEach((part,i)=>{
-if(i%2===0){if(part)frag.appendChild(document.createTextNode(part))}
-else{
-let d=document.createElement('div');
-d.style.cssText='position:relative;width:100%;aspect-ratio:16/9;margin:14px 0;border-radius:12px;overflow:hidden;background:#000';
-d.innerHTML='<iframe loading="lazy" src="https://www.youtube.com/embed/'+part+'" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer;autoplay;encrypted-media;picture-in-picture" allowfullscreen></iframe>';
-frag.appendChild(d);
-}});
-node.parentNode.replaceChild(frag,node);
-});
-}
-setInterval(()=>{
-let n=document.querySelectorAll('.news').length;
-if(n)newsCount.textContent=n;
-document.querySelectorAll('.photo img:not([loading])').forEach((im,i)=>{im.loading=i<2?'eager':'lazy';im.decoding='async'});
-let modal=document.getElementById('watt-reader-modal');
-if(!modal||!modal.classList.contains('open'))return;
-wattVideo();
-let s=document.getElementById('watt-r-share');
-if(s&&!document.getElementById('watt-tg-follow')){
-let a=document.createElement('a');
-a.id='watt-tg-follow';a.href='https://t.me/wattazxeber';a.target='_blank';
-a.textContent=lang=='ru'?'✈️ Читать новости в Telegram':'✈️ Xəbərləri Telegramda izlə';
-a.style.cssText='display:block;text-align:center;background:#229ed9;color:#fff;font-weight:800;font-size:17px;padding:14px;border-radius:12px;text-decoration:none;margin:4px 0 18px';
-s.after(a);
-}
-let t=document.getElementById('watt-tg-follow');
-if(t&&!document.getElementById('watt-wa-follow')){
-let a=document.createElement('a');
-a.id='watt-wa-follow';a.href='https://whatsapp.com/channel/0029VaEMU5oIyPtLq1cAKH3f';a.target='_blank';
-a.textContent=lang=='ru'?'💬 Читать новости в WhatsApp':'💬 Xəbərləri WhatsApp-da izlə';
-a.style.cssText='display:block;text-align:center;background:#22c55e;color:#fff;font-weight:800;font-size:17px;padding:14px;border-radius:12px;text-decoration:none;margin:-10px 0 18px';
-t.after(a);
-}
-let w=document.getElementById('watt-wa-follow');
-if(!w||document.getElementById('watt-copy-link'))return;
-if(!wattMap){
-if(!wattMapLoading){wattMapLoading=true;fetch('/sitemap.xml').then(r=>r.text()).then(x=>{wattMap=[...x.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1])}).catch(()=>{wattMapLoading=false})}
-return;
-}
-let heads=[...modal.querySelectorAll('h1,h2')].filter(h=>h.textContent.trim().length>15);
-if(!heads.length)return;
-let slug=wattSlug2(heads[heads.length-1].textContent).slice(0,45);
-let suf=lang=='ru'?'-ru.html':'-az.html';
-let url=wattMap.find(u=>u.includes('/xeber/'+slug)&&u.endsWith(suf))||wattMap.find(u=>u.includes('/xeber/'+slug));
-if(!url)return;
-let b=document.createElement('button');
-b.id='watt-copy-link';b.textContent='🔗 Xəbərin linkini kopyala';
-b.style.cssText='display:block;width:100%;text-align:center;background:#111827;color:#fff;font-weight:800;font-size:17px;padding:14px;border:0;border-radius:12px;margin:-10px 0 18px;cursor:pointer';
-b.onclick=()=>{navigator.clipboard.writeText(url);b.textContent='✅ Link kopyalandı'};
-w.after(b);
-},700);
-</script>
-<script>
-window.addEventListener('load',()=>setTimeout(()=>{
-let g=document.createElement('script');g.async=true;
-g.src='https://www.googletagmanager.com/gtm.js?id=GTM-WSWGW2BH';
-document.head.appendChild(g);
-let o=document.createElement('script');o.defer=true;
-o.src='https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';
-o.onload=()=>{
-window.OneSignalDeferred=window.OneSignalDeferred||[];
-OneSignalDeferred.push(async function(OneSignal){
-await OneSignal.init({appId:"a95784d7-6bc0-4df7-b8e0-8700edd158fb",
-promptOptions:{slidedown:{prompts:[{type:"push",autoPrompt:true,text:lang=='ru'?{actionMessage:"Узнавайте последние новости первыми!",acceptButton:"Включить",cancelButton:"Позже"}:{actionMessage:"Ən son xəbərləri ilk siz öyrənin!",acceptButton:"Aktiv et",cancelButton:"Sonra"}}]}}});
-});
-};
-document.head.appendChild(o);
-let files=['firebase-app-compat.js','firebase-auth-compat.js','firebase-firestore-compat.js'];
-(function load(i){
-if(i>=files.length){initAuth();return}
-let sc=document.createElement('script');
-sc.src='https://www.gstatic.com/firebasejs/10.12.2/'+files[i];
-sc.onload=()=>load(i+1);
-document.head.appendChild(sc);
-})(0);
-},0));
-const modal=document.getElementById('authModal'),err=document.getElementById('authError');
-let auth=null;
-function initAuth(){
-firebase.initializeApp({apiKey:"AIzaSyDN5Vr-j2HDJpYW2e1nLKjhiSGNMSqlsak",authDomain:"watt-az.firebaseapp.com",projectId:"watt-az",storageBucket:"watt-az.firebasestorage.app",messagingSenderId:"757929926522",appId:"1:757929926522:web:f9dbe120470ef6312780c3",measurementId:"G-GWRCD75EFT"});
-auth=firebase.auth();window.db=firebase.firestore();
-auth.onAuthStateChanged(u=>{window._user=u;updateAuth();if(u)modal.classList.remove('open')});
-}
-authBtn.onclick=()=>{
-if(auth&&auth.currentUser){if(confirm(lang=='ru'?'Выйти?':'Çıxış edilsin?'))auth.signOut()}
-else{err.textContent='';document.getElementById('authSub').textContent=lang=='ru'?'Войдите в аккаунт':'Hesabınla daxil ol';modal.classList.add('open')}
-};
-authClose.onclick=()=>modal.classList.remove('open');
-modal.onclick=e=>{if(e.target===modal)modal.classList.remove('open')};
-googleBtn.onclick=()=>{if(!auth)return;err.textContent='';auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(()=>err.textContent=lang=='ru'?'Ошибка, попробуйте ещё раз':'Xəta oldu, yenidən yoxla')};
-loginBtn.onclick=()=>{if(!auth)return;err.textContent='';auth.signInWithEmailAndPassword(authEmail.value.trim(),authPass.value).catch(()=>err.textContent=lang=='ru'?'Неверный email или пароль':'Email və ya şifrə səhvdir')};
-registerBtn.onclick=()=>{
-if(!auth)return;err.textContent='';
-if(authPass.value.length<6){err.textContent=lang=='ru'?'Пароль минимум 6 символов':'Şifrə ən azı 6 simvol olmalıdır';return}
-auth.createUserWithEmailAndPassword(authEmail.value.trim(),authPass.value).catch(e=>err.textContent=e.code==='auth/email-already-in-use'?(lang=='ru'?'Этот email уже зарегистрирован':'Bu email artıq qeydiyyatdadır, giriş et'):(lang=='ru'?'Введите email правильно':'Emaili düzgün yaz'));
-};
-</script>
-</body></html>
+(() => {
+  const CATS = ['Xəbərlər','Süni intellekt','Telefonlar','Kompüter və noutbuklar','İnternet və rabitə','Proqram və tətbiqlər','Qadcetlər','Avtomobil texnologiyaları','Kiber təhlükəsizlik','Tikinti texnologiyaları'];
+  let articles = [], currentCat = 0, shownCount = 20;
+  let views = {};
+  const keyOf = a => { let s=a.link||a.titleRu||'x',h=0; for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0; return 'w'+h.toString(36); };
+  const viewCount = a => views[keyOf(a)]||0;
+  const isRu = () => typeof lang !== "undefined" && lang === "ru";
+  const withLang = u => u + (u.includes('?')?'&':'?') + 'lang=' + (isRu()?'ru':'az');
+  const esc = (s="") => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const fmtDate = (s="") => s.length>=16 ? `${s.slice(8,10)}.${s.slice(5,7)} ${s.slice(11,16)}` : s;
+  const norm = (s="") => String(s).toLowerCase().replace(/ə/g,'e').replace(/ı/g,'i').replace(/ö/g,'o').replace(/ü/g,'u').replace(/ğ/g,'g').replace(/ş/g,'s').replace(/ç/g,'c').replace(/i̇/g,'i');
+  const fixCss=document.createElement("style");fixCss.textContent="html,body{overflow-x:hidden!important;max-width:100%}img{max-width:100%}.news,.head{overflow-wrap:anywhere;word-break:break-word}";document.head.appendChild(fixCss);
+  function fixInputs(){
+    const s=document.getElementById("search");
+    if(s){s.type="search";s.name="watt-search";s.setAttribute("autocomplete","off");s.setAttribute("autocorrect","off");s.setAttribute("autocapitalize","none");s.setAttribute("spellcheck","false");s.setAttribute("enterkeyhint","search");}
+    const em=document.getElementById("authEmail"); if(em){em.setAttribute("autocomplete","username");em.name="username";}
+    const ps=document.getElementById("authPass"); if(ps){ps.setAttribute("autocomplete","current-password");ps.name="password";}
+  }
+  const FS="https://firestore.googleapis.com/v1/projects/watt-az/databases/(default)/documents";
+  async function fetchCounts(){
+    try{
+      const r=await fetch(FS+"/views?pageSize=1000");
+      const j=await r.json();
+      (j.documents||[]).forEach(d=>{views[d.name.split("/").pop()]=+(d.fields?.count?.integerValue||0)});
+    }catch(_){}
+    renderList();
+  }
+  async function addView(a){
+    const k=keyOf(a); views[k]=(views[k]||0)+1;
+    const m=document.getElementById("watt-r-meta");
+    if(m) m.textContent=m.textContent.replace(/👁 \d+/,'👁 '+views[k]);
+    renderTop();
+    try{
+      await fetch(FS+":commit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({writes:[{transform:{document:"projects/watt-az/databases/(default)/documents/views/"+k,fieldTransforms:[{fieldPath:"count",increment:{integerValue:"1"}}]}}]})});
+    }catch(_){}
+  }
+  function bodyHtml(text=""){
+    text=String(text).split(/Не пропустите наши новости|Xəbərlərimizi qaçırmayın|Предыдущая статья|Əvvəlki yazı|Следующая статья|Növbəti yazı|\nКомментарии\s*\n/)[0];
+    return esc(text)
+      .replace(/\[IMG:\s*(https?:[^\]\s]+)\s*\]/g,'<img src="$1" loading="lazy" onerror="this.remove()" style="width:100%;border-radius:12px;margin:14px 0;display:block">')
+      .replace(/\[C:(#[0-9a-fA-F]{6})\]([\s\S]*?)\[\/C\]/g,'<span style="color:$1;font-weight:700">$2</span>')
+      .split(/\n+/).map(p=>p.trim()).filter(Boolean)
+      .map(p=>p.startsWith('<img')?p:/^\*\*.+\*\*$/.test(p)?`<h3 style="margin:18px 0 8px;font-size:19px">${p.slice(2,-2)}</h3>`:`<p style="margin:0 0 14px">${p.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>')}</p>`).join('');
+  }
+  async function loadCurrency(){let bar=document.getElementById("watt-currency");if(!bar){bar=document.createElement("div");bar.id="watt-currency";bar.style.cssText="background:#111;color:#fff;text-align:center;padding:7px 4px;font-size:11px;font-weight:bold;font-family:system-ui,sans-serif;white-space:nowrap;overflow:hidden";document.body.prepend(bar);}try{const r=await fetch("https://open.er-api.com/v6/latest/AZN");const d=await r.json();const v=c=>(1/d.rates[c]).toFixed(c==="RUB"||c==="TRY"?4:2);bar.textContent=`USD ${v("USD")} ₼ · EUR ${v("EUR")} ₼ · RUB ${v("RUB")} ₼ · TRY ${v("TRY")} ₼`;}catch(_){bar.textContent="USD 1.70 ₼";}}
+      function renderTop(){const list=document.getElementById("list");if(!list||!articles.length)return;let box=document.getElementById("watt-top5");if(!box){box=document.createElement("div");box.id="watt-top5";list.parentNode.insertBefore(box,list);}const q=norm(document.getElementById("search")?.value||"").trim();if(currentCat!=0||q){box.innerHTML="";box.style.display="none";return;}box.style.display="block";const ru=isRu();const top=[...articles].sort((a,b)=>viewCount(b)-viewCount(a)).slice(0,3);box.style.cssText="background:#fff;margin:12px;padding:14px;border-radius:14px;font-family:system-ui,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.08);overflow:hidden";box.innerHTML=`<div style="font-weight:900;font-size:17px;margin-bottom:10px">🔥 ${ru?"Самые читаемые":"Ən çox oxunanlar"}</div>`;top.forEach((a,i)=>{const row=document.createElement("div");row.style.cssText="display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid #eee;cursor:pointer";row.innerHTML=`<b style="color:#00a86b;font-size:18px">${i+1}</b>${a.image?`<img src="${esc(a.image)}" loading="lazy" style="width:54px;height:40px;object-fit:cover;border-radius:8px">`:""}<div style="flex:1;font-size:14px;font-weight:bold;line-height:1.3;overflow-wrap:anywhere">${esc(ru?a.titleRu:(a.titleAz||a.titleRu))}</div><span style="font-size:12px;color:#888;white-space:nowrap">👁 ${viewCount(a)}</span>`;row.onclick=()=>openArticle(a);box.appendChild(row);});}
+  function shareHtml(title,a){
+    const url=encodeURIComponent('https://watt.az/xeber/'+(()=>{const map={'ə':'e','ı':'i','ö':'o','ü':'u','ğ':'g','ş':'s','ç':'c','Ə':'e','İ':'i','I':'i','Ö':'o','Ü':'u','Ğ':'g','Ş':'s','Ç':'c'};let t=(a.titleAz||a.titleRu||'xeber').split('').map(c=>map[c]||c).join('').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60).replace(/-$/,'');let s=a.link||a.titleRu||t,h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return t+'-'+h.toString(36)})()+(isRu()?'-ru.html?lang=ru':'.html?lang=az'));
+    const txt=encodeURIComponent(title);
+    const btn=(href,bg,name)=>`<a href="${href}" target="_blank" rel="noopener" style="text-align:center;background:${bg};color:#fff;padding:9px 2px;border-radius:9px;text-decoration:none;font-weight:bold;font-size:11px;white-space:nowrap;overflow:hidden">${name}</a>`;
+    return `<div style="font-weight:900;font-size:16px;margin:18px 0 10px">${isRu()?"Поделиться":"Paylaş"}</div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px">
+      ${btn(`https://wa.me/?text=${txt}%20${url}`,"#25D366","WhatsApp")}
+      ${btn(`https://t.me/share/url?url=${url}&text=${txt}`,"#229ED9","Telegram")}
+      ${btn(`https://www.facebook.com/sharer/sharer.php?u=${url}&quote=${txt}`,"#1877F2","Facebook")}
+      ${btn(`https://twitter.com/intent/tweet?text=${txt}&url=${url}`,"#000000","X")}
+    </div>`;
+  }
+  function ensureModal(){if(document.getElementById("watt-reader-modal"))return;const s=document.createElement("style");s.textContent=`#watt-reader-modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;padding:16px;z-index:9999}#watt-reader-modal.open{display:flex}.watt-reader-box{background:#fff;max-width:720px;width:100%;max-height:88vh;overflow:auto;border-radius:14px;padding:20px;font-family:system-ui,sans-serif;overflow-wrap:anywhere}.watt-reader-close{border:0;background:#e2e2e2;color:#111;border-radius:8px;padding:6px 12px;cursor:pointer;white-space:nowrap;font-weight:700}`;document.head.appendChild(s);const m=document.createElement("div");m.id="watt-reader-modal";m.innerHTML=`<div class="watt-reader-box" id="watt-r-box"><div style="display:flex;justify-content:space-between;gap:10px;margin-bottom:12px"><span id="watt-r-meta" style="font-size:12px;color:#666"></span><button class="watt-reader-close" id="watt-r-close"></button></div><h2 id="watt-r-title"></h2><img id="watt-r-img" style="width:100%;border-radius:10px;margin-bottom:14px"><div id="watt-r-body" style="line-height:1.65"></div><div id="watt-r-share" style="margin-top:16px"></div><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin:16px 0 4px"><a id="watt-r-source" target="_blank" rel="noopener" style="color:#0066ff;font-weight:bold"></a><button class="watt-reader-close" id="watt-r-close2"></button></div><div id="watt-r-related"></div></div>`;document.body.appendChild(m);m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("open")});document.getElementById("watt-r-close").onclick=()=>m.classList.remove("open");document.getElementById("watt-r-close2").onclick=()=>m.classList.remove("open");}
+  function openArticle(a){ensureModal();const ru=isRu();document.getElementById("watt-r-meta").textContent=`${a.source} · ${CATS[a.cat||0]} · ${fmtDate(a.pubDate||"")} · 👁 ${viewCount(a)+1}`;addView(a);document.getElementById("watt-r-close").textContent=ru?"Закрыть":"Bağla";document.getElementById("watt-r-close2").textContent=ru?"Закрыть":"Bağla";const title=ru?a.titleRu:(a.titleAz||a.titleRu);const t=document.getElementById("watt-r-title");t.textContent=title;t.style.color=a.color||"#111";t.style.textAlign=a.talign||"left";const img=document.getElementById("watt-r-img");img.src=a.image||"";img.style.display=a.image?"block":"none";let bt=String(ru?a.bodyRu:(a.bodyAz||a.bodyRu)||"").trim();[a.titleAz,a.titleRu].forEach(tt=>{if(!tt)return;if(bt.startsWith('**'+tt+'**'))bt=bt.slice(tt.length+4).trim();else if(bt.startsWith(tt))bt=bt.slice(tt.length).trim();});document.getElementById("watt-r-body").innerHTML=bodyHtml(bt);document.getElementById("watt-r-share").innerHTML=shareHtml(title,a);const src=document.getElementById("watt-r-source");src.href=a.link&&a.link.startsWith("http")?a.link:"#";src.textContent=ru?"Оригинальный источник":"Orijinal mənbə";const rel=document.getElementById("watt-r-related");const similar=articles.filter(x=>x!==a&&(x.cat||0)===(a.cat||0)).slice(0,3);rel.innerHTML=similar.length?`<div style="font-weight:900;font-size:17px;margin:20px 0 8px;border-top:2px solid #00a86b;padding-top:14px">${ru?"Похожие новости":"Oxşar xəbərlər"}</div>`:"";similar.forEach(x=>{const row=document.createElement("div");row.style.cssText="display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid #eee;cursor:pointer";row.innerHTML=`${x.image?`<img src="${esc(x.image)}" loading="lazy" style="width:64px;height:46px;object-fit:cover;border-radius:8px">`:""}<div style="flex:1"><div style="font-size:14px;font-weight:bold;line-height:1.3">${esc(ru?x.titleRu:(x.titleAz||x.titleRu))}</div><div style="font-size:11px;color:#888;margin-top:3px">${esc(fmtDate(x.pubDate||""))} · 👁 ${viewCount(x)}</div></div>`;row.onclick=()=>{openArticle(x);document.getElementById("watt-r-box").scrollTop=0;};rel.appendChild(row);});document.getElementById("watt-reader-modal").classList.add("open");}
+  const PAGES=[
+    ['🧠 Günün texnologiya testi','/test.html','test sual викторина'],
+    ['🏗️ Tikinti kalkulyatoru','/kalkulyator.html','tikinti beton sement kalkulyator строительство'],
+    ['📱 Telefon müqayisəsi','/telefon.html','telefon smartfon muqayise сравнение'],
+    ['⚡ İşıq pulu','/isiq.html','isiq elektrik pulu свет электричество'],
+    ['🔥 Qaz pulu','/qaz.html','qaz pulu газ'],
+    ['🚀 Sürət testi','/suret.html','suret internet speed скорость'],
+    ['💱 Valyuta','/valyuta.html','valyuta dollar euro manat валюта'],
+    ['🤖 AI məsləhətçi','/ai.html','ai suni intellekt meslehet'],
+    ['ℹ️ Haqqımızda','/haqqimizda.html','haqqimizda о нас'],
+    ['✉️ Əlaqə','/elaqe.html','elaqe kontakt контакт'],
+    ['🔒 Məxfilik siyasəti','/mexfilik.html','mexfilik gizlilik конфиденциальность']
+  ];
+  function renderSearchPages(q){
+    const list=document.getElementById("list"); if(!list)return;
+    let box=document.getElementById("watt-search-pages");
+    if(!box){box=document.createElement("div");box.id="watt-search-pages";list.parentNode.insertBefore(box,list);}
+    if(!q){box.innerHTML="";box.style.display="none";return;}
+    const found=PAGES.filter(p=>norm(p[0]+" "+p[2]).includes(q));
+    const cats=CATS.map((c,i)=>[c,i]).filter(x=>x[0]&&norm(x[0]).includes(q));
+    if(!found.length&&!cats.length){box.innerHTML="";box.style.display="none";return;}
+    box.style.display="block";
+    box.style.cssText="background:#fff;margin:12px;padding:8px 14px;border-radius:14px;font-family:system-ui,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.08)";
+    box.innerHTML="";
+    cats.forEach(x=>{
+      const a=document.createElement("a");a.href="#";a.textContent="📰 Bölmə: "+x[0];
+      a.style.cssText="display:block;padding:11px 0;border-bottom:1px solid #eee;color:#111;font-weight:800;text-decoration:none";
+      a.onclick=e=>{e.preventDefault();currentCat=x[1];shownCount=20;document.getElementById("search").value="";renderList();window.scrollTo(0,0);};
+      box.appendChild(a);
+    });
+    found.forEach(p=>{
+      const a=document.createElement("a");a.href=withLang(p[1]);a.textContent=p[0];
+      a.style.cssText="display:block;padding:11px 0;border-bottom:1px solid #eee;color:#111;font-weight:800;text-decoration:none";
+      box.appendChild(a);
+    });
+  }
+  function renderList(){const box=document.getElementById("list");if(!box)return;const ru=isRu();const q=norm(document.getElementById("search")?.value||"").trim();renderTop();renderSearchPages(q);let shown=q?articles.filter(a=>norm((a.titleAz||"")+" "+(a.titleRu||"")+" "+(a.bodyAz||"")+" "+(a.bodyRu||"")+" "+(a.source||"")+" "+(CATS[a.cat||0]||"")).includes(q)):(currentCat==0?articles:articles.filter(a=>a.cat==currentCat));const total=shown.length;shown=shown.slice(0,shownCount);box.innerHTML=shown.length?"":`<p style="padding:20px;text-align:center;color:#888">${q?(ru?"Ничего не найдено":"Heç nə tapılmadı"):(ru?"В этом разделе пока нет новостей":"Bu bölmədə hələ xəbər yoxdur")}</p>`;shown.forEach(a=>{const title=ru?a.titleRu:(a.titleAz||a.titleRu);const card=document.createElement("article");card.className="news";card.style.cursor="pointer";card.innerHTML=`<div class="photo">${a.image?`<img src="${esc(a.image)}" loading="lazy">`:""}<span class="time" style="font-size:11px;padding:2px 6px">${esc(fmtDate(a.pubDate||""))}</span></div><div class="head" style="color:${esc(a.color||"#111")};text-align:${esc(a.talign||"left")}">${a.pin?'📌 ':''}${esc(title)}<div style="font-size:13px;color:#888;font-weight:700;margin-top:6px">👁 ${viewCount(a)}</div></div>`;card.onclick=()=>openArticle(a);box.appendChild(card);});if(total>shownCount){const b=document.createElement("button");b.textContent=ru?"Показать ещё":"Daha çox göstər";b.style.cssText="display:block;width:calc(100% - 24px);margin:16px 12px;padding:14px;border:0;border-radius:12px;background:linear-gradient(90deg,#35e065,#00a86b);color:#fff;font-size:16px;font-weight:bold;cursor:pointer";b.onclick=()=>{shownCount+=20;renderList();};box.appendChild(b);}}
+  async function loadNews(){
+    const params=new URLSearchParams(location.search);
+    const qlang=params.get("lang");
+    if(qlang==="ru"||qlang==="az"){try{lang=qlang}catch(_){} localStorage.setItem('lang',qlang); if(window.render)render(); if(window.getWeather)getWeather();}
+    try{
+      let r=await fetch("xeberler.json?t="+Math.floor(Date.now()/600000));
+      let j=await r.json();
+      articles=j.xeberler||[];
+      articles.sort((a,b)=>(b.pin?1:0)-(a.pin?1:0));
+    }catch(_){articles=[];}
+    renderList(); fetchCounts();
+    let xid=params.get("xeber");
+    if(xid){let xa=articles.find(x=>(x.link||x.titleRu)===xid);if(xa)openArticle(xa);}
+  }
+  document.addEventListener("click",e=>{
+    const tool=e.target.closest('a[href$=".html"],a[href*=".html?"]');
+    if(tool&&!tool.href.includes('/xeber/')&&tool.hostname===location.hostname&&!tool.href.includes('lang=')){tool.href=withLang(tool.getAttribute('href'));}
+    const a=e.target.closest("#menu a");if(!a)return;e.preventDefault();currentCat=[...document.querySelectorAll("#menu a")].indexOf(a);shownCount=20;document.getElementById("menu").style.display="none";renderList();window.scrollTo(0,0);
+  },true);
+  document.getElementById("search")?.addEventListener("input",()=>{shownCount=20;renderList();});
+  const origSetLang=window.setLang;if(origSetLang)window.setLang=l=>{origSetLang(l);renderList();};
+  if(window.getWeather)setInterval(getWeather,600000);
+  document.querySelector('.logo')?.addEventListener('click',()=>{currentCat=0;shownCount=20;renderList();window.scrollTo(0,0)});
+  fixInputs();loadCurrency();loadNews();setInterval(()=>{if(window.newsCount)newsCount.textContent=articles.length},1000);
+  const ov=document.createElement("div");
+  ov.style.cssText="position:fixed;inset:0;background:#fff;z-index:10002;display:none;overflow:auto;font-family:Arial,sans-serif";
+  ov.innerHTML=`<div style="background:linear-gradient(90deg,#2fe66a,#00a86b);padding:14px 12px;display:flex;gap:10px;align-items:center"><input type="search" name="watt-q" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" placeholder="🔍 Axtar" style="flex:1;padding:12px 14px;border:0;border-radius:10px;font-size:16px;outline:none"><span id="watt-ov-cancel" style="color:#fff;font-weight:800;cursor:pointer;white-space:nowrap">Ləğv et</span></div><div id="watt-ov-chips" style="padding:12px 12px 2px;display:flex;flex-wrap:wrap;gap:8px"></div><div id="watt-ov-list" style="padding:6px 16px 90px"></div>`;
+  document.body.appendChild(ov);
+  const ovInp=ov.querySelector("input"),ovList=ov.querySelector("#watt-ov-list"),ovChips=ov.querySelector("#watt-ov-chips"),mainSearch=document.getElementById("search");
+  function ovRow(label,fn,href){
+    const a=document.createElement("a");a.href=href||"#";
+    a.style.cssText="display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #f0f0f0;color:#111;font-size:16px;text-decoration:none";
+    a.innerHTML=`<span style="color:#aaa">🔍</span><span style="flex:1">${esc(label)}</span><span style="color:#ccc;font-size:20px">›</span>`;
+    if(fn)a.onclick=e=>{e.preventDefault();fn();};
+    ovList.appendChild(a);
+  }
+  function ovClose(){ov.style.display="none";document.body.style.overflow="";}
+  function sugg(){
+    const q=norm(ovInp.value).trim();
+    ovChips.innerHTML="";
+    ["İşıq pulu","Qaz pulu","Telefon","Valyuta","Sürət testi","Tikinti"].forEach(t=>{
+      const c=document.createElement("span");c.textContent=t;
+      c.style.cssText="background:#f2f2f2;padding:8px 13px;border-radius:9px;font-size:14px;cursor:pointer";
+      c.onclick=()=>{ovInp.value=t;ovInp.dispatchEvent(new Event("input"));ovInp.focus();};
+      ovChips.appendChild(c);
+    });
+    ovList.innerHTML="";
+    if(!q)return;
+    PAGES.filter(p=>norm(p[0]+" "+p[2]).includes(q)).forEach(p=>ovRow(p[0].replace(/^\S+\s/,''),null,withLang(p[1])));
+    CATS.map((c,i)=>[c,i]).filter(x=>norm(x[0]).includes(q)).forEach(x=>ovRow(x[0],()=>{currentCat=x[1];shownCount=20;mainSearch.value="";ovClose();renderList();window.scrollTo(0,0);}));
+    articles.filter(a=>norm((a.titleAz||"")+" "+(a.titleRu||"")).includes(q)).slice(0,8).forEach(a=>ovRow(isRu()?a.titleRu:(a.titleAz||a.titleRu),()=>{ovClose();openArticle(a);}));
+    if(!ovList.children.length)ovList.innerHTML=`<p style="padding:20px;text-align:center;color:#888">${isRu()?"Ничего не найдено":"Heç nə tapılmadı"}</p>`;
+  }
+  ovInp.addEventListener("input",()=>{mainSearch.value=ovInp.value;mainSearch.dispatchEvent(new Event("input"));sugg();});
+  ov.querySelector("#watt-ov-cancel").onclick=()=>{ovInp.value="";mainSearch.value="";mainSearch.dispatchEvent(new Event("input"));ovClose();};
+  mainSearch.addEventListener("focus",()=>{ov.style.display="block";document.body.style.overflow="hidden";ovInp.value=mainSearch.value;sugg();setTimeout(()=>ovInp.focus(),50);});})();
