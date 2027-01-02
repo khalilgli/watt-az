@@ -8,6 +8,14 @@ function slug(a){
  for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;
  return t+'-'+h.toString(36);
 }
+function normDate(s){
+ s=String(s||'').trim();
+ let m=s.match(/^(\d{2})\.(\d{2})\.(\d{4})(?:\s+(\d{2}:\d{2}))?/);
+ if(m)return m[3]+'-'+m[2]+'-'+m[1]+' '+(m[4]||'00:00');
+ m=s.match(/^(\d{4}-\d{2}-\d{2})(?:[ T](\d{2}:\d{2}))?/);
+ if(m)return m[1]+' '+(m[2]||'00:00');
+ return '';
+}
 function stripTitle(text,a){
  let t=String(text||'').trim();
  [a.titleAz,a.titleRu].forEach(tt=>{
@@ -29,7 +37,8 @@ fs.mkdirSync('xeber',{recursive:true});
 let urls=['https://watt.az/','https://watt.az/haqqimizda.html','https://watt.az/elaqe.html','https://watt.az/mexfilik.html','https://watt.az/test.html','https://watt.az/kalkulyator.html','https://watt.az/telefon.html','https://watt.az/isiq.html','https://watt.az/qaz.html','https://watt.az/suret.html','https://watt.az/valyuta.html','https://watt.az/ai.html'].map(u=>[u,'']);
 for(const a of (data.xeberler||[])){
  const img=a.image?(a.image.startsWith('http')?a.image:'https://watt.az/'+a.image):'https://watt.az/Logo.jpg';
- const date=(a.pubDate||'').replace(' ','T')+':00+04:00';
+ const nd=normDate(a.pubDate);
+ const date=nd?nd.replace(' ','T')+':00+04:00':'';
  const base=slug(a);
  const variants=[
   {lang:'az',suffix:'',title:a.titleAz||a.titleRu||'WATT.AZ',body:stripTitle(a.bodyAz||a.bodyRu||'',a),back:'← Bütün xəbərlər'},
@@ -39,7 +48,7 @@ for(const a of (data.xeberler||[])){
   const title=v.title;
   const desc=plain(v.body).slice(0,155);
   const url='https://watt.az/xeber/'+base+v.suffix+'.html';
-  urls.push([url,(a.pubDate||'').slice(0,10)]);
+  urls.push([url,nd.slice(0,10)]);
   const schema={"@context":"https://schema.org","@type":"NewsArticle","headline":title,"description":desc,"image":[img],"datePublished":date,"dateModified":date,"inLanguage":v.lang,"author":{"@type":"Organization","name":"WATT.AZ","url":"https://watt.az/"},"publisher":{"@type":"Organization","name":"WATT.AZ","logo":{"@type":"ImageObject","url":"https://watt.az/Logo.jpg"}},"mainEntityOfPage":url};
   const html=`<!DOCTYPE html>
 <html lang="${v.lang}"><head><meta charset="UTF-8">
