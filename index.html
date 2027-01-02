@@ -331,4 +331,16 @@ let p=new URLSearchParams(location.search);
 if(p.get('menu'))setTimeout(()=>{menu();scrollTo(0,0)},600);
 if(p.get('send'))setTimeout(sendNews,1500);
 </script>
-</body></html>
+<script>
+setInterval(()=>{
+let s=document.getElementById('watt-r-share');
+if(!s||document.getElementById('watt-tg-follow'))return;
+let a=document.createElement('a');
+a.id='watt-tg-follow';
+a.href='https://t.me/wattazxeber';
+a.target='_blank';
+a.textContent=lang=='ru'?'✈️ Читать новости в Telegram':'✈️ Xəbərləri Telegramda izlə';
+a.style.cssText='display:block;text-align:center;background:#229ed9;color:#fff;font-weight:800;font-size:17px;padding:14px;border-radius:12px;text-decoration:none;margin:4px 0 18px';
+s.after(a);
+},500);
+</script></body></html>
