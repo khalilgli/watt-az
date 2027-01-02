@@ -5,8 +5,8 @@
 		<link>https://3dnews.ru/</link>
 		<description>3DNews: </description>
 		<language>ru</language>
-		<pubDate>Sat, 02 Jan 2027 15:22:33 +0300</pubDate>
-		<lastBuildDate>Sat, 02 Jan 2027 15:22:33 +0300</lastBuildDate>
+		<pubDate>Sat, 02 Jan 2027 16:17:58 +0300</pubDate>
+		<lastBuildDate>Sat, 02 Jan 2027 16:17:58 +0300</lastBuildDate>
 		<docs>https://3dnews.ru//rss</docs>
 		<generator>3DNews</generator>
 		<managingEditor>nivnikov@3dnews.ru (Денис Нивников)</managingEditor>
@@ -15,6 +15,24 @@
 		<url>https://3dnews.ru/assets/images/logo.png</url>
 		</image>
 		<atom:link href="https://3dnews.ru//rss" rel="self" type="application/rss+xml" />
+		<item>
+			<title>Роботы-гуманоиды стоят на пороге своего «ChatGPT-момента» — Китай ждёт прорыва уже в 2027 году</title>
+			<link>https://3dnews.ru/1153340/robotigumanoidi-stoyat-na-poroge-svoego-chatgptmomenta-kitay-gdyot-proriva-uge-v-2027-godu</link>
+			<guid>https://3dnews.ru/1153340/robotigumanoidi-stoyat-na-poroge-svoego-chatgptmomenta-kitay-gdyot-proriva-uge-v-2027-godu</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2027/01/02/1153340/unitree.jpg?no-transform" length="795177" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2027/01/02/1153340/unitree.jpg?no-transform" border="0" width="120" />В последние годы представители китайской отрасли робототехники задавались вопросом, когда здесь наступит качественный прорыв, каким было появление ChatGPT в сегменте ИИ. Речь идёт об этапе, когда базовая технология достигает уровня зрелости, способствующего её повсеместному внедрению и созданию экономической ценности.   Источник изображения: unitree.com]]></description>
+			<pubDate>Sat, 02 Jan 2027 15:19:00 +0300</pubDate>
+			<category> - мир роботехники</category>
+		</item>
+		<item>
+			<title>В Гонконге запустили 150-километровую сеть с квантовым шифрованием на на обычном оптоволокне</title>
+			<link>https://3dnews.ru/1153338/v-gonkonge-zapustili-150kilometrovuyu-set-s-kvantovim-shifrovaniem-na-na-obichnom-optovolokne</link>
+			<guid>https://3dnews.ru/1153338/v-gonkonge-zapustili-150kilometrovuyu-set-s-kvantovim-shifrovaniem-na-na-obichnom-optovolokne</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2027/01/02/1153338/qkd.jpg?no-transform" length="819106" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2027/01/02/1153338/qkd.jpg?no-transform" border="0" width="120" />Учёные Гонконгского политехнического университета при поддержке телеком-операторов China Mobile Hong Kong и Hong Kong Broadband Network разработали зашифрованную сеть квантовой связи протяжённостью 150 км &mdash; она предполагает применение квантовых чипов для генерации и распределения ключей при передаче по коммерческим оптоволоконным линиям.   Источник изображения: polyu.edu.hk]]></description>
+			<pubDate>Sat, 02 Jan 2027 13:08:00 +0300</pubDate>
+			<category> - сети и коммуникации</category>
+		</item>
 		<item>
 			<title>Шрифт оказался троянским конём: хакеры научились красть данные банковских карт прямо при оплате</title>
 			<link>https://3dnews.ru/1153337/shrift-okazalsya-troyanskim-konyom-hakeri-nauchilis-krast-dannie-bankovskih-kart-pryamo-pri-oplate</link>
@@ -223,33 +241,6 @@
 			<category> - системы охлаждения</category>
 		</item>
 		<item>
-			<title>Сети 5G заработали более чем в 90 российских городах</title>
-			<link>https://3dnews.ru/1153278/seti-5g-zarabotali-bolee-chem-v-90-rossiyskih-gorodah</link>
-			<guid>https://3dnews.ru/1153278/seti-5g-zarabotali-bolee-chem-v-90-rossiyskih-gorodah</guid>
-		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153278/man-phone.jpg?no-transform" length="264182" type="image/jpeg" />
-			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153278/man-phone.jpg?no-transform" border="0" width="120" />Каждый день мобильной связью 5G пользуются более 2,5 млн россиян более чем в 90 городах страны. Об этом пишет &laquo;Коммерсантъ&raquo; со ссылкой на приведённые Минцифры данные по итогам 2026 года.   Источник изображения: Hassan OUAJBIR / unsplash.com]]></description>
-			<pubDate>Wed, 30 Dec 2026 19:14:00 +0300</pubDate>
-			<category> - мобильные телефоны, смартфоны, сотовая связь, коммуникаторы, КПК</category>
-		</item>
-		<item>
-			<title>Samsung представила геймерский 57-дюймовый монитор Odyssey Neo G9 с 360 Гц — а ещё пару 45-дюймовых OLED</title>
-			<link>https://3dnews.ru/1153273/samsung-predstavila-geymerskiy-57dyuymoviy-monitor-odyssey-neo-g9-s-360-gts-a-eshchyo-paru-45dyuymovih-oled</link>
-			<guid>https://3dnews.ru/1153273/samsung-predstavila-geymerskiy-57dyuymoviy-monitor-odyssey-neo-g9-s-360-gts-a-eshchyo-paru-45dyuymovih-oled</guid>
-		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153273/IgOrGwRgZTVzSc7j.jpg?no-transform" length="454172" type="image/jpeg" />
-			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153273/IgOrGwRgZTVzSc7j.jpg?no-transform" border="0" width="120" />Компания Samsung анонсировала шесть игровых мониторов серии Odyssey, которые будут представлены на выставке CES 2027. Ранее, в августе на выставке Gamescom, компания уже показала модели OLED G9 (49 дюймов), OLED G8 (32 дюйма) и OLED G7 (42 дюйма). Теперь к ним добавились обновленный 57-дюймовый Neo G9 и два 45-дюймовых OLED-монитора. Источник изображений: Samsung]]></description>
-			<pubDate>Wed, 30 Dec 2026 16:09:00 +0300</pubDate>
-			<category> - мониторы, проекторы, ТВ-тюнеры, телевизоры</category>
-		</item>
-		<item>
-			<title>Роботы-гуманоиды стоят на пороге своего «ChatGPT-момента» — Китай ждёт прорыва уже в 2027 году</title>
-			<link>https://3dnews.ru/1153340/robotigumanoidi-stoyat-na-poroge-svoego-chatgptmomenta-kitay-gdyot-proriva-uge-v-2027-godu</link>
-			<guid>https://3dnews.ru/1153340/robotigumanoidi-stoyat-na-poroge-svoego-chatgptmomenta-kitay-gdyot-proriva-uge-v-2027-godu</guid>
-		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2027/01/02/1153340/unitree.jpg?no-transform" length="795177" type="image/jpeg" />
-			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2027/01/02/1153340/unitree.jpg?no-transform" border="0" width="120" />В последние годы представители китайской отрасли робототехники задавались вопросом, когда здесь наступит качественный прорыв, каким было появление ChatGPT в сегменте ИИ. Речь идёт об этапе, когда базовая технология достигает уровня зрелости, способствующего её повсеместному внедрению и созданию экономической ценности.   Источник изображения: unitree.com]]></description>
-			<pubDate>Sat, 02 Jan 2027 15:19:00 +0300</pubDate>
-			<category> - мир роботехники</category>
-		</item>
-		<item>
 			<title>США ещё больше усложнили Китаю доступ к передовым ИИ-чипам — закон вступил в силу без подписи Трампа</title>
 			<link>https://3dnews.ru/1153339/vashington-perekril-kitayu-eshchyo-odin-put-k-peredovim-chipam-zakon-vstupil-v-silu-bez-podpisi-trampa</link>
 			<guid>https://3dnews.ru/1153339/vashington-perekril-kitayu-eshchyo-odin-put-k-peredovim-chipam-zakon-vstupil-v-silu-bez-podpisi-trampa</guid>
@@ -257,15 +248,6 @@
 			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2027/01/02/1153339/nvidia.jpg?no-transform" border="0" width="120" />Президент США Дональд Трамп (Donald Trump) не стал до крайнего срока 1 января ни подписывать, ни накладывать вето на принятый Конгрессом США законопроект, ужесточающий ограничения на доступ Китая к передовым американским технологиям производства чипов &mdash; тем самым 2 января 2027 года документ автоматически вступил в силу как закон.   Источник изображения: nvidia.com]]></description>
 			<pubDate>Sat, 02 Jan 2027 13:28:00 +0300</pubDate>
 			<category> - комментарии последних событий</category>
-		</item>
-		<item>
-			<title>В Гонконге запустили 150-километровую сеть с квантовым шифрованием на на обычном оптоволокне</title>
-			<link>https://3dnews.ru/1153338/v-gonkonge-zapustili-150kilometrovuyu-set-s-kvantovim-shifrovaniem-na-na-obichnom-optovolokne</link>
-			<guid>https://3dnews.ru/1153338/v-gonkonge-zapustili-150kilometrovuyu-set-s-kvantovim-shifrovaniem-na-na-obichnom-optovolokne</guid>
-		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2027/01/02/1153338/qkd.jpg?no-transform" length="819106" type="image/jpeg" />
-			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2027/01/02/1153338/qkd.jpg?no-transform" border="0" width="120" />Учёные Гонконгского политехнического университета при поддержке телеком-операторов China Mobile Hong Kong и Hong Kong Broadband Network разработали зашифрованную сеть квантовой связи протяжённостью 150 км &mdash; она предполагает применение квантовых чипов для генерации и распределения ключей при передаче по коммерческим оптоволоконным линиям.   Источник изображения: polyu.edu.hk]]></description>
-			<pubDate>Sat, 02 Jan 2027 13:08:00 +0300</pubDate>
-			<category> - сети и коммуникации</category>
 		</item>
 		<item>
 			<title>Физики превратили мыльную плёнку в квантовую лабораторию — пузыри помогли изучить загадочные вихри</title>
@@ -356,6 +338,15 @@
 			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153287/bhs.jpg?no-transform" border="0" width="120" />Ранее в этом году астрономы представили первого кандидата в новый класс объектов &mdash; &laquo;чёрные звездодыры&raquo;. Это чёрная дыра внутри сверхплотного облака газа и пыли, одновременно демонстрирующая спектральное поведение звезды и чёрной дыры. Группа астрофизиков пошла дальше и создала первую модель, которая показывает диапазоны масс и скоростей, в которых чёрная дыра могла бы влететь в звезду и создать с ней настоящую &laquo;чёрную звездодыру&raquo;.   Источник изображения: ИИ-генерация ChatGPT/3DNews]]></description>
 			<pubDate>Wed, 30 Dec 2026 22:23:00 +0300</pubDate>
 			<category> - на острие науки</category>
+		</item>
+		<item>
+			<title>Сети 5G заработали более чем в 90 российских городах</title>
+			<link>https://3dnews.ru/1153278/seti-5g-zarabotali-bolee-chem-v-90-rossiyskih-gorodah</link>
+			<guid>https://3dnews.ru/1153278/seti-5g-zarabotali-bolee-chem-v-90-rossiyskih-gorodah</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153278/man-phone.jpg?no-transform" length="264182" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153278/man-phone.jpg?no-transform" border="0" width="120" />Каждый день мобильной связью 5G пользуются более 2,5 млн россиян более чем в 90 городах страны. Об этом пишет &laquo;Коммерсантъ&raquo; со ссылкой на приведённые Минцифры данные по итогам 2026 года.   Источник изображения: Hassan OUAJBIR / unsplash.com]]></description>
+			<pubDate>Wed, 30 Dec 2026 19:14:00 +0300</pubDate>
+			<category> - мобильные телефоны, смартфоны, сотовая связь, коммуникаторы, КПК</category>
 		</item>
 		<item>
 			<title>Новая статья: Лучшие игры 2026 года: выбор читателей и редакции</title>
