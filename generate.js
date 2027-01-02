@@ -26,7 +26,7 @@ function bodyHtml(text){
   .map(p=>p.startsWith('<img')?p:/^\*\*.+\*\*$/.test(p)?'<h2>'+p.slice(2,-2)+'</h2>':'<p>'+p.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>')+'</p>').join('\n');
 }
 fs.mkdirSync('xeber',{recursive:true});
-let urls=['https://watt.az/','https://watt.az/haqqimizda.html','https://watt.az/elaqe.html','https://watt.az/mexfilik.html','https://watt.az/test.html','https://watt.az/kalkulyator.html','https://watt.az/telefon.html','https://watt.az/isiq.html','https://watt.az/qaz.html','https://watt.az/suret.html','https://watt.az/valyuta.html','https://watt.az/ai.html'];
+let urls=['https://watt.az/','https://watt.az/haqqimizda.html','https://watt.az/elaqe.html','https://watt.az/mexfilik.html','https://watt.az/test.html','https://watt.az/kalkulyator.html','https://watt.az/telefon.html','https://watt.az/isiq.html','https://watt.az/qaz.html','https://watt.az/suret.html','https://watt.az/valyuta.html','https://watt.az/ai.html'].map(u=>[u,'']);
 for(const a of (data.xeberler||[])){
  const img=a.image?(a.image.startsWith('http')?a.image:'https://watt.az/'+a.image):'https://watt.az/Logo.jpg';
  const date=(a.pubDate||'').replace(' ','T')+':00+04:00';
@@ -35,11 +35,11 @@ for(const a of (data.xeberler||[])){
   {lang:'az',suffix:'',title:a.titleAz||a.titleRu||'WATT.AZ',body:stripTitle(a.bodyAz||a.bodyRu||'',a),back:'← Bütün xəbərlər'},
   {lang:'ru',suffix:'-ru',title:a.titleRu||a.titleAz||'WATT.AZ',body:stripTitle(a.bodyRu||a.bodyAz||'',a),back:'← Все новости'}
  ];
- for(const v of variants){
+  for(const v of variants){
   const title=v.title;
   const desc=plain(v.body).slice(0,155);
   const url='https://watt.az/xeber/'+base+v.suffix+'.html';
-  if(v.lang=='az')urls.push(url);
+  urls.push([url,(a.pubDate||'').slice(0,10)]);
   const schema={"@context":"https://schema.org","@type":"NewsArticle","headline":title,"description":desc,"image":[img],"datePublished":date,"dateModified":date,"inLanguage":v.lang,"author":{"@type":"Organization","name":"WATT.AZ","url":"https://watt.az/"},"publisher":{"@type":"Organization","name":"WATT.AZ","logo":{"@type":"ImageObject","url":"https://watt.az/Logo.jpg"}},"mainEntityOfPage":url};
   const html=`<!DOCTYPE html>
 <html lang="${v.lang}"><head><meta charset="UTF-8">
@@ -75,5 +75,5 @@ ${bodyHtml(v.body)}
   fs.writeFileSync('xeber/'+base+v.suffix+'.html',html);
  }
 }
-fs.writeFileSync('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(u=>'<url><loc>'+u+'</loc></url>').join('\n')+'\n</urlset>\n');
+fs.writeFileSync('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(x=>'<url><loc>'+x[0]+'</loc>'+(x[1]?'<lastmod>'+x[1]+'</lastmod>':'')+'</url>').join('\n')+'\n</urlset>\n');
 console.log('Hazirdir:',urls.length);
