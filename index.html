@@ -2,7 +2,7 @@
 <html lang="az"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23FFD400'/><text x='50' y='73' font-size='68' font-family='Arial' font-weight='bold' text-anchor='middle'>W</text></svg>">
+<link rel="icon" href="data:image/svg+xml,[STRIPPED]">
 <title>WATT.AZ — Texnologiya dünyasından xəbərdar olun!</title>
 <meta name="description" content="WATT.AZ — Texnologiya dünyasından xəbərdar olun! Telefonlar, süni intellekt, kompüterlər və ən son texnologiya xəbərləri.">
 <meta property="og:title" content="WATT.AZ — Texnologiya dünyasından xəbərdar olun!">
@@ -49,7 +49,6 @@ body{background:#f7f9f7;color:#111;padding-bottom:76px}
 .photo img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
 .time{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.55);color:#fff;padding:3px 7px;border-radius:4px}
 .head{background:#f1f1f1;padding:10px 12px;font-size:22px;font-weight:800;line-height:1.25}
-.red{color:#e6003c}
 #watt-r-share{margin-bottom:18px}
 #watt-r-source{display:inline-block;margin:4px 0 10px;color:#0066ff;font-weight:700}
 .tools{margin:4px 0 12px}
@@ -84,7 +83,7 @@ body{background:#f7f9f7;color:#111;padding-bottom:76px}
 footer,footer a{color:#fff!important}
 </style>
 </head><body>
-<div class="logo"><img src="Logo.jpg" alt="WATT.AZ" fetchpriority="high"></div>
+  <div class="logo"><img src="Logo.jpg" alt="WATT.AZ" fetchpriority="high"></div>
 <div class="top">
 <div class="left"><div class="burger" onclick="menu()">☰</div>
 <div class="bolme" id="bolme" onclick="menu()">Bölmələr</div></div>
@@ -184,7 +183,7 @@ let p=new URLSearchParams(location.search);
 if(p.get('menu'))setTimeout(()=>{menu();scrollTo(0,0)},600);
 if(p.get('send'))setTimeout(sendNews,1500);
 </script>
-<script src="xeber.js?v=16" defer></script>
+<script src="xeber.js?v=17" defer></script>
 <script>
 let wattMap=null,wattMapLoading=false;
 function wattSlug2(s){return s.toLowerCase().replace(/ə/g,'e').replace(/ı/g,'i').replace(/ö/g,'o').replace(/ü/g,'u').replace(/ğ/g,'g').replace(/ş/g,'s').replace(/ç/g,'c').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
@@ -215,16 +214,6 @@ document.querySelectorAll('.photo img:not([loading])').forEach((im,i)=>{im.loadi
 let modal=document.getElementById('watt-reader-modal');
 if(!modal||!modal.classList.contains('open'))return;
 wattVideo();
-let src=document.getElementById('watt-r-source');
-if(src&&!document.getElementById('watt-r-close2')){
-src.parentElement.style.cssText='display:flex;justify-content:space-between;align-items:center;gap:10px;margin:16px 0 4px';
-let b=document.createElement('button');
-b.id='watt-r-close2';
-b.textContent=lang=='ru'?'Закрыть':'Bağla';
-b.style.cssText='border:0;background:#e2e2e2;color:#111;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer;white-space:nowrap';
-b.onclick=()=>modal.classList.remove('open');
-src.after(b);
-}
 let s=document.getElementById('watt-r-share');
 if(s&&!document.getElementById('watt-tg-follow')){
 let a=document.createElement('a');
@@ -283,7 +272,7 @@ sc.src='https://www.gstatic.com/firebasejs/10.12.2/'+files[i];
 sc.onload=()=>load(i+1);
 document.head.appendChild(sc);
 })(0);
-},2500));
+},0));
 const modal=document.getElementById('authModal'),err=document.getElementById('authError');
 let auth=null;
 function initAuth(){
