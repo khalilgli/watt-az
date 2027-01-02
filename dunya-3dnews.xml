@@ -5,8 +5,8 @@
 		<link>https://3dnews.ru/</link>
 		<description>3DNews: </description>
 		<language>ru</language>
-		<pubDate>Sat, 02 Jan 2027 11:10:12 +0300</pubDate>
-		<lastBuildDate>Sat, 02 Jan 2027 11:10:12 +0300</lastBuildDate>
+		<pubDate>Sat, 02 Jan 2027 12:05:45 +0300</pubDate>
+		<lastBuildDate>Sat, 02 Jan 2027 12:05:45 +0300</lastBuildDate>
 		<docs>https://3dnews.ru//rss</docs>
 		<generator>3DNews</generator>
 		<managingEditor>nivnikov@3dnews.ru (Денис Нивников)</managingEditor>
@@ -349,6 +349,15 @@
 			<category> - серверы, кластеры, суперкомпьютеры, промышленные и многопроцессорные компьютеры</category>
 		</item>
 		<item>
+			<title>Шрифт оказался троянским конём: хакеры научились красть данные банковских карт прямо при оплате</title>
+			<link>https://3dnews.ru/1153337/shrift-okazalsya-troyanskim-konyom-hakeri-nauchilis-krast-dannie-bankovskih-kart-pryamo-pri-oplate</link>
+			<guid>https://3dnews.ru/1153337/shrift-okazalsya-troyanskim-konyom-hakeri-nauchilis-krast-dannie-bankovskih-kart-pryamo-pri-oplate</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2027/01/02/1153337/atm.jpg?no-transform" length="306121" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2027/01/02/1153337/atm.jpg?no-transform" border="0" width="120" />Исследователи в области кибербезопасности обнаружили вредоносный код JavaScript, который маскируется под файл шрифта и крадёт данные принадлежащих посетителям банковских карт на скомпрометированных веб-страницах. Атака запускается в момент загрузки на странице изображения размером 1 &times; 1 пиксель &mdash; в браузере инициируется событие &laquo;onload&raquo;, которое активирует вредоносный код.   Источник изображения: Patrick F. / unsplash.com]]></description>
+			<pubDate>Sat, 02 Jan 2027 11:45:00 +0300</pubDate>
+			<category> - вирусы, трояны, уязвимости в ПО, вопросы безопасности</category>
+		</item>
+		<item>
 			<title>Новая статья: Лучшие игры 2026 года: выбор читателей и редакции</title>
 			<link>https://3dnews.ru/1153033/luchshie-igri-2026</link>
 			<guid>https://3dnews.ru/1153033/luchshie-igri-2026</guid>
@@ -463,15 +472,6 @@
 		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153291/0.jpg?no-transform" length="444860" type="image/jpeg" />
 			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153291/0.jpg?no-transform" border="0" width="120" />В 2026 году ежемесячные подборки игр для базового тарифа сервиса PlayStation Plus по большей части разочаровывали подписчиков. Первый шанс на искупление сервис Sony Interactive Entertainment получит уже в следующем месяце.   Источник изображения: PlayStation]]></description>
 			<pubDate>Wed, 30 Dec 2026 22:24:00 +0300</pubDate>
-			<category> - игры</category>
-		</item>
-		<item>
-			<title>«Корсары», «Трудно быть богом» и опять Postal 3: в Steam без предупреждения сняли с продажи все игры «Акеллы»</title>
-			<link>https://3dnews.ru/1153283/korsari-trudno-bit-bogom-i-opyat-postal-3-v-steam-bez-predupregdeniya-snyali-s-prodagi-vse-igri-akelli</link>
-			<guid>https://3dnews.ru/1153283/korsari-trudno-bit-bogom-i-opyat-postal-3-v-steam-bez-predupregdeniya-snyali-s-prodagi-vse-igri-akelli</guid>
-		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153283/0.jpg?no-transform" length="748492" type="image/jpeg" />
-			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153283/0.jpg?no-transform" border="0" width="120" />Хотя российское издательство &laquo;Акелла&raquo; закрылось ещё в 2012 году, выпущенные им игры продолжали продаваться в сервисе цифровой дистрибуции Steam даже 14 лет спустя. По крайней мере, до недавнего времени.   Источник изображения: &laquo;Акелла&raquo;]]></description>
-			<pubDate>Wed, 30 Dec 2026 19:15:00 +0300</pubDate>
 			<category> - игры</category>
 		</item>
 		<item>

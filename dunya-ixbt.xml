@@ -8,7 +8,7 @@
     xmlns:ixbt="http://www.ixbt.com/export/"
 >
         <channel>
-        <lastBuildDate>Sat, 02 Jan 2027 09:02:00 +0300</lastBuildDate>
+        <lastBuildDate>Sat, 02 Jan 2027 11:58:00 +0300</lastBuildDate>
                     <title>iXBT.com</title>
                             <description>Все о технике и технологиях</description>
                 <link>https://www.ixbt.com</link>
@@ -17,6 +17,46 @@
         <ixbt:brand-color>#552EC7</ixbt:brand-color>
                     <ixbt:logo-url>https://cdn.ixbt.com/objects/images/ixbt/logo.png</ixbt:logo-url>
         
+                    <item>
+                
+                <guid isPermaLink="false">a62a99a0260a583c46853533576a586a</guid>
+                <pubDate>Sat, 02 Jan 2027 11:58:00 +0300</pubDate>
+                <title>Спутники с ИИ переходят от экспериментов к серийному производству: Китай подготовил ещё 9 спутников с вычислительными мощностями для ИИ</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1851127/media-bc5efc9d9e5ca1f0fde20bf9caf2361742e32e07b90c5c23c631b20f65669c3b.png" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1851127/media-bc5efc9d9e5ca1f0fde20bf9caf2361742e32e07b90c5c23c631b20f65669c3b.png"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>Действующая часть группировки уже обеспечивает около 50 петаопераций в секунду</h2><p> Китайская компания ADA Space завершила заводские испытания и выпустила девять спутников четвёртой группы проекта Star-Compute. Аппараты покинули производственную площадку в городе Тайчжоу 29 декабря 2026 года. Среди них — Tianquan-1 и Tianquan-2, созданные совместно с компанией SenseTime. Все девять спутников, по заявлению разработчика, соответствуют проектным характеристикам и прошли необходимые проверки. Запуск ожидается в ближайшее время, но конкретную дату компания пока не назвала. </p><p> Star-Compute — проект создания орбитальной вычислительной инфраструктуры, в которой спутники не только собирают данные, но и обрабатывают их непосредственно в космосе. По данным ADA Space, первая группа уже выведена на орбиту, вторая завершила орбитальные испытания, третья ожидает запуска, а четвёртая прошла заводскую подготовку. После выхода второй группы на рабочую орбиту суммарная вычислительная мощность действующей части системы достигла примерно 50 POPS — 50 квадриллионов операций в секунду. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1851127/media-bc5efc9d9e5ca1f0fde20bf9caf2361742e32e07b90c5c23c631b20f65669c3b.png" alt=""/> <figcaption>Создано ИИ для IXBT.com</figcaption> </figure><p> Возможности спутников второй группы проверила Китайская академия информационных и коммуникационных технологий. Аппараты продемонстрировали работу с большой языковой моделью Qwen3-32B компании Alibaba: на орбите удалось выполнить её обучение и инференс — обработку запросов уже обученной модели. Один непрерывный цикл обучения занял 45 минут 33 секунды. Тесты также подтвердили работу системы жидкостного охлаждения мощностью 10 кВт и раскрываемых радиаторов. </p> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>Darth Sahara</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/02/sputniki-s-ii-perexodiat-ot-eksperimentov-k-seriinomu-proizvodstvu-kitai-podgotovil-eshhe-9-sputnikov-s-vycislitelnymi-moshhnostiami-dlia-ii.html</link>
+            </item>
+                    <item>
+                
+                <guid isPermaLink="false">51f7c44f3e560f3a956c3574f498b505</guid>
+                <pubDate>Sat, 02 Jan 2027 11:48:00 +0300</pubDate>
+                <title>FCC разрешила создать орбитальный ИИ-дата-центр из 88 000 спутников</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1851124/ai-image-1sitl1k55k4nuujfrwaeboke.png" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1851124/ai-image-1sitl1k55k4nuujfrwaeboke.png"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>Полностью развернуть группировку потребуется до конца 2040 года</h2><p> Федеральная комиссия по связи США (FCC) одобрила заявку компании Starcloud на создание группировки из 88 000 спутников, которые будут работать как распределённые вычислительные центры на низкой околоземной орбите. Это второе разрешение FCC на создание орбитальной инфраструктуры для ИИ: в ноябре 2026 года ведомство одобрило проект SpaceX Starmind, рассчитанный на миллион вычислительных модулей. </p><p> Согласно решению FCC, спутники Starcloud разместят на пяти орбитальных высотах от 600 до 850 км с солнечно-синхронным наклонением. Развёртывание будет поэтапным: первый аппарат должен начать работу не позднее 30 декабря 2033 года, к концу 2035-го компания обязана разместить 10% группировки, к концу 2038-го — половину, а полностью завершить развёртывание необходимо до 30 декабря 2040 года. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1851124/ai-image-1sitl1k55k4nuujfrwaeboke.png" alt=""/> <figcaption>Created with Grok // IXBT.com</figcaption> </figure><p> Starcloud уже проверила возможность размещения вычислительного оборудования на орбите. Её первый демонстрационный спутник Starcloud-1 был запущен в ноябре 2025 года с графическим процессором Nvidia H100. Аппарат использовался для запуска и обучения моделей искусственного интеллекта непосредственно в космосе. Однако переход от единичного эксперимента к группировке из десятков тысяч аппаратов потребует решения куда более масштабных инженерных и экономических задач. </p><p> Среди основных сложностей — отвод тепла от мощного вычислительного оборудования в вакууме, управление движением огромного количества спутников и возможное влияние группировки на астрономические наблюдения. Само разрешение FCC не подтверждает, что Starcloud располагает ресурсами для строительства всей системы или что орбитальные вычисления окажутся экономически выгоднее наземных дата-центров. Оно лишь позволяет компании приступить к реализации проекта в установленных регулятором рамках. </p> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>Darth Sahara</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/02/fcc-razresila-sozdat-orbitalnyi-ii-data-centr-iz-88-000-sputnikov.html</link>
+            </item>
                     <item>
                 
                 <guid isPermaLink="false">27843f3af3fd6dfbc6f6095602578229</guid>
@@ -976,46 +1016,6 @@
                         
                                     
                 <link>https://www.ixbt.com/news/2027/01/01/nastoiashhii-konkurent-dlia-geforce-rtx-6090-dannye-draivera-amd-ukazyvaiut-na-vozmoznost-vyxoda-karty-so-192-blokami-cu.html</link>
-            </item>
-                    <item>
-                
-                <guid isPermaLink="false">451d107328dafe169dbffd330940d097</guid>
-                <pubDate>Fri, 01 Jan 2027 14:41:00 +0300</pubDate>
-                <title>GeForce RTX 5080 в габаритах RTX 5060. Colorful готовит компактную двухслотовую модель </title>
-                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850898/media-8b75970981767a14ef933904e801a7664bcc5c72d1fb24256eb42a16b33839fb.png" width="1600" height="1200" />
-                                                    <enclosure
-                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850898/media-8b75970981767a14ef933904e801a7664bcc5c72d1fb24256eb42a16b33839fb.png"
-                        length="0"
-                        type="image/jpeg"
-                    />
-                                <content:encoded>
-                                            <![CDATA[<h2>Точных размеров пока нет</h2><p> Компания Colorful готовит одну из самых компактных моделей видеокарты GeForce RTX 5080 на рынке. Точные размеры пока неизвестны, но есть изображения. </p><p> Как видим, это двухслотовая модель, каких среди RTX 5080 крайне мало. Кроме эталонной RTX 5080 FE можно вспомнить разве что PNY Slim и MSI Expert. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850898/media-8b75970981767a14ef933904e801a7664bcc5c72d1fb24256eb42a16b33839fb.png" alt=""/> <figcaption>Изображение: Videocardz // https://videocardz.com/newz/colorful-geforce-rtx-5080-mini-with-dual-fan-cooling-leaks-out</figcaption> </figure><p> Из изображений также видно, что карта оснащена двумя крупными вентиляторами, имеет короткую печатную плату и выделяется лаконичным дизайном. </p><p> Colorful ранее уже выпускала компактные 180-миллиметровые RTX 5070 и RTX 5060 Ti, но 360-ваттную RTX 5080 в такой формат не уместить. В любом случае, новинка будет очень маленькой на фоне большинства других карт на рынке. </p> ]]>
-                                    </content:encoded>
-                                                            
-                        <dc:creator>MPAK</dc:creator>
-                        
-                                    
-                <link>https://www.ixbt.com/news/2027/01/01/geforce-rtx-5080-v-gabaritax-rtx-5060-colorful-gotovit-kompaktnuiu-dvuxslotovuiu-model.html</link>
-            </item>
-                    <item>
-                
-                <guid isPermaLink="false">878add770a16f9130439e639f0263d4a</guid>
-                <pubDate>Fri, 01 Jan 2027 13:45:00 +0300</pubDate>
-                <title>Названы самые выгодные смартфоны 2026 года по соотношению цены и производительности — это Honor Win RT2 и Redmi K100</title>
-                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850886/media-232999b1e98c288562b05f43524d8301004ca225f9ae96de8b988737013b91d9.png" width="1600" height="1200" />
-                                                    <enclosure
-                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850886/media-232999b1e98c288562b05f43524d8301004ca225f9ae96de8b988737013b91d9.png"
-                        length="0"
-                        type="image/jpeg"
-                    />
-                                <content:encoded>
-                                            <![CDATA[<h2>Первый построен на Snapdragon 8 Elite Gen 5, второй — на Snapdragon 8 Elite</h2><p> AnTuTu представила подборку лучших смартфонов и планшетов 2026 года из числа тех, что представлены на китайском рынке. Среди смартфонов с лучшим соотношением цены и производительности выделили Honor Win RT2 и Redmi K100. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850886/media-232999b1e98c288562b05f43524d8301004ca225f9ae96de8b988737013b91d9.png" alt=""/> <figcaption>Изображение: AnTuTu // https://antutu.com/doc/139018</figcaption> </figure><p> Honor Win RT2 построен на SoC Qualcomm Snapdragon 8 Elite Gen 5, оснащен плоским экраном OLED с диагональю 6,89 дюйма, разрешением 2K и частотой обновления 185 Гц, 200-мегапиксельной камерой и аккумулятором ёмкостью 12 070 мА·ч. Несмотря на рост стоимости памяти и других компонентов, стартовая цена смартфона с учётом государственных субсидий в Китае составляет всего 3149 юаней ($470). По оценке AnTuTu, сочетание высокой производительности, невысокой цены и автономности до двух дней делает его одним из самых привлекательных предложений года. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850887/media-3765e133696b7a9476df01f442a5ec690ada8d401ce1ddc0600b702afa576bc2.png" alt=""/> <figcaption>Изображение: AnTuTu // https://antutu.com/doc/139018</figcaption> </figure><p> Ещё более доступным вариантом стал Redmi K100. При рекомендованной цене 2549 юаней ($380) он оснащён тем же флагманским Snapdragon 8 Elite, 6,83-дюймовым плоским экраном с разрешением 1,5K и частотой 165 Гц, аккумулятором емкостью 10 000 мА·ч и поддерживает зарядку мощностью 100 Вт. Средний результат в AnTuTu достигает почти 3,5 млн баллов. В октябре и ноябре 2026 года смартфон возглавлял рейтинг устройств с лучшим соотношением цены и производительности как в категории 2500–3499 юаней, так и среди всех ценовых сегментов. </p><p> В AnTuTu отмечают, что 2026 год стал важным этапом для индустрии смартфонов. На рынок вышли устройства с 2-нанометровым SoC, батареи емкостью ёмкостью 10 000 мА·ч перестали быть редкостью, складные смартфоны стали легче, а экраны с частотой 165 и даже 185 Гц и камеры на 200 Мп начали появляться в большем количестве моделей. </p><p> В AnTuTu также назвали <a href="https://www.ixbt.com/news/2027/01/01/samye-moshhnye-android-smartfony-dekabria-2026-goda-po-versii-antutu-pervoe-mesto-u-honor-win-2-red-magic-12-pro-s-cistym-ekranom-bez-vyrezov-na-tretem-meste.html">самые мощные флагманы</a> и <a href="https://www.ixbt.com/news/2027/01/01/honor-win-turbo-samyi-moshhnyi-subflagman-v-mire-po-versii-antutu-redmi-turbo-5-i-honor-600-pro-vosli-v-top-10.html">самые мощные субфлагманы</a> декабря 2026 года. </p><p> </p> ]]>
-                                    </content:encoded>
-                                                            
-                        <dc:creator>Dexter</dc:creator>
-                        
-                                    
-                <link>https://www.ixbt.com/news/2027/01/01/nazvany-samye-vygodnye-smartfony-2026-goda-po-sootnoseniiu-ceny-i-proizvoditelnosti-eto-honor-win-rt2-i-redmi-k100.html</link>
             </item>
             </channel>
 </rss>
