@@ -355,4 +355,24 @@ a.textContent=lang=='ru'?'💬 Читать новости в WhatsApp':'💬 X�
 a.style.cssText='display:block;text-align:center;background:#22c55e;color:#fff;font-weight:800;font-size:17px;padding:14px;border-radius:12px;text-decoration:none;margin:-10px 0 18px';
 t.after(a);
 },500);
+</script><script>
+let wattMap=null;
+fetch('/sitemap.xml').then(r=>r.text()).then(t=>{wattMap=[...t.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1])});
+function wattSlug2(s){return s.toLowerCase().replace(/ə/g,'e').replace(/ı/g,'i').replace(/ö/g,'o').replace(/ü/g,'u').replace(/ğ/g,'g').replace(/ş/g,'s').replace(/ç/g,'c').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
+setInterval(()=>{
+let w=document.getElementById('watt-wa-follow');
+if(!w||document.getElementById('watt-copy-link')||!wattMap)return;
+let heads=[...document.querySelectorAll('h1,h2')].filter(h=>h.offsetParent&&h.textContent.trim().length>15);
+if(!heads.length)return;
+let slug=wattSlug2(heads[heads.length-1].textContent).slice(0,45);
+let suf=(typeof lang!=='undefined'&&lang=='ru')?'-ru.html':'-az.html';
+let url=wattMap.find(u=>u.includes('/xeber/'+slug)&&u.endsWith(suf))||wattMap.find(u=>u.includes('/xeber/'+slug));
+if(!url)return;
+let b=document.createElement('button');
+b.id='watt-copy-link';
+b.textContent='🔗 Xəbərin linkini kopyala';
+b.style.cssText='display:block;width:100%;text-align:center;background:#111827;color:#fff;font-weight:800;font-size:17px;padding:14px;border:0;border-radius:12px;margin:-10px 0 18px;cursor:pointer';
+b.onclick=()=>{navigator.clipboard.writeText(url);b.textContent='✅ Link kopyalandı'};
+w.after(b);
+},700);
 </script></body></html>
