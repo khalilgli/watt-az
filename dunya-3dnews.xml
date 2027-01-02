@@ -5,8 +5,8 @@
 		<link>https://3dnews.ru/</link>
 		<description>3DNews: </description>
 		<language>ru</language>
-		<pubDate>Sat, 02 Jan 2027 10:24:50 +0300</pubDate>
-		<lastBuildDate>Sat, 02 Jan 2027 10:24:50 +0300</lastBuildDate>
+		<pubDate>Sat, 02 Jan 2027 11:10:12 +0300</pubDate>
+		<lastBuildDate>Sat, 02 Jan 2027 11:10:12 +0300</lastBuildDate>
 		<docs>https://3dnews.ru//rss</docs>
 		<generator>3DNews</generator>
 		<managingEditor>nivnikov@3dnews.ru (Денис Нивников)</managingEditor>
@@ -241,6 +241,15 @@
 			<category> - Шифрование и защита данных</category>
 		</item>
 		<item>
+			<title>Физики превратили мыльную плёнку в квантовую лабораторию — пузыри помогли изучить загадочные вихри</title>
+			<link>https://3dnews.ru/1153335/fiziki-prevratili-milnuyu-plyonku-v-kvantovuyu-laboratoriyu-puziri-pomogli-izuchit-zagadochnie-vihri</link>
+			<guid>https://3dnews.ru/1153335/fiziki-prevratili-milnuyu-plyonku-v-kvantovuyu-laboratoriyu-puziri-pomogli-izuchit-zagadochnie-vihri</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2027/01/02/1153335/soap_film_experiment_1200x800.jpg?no-transform" length="254178" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2027/01/02/1153335/soap_film_experiment_1200x800.jpg?no-transform" border="0" width="120" />Физики из китайского Университета Цинхуа обнаружили, что обычная мыльная пленка способна воспроизводить волновые процессы, характерные для квантовых жидкостей. Открытие может существенно упростить изучение квантовой турбулентности.   Источник изображения: University of Colorado Boulder]]></description>
+			<pubDate>Sat, 02 Jan 2027 10:35:00 +0300</pubDate>
+			<category> - интересности из мира хай-тек</category>
+		</item>
+		<item>
 			<title>США готовят новый удар по китайским полупроводникам — без западных запчастей и инженеров не обойтись</title>
 			<link>https://3dnews.ru/1153324/ssha-gotovyat-noviy-udar-po-kitayskim-poluprovodnikam-bez-zapadnih-zapchastey-i-ingenerov-ne-oboytis</link>
 			<guid>https://3dnews.ru/1153324/ssha-gotovyat-noviy-udar-po-kitayskim-poluprovodnikam-bez-zapadnih-zapchastey-i-ingenerov-ne-oboytis</guid>
@@ -338,15 +347,6 @@
 			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153269/ben-wicks-Ia-qPL-HQdA-unsplash.jpg?no-transform" border="0" width="120" />В России создали прототипы 100-кубитных квантовых компьютера, один &mdash; на атомной платформе, второй &mdash; на ионной, сообщает ТАСС со ссылкой на пресс-службу компании &laquo;Росатом квантовые технологии&raquo;. Помимо России 100-кубитные квантовые вычислители есть только у семи стран &mdash; США, Китая, Канады, Германии, Финляндии, Франции и Японии.   Источник изображения: Ben Wicks/unsplash.com]]></description>
 			<pubDate>Wed, 30 Dec 2026 12:42:00 +0300</pubDate>
 			<category> - серверы, кластеры, суперкомпьютеры, промышленные и многопроцессорные компьютеры</category>
-		</item>
-		<item>
-			<title>Huawei тоже превратилась в серверную компанию — продажи взлетели до рекордного 1 трлн юаней</title>
-			<link>https://3dnews.ru/1153266/huawei-toge-prevratilas-v-servernuyu-kompaniyu-prodagi-vzleteli-do-rekordnogo-1-trln-yuaney</link>
-			<guid>https://3dnews.ru/1153266/huawei-toge-prevratilas-v-servernuyu-kompaniyu-prodagi-vzleteli-do-rekordnogo-1-trln-yuaney</guid>
-		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153266/huawei_pura_02.jpg?no-transform" length="227384" type="image/jpeg" />
-			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153266/huawei_pura_02.jpg?no-transform" border="0" width="120" />Компания Huawei Technologies достигла нового рекордного рубежа по выручке, составившей по итогам 2026 года 1 трлн юаней (около $150 млрд). В этом ей помогли ИИ-ускорители, и как рассказал сменяемый председатель правления Huawei Эрик Сюй (Eric Xu) в новогоднем обращении к сотрудникам и клиентам, компания планирует и дальше активно развивать это направление. Эрик Сюй отметил, что в связи с геополитической неопределенностью доступ к передовым технологическим процессам производства полупроводников, профильному оборудованию и материалам останется ограниченным в обозримом будущем. Он добавил, что что компания готовит все свои подразделения к переменам, связанным с развитием искусственного интеллекта, и уже &laquo;успешно начала этот путь&raquo;.]]></description>
-			<pubDate>Wed, 30 Dec 2026 11:23:00 +0300</pubDate>
-			<category> - рынок IT</category>
 		</item>
 		<item>
 			<title>Новая статья: Лучшие игры 2026 года: выбор читателей и редакции</title>
