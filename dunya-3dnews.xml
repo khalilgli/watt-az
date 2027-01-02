@@ -5,8 +5,8 @@
 		<link>https://3dnews.ru/</link>
 		<description>3DNews: </description>
 		<language>ru</language>
-		<pubDate>Sat, 02 Jan 2027 03:31:18 +0300</pubDate>
-		<lastBuildDate>Sat, 02 Jan 2027 03:31:18 +0300</lastBuildDate>
+		<pubDate>Sat, 02 Jan 2027 04:41:55 +0300</pubDate>
+		<lastBuildDate>Sat, 02 Jan 2027 04:41:55 +0300</lastBuildDate>
 		<docs>https://3dnews.ru//rss</docs>
 		<generator>3DNews</generator>
 		<managingEditor>nivnikov@3dnews.ru (Денис Нивников)</managingEditor>
@@ -86,6 +86,15 @@
 			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/31/1153316/ANR-SUPER-RESOLUTION-2026-2.jpg?no-transform" border="0" width="120" />Компания Apex Compute выпустила обновление 0.2.0 для своего открытого пакета рендеринга Apex Neural Rendering (ANR). Если в ноябре пользователям была доступна только бета-версия генератора кадров (ANR Frame Generation), а модели для апскейлинга и шумоподавления ещё обучались, то теперь к набору официально добавились технологии масштабирования изображения (Super Resolution) и реконструкции лучей (Ray Reconstruction). Источник изображений: VideoCardz / Apex Compute]]></description>
 			<pubDate>Thu, 31 Dec 2026 19:01:00 +0300</pubDate>
 			<category> - Искусственный интеллект, машинное обучение, нейросети</category>
+		</item>
+		<item>
+			<title>Hisense выпустила первый в мире игровой монитор на RGB Mini LED — UX 32 оценили в $1500</title>
+			<link>https://3dnews.ru/1153313/hisense-vipustila-perviy-v-mire-igrovoy-monitor-na-rgb-mini-led-ux-32-otsenili-v-1500</link>
+			<guid>https://3dnews.ru/1153313/hisense-vipustila-perviy-v-mire-igrovoy-monitor-na-rgb-mini-led-ux-32-otsenili-v-1500</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/31/1153313/Hisense-UX-32-GAMING-MONITOR-RGB-MINI-LED.jpg?no-transform" length="467589" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/31/1153313/Hisense-UX-32-GAMING-MONITOR-RGB-MINI-LED.jpg?no-transform" border="0" width="120" />Компания Hisense представила в Китае игровой монитор UX 32. В этом 32-дюймовом дисплее используется технология подсветки RGB Mini LED, ранее применявшаяся во флагманских телевизорах бренда. Устройство поддерживает два режима работы: 4K при 160 Гц или Full HD при 320 Гц. Источник изображения: Hisense]]></description>
+			<pubDate>Thu, 31 Dec 2026 17:16:00 +0300</pubDate>
+			<category> - мониторы, проекторы, ТВ-тюнеры, телевизоры</category>
 		</item>
 		<item>
 			<title>Шпион на шпионе — Anthropic напичкала Claude Desktop сетью инструментов для слежки за пользователями</title>
@@ -232,15 +241,6 @@
 			<category> - серверы, кластеры, суперкомпьютеры, промышленные и многопроцессорные компьютеры</category>
 		</item>
 		<item>
-			<title>Разработчики хотели найти дыры в защите, но выпустили монстра — Artex превратился в оружие хакеров</title>
-			<link>https://3dnews.ru/1153267/razrabotchiki-hoteli-nayti-diri-v-zashchite-no-vipustili-monstra-artex-prevratilsya-v-orugie-hakerov</link>
-			<guid>https://3dnews.ru/1153267/razrabotchiki-hoteli-nayti-diri-v-zashchite-no-vipustili-monstra-artex-prevratilsya-v-orugie-hakerov</guid>
-		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153267/notebook.jpg?no-transform" length="433244" type="image/jpeg" />
-			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153267/notebook.jpg?no-transform" border="0" width="120" />ИИ-инструмент Artex, созданный для проверки защищённости корпоративных сетей, неожиданно превратился в одну из самых серьёзных угроз кибербезопасности. После публикации в открытом доступе этот инструмент породил цунами кибератак, целями которых стали ресурсы банков, технологических компаний и учреждений здравоохранения.   Источник изображения: Andras Vas / unsplash.com]]></description>
-			<pubDate>Wed, 30 Dec 2026 11:34:00 +0300</pubDate>
-			<category> - вирусы, трояны, уязвимости в ПО, вопросы безопасности</category>
-		</item>
-		<item>
 			<title>США готовят новый удар по китайским полупроводникам — без западных запчастей и инженеров не обойтись</title>
 			<link>https://3dnews.ru/1153324/ssha-gotovyat-noviy-udar-po-kitayskim-poluprovodnikam-bez-zapadnih-zapchastey-i-ingenerov-ne-oboytis</link>
 			<guid>https://3dnews.ru/1153324/ssha-gotovyat-noviy-udar-po-kitayskim-poluprovodnikam-bez-zapadnih-zapchastey-i-ingenerov-ne-oboytis</guid>
@@ -275,15 +275,6 @@
 			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/31/1153314/Beeline_29_iOS_5_3.jpg?no-transform" border="0" width="120" />&laquo;Beeline Казахстан&raquo; объявил о расширении возможностей сервиса спутниковой мобильной связи, который был запущен совместно со Starlink Mobile в сентябре 2026 года. Теперь подключиться к спутнику Starlink по технологии Direct to Cell и оставаться на связи за пределами покрытия наземных базовых станций смогут не только владельцы Android-смартфонов, но и пользователи iPhone.   Источник изображения: &laquo;Beeline Казахстан&raquo;]]></description>
 			<pubDate>Thu, 31 Dec 2026 19:00:00 +0300</pubDate>
 			<category> - мобильные телефоны, смартфоны, сотовая связь, коммуникаторы, КПК</category>
-		</item>
-		<item>
-			<title>Hisense выпустила первый в мире игровой монитор на RGB Mini LED — UX 32 оценили в $1500</title>
-			<link>https://3dnews.ru/1153313/hisense-vipustila-perviy-v-mire-igrovoy-monitor-na-rgb-mini-led-ux-32-otsenili-v-1500</link>
-			<guid>https://3dnews.ru/1153313/hisense-vipustila-perviy-v-mire-igrovoy-monitor-na-rgb-mini-led-ux-32-otsenili-v-1500</guid>
-		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/31/1153313/Hisense-UX-32-GAMING-MONITOR-RGB-MINI-LED.jpg?no-transform" length="467589" type="image/jpeg" />
-			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/31/1153313/Hisense-UX-32-GAMING-MONITOR-RGB-MINI-LED.jpg?no-transform" border="0" width="120" />Компания Hisense представила в Китае игровой монитор UX 32. В этом 32-дюймовом дисплее используется технология подсветки RGB Mini LED, ранее применявшаяся во флагманских телевизорах бренда. Устройство поддерживает два режима работы: 4K при 160 Гц или Full HD при 320 Гц. Источник изображения: Hisense]]></description>
-			<pubDate>Thu, 31 Dec 2026 17:16:00 +0300</pubDate>
-			<category> - мониторы, проекторы, ТВ-тюнеры, телевизоры</category>
 		</item>
 		<item>
 			<title>Как книги на полке — японский метод компоновки памяти HBM обманул физиков и удивил экономистов</title>
