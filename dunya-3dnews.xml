@@ -5,8 +5,8 @@
 		<link>https://3dnews.ru/</link>
 		<description>3DNews: </description>
 		<language>ru</language>
-		<pubDate>Sat, 02 Jan 2027 07:33:24 +0300</pubDate>
-		<lastBuildDate>Sat, 02 Jan 2027 07:33:24 +0300</lastBuildDate>
+		<pubDate>Sat, 02 Jan 2027 08:28:53 +0300</pubDate>
+		<lastBuildDate>Sat, 02 Jan 2027 08:28:53 +0300</lastBuildDate>
 		<docs>https://3dnews.ru//rss</docs>
 		<generator>3DNews</generator>
 		<managingEditor>nivnikov@3dnews.ru (Денис Нивников)</managingEditor>
@@ -15,6 +15,15 @@
 		<url>https://3dnews.ru/assets/images/logo.png</url>
 		</image>
 		<atom:link href="https://3dnews.ru//rss" rel="self" type="application/rss+xml" />
+		<item>
+			<title>Asus отменила рекомендацию выбросить 239 моделей ноутбуков — тачпад удалось спасти</title>
+			<link>https://3dnews.ru/1153334/asus-otmenila-rekomendatsiyu-vibrosit-239-modeley-noutbukov-tachpad-udalos-spasti</link>
+			<guid>https://3dnews.ru/1153334/asus-otmenila-rekomendatsiyu-vibrosit-239-modeley-noutbukov-tachpad-udalos-spasti</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2027/01/01/1153334/asus_vivobook_15_x540_1600x900.jpg?no-transform" length="174630" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2027/01/01/1153334/asus_vivobook_15_x540_1600x900.jpg?no-transform" border="0" width="120" />Asus пересмотрела рекомендации владельцам 239 моделей устаревших ноутбуков, в драйвере тачпада которых обнаружили уязвимость. Компания больше не призывает пользователей прекращать эксплуатацию этих устройств, хотя возобновлять поддержку проблемного программного обеспечения она не собирается.   Источник изображения: Asus]]></description>
+			<pubDate>Fri, 01 Jan 2027 23:11:59 +0300</pubDate>
+			<category> - вирусы, трояны, уязвимости в ПО, вопросы безопасности</category>
+		</item>
 		<item>
 			<title>Google встретила Новый год резким повышением цен на смартфоны Pixel 11</title>
 			<link>https://3dnews.ru/1153333/google-vstretila-noviy-god-rezkim-povisheniem-tsen-na-smartfoni-pixel-11</link>
@@ -232,15 +241,6 @@
 			<category> - Шифрование и защита данных</category>
 		</item>
 		<item>
-			<title>В России построили два 100-кубитных квантовых компьютера</title>
-			<link>https://3dnews.ru/1153269/v-rossii-postroili-dva-100kubitnih-kvantovih-kompyutera</link>
-			<guid>https://3dnews.ru/1153269/v-rossii-postroili-dva-100kubitnih-kvantovih-kompyutera</guid>
-		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153269/ben-wicks-Ia-qPL-HQdA-unsplash.jpg?no-transform" length="915076" type="image/jpeg" />
-			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153269/ben-wicks-Ia-qPL-HQdA-unsplash.jpg?no-transform" border="0" width="120" />В России создали прототипы 100-кубитных квантовых компьютера, один &mdash; на атомной платформе, второй &mdash; на ионной, сообщает ТАСС со ссылкой на пресс-службу компании &laquo;Росатом квантовые технологии&raquo;. Помимо России 100-кубитные квантовые вычислители есть только у семи стран &mdash; США, Китая, Канады, Германии, Финляндии, Франции и Японии.   Источник изображения: Ben Wicks/unsplash.com]]></description>
-			<pubDate>Wed, 30 Dec 2026 12:42:00 +0300</pubDate>
-			<category> - серверы, кластеры, суперкомпьютеры, промышленные и многопроцессорные компьютеры</category>
-		</item>
-		<item>
 			<title>США готовят новый удар по китайским полупроводникам — без западных запчастей и инженеров не обойтись</title>
 			<link>https://3dnews.ru/1153324/ssha-gotovyat-noviy-udar-po-kitayskim-poluprovodnikam-bez-zapadnih-zapchastey-i-ingenerov-ne-oboytis</link>
 			<guid>https://3dnews.ru/1153324/ssha-gotovyat-noviy-udar-po-kitayskim-poluprovodnikam-bez-zapadnih-zapchastey-i-ingenerov-ne-oboytis</guid>
@@ -331,6 +331,15 @@
 			<category> - мир роботехники</category>
 		</item>
 		<item>
+			<title>В России построили два 100-кубитных квантовых компьютера</title>
+			<link>https://3dnews.ru/1153269/v-rossii-postroili-dva-100kubitnih-kvantovih-kompyutera</link>
+			<guid>https://3dnews.ru/1153269/v-rossii-postroili-dva-100kubitnih-kvantovih-kompyutera</guid>
+		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153269/ben-wicks-Ia-qPL-HQdA-unsplash.jpg?no-transform" length="915076" type="image/jpeg" />
+			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/30/1153269/ben-wicks-Ia-qPL-HQdA-unsplash.jpg?no-transform" border="0" width="120" />В России создали прототипы 100-кубитных квантовых компьютера, один &mdash; на атомной платформе, второй &mdash; на ионной, сообщает ТАСС со ссылкой на пресс-службу компании &laquo;Росатом квантовые технологии&raquo;. Помимо России 100-кубитные квантовые вычислители есть только у семи стран &mdash; США, Китая, Канады, Германии, Финляндии, Франции и Японии.   Источник изображения: Ben Wicks/unsplash.com]]></description>
+			<pubDate>Wed, 30 Dec 2026 12:42:00 +0300</pubDate>
+			<category> - серверы, кластеры, суперкомпьютеры, промышленные и многопроцессорные компьютеры</category>
+		</item>
+		<item>
 			<title>Huawei тоже превратилась в серверную компанию — продажи взлетели до рекордного 1 трлн юаней</title>
 			<link>https://3dnews.ru/1153266/huawei-toge-prevratilas-v-servernuyu-kompaniyu-prodagi-vzleteli-do-rekordnogo-1-trln-yuaney</link>
 			<guid>https://3dnews.ru/1153266/huawei-toge-prevratilas-v-servernuyu-kompaniyu-prodagi-vzleteli-do-rekordnogo-1-trln-yuaney</guid>
@@ -347,15 +356,6 @@
 			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2026/12/23/1153033/mural2026.jpg?no-transform" border="0" width="120" />Пусть никто не говорит, что в 2026-ом вышло мало достойных игр! Вообще-то их оказалось столько, что мнения о том, какую назвать лучшей, в нашей редакции разделились, как никогда прежде. Плюс еще GTA VI своей сумасшедшей гравитацией искажала все попытки выделить каждому классному релизу столько времени, сколько он заслуживает. Но мы постарались, и результаты оказались неожиданными…]]></description>
 			<pubDate>Sat, 02 Jan 2027 00:00:00 +0300</pubDate>
 			<category> - Итоги</category>
-		</item>
-		<item>
-			<title>Asus отменила рекомендацию выбросить 239 моделей ноутбуков — тачпад удалось спасти</title>
-			<link>https://3dnews.ru/1153334/asus-otmenila-rekomendatsiyu-vibrosit-239-modeley-noutbukov-tachpad-udalos-spasti</link>
-			<guid>https://3dnews.ru/1153334/asus-otmenila-rekomendatsiyu-vibrosit-239-modeley-noutbukov-tachpad-udalos-spasti</guid>
-		<enclosure url="https://cdn.3dnews.ru/assets/external/illustrations/2027/01/01/1153334/asus_vivobook_15_x540_1600x900.jpg?no-transform" length="174630" type="image/jpeg" />
-			<description><![CDATA[<img align="left" hspace="10" src="https://cdn.3dnews.ru/assets/external/illustrations/2027/01/01/1153334/asus_vivobook_15_x540_1600x900.jpg?no-transform" border="0" width="120" />Asus пересмотрела рекомендации владельцам 239 моделей устаревших ноутбуков, в драйвере тачпада которых обнаружили уязвимость. Компания больше не призывает пользователей прекращать эксплуатацию этих устройств, хотя возобновлять поддержку проблемного программного обеспечения она не собирается.   Источник изображения: Asus]]></description>
-			<pubDate>Fri, 01 Jan 2027 23:11:59 +0300</pubDate>
-			<category> - вирусы, трояны, уязвимости в ПО, вопросы безопасности</category>
 		</item>
 		<item>
 			<title>Китай тоже задумался о рисках и регулировании ИИ</title>

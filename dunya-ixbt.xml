@@ -8,7 +8,7 @@
     xmlns:ixbt="http://www.ixbt.com/export/"
 >
         <channel>
-        <lastBuildDate>Sat, 02 Jan 2027 07:25:00 +0300</lastBuildDate>
+        <lastBuildDate>Sat, 02 Jan 2027 08:21:00 +0300</lastBuildDate>
                     <title>iXBT.com</title>
                             <description>Все о технике и технологиях</description>
                 <link>https://www.ixbt.com</link>
@@ -17,6 +17,126 @@
         <ixbt:brand-color>#552EC7</ixbt:brand-color>
                     <ixbt:logo-url>https://cdn.ixbt.com/objects/images/ixbt/logo.png</ixbt:logo-url>
         
+                    <item>
+                
+                <guid isPermaLink="false">87e47fbda78754cf4a3c91dc81f9f229</guid>
+                <pubDate>Sat, 02 Jan 2027 08:21:00 +0300</pubDate>
+                <title>Мечта всех, кто устал от «лопат» и выпирающих камер: Meizu раскрыла характеристики квадратного AI Square</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1851051/media-648e37edb79134ce96d9aba4bdec022d0589d3098797ef0fca67691123c5acb7.png" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1851051/media-648e37edb79134ce96d9aba4bdec022d0589d3098797ef0fca67691123c5acb7.png"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>Он получит камеру Samsung на 50 Мп</h2><p> Компания Meizu опубликовала новый тизер нестандартного компактного устройства Meizu AI Square, продажи которого начнутся 6 января. </p><p> Производитель раскрыл подробности о фотовозможностях новинки: аппарат оснастили основной камерой мобильного класса Samsung JN1 с разрешением 50 Мп и оптическим форматом 1/2,76 дюйма. Примечательной особенностью конструкции стала абсолютно плоская задняя панель без малейшего выступающего блока объектива. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1851051/media-648e37edb79134ce96d9aba4bdec022d0589d3098797ef0fca67691123c5acb7.png" alt=""/> <figcaption>Изображение: ithome // Meizu // https://www.ithome.com/1/050/877.htm</figcaption> </figure><p> Meizu AI Square выступает как вспомогательный гаджет в дополнение к основному телефону. Лицевую сторону занимает нестандартный 4-дюймовый квадратный дисплей с одинаковой рамкой со всех четырех сторон, тогда как задняя часть выполнена в виде цельной ровной панели. </p><p> Согласно более ранним данным сетевого инсайдера Digital Chat Station, гаджет весит всего 99 граммов, а его корпус изготовлен из поликарбоната. В оснащение инженерного образца вошли OLED-матрица с разрешением 1200 × 1080 пикселей и частотой обновления 120 Гц, восьмиядерный чип Unisoc с поддержкой сетей 5G, 8 ГБ оперативной памяти и аккумулятор емкостью 2450 мА·ч с поддержкой быстрой зарядки мощностью 33 Вт. </p> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>Jin</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/02/mecta-vsex-kto-ustal-ot-lopat-i-vypiraiushhix-kamer-meizu-raskryla-xarakteristiki-kvadratnogo-ai-square.html</link>
+            </item>
+                    <item>
+                
+                <guid isPermaLink="false">dddb602a89371ea38d140ea3044bd58a</guid>
+                <pubDate>Sat, 02 Jan 2027 08:11:00 +0300</pubDate>
+                <title>Конец игровым движкам? Grok 5 за пару часов собрал в прямом эфире 3D-шутер на 300 к/с прямо в браузере</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1851048/media-dc59f2c358a6fc0b1631249874ebed95fb2cc813c35a9349ada6fb1c5c101717.png" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1851048/media-dc59f2c358a6fc0b1631249874ebed95fb2cc813c35a9349ada6fb1c5c101717.png"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>Блогер Max Blade проверил закрытую бета-версию модели Илона Маска в деле</h2><p> Стример и разработчик под псевдонимом Max Blade продемонстрировал возможности новой языковой модели Grok 5 в создании видеоигр с нуля. </p><p> Во время прямой трансляции автор всего за пару часов сгенерировал полноценный 3D-шутер от первого лица с эффектом нагрудной камеры под названием Mayday, написав весь код исключительно силами искусственного интеллекта без привлечения сторонних игровых движков вроде Unreal Engine или Unity. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1851048/media-dc59f2c358a6fc0b1631249874ebed95fb2cc813c35a9349ada6fb1c5c101717.png" alt=""/> <figcaption>Изображение: Mayday // https://t.co/FjO3bmv869</figcaption> </figure><p> Главная особенность проекта заключается в его технической реализации и производительности: игра работает непосредственно в окне веб-браузера и не требует установки на компьютер. По словам самого автора стрима, участники чата, подключившиеся к совместным матчам, фиксировали частоту кадров свыше 300 к/c на системах с дискретными видеокартами. Локация предлагает динамичные перестрелки с полноценной физикой движения, анимацией и звуковым сопровождением. </p><figure> </figure><p> На публикацию блогера в социальной сети X уже обратил внимание сам Илон Маск, репостнув запись с демонстрацией геймплея. Ранее глава SpaceX неоднократно заявлял, что алгоритмы нового поколения позволят любому пользователю генерировать сложные интерактивные миры по текстовому запросу без команды программистов. </p><p> Опробовать сгенерированный в прямом эфире шутер Mayday в браузере уже <a href="https://opengame.io/g/28kxsjz3pg">может любой желающий.</a> </p><h2>Читайте ещё материалы по теме:</h2> <ul> <li> <a href="https://www.ixbt.com/news/2027/01/01/mask-sderzal-obeshhanie-grok-5-sozdal-gonku-po-vsemu-san-francisko-i-ee-dovedut-do-reliza.html">Маск сдержал обещание: Grok 5 создал гонку по всему Сан-Франциско, и ее доведут до релиза</a> </li> <li> <a href="https://www.ixbt.com/news/2027/01/01/spacex-predstavila-grok-5-odnu-iz-silneisix-modelei-ii.html">SpaceX представила Grok 5 — одну из сильнейших моделей ИИ</a> </li> <li> <a href="https://www.ixbt.com/news/2026/12/31/ilon-mask-anonsiroval-ii-grok-5-kotoryi-prevosxodit-sushhestvuiushhie-peredovye-modeli.html">Илон Маск анонсировал ИИ Grok 5, который превосходит существующие передовые модели</a> </li> </ul> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>Jin</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/02/konec-igrovym-dvizkam-grok-5-za-paru-casov-sobral-v-priamom-efire-3d-suter-na-300-ks-priamo-v-brauzere.html</link>
+            </item>
+                    <item>
+                
+                <guid isPermaLink="false">024ce4ccf2f2e8d65e447865127c38df</guid>
+                <pubDate>Sat, 02 Jan 2027 07:55:00 +0300</pubDate>
+                <title>Samsung ломает традиции: названа точная дата анонса Galaxy S27 — в линейке впервые появится Galaxy S27 Pro</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1851044/media-7deb044ba6c58b0b909db32d81837449abf49dad5f7e12da92b8f7b98e5c4d76.png" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1851044/media-7deb044ba6c58b0b909db32d81837449abf49dad5f7e12da92b8f7b98e5c4d76.png"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>Большая презентация Galaxy Unpacked состоится 17 февраля 2027 года</h2><p> Авторитетный информатор Ахмед Квайдер опубликовал в социальной сети X подтверждённую дату следующей крупной презентации Samsung Galaxy Unpacked — мероприятие назначено на 17 февраля 2027 года. </p><p> По его сведениям, южнокорейский гигант отойдёт от привычной формулы с тремя аппаратами и выведет на сцену сразу квартет флагманов: базовый Galaxy S27, увеличенный Galaxy S27+, совершенно новую промежуточную версию Galaxy S27 Pro и топовый Galaxy S27 Ultra. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1851044/media-7deb044ba6c58b0b909db32d81837449abf49dad5f7e12da92b8f7b98e5c4d76.png" alt=""/> <figcaption>Изображение: AhmedQwaider888 // https://x.com/AhmedQwaider888/status/2138932510583038204</figcaption> </figure><p> Ранее мы уже <a href="https://www.ixbt.com/news/2027/01/01/zdat-ostalos-47-dnei-raskryta-data-premery-lineiki-samsung-galaxy-s27.html">сообщали</a>, что другой известный инсайдер называл эту же самую дату проведения февральской презентации, и независимое совпадение данных из разных каналов напрямую подтверждает высокую достоверность утечки. </p><p> К публикациям самого Ахмеда Квайдера в индустрии также относятся с большим доверием из-за его послужного списка: в прошлые годы он безошибочно раскрывал ключевые характеристики, цветовые палитры и точные параметры экранов и батарей линеек Galaxy S23, Galaxy S24 и Galaxy S25 задолго до релиза благодаря доступам к ранним маркетинговым материалам для дистрибуторов. </p><h2>Читайте ещё материалы по теме:</h2> <ul> <li> <a href="https://www.ixbt.com/news/2026/12/27/samsung-galaxy-s27-galaxy-s27-pro-i-galaxy-s27-ultra-predstaviat-v-fevrale-raskryty-neozidannye-cveta-galaxy-s27-ultra.html">Samsung Galaxy S27, Galaxy S27 Pro и Galaxy S27 Ultra представят в феврале — раскрыты неожиданные цвета Galaxy S27 Ultra</a> </li> </ul> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>Jin</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/02/samsung-lomaet-tradicii-nazvana-tocnaia-data-anonsa-galaxy-s27-v-lineike-vpervye-poiavitsia-galaxy-s27-pro.html</link>
+            </item>
+                    <item>
+                
+                <guid isPermaLink="false">78940d3c76a0e12d6f6560dbdda7024c</guid>
+                <pubDate>Sat, 02 Jan 2027 07:49:00 +0300</pubDate>
+                <title>Самая «быстрая» комета в истории нацелилась на Землю: россияне смогут увидеть Энке</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1851043/media-a0e1f6b81d3fd90ec012802b4840d93fba1d68482aee3bdae18fc4534868265f.png" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1851043/media-a0e1f6b81d3fd90ec012802b4840d93fba1d68482aee3bdae18fc4534868265f.png"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>Оптимальное окно для наблюдений откроется около 20 января, а в день максимального сближения с планетой объект скроется у горизонта</h2><p> В январе у наблюдателей в России появится редкий шанс рассмотреть на ночном небе знаменитую комету Энке, которая выйдет на наиболее удачную для изучения позицию. </p><p> Как рассказал старший научный сотрудник Института прикладной астрономии РАН Николай Железнов, разглядеть космическую странницу невооруженным глазом не удастся, поэтому для охоты за ней потребуется как минимум бинокль или любительский телескоп. Пик сближения с нашей планетой намечен на 3 февраля, однако в эту дату небесное тело опустится слишком низко к горизонту и окажется недоступным для обзора. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1851043/media-a0e1f6b81d3fd90ec012802b4840d93fba1d68482aee3bdae18fc4534868265f.png" alt=""/> <figcaption>Создано ИИ для IXBT.com</figcaption> </figure><p> Наиболее благоприятные условия для наблюдения сложатся ориентировочно 20 января, когда объект заметно прибавит в яркости и поднимется достаточно высоко в западной части небосвода. По расчетам специалистов, именно в этот период конфигурация орбиты позволит рассмотреть комету без помех со стороны плотных слоев атмосферы у линии горизонта, характерных для начала февраля. </p><p> Комету Энке впервые зафиксировал французский исследователь Пьер Мешен еще в 1786 году. Небесное тело выделяется среди всех известных аналогов рекордной скоростью обращения вокруг Солнца — полный виток по орбите занимает у него меньше 3,3 года. Вытянутая траектория движения объекта пересекает пути Венеры, Земли и Марса, а шлейф оставленных им частиц ежегодно порождает известный метеорный поток Тауриды. </p> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>Jin</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/02/samaia-bystraia-kometa-v-istorii-nacelilas-na-zemliu-rossiiane-smogut-uvidet-enke.html</link>
+            </item>
+                    <item>
+                
+                <guid isPermaLink="false">17bf3a3f006ea4a43392cbe351c30d88</guid>
+                <pubDate>Sat, 02 Jan 2027 07:43:00 +0300</pubDate>
+                <title>То, чего не смогли Samsung и Apple: экран без складки и кинокартинку ARRI покажут в новом Honor</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1851040/media-3d2d9e5ce8b126812abcb864b3a7fa2e2b36a5bce06988a139939b97761348be.png" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1851040/media-3d2d9e5ce8b126812abcb864b3a7fa2e2b36a5bce06988a139939b97761348be.png"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>Вместе с первым широкоформатным гибким аппаратом компания привезет на MWC 2027 таинственное устройство для съемки</h2><p> Глава Honor Ли Цзянь официально подтвердил на своей странице в Weibo, что первый широкоформатный складной смартфон компании покажут на выставке MWC 2027, которая пройдет с 1 по 4 марта в Барселоне. </p><p> Топ-менеджер охарактеризовал новинку как первую гибкую модель с кинематографической цветопередачей ARRI, но не стал раскрывать ее коммерческое название, цены и точные характеристики. Вместе со смартфоном на стенде компании дебютирует еще одно совершенно новое устройство для съемки, подробности о котором пока держатся в секрете. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1851040/media-3d2d9e5ce8b126812abcb864b3a7fa2e2b36a5bce06988a139939b97761348be.png" alt=""/> <figcaption>Создано ИИ для IXBT.com</figcaption> </figure><p> Ранее в ноябре руководитель бренда уже анонсировал выход широкой раскладушки в марте 2027 года, пообещав, что ее внутренний дисплей будет полностью лишен заметной складки на сгибе. Технологический альянс Honor и немецкого производителя кинотехники ARRI стартовал на прошлогодней выставке MWC в марте 2026 года. Первым плодом этого сотрудничества стал необычный Honor Robot Phone, поступивший в продажу в августе и отметившийся съемками на кинофестивалях в Каннах, Шанхае и Венеции. </p><p> В сентябре 2026 года линейку развила серия флагманов Honor Magic9, которую Ли Цзянь назвал полноценной кинокамерой, умещающейся в одной руке, — на эти смартфоны сняли ряд проектов, включая работу оператора Януша Каминского. В декабре партнеры углубили кооперацию и запустили совместную исследовательскую лабораторию, сосредоточенную на алгоритмах освещения, цветопередачи и портретной фотографии, а также анонсировали образовательные курсы и конкурс для авторов видеоконтента. </p><h2>Читайте ещё материалы по теме:</h2> <ul> <li> <a href="https://www.ixbt.com/news/2026/12/27/samsung-i-huawei-podvintes-pervyi-sirokoformatnyi-skladnoi-smartfon-honor-polucit-ekran-bez-skladki-i-bolsuiu-batareiu.html">Samsung и Huawei, подвиньтесь: первый широкоформатный складной смартфон Honor получит экран без складки и большую батарею</a> </li> <li> <a href="https://www.ixbt.com/news/2026/12/28/odna-batareia-kak-dve-u-iphone-duo-pervyi-sirokoformatnyi-skladnoi-smartfon-honor-prosel-sertifikaciiu-s-akkumuliatorom-bolee-7000-mac.html">Одна батарея как две у iPhone Duo: первый широкоформатный складной смартфон Honor прошёл сертификацию с аккумулятором более 7000 мА·ч</a> </li> </ul> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>Jin</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/02/to-cego-ne-smogli-samsung-i-apple-ekran-bez-skladki-i-kinokartinku-arri-pokazut-v-novom-honor.html</link>
+            </item>
+                    <item>
+                
+                <guid isPermaLink="false">6c2729f6e71055a36052db59c2663802</guid>
+                <pubDate>Sat, 02 Jan 2027 07:38:00 +0300</pubDate>
+                <title>Samsung скопировала блок камер iPhone 18 Pro Max: живые фото макетов Galaxy S27 Ultra и S27 Pro</title>
+                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1851037/media-5be9592e667b02470e7a2315b5b10d03723d38d8d9ee1b134a006007ee7258a6.png" width="1600" height="1200" />
+                                                    <enclosure
+                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1851037/media-5be9592e667b02470e7a2315b5b10d03723d38d8d9ee1b134a006007ee7258a6.png"
+                        length="0"
+                        type="image/jpeg"
+                    />
+                                <content:encoded>
+                                            <![CDATA[<h2>Прямоугольный выступ, острые грани и ценник до 1749 долларов</h2><p> В сети опубликовали свежие живые снимки макетов смартфонов Samsung Galaxy S27 Ultra в белом цвете и Galaxy S27 Pro в черном исполнении. Оба аппарата отказались от плавных обводов в пользу строгой геометрии с полностью плоскими гранями, ровными панелями и острыми углами. Версия Ultra сохранила слот для пера S Pen снизу, тогда как компактный Pro лишен стилуса. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1851037/media-5be9592e667b02470e7a2315b5b10d03723d38d8d9ee1b134a006007ee7258a6.png" alt=""/> <figcaption>Изображение: jamonline // https://jamonline.ph/reviews/unboxing-and-hands-on/samsung-galaxy-s27-ultra-pro-dummy-hands-on/</figcaption> </figure><p> Главное изменение коснулось тыльной панели: вместо раздельных колец инженеры применили широкий прямоугольный подиум почти во всю ширину корпуса. Слева вертикально размещены два крупных объектива, рядом находится овальный вырез с парой датчиков и вспышкой, а правая часть площадки пустует. Тут заметно прямое сходство блоков камер с iPhone 18 Pro Max. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1851039/media-308a9e21c84aaaa69af86c0cdb471effb5cd172a670cee9a0da9f19818d568ae.png" alt=""/> <figcaption>Изображение: jamonline // https://jamonline.ph/reviews/unboxing-and-hands-on/samsung-galaxy-s27-ultra-pro-dummy-hands-on/</figcaption> </figure><figure> <img src="https://cdn.ixbt.site/ixbt-images/1851038/media-365c3d386a09443a1245dc986b0c495b8ae70e9dddc895e236179d13c3afba18.png" alt=""/> <figcaption>Изображение: jamonline // https://jamonline.ph/reviews/unboxing-and-hands-on/samsung-galaxy-s27-ultra-pro-dummy-hands-on/</figcaption> </figure><p> Galaxy S27 Ultra приписывают 6,9-дюймовый экран, чип Snapdragon 8 Elite Extreme Gen 6, батарею на 5700 мА·ч и камеры на 200, 50 и 50 Мп без трехкратного телевика. Модель Pro получит 6,5-дюймовый дисплей и аккумулятор на 5200 мА·ч. По утечкам, цены в Европе составят 1550 евро (1643 доллара) за Pro и 1650 евро (1749 долларов) за Ultra перед февральской презентацией. </p> ]]>
+                                    </content:encoded>
+                                                            
+                        <dc:creator>Jin</dc:creator>
+                        
+                                    
+                <link>https://www.ixbt.com/news/2027/01/02/samsung-skopirovala-blok-kamer-iphone-18-pro-max-zivye-foto-maketov-galaxy-s27-ultra-i-s27-pro.html</link>
+            </item>
                     <item>
                 
                 <guid isPermaLink="false">784bee151ce1414f435c463ef74a1b09</guid>
@@ -896,126 +1016,6 @@
                         
                                     
                 <link>https://www.ixbt.com/news/2027/01/01/iaponcy-prokacali-mitsubishi-pajero-toyota-land-cruiser-300-nissan-patrol-y63-i-lexus-gx550h.html</link>
-            </item>
-                    <item>
-                
-                <guid isPermaLink="false">e55cd96c3dc59c31e2f6642664c0bdc4</guid>
-                <pubDate>Fri, 01 Jan 2027 12:31:00 +0300</pubDate>
-                <title>Четыре человека за 60 дней обучили ИИ-модель на 2,66 трлн параметров, которая обходит DeepSeek V4 Pro</title>
-                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850858/media-faabc2d19ce6e9f9a98a8e80519c63d2035c765f399299f5ec0a04b5735c9f5e.webp" width="1600" height="1200" />
-                                                    <enclosure
-                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850858/media-faabc2d19ce6e9f9a98a8e80519c63d2035c765f399299f5ec0a04b5735c9f5e.webp"
-                        length="0"
-                        type="image/jpeg"
-                    />
-                                <content:encoded>
-                                            <![CDATA[<h2>Открытая ИИ-модель от бывшего соучредителя xAI Игоря Бабушкина</h2><p> River AI представила открытую базовую модель River-1-Base, которую команда из четырёх человек разработала и обучила примерно за 60 дней. В отдельных тестах новинка превзошла DeepSeek V4 Pro Base, хотя для её обучения потребовалось примерно вдвое меньше вычислительных ресурсов и обучающих данных. River AI основал бывший соучредитель xAI Игорь Бабушкин. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850864/media-33cd1310b0046e97c2b84a981b17de60d013938224888b653f98e04224e3f75b.jpg" alt=""/> <figcaption>Изображение: ИИ Gemini // https://gemini.google.com/</figcaption> </figure><p> Модель построена на архитектуре Mixture of Experts (MoE) и насчитывает 2,66 трлн параметров, однако при обработке каждого токена активируется только 52,8 млрд. В её составе 1536 экспертов, из которых одновременно задействуются 16. Модель поддерживает контекстное окно на миллион токенов. Для обучения использовали кластер из 2304 ускорителей Nvidia GB300, средняя эффективность использования вычислительных ресурсов достигла 57,3%. Собственный обучающий движок и библиотеку для обмена данными между ускорителями команда написала на Rust и CUDA. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850858/media-faabc2d19ce6e9f9a98a8e80519c63d2035c765f399299f5ec0a04b5735c9f5e.webp" alt=""/> <figcaption>Изображение: River AI (опубликовано ITHome) // https://www.ithome.com/1/050/790.htm</figcaption> </figure><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850859/media-79f5794846e37a51c6ad4f09c83500224ed86ab1dd23da9371f891ea26710977.webp" alt=""/> <figcaption>Изображение: River AI (опубликовано ITHome) // https://www.ithome.com/1/050/790.htm</figcaption> </figure><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850860/media-4d40ce071e2c41dd533c72dbf9a8207c7f43fb49c7d76c3146e681d9158c1e2a.webp" alt=""/> <figcaption>Изображение: River AI (опубликовано ITHome) // https://www.ithome.com/1/050/790.htm</figcaption> </figure><p> На обучение ушло 15,42 трлн токенов и около 1,38 млн часов работы GPU. По расчётам River AI, при условной стоимости аренды одного GB300 в $5,45 за час обучение обошлось примерно в $7,5 млн. В сравнении с DeepSeek V4 Pro Base модель показала более высокие результаты в нескольких тестах: SWE-bench Verified Func — 59,91% против 44,40%, MATH — 82,18% против 71,24%, GPQA Diamond — 57,07% против 51,52%. В тесте длинного контекста LongBench-v2 при 256 тыс. токенов результат составил 50,50% против 47,71%. </p><p> River AI также опубликовала веса модели: полный набор контрольных точек занимает 5,32 ТБ и размещён на Hugging Face. Лицензия разрешает коммерческое использование, изменение и распространение модели без роялти. Однако в ней есть необычное условие: любые ИИ-модели, созданные с использованием материалов или результатов River-1, должны начинать своё название с River-1. </p> ]]>
-                                    </content:encoded>
-                                                            
-                        <dc:creator>Dexter</dc:creator>
-                        
-                                    
-                <link>https://www.ixbt.com/news/2027/01/01/cetyre-celoveka-za-60-dnei-obucili-ii-model-na-266-trln-parametrov-kotoraia-obxodit-deepseek-v4-pro.html</link>
-            </item>
-                    <item>
-                
-                <guid isPermaLink="false">18b35d5cc605b99d4b450498807810cd</guid>
-                <pubDate>Fri, 01 Jan 2027 12:14:00 +0300</pubDate>
-                <title>На орбите происходит что-то непонятное: китайские спутники слились в одну точку на радаре, а потом появился третий объект</title>
-                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850850/media-04532c462ba1d01673732365aa11a6cb57f4b45ed8b2a64a79f751a6a94ae070.webp" width="1600" height="1200" />
-                                                    <enclosure
-                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850850/media-04532c462ba1d01673732365aa11a6cb57f4b45ed8b2a64a79f751a6a94ae070.webp"
-                        length="0"
-                        type="image/jpeg"
-                    />
-                                <content:encoded>
-                                            <![CDATA[<h2>И всё это — рядом с орбитами Starlink</h2><p> Два китайских экспериментальных спутника «Шиянь-32-02» и «Шиянь-32-03» 25 декабря сблизились на расстояние менее одного километра, после чего рядом с ними появился третий космический объект. На необычное орбитальное маневрирование обратили внимание аналитики американской компании Integrity ISR, изучившие данные наблюдений. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850850/media-04532c462ba1d01673732365aa11a6cb57f4b45ed8b2a64a79f751a6a94ae070.webp" alt=""/> <figcaption>Изображение: ИИ Gemini // https://gemini.google.com/</figcaption> </figure><p> До сближения спутники около десяти дней летели строем. Во время манёвра они подошли настолько близко, что на радарных изображениях их отметки слились. После расхождения аппаратов система наблюдения LeoLabs обнаружила три ранее не отслеживавшихся объекта. </p><p> По оценке Integrity ISR, один из них, вероятно, представляет собой небольшой субспутник, намеренно выпущенный одним из аппаратов. Два других объекта могут быть лёгкими элементами механизма его отделения. Анализ орбитальных данных указывает на запланированный выброс объектов, а не на столкновение. Оба исходных спутника, судя по наблюдениям, сохранили работоспособность. </p><p> Район орбиты, где произошло сближение, используют сотни спутников Starlink, однако аналитики не обнаружили признаков того, что манёвр был направлен против группировки SpaceX. Теперь специалисты будут следить за новым объектом: ключевой вопрос — начнёт ли он самостоятельно менять орбиту. </p> ]]>
-                                    </content:encoded>
-                                                            
-                        <dc:creator>Dexter</dc:creator>
-                        
-                                    
-                <link>https://www.ixbt.com/news/2027/01/01/na-orbite-proisxodit-cto-to-neponiatnoe-kitaiskie-sputniki-slilis-v-odnu-tocku-na-radare-a-potom-poiavilsia-tretii-obieekt.html</link>
-            </item>
-                    <item>
-                
-                <guid isPermaLink="false">0f5d8b677f7efae752856fc852b4ca1e</guid>
-                <pubDate>Fri, 01 Jan 2027 11:58:00 +0300</pubDate>
-                <title>GeForce GTX 1650 подключили к смартфону Poco X3 Pro: Counter-Strike: Source выдает 180 FPS, Left 4 Dead 2 — 80 FPS</title>
-                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850844/media-c0b0fe46ee9322d23d4042e06a3d4dfe5a937adbffa6157c3dd15a09ea8a0964.jpg" width="1600" height="1200" />
-                                                    <enclosure
-                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850844/media-c0b0fe46ee9322d23d4042e06a3d4dfe5a937adbffa6157c3dd15a09ea8a0964.jpg"
-                        length="0"
-                        type="image/jpeg"
-                    />
-                                <content:encoded>
-                                            <![CDATA[<h2>Старый смартфон превратился в игровую консоль</h2><p> Бразильский энтузиаст подключил настольную видеокарту Nvidia GeForce GTX 1650 к смартфону Poco X3 Pro 2021 года выпуска. Для этого он изучил схемы материнской платы и обнаружил два неиспользуемых интерфейса PCIe, связанных с однокристальной системой Snapdragon 860. К одному из них экспериментатор напрямую подключил разъём OCuLink для внешней видеокарты. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850844/media-c0b0fe46ee9322d23d4042e06a3d4dfe5a937adbffa6157c3dd15a09ea8a0964.jpg" alt=""/> <figcaption>Изображение: DZTerror // https://www.youtube.com/watch?v=r8FLqoUdreA&amp;t=1s</figcaption> </figure><p> На смартфон установили Ubuntu Linux, а для запуска программ под архитектуру x86 использовали FEX — инструмент, переводящий соответствующие инструкции для выполнения на ARM-процессоре. В результате Poco X3 Pro смог запускать полноценные компьютерные игры с помощью внешней видеокарты. </p><figure> </figure><p> В Counter-Strike: Source удалось получить до 180 кадров в секунду, в Left 4 Dead 2 — около 80 FPS, а в Resident Evil 2 Remake — примерно 30 FPS. </p><h2>Читайте ещё материалы по теме:</h2> <ul> <li> <a href="https://www.ixbt.com/news/2026/12/30/entuziasty-razblokiruiut-skrytye-vozmoznosti-videokart-nvidia-geforce-gtx-1650-prevratili-v-podobie-gtx-1660-ti-a-rtx-4050-uskorili-vdvoe.html">Энтузиасты разблокируют скрытые возможности видеокарт Nvidia: GeForce GTX 1650 превратили в подобие GTX 1660 Ti, а RTX 4050 ускорили вдвое</a> </li> </ul> ]]>
-                                    </content:encoded>
-                                                            
-                        <dc:creator>Dexter</dc:creator>
-                        
-                                    
-                <link>https://www.ixbt.com/news/2027/01/01/geforce-gtx-1650-podkliucili-k-smartfonu-poco-x3-pro-counter-strike-source-vydaet-180-fps-left-4-dead-2-80-fps.html</link>
-            </item>
-                    <item>
-                
-                <guid isPermaLink="false">6c811c245ca1ac92e3dcd2dda44bb9a3</guid>
-                <pubDate>Fri, 01 Jan 2027 11:40:00 +0300</pubDate>
-                <title> Honor Win Turbo — самый мощный субфлагман в мире по версии AnTuTu. Redmi Turbo 5 и Honor 600 Pro вошли в топ-10</title>
-                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850838/media-6a736ae1eeb7ff39a53d77c329ef25672452e2c00f0c00b6e5505ac00bf77b59.jpg" width="1600" height="1200" />
-                                                    <enclosure
-                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850838/media-6a736ae1eeb7ff39a53d77c329ef25672452e2c00f0c00b6e5505ac00bf77b59.jpg"
-                        length="0"
-                        type="image/jpeg"
-                    />
-                                <content:encoded>
-                                            <![CDATA[<h2>Qualcomm в этом рейтинге места нет</h2><p> Бенчмарк AnTuTu опубликовал рейтинг производительности субфлагманов за декабрь 2026 года. Первое место занял Honor Win Turbo, построенный на платформе MediaTek Dimensity 8500 Elite. Средний результат производительности составил 2 331 227 баллов. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850838/media-6a736ae1eeb7ff39a53d77c329ef25672452e2c00f0c00b6e5505ac00bf77b59.jpg" alt=""/> <figcaption>Изображение: Honor // https://www.honor.com/cn/phones/honor-win-turbo/</figcaption> </figure><p> На втором месте Oppo Reno17 Pro на SoC Dimensity 8550 Super — 2 315 039 баллов, на третьем — Oppo K15 Pro на Dimensity 8500 Super (2 294 034 балла). Все три лидера представлены в конфигурациях с 12 ГБ оперативной и 512 ГБ флеш-памяти. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850839/media-44a0fbd62a4dfe8690a81393dc1a09178c9f81affb2fa251c914dc810d530479.png" alt=""/> <figcaption>Изображение: AnTuTu // https://antutu.com/doc/139057</figcaption> </figure><p> В топ-10 также вошли: iQOO Z11, Oppo Reno 16, Xiaomi 17T, iQOO Z10 Turbo, REDMI Turbo 5, Oppo K13 Turbo 5G и Honor 600 Pro. </p><p> Рейтинг составлен на основе средних результатов AnTuTu V12 за период с 1 по 31 декабря. </p><p> В AnTuTu также опубликовали <a href="https://www.ixbt.com/news/2027/01/01/samye-moshhnye-android-smartfony-dekabria-2026-goda-po-versii-antutu-pervoe-mesto-u-honor-win-2-red-magic-12-pro-s-cistym-ekranom-bez-vyrezov-na-tretem-meste.html">рейтинг флагманов за декабрь 2026 года</a>, и лидером в нем является другая модель Honor линейки Win — Win 2. </p> ]]>
-                                    </content:encoded>
-                                                            
-                        <dc:creator>Dexter</dc:creator>
-                        
-                                    
-                <link>https://www.ixbt.com/news/2027/01/01/honor-win-turbo-samyi-moshhnyi-subflagman-v-mire-po-versii-antutu-redmi-turbo-5-i-honor-600-pro-vosli-v-top-10.html</link>
-            </item>
-                    <item>
-                
-                <guid isPermaLink="false">57a98b9b8ae2fd25b18b0357cb80cfce</guid>
-                <pubDate>Fri, 01 Jan 2027 11:34:00 +0300</pubDate>
-                <title>Самые мощные Android-смартфоны декабря 2026 года по версии AnTuTu: первое место у Honor Win 2, Red Magic 12 Pro+ с чистым экраном без вырезов — на третьем месте</title>
-                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850836/media-da489f28cef382159e64875f75975d6a72447bbd97ea6af63585f41ffd9b5572.jpg" width="1600" height="1200" />
-                                                    <enclosure
-                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850836/media-da489f28cef382159e64875f75975d6a72447bbd97ea6af63585f41ffd9b5572.jpg"
-                        length="0"
-                        type="image/jpeg"
-                    />
-                                <content:encoded>
-                                            <![CDATA[<h2>Honor Win 2 вплотную приблизился к отметке в 5 млн баллов</h2><p> Honor Win 2 стал самым мощным Android-смартфоном по итогам декабря 2026 года. По данным AnTuTu, средний результат модели с 16 ГБ оперативной и 512 ГБ встроенной памяти составил 4 994 043 балла. В тройку лидеров также вошли iQOO 16 и Red Magic 12 Pro+. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850836/media-da489f28cef382159e64875f75975d6a72447bbd97ea6af63585f41ffd9b5572.jpg" alt=""/> <figcaption>Изображение: Honor // https://www.honor.com/cn/phones/honor-win2/</figcaption> </figure><p> Второе место занял iQOO 16 в конфигурации 16 ГБ/1 ТБ с результатом 4 919 880 баллов. Третьим стал Red Magic 12 Pro+ в точно такой же конфигурации памяти — на его счету 4 893 227 баллов. Все три модели построены на флагманской однокристальной системе Qualcomm Snapdragon 8 Elite Extreme Gen 6. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850837/media-6bfc65fd18e5b6649ea1e5829f3e036f636a6d5fcc7d2c3068df0200a03d6bc9.png" alt=""/> <figcaption>Изображение: AnTuTu // https://antutu.com/doc/139057</figcaption> </figure><p> Высокий результат Honor Win 2 AnTuTu связывает в том числе с необычной системой охлаждения Twin Star Turbine Cooling. Она включает два воздушных канала: вертикальный проходит непосредственно через область SoC, а боковой соединён с испарительной камерой. Такая конструкция помогает быстрее отводить тепло от основных компонентов. В Red Magic 12 Pro+ производитель, в свою очередь, расширил систему жидкостного охлаждения: вместо одного кольцевого канала используется двойной, охватывающий SoC и область воздушного канала. Еще одна «фишка» Red Magic 12 Pro+ — чистый экран без вырезов. </p><p> AnTuTu отмечает, что в рейтинге указаны не максимальные результаты отдельных тестов, а среднемесячные баллы всех подходящих замеров каждой модели. Для попадания в список смартфон должен набрать не менее 1000 результатов за месяц. Данные собирались с 1 по 31 декабря только на китайском рынке. Кроме того, рейтинг составлен для AnTuTu V12. </p><p> Семь моделей из топ-10 построены на однокристальной платформе Snapdragon 8 Elite Extreme Gen 6. Исключения — Xiaomi 18 Fold на фирменной SoC Xring O3 и семейство Vivo X500 Pro на SoC MediaTek Dimensity 9600 Pro. </p><p> Также в AnTuTu назвали <a href="https://www.ixbt.com/news/2027/01/01/honor-win-turbo-samyi-moshhnyi-subflagman-v-mire-po-versii-antutu-redmi-turbo-5-i-honor-600-pro-vosli-v-top-10.html">самые мощные субфлагманы декабря 2026 года</a>, и в этом рейтинге тоже лидирует Honor. </p> ]]>
-                                    </content:encoded>
-                                                            
-                        <dc:creator>Dexter</dc:creator>
-                        
-                                    
-                <link>https://www.ixbt.com/news/2027/01/01/samye-moshhnye-android-smartfony-dekabria-2026-goda-po-versii-antutu-pervoe-mesto-u-honor-win-2-red-magic-12-pro-s-cistym-ekranom-bez-vyrezov-na-tretem-meste.html</link>
-            </item>
-                    <item>
-                
-                <guid isPermaLink="false">2c250407a7821cb1872da00b7ec3004a</guid>
-                <pubDate>Fri, 01 Jan 2027 11:02:00 +0300</pubDate>
-                <title>Первая ветряная турбина мегаваттного класса на высоте в 10 км. Китай установил очередной рекорд зеленой энергетики</title>
-                                                    <media:thumbnail url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850826/media-ccd2d3379baad160605c66b94856c7dad4ce234a03322ad54332aa1a64e1ae40.webp" width="1600" height="1200" />
-                                                    <enclosure
-                        url="https://media.ixbt.com/fit-in/1600x1200/jpeg/ixbt-images/1850826/media-ccd2d3379baad160605c66b94856c7dad4ce234a03322ad54332aa1a64e1ae40.webp"
-                        length="0"
-                        type="image/jpeg"
-                    />
-                                <content:encoded>
-                                            <![CDATA[<h2>Аэростатическая система поднялась на высоту в 10 017 метров</h2><p> Китай завершил испытания высотной ветроэнергетической установки, которая поднимает генераторы в атмосферу с помощью наполненной гелием платформы. Проект «Юньчуань 10 000» достиг высоты 10 017 м — рекорд для подобных аэростатических систем. Испытания прошли сегодня, 1 января, в Тибете. </p><figure> <img src="https://cdn.ixbt.site/ixbt-images/1850826/media-ccd2d3379baad160605c66b94856c7dad4ce234a03322ad54332aa1a64e1ae40.webp" alt=""/> <figcaption>Изображение: CCTV13/ITHome/ИИ Gemini // https://www.ithome.com/1/050/762.htm</figcaption> </figure><p> Установка использует сильные и относительно стабильные ветры на большой высоте. Платформа поднимает генератор с направленной воздушной турбиной, а выработанное электричество передаётся на землю по кабелю. Во время испытаний проверили устойчивость платформы и надёжность всей системы, а также собрали данные о ветре и погоде на высотах от 4 до 10 км. </p><p> Одна из главных технических задач — снизить массу оборудования. Обычные наземные генераторы мегаваттного класса могут весить десятки тонн, но разработчикам удалось уменьшить массу нового генератора до нескольких сотен килограммов. Компактную установку можно перемещать между площадками и использовать для энергоснабжения городов, горных районов, островов и промышленных объектов. </p><p> Разработчики пока подтвердили инженерную осуществимость высотной ветроэнергетики, а не запуск полноценной коммерческой электростанции. Собранные данные помогут доработать систему и оценить возможности использования сильных ветров на больших высотах. </p> ]]>
-                                    </content:encoded>
-                                                            
-                        <dc:creator>Dexter</dc:creator>
-                        
-                                    
-                <link>https://www.ixbt.com/news/2027/01/01/pervaia-vetrianaia-turbina-megavattnogo-klassa-na-vysote-v-10-km-kitai-ustanovil-ocerednoi-rekord-zelenoi-energetiki.html</link>
             </item>
             </channel>
 </rss>
